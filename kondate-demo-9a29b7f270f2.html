@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>冷蔵庫から献立</title>
+<style>
+:root{--bg:#fffaf3;--card:#fff;--ink:#2b2622;--sub:#7a6f66;--acc:#e8692e;--acc2:#fde3d4;--ok:#2f8f5b;--warn:#fff4c2;--warnb:#e0b400;--red:#d93b3b;--line:#eadfd3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#2a2622;--ink:#f3ece5;--sub:#b5a99d;--acc:#ff8a50;--acc2:#4a2e20;--ok:#5fcf8f;--warn:#4a4010;--warnb:#e0c040;--red:#ff6b6b;--line:#3d3630}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:0 0 8px}
+.badge{display:inline-block;font-size:.75rem;background:var(--acc2);color:var(--acc);padding:2px 10px;border-radius:99px;font-weight:700}
+.sub{color:var(--sub);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=date],select{font-size:1rem;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=text]{flex:1;min-width:140px}
+button{font-size:1rem;padding:9px 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+button.small{font-size:.85rem;padding:5px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:transparent;border:1px dashed var(--line);padding:3px 10px;border-radius:99px;font-size:.9rem;cursor:pointer}
+.fridge{list-style:none;padding:0;margin:8px 0 0}
+.fridge li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;margin:4px 0;background:var(--bg);border:1px solid var(--line)}
+.fridge li.soon{background:var(--warn);border-color:var(--warnb)}
+.fridge li.over{border-color:var(--red)}
+.fridge .d{font-size:.85rem;color:var(--sub)}
+.fridge li.over .d{color:var(--red);font-weight:700}
+.x{background:transparent;color:var(--sub);padding:2px 8px;font-size:1.1rem}
+.recipe{border-left:5px solid var(--acc)}
+.recipe h3{margin:0 0 4px;font-size:1.15rem}
+.meta{font-size:.85rem;color:var(--sub)}
+.have{color:var(--ok);font-weight:700}
+.miss{color:var(--acc);font-weight:700}
+.save{display:inline-block;font-size:.75rem;background:var(--warnb);color:#000;padding:1px 8px;border-radius:6px;margin-left:6px}
+.warn{background:var(--warn);border-left-color:var(--warnb)}
+ol{padding-left:1.3em;margin:6px 0}
+details summary{cursor:pointer;color:var(--acc);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">見本で動く体験版</span>
+  <h1>🍳 冷蔵庫から献立</h1>
+  <div class="sub">冷蔵庫の中身を記録しておくと、期限が近い食材から使い切る献立を出します。</div>
+
+  <div class="card">
+    <h2>🧊 冷蔵庫の中身</h2>
+    <div class="row">
+      <input id="in" type="text" placeholder="食材（例：豚肉、キャベツ、卵）">
+      <input id="exp" type="date" title="賞味期限（空なら食材ごとの目安で自動）">
+      <button id="add">入れる</button>
+    </div>
+    <div class="sub" style="margin-top:6px">期限が空欄なら、食材ごとの目安で自動入力します。よく買う物：</div>
+    <div class="chips" id="quick"></div>
+    <ul class="fridge" id="fridge"></ul>
+    <div class="row" style="margin-top:8px"><button class="ghost small" id="demo">お試しデータを入れる</button><button class="ghost small" id="clear">全部空にする</button></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 style="margin:0">🍽 今日の献立</h2>
+      <label>人数 <select id="ppl"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>時間 <select id="time"><option value="99">こだわらない</option><option value="15">15分以内</option><option value="30">30分以内</option></select></label>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const ALIAS={"豚":"豚肉","ぶた肉":"豚肉","鶏":"鶏肉","とり肉":"鶏肉","チキン":"鶏肉","牛":"牛肉","たまご":"卵","玉子":"卵","たまねぎ":"玉ねぎ","タマネギ":"玉ねぎ","にんじん":"人参","ニンジン":"人参","ジャガイモ":"じゃがいも","ごはん":"ご飯","米":"ご飯","とうふ":"豆腐","ねぎ":"長ねぎ","ネギ":"長ねぎ","挽肉":"ひき肉","きゃべつ":"キャベツ","トマト缶":"トマト","ちーず":"チーズ","しめじ":"きのこ","えのき":"きのこ","まいたけ":"きのこ","しいたけ":"きのこ","さけ":"鮭","サーモン":"鮭","スパゲッティ":"パスタ","ツナ缶":"ツナ","ナス":"なす","だいこん":"大根","ソーセージ":"ウインナー","ミルク":"牛乳"};
+// 目安の日持ち（日）
+const LIFE={"豚肉":3,"鶏肉":2,"牛肉":3,"ひき肉":2,"鮭":2,"卵":14,"豆腐":5,"もやし":2,"キャベツ":10,"玉ねぎ":30,"人参":14,"じゃがいも":30,"トマト":5,"きのこ":5,"長ねぎ":7,"チーズ":30,"ベーコン":7,"牛乳":7,"ご飯":2,"パスタ":365,"ツナ":365,"ほうれん草":3};
+const QUICK=["卵","玉ねぎ","豚肉","鶏肉","キャベツ","人参","じゃがいも","豆腐","ひき肉","トマト","きのこ","長ねぎ","もやし","鮭","チーズ","ご飯"];
+const R=[
+ {n:"親子丼",t:20,i:[["鶏肉",200,"g"],["卵",3,"個"],["玉ねぎ",0.5,"個"],["ご飯",2,"杯"]],s:["玉ねぎを薄切り、鶏肉をひと口大に","めんつゆと水で玉ねぎ→鶏肉を煮る","溶き卵を回し入れ、半熟でご飯にのせる"]},
+ {n:"肉じゃが",t:35,i:[["豚肉",150,"g"],["じゃがいも",3,"個"],["人参",1,"本"],["玉ねぎ",1,"個"]],s:["野菜をひと口大に切る","豚肉を炒め、野菜を加えて炒める","しょうゆ・砂糖・みりん・水で15分煮る"]},
+ {n:"豚キャベツ炒め",t:10,i:[["豚肉",150,"g"],["キャベツ",0.25,"玉"]],s:["キャベツをざく切り","豚肉を炒め、色が変わったらキャベツ","塩こしょう・しょうゆで味付け"]},
+ {n:"オムライス",t:25,i:[["卵",4,"個"],["ご飯",2,"杯"],["玉ねぎ",0.5,"個"],["鶏肉",100,"g"]],s:["鶏肉と玉ねぎを炒め、ご飯とケチャップでチキンライス","卵を半熟に焼いて包む","ケチャップをかける"]},
+ {n:"麻婆豆腐",t:15,i:[["豆腐",1,"丁"],["ひき肉",150,"g"],["長ねぎ",0.5,"本"]],s:["ねぎをみじん切り、豆腐をさいの目に","ひき肉を炒め、豆板醤・みそ・水を加える","豆腐を入れて煮て、水溶き片栗粉でとろみ"]},
+ {n:"ハンバーグ",t:30,i:[["ひき肉",300,"g"],["玉ねぎ",0.5,"個"],["卵",1,"個"]],s:["玉ねぎをみじん切りにして炒め冷ます","ひき肉・卵・パン粉とこねて成形","両面焼いてフタをして蒸し焼き"]},
+ {n:"トマトと卵の炒め物",t:10,i:[["トマト",2,"個"],["卵",3,"個"]],s:["トマトをくし切り","卵をふんわり炒めて取り出す","トマトを炒めて卵を戻し、塩・砂糖で味付け"]},
+ {n:"きのこパスタ",t:15,i:[["パスタ",200,"g"],["きのこ",1,"袋"],["ベーコン",60,"g"]],s:["パスタをゆでる","ベーコンときのこをにんにくと炒める","パスタとゆで汁、しょうゆ少しで和える"]},
+ {n:"ツナと卵のチャーハン",t:10,i:[["ご飯",2,"杯"],["卵",2,"個"],["ツナ",1,"缶"],["長ねぎ",0.5,"本"]],s:["ねぎを刻む","卵とご飯を強火で炒める","ツナとねぎを加え、塩こしょう・しょうゆ"]},
+ {n:"鮭のちゃんちゃん焼き",t:20,i:[["鮭",2,"切れ"],["キャベツ",0.2,"玉"],["きのこ",1,"袋"],["玉ねぎ",0.5,"個"]],s:["野菜をざく切り","フライパンに野菜と鮭をのせ、みそだれをかける","フタをして10分蒸し焼き"]},
+ {n:"もやしのナムル",t:5,i:[["もやし",1,"袋"]],s:["もやしをレンジで2分","ごま油・鶏がら・塩で和える","ごまをふる"]},
+ {n:"カレーライス",t:40,i:[["豚肉",200,"g"],["じゃがいも",2,"個"],["人参",1,"本"],["玉ねぎ",1,"個"],["ご飯",2,"杯"]],s:["材料を切って炒める","水を入れて15分煮る","火を止めてルーを溶かし、さらに5分"]},
+ {n:"ポテトチーズ焼き",t:20,i:[["じゃがいも",2,"個"],["チーズ",50,"g"]],s:["じゃがいもを細切り","フライパンで平らに焼く","チーズをのせて両面カリッと"]},
+ {n:"豆腐とねぎの味噌汁",t:10,i:[["豆腐",0.5,"丁"],["長ねぎ",0.5,"本"]],s:["だしを温める","豆腐とねぎを入れる","火を止めてみそを溶く"]},
+ {n:"鶏の照り焼き",t:20,i:[["鶏肉",300,"g"]],s:["鶏肉の皮目から焼く","裏返してフタをして火を通す","しょうゆ・みりん・砂糖を煮からめる"]},
+ {n:"もやしと豚のレンジ蒸し",t:10,i:[["もやし",1,"袋"],["豚肉",150,"g"]],s:["耐熱皿にもやし、上に豚肉を広げる","ラップしてレンジで5分","ポン酢をかける"]},
+];
+const $=id=>document.getElementById(id);
+const norm=s=>{s=s.trim();return ALIAS[s]||s};
+const DAY=864e5, today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const daysLeft=e=>Math.round((new Date(e+"T00:00:00")-today())/DAY);
+let fridge=[];
+try{fridge=JSON.parse(localStorage.getItem("fridge-v1")||"[]")}catch(e){fridge=[]}
+const save=()=>{try{localStorage.setItem("fridge-v1",JSON.stringify(fridge))}catch(e){}};
+const has=n=>fridge.some(f=>f.n===n);
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)};
+function addItems(txt,exp){txt.split(/[、,，\s　]+/).map(norm).filter(Boolean).forEach(n=>{
+  const e=exp||iso(new Date(today().getTime()+(LIFE[n]||5)*DAY));
+  const f=fridge.find(x=>x.n===n); if(f){f.e=e}else fridge.push({n,e,guess:!exp&&!LIFE[n]})});save();render()}
+function fmt(q){return (Math.round(q*10)/10).toString()}
+function dLabel(d){return d<0?`期限切れ（${-d}日前）`:d===0?"今日まで":d===1?"明日まで":`あと${d}日`}
+function render(){
+  $("quick").innerHTML=QUICK.filter(q=>!has(q)).map(q=>`<span class="chip" data-q="${q}">+ ${q}</span>`).join("");
+  const list=[...fridge].sort((a,b)=>a.e<b.e?-1:1);
+  $("fridge").innerHTML=list.length?list.map(f=>{const d=daysLeft(f.e);return `<li class="${d<0?'over':d<=2?'soon':''}"><span>${d<=2?'⚠️ ':''}${f.n}</span><span class="d">${dLabel(d)}${f.guess?'（目安・要確認）':''}<button class="x" data-del="${f.n}" aria-label="${f.n}を消す">×</button></span></li>`}).join(""):'<li class="d">まだ空っぽです。上から食材を入れてください。</li>';
+  const ppl=+$("ppl").value,tmax=+$("time").value,k=ppl/2;
+  if(!fridge.length){$("out").innerHTML='<div class="card sub">冷蔵庫に食材を入れると、ここに献立が出ます。</div>';return}
+  const urgent=new Set(fridge.filter(f=>daysLeft(f.e)<=2).map(f=>f.n));
+  const known=new Set(R.flatMap(r=>r.i.map(x=>x[0])));
+  const sc=R.filter(r=>r.t<=tmax).map(r=>{const hit=r.i.filter(x=>has(x[0]));const u=hit.filter(x=>urgent.has(x[0])).map(x=>x[0]);return {r,hit,u,rate:hit.length/r.i.length,score:hit.length/r.i.length+u.length*0.6}}).filter(o=>o.hit.length).sort((a,b)=>b.score-a.score||a.r.t-b.r.t).slice(0,6);
+  let h="";
+  sc.forEach(o=>{const r=o.r;
+    const ing=r.i.map(x=>{const y=has(x[0]);return `<span class="${y?'have':'miss'}">${y?'✓':'＋'} ${x[0]} ${fmt(x[1]*k)}${x[2]}</span>`}).join("　");
+    const miss=r.i.filter(x=>!has(x[0])).map(x=>`${x[0]} ${fmt(x[1]*k)}${x[2]}`);
+    h+=`<div class="card recipe"><h3>${o.rate===1?'⭐ ':''}${r.n}${o.u.length?`<span class="save">${o.u.join("・")}を使い切り</span>`:''}</h3>
+      <div class="meta">⏱ ${r.t}分　👥 ${ppl}人前　手持ちで ${Math.round(o.rate*100)}%</div>
+      <div class="bar"><i style="width:${o.rate*100}%"></i></div>
+      <div>${ing}</div>
+      ${miss.length?`<div class="meta">🛒 買い足し：${miss.join("、")}</div>`:'<div class="meta">🎉 冷蔵庫の物だけで作れます</div>'}
+      <details><summary>作り方を見る</summary><ol>${r.s.map(s=>`<li>${s}</li>`).join("")}</ol></details>
+      <div class="row" style="margin-top:6px"><button class="small" data-cook="${R.indexOf(r)}">これを作った！（使った食材を冷蔵庫から減らす）</button></div></div>`});
+  const unk=fridge.map(f=>f.n).filter(n=>!known.has(n));
+  if(unk.length)h+=`<div class="card recipe warn"><h3>💡 ${unk.join("・")}を使うアレンジ<span class="save">要確認</span></h3><ol><li>${unk[0]}の炒め物（ごま油＋しょうゆ＋にんにく）</li><li>${unk[0]}のスープ（コンソメ or 和風だし）</li><li>${unk[0]}のチーズ焼き</li></ol><div class="meta">※ 分量・火加減は食材に合わせて調整してください</div></div>`;
+  if(!h)h='<div class="card sub">条件に合う料理が見つかりませんでした。時間の条件をゆるめてみてください。</div>';
+  $("out").innerHTML=h;
+}
+$("add").onclick=()=>{if(!$("in").value.trim())return;addItems($("in").value,$("exp").value);$("in").value="";$("exp").value=""};
+$("in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("add").click()}});
+$("quick").onclick=e=>{const c=e.target.closest("[data-q]");if(c)addItems(c.dataset.q,"")};
+$("fridge").onclick=e=>{const b=e.target.closest("[data-del]");if(b){fridge=fridge.filter(f=>f.n!==b.dataset.del);save();render()}};
+$("out").onclick=e=>{const b=e.target.closest("[data-cook]");if(!b)return;const r=R[+b.dataset.cook];const used=r.i.map(x=>x[0]).filter(has);fridge=fridge.filter(f=>!used.includes(f.n));save();render();toast(`ごちそうさま！ ${used.join("・")} を冷蔵庫から減らしました`)};
+$("ppl").onchange=render;$("time").onchange=render;
+$("demo").onclick=()=>{const t=today().getTime(),d=n=>iso(new Date(t+n*DAY));fridge=[{n:"豚肉",e:d(1)},{n:"もやし",e:d(0)},{n:"卵",e:d(9)},{n:"玉ねぎ",e:d(20)},{n:"キャベツ",e:d(6)},{n:"豆腐",e:d(2)},{n:"人参",e:d(10)}];save();render();toast("お試しデータを入れました")};
+$("clear").onclick=()=>{fridge=[];save();render()};
+render();
+</script>
+</body>
+</html>
