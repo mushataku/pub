@@ -38,14 +38,14 @@ h1,h2,h3{word-break:auto-phrase}
 <div class="band"><b>Turnstile の本物の鍵でトークンが取れるか</b>　<span class="now" id="now">はじめに</span></div>
 <main>
 <h1 id="top" data-sec="はじめに">Turnstile の本物の鍵でトークンが取れるか（クラウドと家の回線）</h1>
-<p class="stamp">2026-12-03 15:15 時点の数字（測ったのは 2026-12-03 14:24〜15:11 JST の 1 時間弱）・票 <code>turnstile-cloud-egress</code></p>
+<p class="stamp">2026-12-03 15:15 時点の数字（測ったのは 2026-12-03 14:24〜15:11 JST の 1 時間弱）・票 <code>turnstile-cloud-egress</code>。Wi-Fi の Android の行は 17:00 時点（票 <code>turnstile-cloud-egress-cont1</code>）</p>
 
 <dl class="meta">
   <dt>何の数字</dt><dd>Cloudflare Turnstile（ボット確認のチェックボックス）を開いて、<b>トークン（通った印）が出た回の割合</b>＝取得率</dd>
   <dt>定義</dt><dd>取得率＝トークンが出た試行 ÷ 試行。1 試行＝新しいタブで的を開き 45 秒まで待つ。チェックボックスが出たら機械が 1 回押す（2 回まで）。出たトークンは毎回 Cloudflare の照合（siteverify）に通し、全件「成功」だった。棒の細い線は Wilson 95% 信頼区間</dd>
   <dt>範囲</dt><dd>的＝手元に立てた 1 枚のページ（ホスト名 localhost と 127.0.0.1）・本物の鍵 1 本（鍵に登録したホスト名はこの 2 つ）。ブラウザは最強セット（IP 以外）＝本物の Google Chrome・画面あり・新しいプロファイル。実在のサイトは撃っていない</dd>
   <dt>出口</dt><dd>GCP 直＝Cloud Run Job（Google の共有の出口）／PC 家＝家の固定回線の PC（参照の行）</dd>
-  <dt>空の記号</dt><dd><b>[未計測]</b>＝撃っていない（0% ではない）</dd>
+  <dt>空の記号</dt><dd><b>[未計測]</b>＝撃っていない（0% ではない）／<b>[未到達]</b>＝撃とうとして手前の段で止まった（0% ではない）</dd>
 </dl>
 
 <div class="answer">
@@ -150,7 +150,9 @@ h1,h2,h3{word-break:auto-phrase}
 <tr><td>GCP 直・検証用（通る）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">0/8</td><td class="num">2.05 [2.05, 2.09]</td><td class="num">8/8</td></tr>
 <tr><td>GCP 直・検証用（押させる）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">8/8</td><td class="num">3.17 [3.15, 3.17]</td><td class="num">8/8</td></tr>
 <tr><td>PC 家（参照）・検証用（通る）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">0/8</td><td class="num">2.71 [2.69, 2.74]</td><td class="num">—（照合なし）</td></tr>
-<tr><td>Wi-Fi の Android 経由・本物</td><td colspan="4">[未計測]（その出口の部品がまだ本線に入っていない＝続きの票へ）</td></tr>
+<tr><td>Wi-Fi の Android 経由・本物 @ localhost</td><td colspan="4">[未到達]（撃つ口は用意した。本物の鍵を走りに渡す段で、権限の決まりで鍵を読めず止まった。2026-12-03 17:00 時点）</td></tr>
+<tr><td>Wi-Fi の Android 経由・本物 @ 127.0.0.1</td><td colspan="4">[未到達]（同上）</td></tr>
+<tr><td>Wi-Fi の Android 経由・検証用の2マス</td><td colspan="4">[未到達]（本物と同じ時間帯に撃つので、まだ撃っていない）</td></tr>
 </table>
 <p class="legend">照合＝Cloudflare の siteverify。検証用の鍵の照合はホスト名 example.com を返す（Cloudflare の仕様）。通信量（最上位のページだけ・中央値）は 1 回あたり約 1.6 KB、同じプロファイルの最初の 1 回だけ約 29.8 KB。Cloudflare の枠の中の通信は数えていない。— は「照合を撃たなかった」。</p>
 
