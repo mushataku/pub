@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnstile の本物の鍵でトークンが取れるか（クラウドと家の回線）2026-12-03</title>
+<style>
+  body { font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; margin: 0; color: #222; line-height: 1.7; }
+  .band { position: sticky; top: 0; z-index: 10; background: #f4f6f8; border-bottom: 1px solid #ccd; padding: 6px 14px; font-size: 13px; }
+  .band b { font-size: 14px; }
+  .band .now { color: #444; }
+  main { max-width: 860px; margin: 0 auto; padding: 8px 16px 60px; }
+  h1 { font-size: 22px; margin: 18px 0 6px; }
+  h2 { font-size: 18px; margin: 34px 0 6px; border-left: 5px solid #345; padding-left: 8px; }
+  .meta { font-size: 13px; background: #fafafa; border: 1px solid #ddd; padding: 8px 10px; }
+  .meta dt { font-weight: bold; float: left; width: 7.5em; clear: left; }
+  .meta dd { margin: 0 0 2px 7.5em; }
+  .answer { border: 2px solid #345; padding: 10px 12px; margin: 14px 0; font-size: 15px; }
+  figure { margin: 14px 0 8px; }
+  figcaption { font-size: 13px; color: #333; margin-top: 4px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-size: 12px; fill: #222; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #eef1f4; }
+  td.num { text-align: right; white-space: nowrap; }
+  .stamp { font-size: 12px; color: #555; }
+  .ci { font-size: 11px; color: #555; }
+  @media (max-width: 600px) { td.num { white-space: normal; } th, td { padding: 3px 4px; } table { font-size: 12px; } }
+  .legend { font-size: 12px; color: #444; }
+  .shot { max-width: 100%; border: 1px solid #ccc; }
+  code { font-size: 12px; background: #f2f2f2; padding: 0 3px; }
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="band"><b>Turnstile の本物の鍵でトークンが取れるか</b>　<span class="now" id="now">はじめに</span></div>
+<main>
+<h1 id="top" data-sec="はじめに">Turnstile の本物の鍵でトークンが取れるか（クラウドと家の回線）</h1>
+<p class="stamp">2026-12-03 15:15 時点の数字（測ったのは 2026-12-03 14:24〜15:11 JST の 1 時間弱）・票 <code>turnstile-cloud-egress</code></p>
+
+<dl class="meta">
+  <dt>何の数字</dt><dd>Cloudflare Turnstile（ボット確認のチェックボックス）を開いて、<b>トークン（通った印）が出た回の割合</b>＝取得率</dd>
+  <dt>定義</dt><dd>取得率＝トークンが出た試行 ÷ 試行。1 試行＝新しいタブで的を開き 45 秒まで待つ。チェックボックスが出たら機械が 1 回押す（2 回まで）。出たトークンは毎回 Cloudflare の照合（siteverify）に通し、全件「成功」だった。棒の細い線は Wilson 95% 信頼区間</dd>
+  <dt>範囲</dt><dd>的＝手元に立てた 1 枚のページ（ホスト名 localhost と 127.0.0.1）・本物の鍵 1 本（鍵に登録したホスト名はこの 2 つ）。ブラウザは最強セット（IP 以外）＝本物の Google Chrome・画面あり・新しいプロファイル。実在のサイトは撃っていない</dd>
+  <dt>出口</dt><dd>GCP 直＝Cloud Run Job（Google の共有の出口）／PC 家＝家の固定回線の PC（参照の行）</dd>
+  <dt>空の記号</dt><dd><b>[未計測]</b>＝撃っていない（0% ではない）</dd>
+</dl>
+
+<div class="answer">
+  <b>答え: 取れた。</b> 本物の鍵で、<b>GCP 直から 16 回中 16 回</b>トークンが出て、Cloudflare の照合も 16 回とも成功（照合が返したホスト名は撃ったホスト名と一致）。
+  ただし GCP 直では<b>毎回チェックボックスが出た</b>（16/16）。機械が 1 回押すと毎回通った。家の PC では 8 回中 1 回しか出なかった。
+</div>
+
+<h2 id="s1" data-sec="1. 本物の鍵の取得率">1. 本物の鍵の取得率（出口ごと）</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="本物の鍵の取得率">
+  <g transform="translate(200,10)">
+    <line x1="0" y1="0" x2="0" y2="120" stroke="#888"/>
+    <line x1="400" y1="0" x2="400" y2="120" stroke="#ddd"/>
+    <line x1="200" y1="0" x2="200" y2="120" stroke="#eee"/>
+    <text x="0" y="138" text-anchor="middle">0%</text><text x="200" y="138" text-anchor="middle">50%</text><text x="400" y="138" text-anchor="middle">100%</text>
+    <text x="200" y="156" text-anchor="middle">取得率（トークンが出た試行 ÷ 試行・%）</text>
+    <!-- GCP real@localhost 8/8 [0.676,1] -->
+    <text x="-8" y="24" text-anchor="end">GCP 直・localhost（8 回）</text>
+    <rect x="0" y="12" width="400" height="18" fill="#5b7fa6"/>
+    <line x1="270" y1="21" x2="400" y2="21" stroke="#111" stroke-width="2"/><line x1="270" y1="15" x2="270" y2="27" stroke="#111" stroke-width="2"/>
+    <text x="405" y="25">8/8</text>
+    <text x="-8" y="62" text-anchor="end">GCP 直・127.0.0.1（8 回）</text>
+    <rect x="0" y="50" width="400" height="18" fill="#5b7fa6"/>
+    <line x1="270" y1="59" x2="400" y2="59" stroke="#111" stroke-width="2"/><line x1="270" y1="53" x2="270" y2="65" stroke="#111" stroke-width="2"/>
+    <text x="405" y="63">8/8</text>
+    <text x="-8" y="100" text-anchor="end">PC 家・localhost（8 回・参照）</text>
+    <rect x="0" y="88" width="400" height="18" fill="#9aa7b4"/>
+    <line x1="270" y1="97" x2="400" y2="97" stroke="#111" stroke-width="2"/><line x1="270" y1="91" x2="270" y2="103" stroke="#111" stroke-width="2"/>
+    <text x="405" y="101">8/8</text>
+  </g>
+</svg>
+<figcaption>図1（2026-12-03 時点・本物の鍵・n=8 ずつ）: どの出口でも全回トークンが出た。下限は 8/8 の Wilson 95% 区間で 67.6%（n=8 で言えるのは「7 割より下ではなさそう」まで）。GCP 直の 2 行を合わせると 16/16＝下限 80.6%。</figcaption>
+</figure>
+
+<h2 id="s2" data-sec="2. チェックボックスが出た割合">2. チェックボックスが出た割合（対話の表示率）</h2>
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="チェックボックスが出た割合">
+  <g transform="translate(200,10)">
+    <line x1="0" y1="0" x2="0" y2="158" stroke="#888"/>
+    <line x1="200" y1="0" x2="200" y2="158" stroke="#eee"/>
+    <line x1="400" y1="0" x2="400" y2="158" stroke="#ddd"/>
+    <text x="0" y="176" text-anchor="middle">0%</text><text x="200" y="176" text-anchor="middle">50%</text><text x="400" y="176" text-anchor="middle">100%</text>
+    <text x="200" y="194" text-anchor="middle">表示率（チェックボックスが出た試行 ÷ 試行・%）</text>
+    <text x="-8" y="24" text-anchor="end">GCP 直・本物の鍵（16 回）</text>
+    <rect x="0" y="12" width="400" height="18" fill="#5b7fa6"/>
+    <line x1="322" y1="21" x2="400" y2="21" stroke="#111" stroke-width="2"/><line x1="322" y1="15" x2="322" y2="27" stroke="#111" stroke-width="2"/>
+    <text x="405" y="25">16/16</text>
+    <text x="-8" y="62" text-anchor="end">PC 家・本物の鍵（8 回・参照）</text>
+    <rect x="0" y="50" width="50" height="18" fill="#9aa7b4"/>
+    <line x1="9" y1="59" x2="188" y2="59" stroke="#111" stroke-width="2"/><line x1="9" y1="53" x2="9" y2="65" stroke="#111" stroke-width="2"/><line x1="188" y1="53" x2="188" y2="65" stroke="#111" stroke-width="2"/>
+    <text x="195" y="63">1/8</text>
+    <text x="-8" y="100" text-anchor="end">GCP 直・検証用（必ず通る鍵）</text>
+    <rect x="0" y="88" width="1" height="18" fill="#5b7fa6"/>
+    <line x1="0" y1="97" x2="130" y2="97" stroke="#111" stroke-width="2"/><line x1="130" y1="91" x2="130" y2="103" stroke="#111" stroke-width="2"/>
+    <text x="137" y="101">0/8</text>
+    <text x="-8" y="138" text-anchor="end">GCP 直・検証用（必ず押させる鍵）</text>
+    <rect x="0" y="126" width="400" height="18" fill="#c9d3dd"/>
+    <text x="405" y="139">8/8</text>
+  </g>
+</svg>
+<figcaption>図2（2026-12-03 時点）: GCP 直では本物の鍵で毎回チェックボックスが出た（16/16・下限 80.6%）。家の PC は 1/8（Wilson 95% 区間 2.2〜47.1%）。区間が重ならない＝出口で扱いが変わっている。それでも機械が 1 回押せば毎回通った（押した回数は全回 1 回）。下の 2 行は配線の確認用の Cloudflare の検証用鍵で、結論には使っていない。</figcaption>
+</figure>
+
+<h2 id="s3" data-sec="3. トークンまでの秒">3. トークンが出るまでの秒</h2>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="トークンまでの秒">
+  <g transform="translate(200,10)">
+    <line x1="0" y1="0" x2="0" y2="208" stroke="#888"/>
+    <text x="0" y="226" text-anchor="middle">0</text><text x="133" y="226" text-anchor="middle">3</text><text x="267" y="226" text-anchor="middle">6</text><text x="400" y="226" text-anchor="middle">9</text>
+    <line x1="133" y1="0" x2="133" y2="208" stroke="#eee"/><line x1="267" y1="0" x2="267" y2="208" stroke="#eee"/><line x1="400" y1="0" x2="400" y2="208" stroke="#eee"/>
+    <text x="200" y="244" text-anchor="middle">開いてからトークンが出るまで（秒・箱＝四分位・太線＝中央値）</text>
+    <!-- scale 400/9 = 44.44 px/s -->
+    <text x="-8" y="24" text-anchor="end">GCP 直・本物・localhost</text>
+    <rect x="315" y="12" width="29" height="18" fill="#cfdbe8" stroke="#5b7fa6"/><line x1="343" y1="12" x2="343" y2="30" stroke="#123" stroke-width="3"/>
+    <text x="350" y="25">7.71</text>
+    <text x="-8" y="58" text-anchor="end">GCP 直・本物・127.0.0.1</text>
+    <rect x="320" y="46" width="22" height="18" fill="#cfdbe8" stroke="#5b7fa6"/><line x1="321" y1="46" x2="321" y2="64" stroke="#123" stroke-width="3"/>
+    <text x="348" y="59">7.22</text>
+    <text x="-8" y="92" text-anchor="end">PC 家・本物・localhost</text>
+    <rect x="308" y="80" width="90" height="18" fill="#e3e7eb" stroke="#9aa7b4"/><line x1="326" y1="80" x2="326" y2="98" stroke="#123" stroke-width="3"/>
+    <text x="403" y="93">7.34</text>
+    <text x="-8" y="126" text-anchor="end">GCP 直・検証用（押させる）</text>
+    <rect x="140" y="114" width="1" height="18" fill="#cfdbe8" stroke="#5b7fa6"/><line x1="141" y1="114" x2="141" y2="132" stroke="#123" stroke-width="3"/>
+    <text x="148" y="127">3.17</text>
+    <text x="-8" y="160" text-anchor="end">GCP 直・検証用（通る）</text>
+    <rect x="91" y="148" width="2" height="18" fill="#cfdbe8" stroke="#5b7fa6"/><line x1="91" y1="148" x2="91" y2="166" stroke="#123" stroke-width="3"/>
+    <text x="100" y="161">2.05</text>
+    <text x="-8" y="194" text-anchor="end">PC 家・検証用（通る）</text>
+    <rect x="119" y="182" width="3" height="18" fill="#e3e7eb" stroke="#9aa7b4"/><line x1="120" y1="182" x2="120" y2="200" stroke="#123" stroke-width="3"/>
+    <text x="128" y="195">2.71</text>
+  </g>
+</svg>
+<figcaption>図3（2026-12-03 時点・トークンが出た回だけ）: 本物の鍵は 7 秒台（GCP 直の中央値 7.71 秒・7.22 秒、家の PC 7.34 秒）。GCP 直は毎回チェックボックスを押しているのに家と同じくらいの秒で出る（押すまでの待ち 2 秒を含む）。検証用の鍵は 2〜3 秒。</figcaption>
+</figure>
+
+<h2 id="s4" data-sec="4. 表（全マス）">4. 表（全マス・2026-12-03 時点）</h2>
+<table>
+<tr><th>出口・鍵 @ ホスト名</th><th>取得率（件）<br>と Wilson 95%</th><th>チェック<br>ボックス（件）</th><th>秒 中央値<br>[25%, 75%]</th><th>照合の<br>成功（件）</th></tr>
+<tr><td>GCP 直・本物 @ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">8/8</td><td class="num">7.71 [7.08, 7.74]</td><td class="num">8/8</td></tr>
+<tr><td>GCP 直・本物 @ 127.0.0.1</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">8/8</td><td class="num">7.22 [7.21, 7.71]</td><td class="num">8/8</td></tr>
+<tr><td>PC 家（参照）・本物 @ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">1/8</td><td class="num">7.34 [6.94, 8.95]</td><td class="num">8/8</td></tr>
+<tr><td>GCP 直・検証用（通る）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">0/8</td><td class="num">2.05 [2.05, 2.09]</td><td class="num">8/8</td></tr>
+<tr><td>GCP 直・検証用（押させる）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">8/8</td><td class="num">3.17 [3.15, 3.17]</td><td class="num">8/8</td></tr>
+<tr><td>PC 家（参照）・検証用（通る）@ localhost</td><td class="num">8/8<br><span class="ci">67.6–100%</span></td><td class="num">0/8</td><td class="num">2.71 [2.69, 2.74]</td><td class="num">—（照合なし）</td></tr>
+<tr><td>Wi-Fi の Android 経由・本物</td><td colspan="4">[未計測]（その出口の部品がまだ本線に入っていない＝続きの票へ）</td></tr>
+</table>
+<p class="legend">照合＝Cloudflare の siteverify。検証用の鍵の照合はホスト名 example.com を返す（Cloudflare の仕様）。通信量（最上位のページだけ・中央値）は 1 回あたり約 1.6 KB、同じプロファイルの最初の 1 回だけ約 29.8 KB。Cloudflare の枠の中の通信は数えていない。— は「照合を撃たなかった」。</p>
+
+<h2 id="s5" data-sec="5. 画面の証拠">5. 画面の証拠</h2>
+<figure>
+<img class="shot" src="turnstile-cloud-egress-gcp-real.png" alt="GCP 直・本物の鍵・localhost の 1 回目。Cloudflare の枠に 成功しました と出ている">
+<figcaption>GCP 直・本物の鍵・localhost の 1 回目（2026-12-03 15:09 JST・Cloud Run Job の画面）。チェックボックスを 1 回押した後に「成功しました」。</figcaption>
+</figure>
+
+<h2 id="s6" data-sec="6. 読み方と次">6. 読み方と次</h2>
+<ul>
+  <li><b>クラウドから Turnstile のトークンは取れる。</b>壁は「通さない」ではなく「毎回チェックボックスを出す」。押す手（本物の Chrome の上で人の軌跡で押す）があれば越える。</li>
+  <li>家の PC では 8 回中 1 回しかチェックボックスが出ない＝<b>Cloudflare は GCP の出口を家の回線より疑っている</b>。いまは 1 回押せば済むが、もっと厳しい設定のサイトでは、この差が取得率そのものを分ける可能性がある（今回の的は鍵の既定の設定）。</li>
+  <li>9 月の「Turnstile は測れない（原因は確定していない）」は古い。同じ家の回線でも今回は 8/8 取れた。9 月とは道（Playwright 同梱の Chromium・自動の送信）が違い、どの差が結果を変えたかは切り分けていない。</li>
+  <li>n=8 で言えるのは「7 割より下ではなさそう」まで。実在のサイト（Cloudflare の設定が厳しいもの）での取得率はまだ測っていない。</li>
+</ul>
+</main>
+<script>
+  const now = document.getElementById("now");
+  const secs = [...document.querySelectorAll("[data-sec]")];
+  const pick = () => {
+    let cur = secs[0];
+    for (const s of secs) { if (s.getBoundingClientRect().top < 80) cur = s; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = secs[secs.length - 1];
+    now.textContent = cur.dataset.sec;
+  };
+  addEventListener("scroll", pick, { passive: true });
+  pick();
+</script>
+</body>
+</html>
