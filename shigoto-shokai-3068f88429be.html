@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="shigoto-placeholders" content="prum:条件・推し文">
+<title>お仕事のご紹介</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --paper: #ffffff;
+  --ink: #1d2433;
+  --sub: #5a6478;
+  --line: #e1e5ec;
+  --accent: #1f6feb;
+  --accent-soft: #e8f0fe;
+  --good: #1a7f4b;
+  --good-soft: #e6f4ec;
+  --note: #8a5a00;
+  --note-soft: #fff6e0;
+  --pass-soft: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --paper: #1a202b; --ink: #e8ecf3; --sub: #a3adbf; --line: #2c3444;
+    --accent: #6ea8ff; --accent-soft: #1c2a44; --good: #5cc98f; --good-soft: #17301f;
+    --note: #f0c060; --note-soft: #33290f; --pass-soft: #232a38;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --paper: #1a202b; --ink: #e8ecf3; --sub: #a3adbf; --line: #2c3444;
+  --accent: #6ea8ff; --accent-soft: #1c2a44; --good: #5cc98f; --good-soft: #17301f;
+  --note: #f0c060; --note-soft: #33290f; --pass-soft: #232a38;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 17px; line-height: 1.7;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 48px; }
+header h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+header { position: relative; }
+header .date { color: var(--sub); margin: 0 0 20px; }
+.deck-mini {
+  display: inline-block; font-size: 13.5px; font-weight: 600; color: var(--accent);
+  text-decoration: none; white-space: nowrap;
+}
+.deck-mini:hover { text-decoration: underline; }
+.deck-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+td.co .deck-mini { display: block; margin-top: 4px; }
+.axis {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px;
+  padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+}
+.axis .label { font-weight: 700; margin-right: 4px; align-self: center; }
+.chip {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 15px;
+}
+h2 { font-size: 22px; margin: 36px 0 6px; }
+h2 + .lead { margin: 0 0 14px; color: var(--sub); }
+.chosen {
+  display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+  background: var(--good-soft); color: var(--good); font-size: 12.5px; font-weight: 700;
+  vertical-align: middle; white-space: nowrap;
+}
+td small { display: block; color: var(--sub); font-size: 14px; }
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { color: var(--sub); font-weight: 600; font-size: 14px; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.co { font-weight: 700; }
+td.num { white-space: normal; }
+@media (min-width: 761px) { .table-wrap thead th:nth-child(1) { width: 16%; } .table-wrap thead th:nth-child(2) { width: 34%; } .table-wrap thead th:nth-child(3) { width: 18%; } }
+.also {
+  margin: 12px 0 0; padding: 10px 14px; border-radius: 10px;
+  background: var(--note-soft); color: var(--ink); font-size: 15px;
+}
+.videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.videos li { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.videos a { font-weight: 700; color: var(--accent); text-decoration: none; }
+.videos a:hover { text-decoration: underline; }
+.videos .meta { display: block; color: var(--sub); font-size: 14px; margin-top: 2px; }
+.videos .why { display: block; margin-top: 6px; font-size: 15px; }
+footer { margin-top: 32px; color: var(--sub); font-size: 14px; }
+@media (max-width: 860px) {
+  header h1 { font-size: 24px; }
+}
+@media (max-width: 760px) {
+  table { min-width: 0; }
+  thead { display: none; }
+  tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  tr:last-child { border-bottom: none; }
+  td { display: block; border: none; padding: 1px 0; white-space: normal; }
+  td.co { font-size: 17px; margin-bottom: 2px; }
+  td:nth-child(3)::before { content: "勤務地\3000"; color: var(--sub); }
+  td:nth-child(4)::before { content: "月給\3000"; color: var(--sub); }
+  td:nth-child(5)::before { content: "休日\3000"; color: var(--sub); }
+  td.num br { display: none; }
+}
+@media print {
+  body { background: #fff; }
+  .table-wrap, .axis { break-inside: avoid; }
+}
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#documents .deck-mini { padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; }
+#documents .deck-mini:hover { text-decoration: none; background: var(--accent-soft); }
+.thanks { margin: 0 0 20px; padding: 16px 18px; border-radius: 14px; background: var(--good-soft); border: 1px solid var(--line); }
+.thanks p { margin: 0 0 6px; }
+.thanks p:last-child { margin: 0; }
+.page-nav { margin: 0 0 24px; }
+.page-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.page-nav a {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  font-size: 14.5px; text-decoration: none;
+}
+.page-nav a:hover { text-decoration: underline; }
+.page-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decision {
+  margin: 0 0 32px; padding: 16px 18px; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.decision h2 { margin: 0 0 10px; font-size: 20px; }
+.decision ul { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.decision li { padding: 4px 12px; border-radius: 999px; background: var(--good-soft); color: var(--ink); font-size: 15px; }
+.decision li b { color: var(--good); }
+.decision p { margin: 8px 0 0; font-size: 15px; }
+.decision p.yardstick { color: var(--sub); }
+.decision h3.tier-h { margin: 16px 0 6px; font-size: 16px; }
+.decision h3.tier-h.t-sent { color: var(--good); }
+.decision h3.tier-h.t-next { color: var(--accent); }
+.decision h3.tier-h.t-later { color: var(--note); }
+.decision h3.tier-h.t-pass { color: var(--sub); }
+.decision ul.t-next li { background: var(--accent-soft); }
+.decision ul.t-next li b { color: var(--accent); }
+.decision ul.t-later li { background: var(--note-soft); }
+.decision ul.t-later li b { color: var(--note); }
+.decision ul.t-pass li { background: var(--pass-soft); }
+.decision p.tier-note { margin: 0 0 6px; color: var(--sub); font-size: 14.5px; }
+.decision ul.tier-more { display: block; margin: 0 0 6px; }
+.decision ul.tier-more li { display: block; border-radius: 10px; background: var(--note-soft); margin: 0 0 6px; padding: 6px 12px; font-size: 14.5px; }
+.decision ul.tier-more li b { color: var(--note); }
+.verdict {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--pass-soft); color: var(--ink);
+  font-size: 15px; line-height: 1.65; font-weight: 400; white-space: normal;
+}
+.verdict.is-sent { background: var(--good-soft); border-color: var(--good); }
+.verdict.is-next { background: var(--accent-soft); border-color: var(--accent); }
+.is-next .vbadge { background: var(--accent); color: var(--paper); }
+.verdict.is-later { background: var(--note-soft); border-color: var(--note); }
+.is-later .vbadge { background: var(--note); color: var(--paper); }
+.verdict .vhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.verdict .vlabel { font-size: 13px; font-weight: 600; color: var(--sub); }
+.vbadge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  background: var(--sub); color: var(--paper);
+}
+.is-sent .vbadge { background: var(--good); color: var(--paper); }
+.verdict p { margin: 0; }
+tr.has-verdict td { border-bottom: none; padding-bottom: 6px; }
+tr.verdict-row td { padding-top: 0; }
+@media (max-width: 760px) {
+  tr.has-verdict { border-bottom: none; padding-bottom: 4px; }
+  tr.verdict-row { padding-top: 0; }
+}
+
+/* ---- 会社カード（shigoto_card_layer）---- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 20px 18px; display: flex; flex-direction: column; min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.4; letter-spacing: .01em; }
+.card .chosen { background: transparent; border: 1px solid var(--good); }
+.card .what { margin: 0 0 12px; color: var(--sub); font-size: 14px; line-height: 1.6; }
+.card dl { margin: 0; }
+.card dd { margin: 0; }
+.card .nums {
+  display: grid; padding: 10px 0; margin: 0 0 12px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.card .stat { padding-bottom: 10px; }
+.card .stat:last-child { padding-bottom: 0; }
+.card .stat dt { color: var(--sub); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1.4; }
+.card .s-salary dt::after { content: "（月額）"; font-weight: 400; }
+.card .s-salary.is-yearly dt::after { content: "（年額で記載）"; }
+.card .stat dd { font-size: 17px; font-weight: 700; line-height: 1.45; }
+.card .s-salary dd { font-size: 22px; letter-spacing: .01em; }
+.card .stat dd .main { display: block; }
+.card .stat dd .lead { display: block; color: var(--sub); font-size: 13.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+.card .stat dd .aside {
+  display: block; margin-top: 3px; color: var(--ink);
+  font-size: 13px; font-weight: 400; line-height: 1.55; letter-spacing: 0;
+}
+.card .place {
+  display: grid; grid-template-columns: 3.6em 1fr; gap: 8px 10px;
+  margin: 0 0 16px; font-size: 14.5px; line-height: 1.65;
+}
+.card .place dt { color: var(--sub); font-size: 13px; font-weight: 600; padding-top: 1px; }
+.card .detail { margin: 0 0 16px; font-size: 14px; line-height: 1.65; }
+.card .detail:empty { margin: 0; }
+.card .detail .d-row + .d-row { margin-top: 10px; }
+.card .detail dt { color: var(--sub); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1.4; }
+.card .detail dd + dd { margin-top: 3px; }
+.card .detail .d-head { display: block; color: var(--sub); font-size: 12.5px; line-height: 1.5; }
+.card .detail .d-more { color: var(--sub); font-size: 13px; }
+.card .point {
+  margin: 0 0 12px; padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.7;
+  border-left: 2px solid var(--good); color: var(--ink);
+}
+.card .point b { color: var(--good); font-size: 13px; letter-spacing: .04em; }
+.card .links { margin-top: auto; padding-top: 12px; }
+.card .deck-mini {
+  align-self: flex-start; padding: 4px 14px; max-width: 100%; white-space: normal;
+  border: 1px solid var(--accent); border-radius: 999px;
+}
+.card .deck-mini:hover { text-decoration: none; background: var(--accent-soft); }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .card { display: grid; grid-template-rows: subgrid; grid-row: span 10; row-gap: 0; align-content: start; }
+    .card > h3 { grid-row: 1 / span 1; }
+    .card > .what { grid-row: 2 / span 1; }
+    .card > .nums { grid-row: 3 / span 3; }
+    .card > .place { grid-row: 6 / span 1; }
+    .card > .detail { grid-row: 7 / span 1; }
+    .card > .point { grid-row: 8 / span 1; }
+    .card > .verdict { grid-row: 9 / span 1; }
+    .card > .links { grid-row: 10 / span 1; }
+    .card > .nums { display: grid; grid-template-rows: subgrid; }
+    .card .s-salary { grid-row: 1; } .card .s-annual { grid-row: 2; } .card .s-holidays { grid-row: 3; }
+    .card > .place { align-content: start; }
+    .card > .detail { align-self: start; }
+    .card > .point, .card > .verdict { align-self: start; }
+    .card > .links { align-self: start; margin-top: 0; }
+  }
+}
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .card { break-inside: avoid; }
+}
+
+:root {
+  --band-offset: 56px;
+  --cat-0: #0b5cad; --cat-1: #b35c00; --cat-2: #08795a; --cat-3: #a3317a; --cat-4: #b8370b; --cat-5: #2b6f97; --cat-6: #5a6478;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cat-0: #7db4f0; --cat-1: #f0a64d; --cat-2: #49c79f; --cat-3: #e58cc4; --cat-4: #f08a5d; --cat-5: #7cc4ec; --cat-6: #a3adbf;
+  }
+}
+:root[data-theme="dark"] {
+  --cat-0: #7db4f0; --cat-1: #f0a64d; --cat-2: #49c79f; --cat-3: #e58cc4; --cat-4: #f08a5d; --cat-5: #7cc4ec; --cat-6: #a3adbf;
+}
+html { scroll-padding-top: var(--band-offset); }
+.band {
+  position: sticky; top: 0; z-index: 10; background: var(--paper); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.band-in {
+  max-width: 1080px; margin: 0 auto; padding: 0 16px; min-height: 40px;
+  display: flex; align-items: center; gap: 4px 18px; font-size: 14px; line-height: 1.4;
+}
+.band-title {
+  color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+}
+.band-ch ol { list-style: none; display: flex; gap: 14px; margin: 0; padding: 0; }
+.band-ch a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.band-ch a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.band-now { color: var(--sub); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.band a:focus-visible, .fig a:focus-visible, .cmp a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  :root { --band-offset: 72px; }
+  .band-in { flex-wrap: wrap; padding: 4px 12px; min-height: 0; font-size: 13.5px; }
+  .band-title { flex: 1 1 100%; }
+  .band-now { flex: 1 1 auto; text-align: right; }
+}
+.band ~ .wrap { padding-top: 18px; }
+.band ~ .wrap header .date { margin-bottom: 12px; }
+svg.lg-ic { width: 18px; height: 18px; flex: none; }
+.cmp-side .lead { margin: 0 0 10px; color: var(--ink); }
+@media (min-width: 900px) {
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
+  .intro #flow h2 { margin-top: 0; }
+  .cmp-top { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+}
+.fig { margin: 0 0 12px; }
+.fig svg { display: block; width: 100%; height: auto; max-width: 640px; }
+.fig-narrow svg { max-width: 560px; }
+.fig .grid { stroke: var(--line); stroke-width: 1; }
+.fig .axis { stroke: var(--sub); stroke-width: 1.5; }
+.fig .tick { fill: var(--sub); font-size: 16px; }
+.fig .ax-l { fill: var(--ink); font-size: 16px; }
+.fig .mk { fill: var(--paper); stroke-width: 3; }
+.cat-0 { stroke: var(--cat-0); } .cat-1 { stroke: var(--cat-1); } .cat-2 { stroke: var(--cat-2); }
+.cat-3 { stroke: var(--cat-3); } .cat-4 { stroke: var(--cat-4); } .cat-5 { stroke: var(--cat-5); } .cat-6 { stroke: var(--cat-6); }
+.fig .bar { stroke-width: 10; stroke-linecap: round; }
+.fig .ring, .legend .ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fig .pt-n { fill: var(--ink); font-size: 16px; font-weight: 700; text-anchor: middle; }
+.fig .lead { stroke: var(--sub); stroke-width: 1; }
+.fig .open-ar { stroke: var(--sub); stroke-width: 2; }
+.fig .true-pos { fill: var(--sub); }
+.fig .lead, .fig .true-pos, .fig .open-ar { pointer-events: none; }  /* 飾りは押下を受けない＝重なった番号の点（a.pt）を中心で押せる */
+.fig a.pt:hover .mk, .fig a.pt:focus .mk { stroke-width: 5; }
+.legend .mk { fill: var(--paper); stroke-width: 3; }
+.legend { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; color: var(--ink); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.fig-note { margin: 4px 0 0; font-size: 14.5px; color: var(--ink); }
+.fig .fl-c { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.fig .fl-n { fill: var(--ink); font-size: 16px; font-weight: 700; }
+.fig .fl-t { fill: var(--ink); font-size: 17px; }
+.fig-flow-w svg { max-width: 400px; }
+.fig .fl-l { stroke: var(--sub); stroke-width: 2; }
+.fig .fl-a { fill: var(--sub); }
+.fig .tr-b { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.fig .tr-t { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.fig .tr-c { fill: var(--sub); font-size: 15px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--paper); table-layout: fixed; }
+table.cmp caption { text-align: left; font-size: 14px; color: var(--sub); padding: 0 0 6px; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+table.cmp th { color: var(--sub); font-weight: 600; font-size: 13.5px; background: var(--paper); border-bottom: 1.5px solid var(--sub); }
+table.cmp th:nth-child(1) { width: 26%; } table.cmp th:nth-child(2) { width: 14%; } table.cmp th:nth-child(3) { width: 24%; }
+table.cmp th:nth-child(4) { width: 20%; }
+.cmp .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cmp .main { display: block; }
+.fig-how { margin-top: 6px; font-size: 14.5px; }
+.fig-how summary { cursor: pointer; color: var(--accent); }
+.fig-how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmp .no { display: inline-block; min-width: 1.6em; font-weight: 700; }
+.cmp .to-card { color: var(--ink); font-weight: 700; }
+.cmp .cmp-chosen { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
+.cmp .links { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; }
+.cmp .links .deck-mini { font-size: 13px; max-width: 100%; white-space: normal; }
+.cmp .empty { color: var(--sub); }
+.cmp-key { margin: 6px 0 0; font-size: 13.5px; color: var(--sub); }
+@media (max-width: 760px) {
+  table.cmp, table.cmp caption, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: auto !important; }
+  table.cmp thead { display: none; }
+  table.cmp tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.cmp td { border: none; padding: 1px 0; }
+  table.cmp td:not(.c-co)::before { content: attr(data-h); display: block; color: var(--sub); font-size: 12.5px; }
+  .fig .tick { font-size: 18px; } .fig .ax-l { font-size: 17px; }
+  .fig .pt-n { font-size: 20px; }
+}
+@media print {
+  .band { position: static; }
+  .cmp .clamp { -webkit-line-clamp: unset; display: block; }
+}
+
+/* ---- 当日の画面共有（shigoto_live_layer）---- */
+.band-pos { color: var(--ink); font-weight: 700; white-space: nowrap; }
+@media (min-width: 861px) { .band-pos { font-size: 18px; } }
+.band-pos:empty { padding: 0; }
+.draft-note { margin: 0 0 16px; padding: 10px 14px; border: 2px dashed var(--note); border-radius: 10px; color: var(--ink); font-weight: 700; }
+.qa { margin: 0; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.qa dt { margin: 10px 0 2px; font-weight: 700; }
+.qa dt:first-child { margin-top: 0; }
+.qa dd { margin: 0 0 6px; }
+.qa .qa-m { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px; font-size: 14px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+.qa dd .qa-m { background: var(--good-soft); color: var(--good); }
+@media (min-width: 861px) {
+  .cards.live { grid-template-columns: 1fr; gap: 28px; }
+  .cards.live > .card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto auto auto auto 1fr; grid-row: auto; column-gap: 28px; row-gap: 0;
+    padding: 16px 24px 18px;
+  }
+  .cards.live > .card > h3 { grid-column: 1 / -1; grid-row: 1; margin: 0 0 2px; font-size: 34px; line-height: 1.3; }
+  .cards.live > .card > .what { grid-column: 1 / -1; grid-row: 2; margin: 0 0 6px; font-size: 18px; line-height: 1.5; }
+  .cards.live > .card > .nums { grid-column: 1; grid-row: 3 / span 2; display: block; margin: 0; padding: 6px 0 4px; align-self: start; }
+  .cards.live > .card > .place { grid-column: 2; grid-row: 3; margin: 0 0 12px; font-size: 20px; line-height: 1.5; align-self: start; }
+  .cards.live > .card > .point { grid-column: 2; grid-row: 4; margin: 0; font-size: 20px; line-height: 1.55; align-self: start; }
+  .cards.live > .card > .verdict { grid-column: 1 / -1; grid-row: 5; margin-top: 12px; font-size: 17px; align-self: start; }
+  .cards.live > .card > .links { grid-column: 1 / -1; grid-row: 6; margin-top: 0; padding-top: 12px; align-self: start; }
+  .cards.live .stat { padding-bottom: 6px; }
+  .cards.live .stat dt { font-size: 16px; }
+  .cards.live .stat dd, .cards.live .s-salary dd { font-size: 32px; line-height: 1.3; }
+  .cards.live .stat dd .lead { font-size: 16px; line-height: 1.45; }
+  .cards.live .stat dd .aside { margin-top: 2px; font-size: 16px; line-height: 1.45; }
+  .cards.live .place { grid-template-columns: 1fr; gap: 0; }
+  .cards.live .place dt { font-size: 16px; padding-top: 0; }
+  .cards.live .place dd { margin-bottom: 8px; }
+  .cards.live .point b { font-size: 16px; }
+  .cards.live .deck-mini { font-size: 16px; }
+}
+@media screen and (min-width: 861px) {
+  /* 1社を話している間、次の社が画面に入らない（読者役 critic: 下に次の社の見出しが見えて目がそちらへ行く） */
+  .cards.live > .card { min-height: calc(100vh - var(--band-offset) - 12px); }
+}
+
+/* ---- 会社カードの畳み（shigoto_fold_layer）---- */
+.cards.folded { grid-template-columns: 1fr; gap: 10px; }
+.cards.folded > article.card { display: block; padding: 0; min-height: 0; }
+details.fold > summary {
+  list-style: none; cursor: pointer; display: grid; gap: 2px; padding: 14px 44px 14px 16px; position: relative;
+  border-radius: 14px;
+}
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after {
+  content: "＋"; position: absolute; right: 16px; top: 14px; color: var(--accent); font-weight: 700;
+}
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.fold > summary:hover .f-name { text-decoration: underline; }
+.f-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.f-name { font-size: 18px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.f-what { color: var(--ink); font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.f-meta { color: var(--sub); font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.fold-body { padding: 4px 16px 16px; border-top: 1px solid var(--line); }
+.fold-body > h3, .fold-body > .what { display: none; }
+.fold-body > .nums { margin-top: 12px; }
+details.fold.is-dropped > summary { opacity: .55; }
+details.fold.is-dropped[open] > .fold-body { opacity: .7; }
+.cards.folded > article.card > .ans { margin: 0 16px 14px; }
+.st {
+  display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  line-height: 1.6; white-space: nowrap; border: 1px solid var(--line);
+}
+.st-mensetsu, .st-shorui, .st-suisen { background: var(--good-soft); color: var(--good); border-color: var(--good); }
+.st-teian { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.st-drop { background: var(--pass-soft); color: var(--sub); }
+.fold-ctl { display: flex; gap: 8px; margin: 0 0 10px; }
+.fold-ctl[hidden] { display: none; }
+.fold-ctl button {
+  font: inherit; font-size: 14px; padding: 6px 14px; min-height: 40px; border: 1px solid var(--accent);
+  border-radius: 999px; background: var(--paper); color: var(--accent); cursor: pointer;
+}
+.fold-ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#dropped h2 { font-size: 17px; color: var(--sub); }
+@media print {
+  details.fold::details-content { content-visibility: visible; display: block; }
+  details.fold > summary::after, .fold-ctl { display: none; }
+  details.fold.is-dropped > summary { opacity: 1; }
+}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="band" id="band">
+<div class="band-in">
+  <a class="band-title" href="#top">石井さんにご紹介したいお仕事</a>
+  <nav class="band-ch" aria-label="章"><ol><li><a href="#top" data-ch="intro">はじめに</a></li><li><a href="#compare" data-ch="compare">比べる</a></li><li><a href="#companies" data-ch="detail">詳しく</a></li><li><a href="#industry" data-ch="docs">資料</a></li><li><a href="#flow" data-ch="next">これから</a></li></ol></nav>
+  <span class="band-now" aria-live="polite"></span><span class="band-pos" aria-live="polite"></span>
+</div>
+</div>
+<script>
+(function spy() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", spy);
+    return;
+  }
+  var MAP = [["top", "intro", "ごあいさつ"], ["heard", "intro", "伺ったこと"], ["compare", "compare", "ご確認いただきたい会社の比較"], ["companies", "detail", "ご紹介した会社"], ["industry", "docs", "業界の説明資料"], ["flow", "next", "これからの進め方"]];
+  var band = document.getElementById("band");
+  if (!band || !("IntersectionObserver" in window)) return;
+  var now = band.querySelector(".band-now");
+  var chs = band.querySelectorAll("[data-ch]");
+  var items = MAP.map(function (m) { return [document.getElementById(m[0]), m[1], m[2]]; })
+    .filter(function (m) { return m[0]; });
+  function pick() {
+    var line = window.innerHeight * 0.4, cur = items[0];
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    items.forEach(function (it) {
+      var top = it[0].getBoundingClientRect().top;
+      if (top <= line || (atEnd && top < window.innerHeight)) cur = it;
+    });
+    if (!cur) return;
+    now.textContent = "いま: " + cur[2];
+    chs.forEach(function (a) {
+      if (a.getAttribute("data-ch") === cur[1]) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  var io = new IntersectionObserver(pick, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
+  items.forEach(function (it) { io.observe(it[0]); });
+  var foot = document.querySelector("footer");
+  if (foot) new IntersectionObserver(pick).observe(foot);
+  pick();
+})();
+</script>
+<div class="wrap">
+
+<header id="top">
+  <h1>石井さんにご紹介したいお仕事</h1>
+  <p class="date">2026年12月5日</p>
+</header>
+
+<nav class="page-nav" aria-label="ページ内リンク"><ul><li><a href="#companies">ご紹介した会社</a></li><li><a href="#industry">業界の説明資料</a></li></ul></nav>
+<div class="live-flow" data-layer="live">
+<section class="thanks" data-no-figure="あいさつの数文">
+<p><b>先日はお時間をいただきありがとうございました。</b></p>
+  <p>お話を伺って、石井さんの「長く働ける場所で、ITの仕事に戻る」という軸に合いそうな会社を選びました。上から順に、今の石井さんに近い会社です。</p>
+</section>
+<section id="heard" data-section="heard" data-no-figure="伺った条件の短い札">
+<div class="axis">
+  <span class="label">伺ったこと</span>
+  <span class="chip">長く働ける会社</span>
+  <span class="chip">ITインフラの経験（AWS資格14個）を活かしたい</span>
+  <span class="chip">神奈川県内でパソコンに関わる仕事</span>
+  <span class="chip">今月中に決めたい</span>
+  
+</div>
+</section>
+<section id="compare" data-section="compare" data-chapter="compare">
+<h2>ご確認いただきたい会社の比較</h2>
+<div class="cmp-top"><figure class="fig" data-figure="compare"><svg class="fig-cmp" viewBox="0 0 560 272" role="img" aria-labelledby="fig-cmp-t fig-cmp-d" preserveAspectRatio="xMidYMid meet"><title id="fig-cmp-t">ご確認中の6社の比較（2026年12月5日時点の求人票・会社資料より）</title><desc id="fig-cmp-d">1 KSKテクノサポート: 月給のまん中 22.5万円・年間休日 120日／2 プラウドデータ: 月給のまん中 21万円・年間休日 125日／3 テクノプロ（テクノプロ・エンジニアリング社）: 月給のまん中 23.8万円・年間休日 122日／4 ボードルア: 月給のまん中 21.5万円・年間休日 125日／5 スタッフサービス・エンジニアリング（IT）: 月給のまん中 23.2万円・年間休日 125日／6 PRUM: 月給のまん中 38万円・年間休日 124日</desc><defs><marker id="cmp-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-a" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="grid" x1="72.0" y1="14" x2="72.0" y2="212"/><text class="tick" x="72.0" y="237" text-anchor="middle">15</text><line class="grid" x1="163.6" y1="14" x2="163.6" y2="212"/><text class="tick" x="163.6" y="237" text-anchor="middle">20</text><line class="grid" x1="255.2" y1="14" x2="255.2" y2="212"/><text class="tick" x="255.2" y="237" text-anchor="middle">25</text><line class="grid" x1="346.8" y1="14" x2="346.8" y2="212"/><text class="tick" x="346.8" y="237" text-anchor="middle">30</text><line class="grid" x1="438.4" y1="14" x2="438.4" y2="212"/><text class="tick" x="438.4" y="237" text-anchor="middle">35</text><line class="grid" x1="530.0" y1="14" x2="530.0" y2="212"/><text class="tick" x="530.0" y="237" text-anchor="middle">40</text><line class="grid" x1="72" y1="212.0" x2="530" y2="212.0"/><text class="tick" x="60" y="217.0" text-anchor="end">110</text><line class="grid" x1="72" y1="172.4" x2="530" y2="172.4"/><text class="tick" x="60" y="177.4" text-anchor="end">115</text><line class="grid" x1="72" y1="132.8" x2="530" y2="132.8"/><text class="tick" x="60" y="137.8" text-anchor="end">120</text><line class="grid" x1="72" y1="93.2" x2="530" y2="93.2"/><text class="tick" x="60" y="98.2" text-anchor="end">125</text><line class="grid" x1="72" y1="53.6" x2="530" y2="53.6"/><text class="tick" x="60" y="58.6" text-anchor="end">130</text><line class="grid" x1="72" y1="14.0" x2="530" y2="14.0"/><text class="tick" x="60" y="19.0" text-anchor="end">135</text><line class="axis" x1="72" y1="212" x2="530" y2="212"/><line class="axis" x1="72" y1="14" x2="72" y2="212"/><text class="ax-l" x="301.0" y="264" text-anchor="middle">月給の目安（万円）→</text><text class="ax-l" x="20" y="113.0" text-anchor="middle" transform="rotate(-90 20 113.0)">年間休日（日）→</text><line class="open-ar" x1="226.4" y1="132.8" x2="253.4" y2="132.8" marker-end="url(#cmp-ar)"/><a class="pt" href="#card-ksk_techno_support" aria-label="1. KSKテクノサポート（カードへ）" data-key="ksk_techno_support"><title>1. KSKテクノサポート（カードへ）</title><polygon class="mk cat-2" points="209.4,116.6 224.3,143.9 194.5,143.9"/><text class="pt-n" x="209.4" y="138.3">1</text></a><line class="open-ar" x1="198.9" y1="93.2" x2="225.9" y2="93.2" marker-end="url(#cmp-ar)"/><a class="pt" href="#card-proud_data" aria-label="2. プラウドデータ（カードへ）" data-key="proud_data"><title>2. プラウドデータ（カードへ）</title><polygon class="mk cat-2" points="181.9,77.0 196.9,104.2 167.0,104.2"/><text class="pt-n" x="181.9" y="98.7">2</text></a><line class="lead" x1="232.3" y1="117.0" x2="268.3" y2="117.0"/><circle class="true-pos" cx="232.3" cy="117.0" r="3"/><a class="pt" href="#card-technopro_engineering" aria-label="3. テクノプロ（テクノプロ・エンジニアリング社）（カードへ）" data-key="technopro_engineering"><title>3. テクノプロ（テクノプロ・エンジニアリング社）（カードへ）</title><polygon class="mk cat-2" points="268.3,100.7 283.2,128.0 253.3,128.0"/><text class="pt-n" x="268.3" y="122.5">3</text></a><line class="lead" x1="191.1" y1="93.2" x2="227.1" y2="93.2"/><circle class="true-pos" cx="191.1" cy="93.2" r="3"/><a class="pt" href="#card-boardlua" aria-label="4. ボードルア（カードへ）" data-key="boardlua"><title>4. ボードルア（カードへ）</title><polygon class="mk cat-2" points="227.1,77.0 242.0,104.2 212.1,104.2"/><text class="pt-n" x="227.1" y="98.7">4</text></a><line class="lead" x1="223.1" y1="93.2" x2="295.1" y2="93.2"/><circle class="true-pos" cx="223.1" cy="93.2" r="3"/><a class="pt" href="#card-sse_it" aria-label="5. スタッフサービス・エンジニアリング（IT）（カードへ）" data-key="sse_it"><title>5. スタッフサービス・エンジニアリング（IT）（カードへ）</title><polygon class="mk cat-2" points="295.1,77.0 310.1,104.2 280.2,104.2"/><text class="pt-n" x="295.1" y="98.7">5</text></a><a class="pt" href="#card-prum" aria-label="6. PRUM（カードへ）" data-key="prum"><title>6. PRUM（カードへ）</title><polygon class="mk cat-2" points="493.4,84.9 508.3,112.2 478.4,112.2"/><text class="pt-n" x="493.4" y="106.6">6</text></a></svg></figure><div class="cmp-side"><p class="lead">面談の希望から6社を選びました。右ほど月給が高く、上ほど年間休日が多い会社です。番号や社名を押すと詳しい説明に移ります。<span class="ans-line">気になる会社は番号か社名でLINEへ（例「2が気になります」）。</span></p><ul class="legend" aria-label="図の見方"><li><svg class="lg-ic" viewBox="0 0 30 30" width="18" height="18" aria-hidden="true"><polygon class="mk cat-2" points="15.0,3.8 25.4,22.6 4.7,22.6"/></svg>IT</li><li><svg class="lg-ic" viewBox="0 0 30 30" width="18" height="18" aria-hidden="true"><path class="fl-a" d="M4,13 H20 V9 L28,15 L20,21 V17 H4 z"/></svg>月給の上限なし</li></ul><details class="fig-how"><summary>図の見方</summary><p class="fig-note">1、2 は月給の上限が書かれていないため、下限の位置に置いて → を付けました。</p><p class="fig-note">年間休日の差は最大5日です。月給は書かれた幅のまん中に置いています。</p></details></div></div>
+<table class="cmp">
+  <caption>ご確認中の6社の比較（2026年12月5日時点の求人票・会社資料より）</caption>
+  <thead><tr><th>会社</th><th>仕事の種類</th><th>勤務地</th><th>年収（年額）</th><th>月給（月額）</th><th>休日（年間）</th></tr></thead>
+  <tbody>
+    <tr data-key="ksk_techno_support"><td class="c-co" data-h="会社"><span class="no">1</span><a class="to-card" href="#card-ksk_techno_support">KSKテクノサポート</a><span class="links"><a class="deck-mini" href="https://www.kts.ksk.co.jp/" target="_blank" rel="noopener" aria-label="KSKテクノサポートのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1-s_JttOMEkc_8wXHU6-R9zIrG01TW4hB/view" target="_blank" rel="noopener" aria-label="KSKテクノサポートの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">東京都ほか</span></td><td data-h="年収（年額）"><span class="clamp">322万〜420万円</span></td><td data-h="月給（月額）"><span class="clamp">22.5万円〜</span></td><td data-h="休日（年間）"><span class="clamp">年間休日120日以上</span></td></tr>
+<tr data-key="proud_data"><td class="c-co" data-h="会社"><span class="no">2</span><a class="to-card" href="#card-proud_data">プラウドデータ</a><span class="links"><a class="deck-mini" href="http://www.proud-g.jp/" target="_blank" rel="noopener" aria-label="プラウドデータのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/16J2rgLrphgxT7jwbA7VvSLKzQdreFyKX/view" target="_blank" rel="noopener" aria-label="プラウドデータの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">東京都ほか</span></td><td data-h="年収（年額）"><span class="clamp">500万〜600万円</span></td><td data-h="月給（月額）"><span class="clamp">21万円〜</span></td><td data-h="休日（年間）"><span class="clamp">年間休日125日</span></td></tr>
+<tr data-key="technopro_engineering"><td class="c-co" data-h="会社"><span class="no">3</span><a class="to-card" href="#card-technopro_engineering">テクノプロ（テクノプロ・エンジニアリング社）</a><span class="links"><a class="deck-mini" href="https://www.technopro.com/eng/" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/10pNTo4flfMTOil1gsD4RBAEVUI04BstE/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（採用情報）">採用情報 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/19YLX_zhvdzESszTxLkKKTHFT2FXS2BQN/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="empty">まだ不明</span></td><td data-h="年収（年額）"><span class="clamp">360万〜400万円</span></td><td data-h="月給（月額）"><span class="clamp">22.5万〜25万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日122日</span></td></tr>
+<tr data-key="boardlua"><td class="c-co" data-h="会社"><span class="no">4</span><a class="to-card" href="#card-boardlua">ボードルア</a><span class="links"><a class="deck-mini" href="https://www.baudroie.jp/" target="_blank" rel="noopener" aria-label="ボードルアのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1SDWtwaD7o0CUlbanZHKeuBvQ0UlQ5s5Y/view" target="_blank" rel="noopener" aria-label="ボードルアの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">神奈川県</span></td><td data-h="年収（年額）"><span class="empty">まだ不明</span></td><td data-h="月給（月額）"><span class="clamp">21.5万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日125日以上</span></td></tr>
+<tr data-key="sse_it"><td class="c-co" data-h="会社"><span class="no">5</span><a class="to-card" href="#card-sse_it">スタッフサービス・エンジニアリング（IT）</a><span class="links"><a class="deck-mini" href="https://www.staffservice-engineering.jp/" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1mvmhuABSzSJRxpq6TI5Bn3TNaD2u9u0L/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）の資料（会社の資料）">会社の資料 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1gRepWrdClzMNKt8jy-U9eWfjBPWavRuW/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）の資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">北海道ほか</span></td><td data-h="年収（年額）"><span class="clamp">282万〜400万円</span></td><td data-h="月給（月額）"><span class="clamp">23万〜23.5万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日125日</span></td></tr>
+<tr data-key="prum"><td class="c-co" data-h="会社"><span class="no">6</span><a class="to-card" href="#card-prum">PRUM</a><span class="links"><a class="deck-mini" href="https://prum.jp/" target="_blank" rel="noopener" aria-label="PRUMのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1XDtyrioLTJE0q50X-WqXGd3VMzwTFKto/view" target="_blank" rel="noopener" aria-label="PRUMの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">東京都千代田区</span></td><td data-h="年収（年額）"><span class="clamp">276万〜360万円</span></td><td data-h="月給（月額）"><span class="clamp">26万〜50万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日124日</span></td></tr>
+  </tbody>
+</table>
+<p class="cmp-key">まだ不明＝求人票・資料で確かめられていない。続きは各社の説明に。</p>
+</section>
+<section id="companies" data-section="companies" data-no-figure="各社カードと表＝詳しい層（図はトップの比較）">
+<h2>ご紹介した会社</h2>
+<h2>ご紹介する会社</h2>
+<p class="lead">面談で伺った「長く働ける」「ITに戻りたい」という希望から選びました。</p>
+<div class="fold-ctl" hidden><button type="button" data-fold-all="open">全部開く</button><button type="button" data-fold-all="close">全部閉じる</button></div>
+<div class="cards live folded" data-live="picks">
+  <article class="card" id="card-ksk_techno_support" data-key="ksk_techno_support" data-name="KSKテクノサポート"><details class="fold"><summary><span class="f-head"><span class="f-name">KSKテクノサポート</span></span><span class="f-what">ネットワークを中心としたインフラエンジニア（ネットワークの管理・運用・構築）</span><span class="f-meta">東京、神奈川、埼玉　年収 322万〜420万円</span></summary><div class="fold-body">
+    <h3>KSKテクノサポート</h3>
+    <p class="what">ネットワークを中心としたインフラエンジニア（ネットワークの管理・運用・構築）</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給225,000円〜</span><span class="aside">（公式募集要項）。モデル年収 392万円（22歳・経験1年）／414万円（25歳・経験3年）／505万円（27歳・経験5年・扶養手当を含む）</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>322万〜420万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日120日以上・土日祝休み・賞与年2回</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>東京、神奈川、埼玉</dd><dt>条件</dt><dd>自宅から通勤1.5時間以内か、引越し可能な方</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>大手メーカー、IT企業のネットワークシステムの設計・構築・運用</dd><dd>大手通信会社の情報システムの運用・保守</dd><dd>メーカー系、医療系システムのテクニカルサポート</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>経済産業省より、【健康経営優良法人(ホワイト500)】に・4年連続で選ばれました！</dd><dd>構築は最初から関われる場合がありますが、LDや設計に関わるには大体3年程度の経験が一般的。・経験と勉強、努力、折衝力、プロジェクト管理力などを鍛える必要あり。(目標設定と努力が必須)</dd><dd>プロジェクトはチーム単位で行い、先輩や同僚のサポートがあります。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>給与形態：月給制</dd><dd>インセンティブ：なし</dd><dd>残業手当（1分単位で全額支給）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>賞与回数：2回</dd><dd>1級のまま変わらない昇給だと年で数千円UPしかないですが、等級が上がれば数万円の昇給幅に変わる。・1→2等級(一人前)にあがることが最初のSTEPで、 一般的に3年前後。</dd><dd>昇給年1回</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>休暇制度：年末年始休暇、慶弔休暇、有給休暇、産休・育休</dd><dd>年末年始休暇・有給休暇・慶弔休暇</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>08:30〜17:30・8:30〜17:30（実働8時間）※休憩1時間</dd><dd>※休憩1時間</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>月間平均残業時間：20時間以下・※残業時間：平均13.4Ｈ/月・※プロジェクトにより異なります。</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 高卒以上・■ 高卒以上</dd><dd>■社会人未経験者、職種・業種未経験者、第二新卒者、既卒者、歓迎します！</dd><dd>職種経験: 職種未経験OK</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>◎未経験から新しいことを学ぶ意欲のある方</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>「KSKカレッジ」というITスクールがあります。・専任講師はなんと7名！未経験のあなたをしっかりサポート！</dd><dd>同期と学ぶ30日間のCCNA宿泊研修！・約30日間の研修中はお仕事一切なし！</dd><dd>技術面では、社内教育機関（KSKカレッジ）でCCNAなどの資格取得のための研修や、・現役エンジニアが講師となった実務に即した研修を継続して実施。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>履歴書の提出: 必須・職務経歴書の提出: 必須</dd><dd>step1：書類選考</dd><dd>step2：適性検査（＊同意書＊情報分析＊性格分析）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd></div><div class="d-row d-company"><dt>会社</dt><dd>社員の【約80%が文系出身者】です！</dd><dd>現代のライフライン、ネットワークを「現場力」で支え、守る。・私たちの武器は「現場力」。技術力だけでなく人間力も兼ね備えたエンジニアが、</dd><dd>文系出身率が87％！</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　全員ほぼ未経験から。入社後約1ヶ月の宿泊研修でCCNAに合格（会社の説明では合格率100%）。資格手当は60〜120万円</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.kts.ksk.co.jp/" target="_blank" rel="noopener" aria-label="KSKテクノサポートのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1-s_JttOMEkc_8wXHU6-R9zIrG01TW4hB/view" target="_blank" rel="noopener" aria-label="KSKテクノサポートの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-proud_data" data-key="proud_data" data-name="プラウドデータ"><details class="fold"><summary><span class="f-head"><span class="f-name">プラウドデータ</span></span><span class="f-what">未経験からのインフラエンジニア（サーバー・ネットワーク）。入社後はヒアリングとOJTで方向性を決め、Linux・ネットワーク基礎やAWSの学習を経て、運用・保守・監視・テクニカルサポート・社内SEなどの現場へ（SES＝客先常駐が中心）</span><span class="f-meta">東京、神奈川、千葉、埼玉　年収 500万〜600万円</span></summary><div class="fold-body">
+    <h3>プラウドデータ</h3>
+    <p class="what">未経験からのインフラエンジニア（サーバー・ネットワーク）。入社後はヒアリングとOJTで方向性を決め、Linux・ネットワーク基礎やAWSの学習を経て、運用・保守・監視・テクニカルサポート・社内SEなどの現場へ（SES＝客先常駐が中心）</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給21万円〜</span><span class="aside">（基本給＋職務手当＋諸手当＋交通費。配属先の案件と社内評価に応じて上がる。想定年収280万〜1,000万円）。賞与は現在なし</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>500万〜600万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日125日</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>東京、神奈川、千葉、埼玉</dd><dt>条件</dt><dd>日本国籍の方が対象。</dd><dt>条件</dt><dd>関東圏外にお住まいの場合は引越しが可能なことが選考条件。</dd><dt>条件</dt><dd>選考は書類選考→面接（対面1回。関東圏外はオンライン可）→内定。適性テストなし。</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>一都三県の通勤圏案件中心</dd><dd>インフラ事業部では、以下のようなステップで現場デビューを目指します。</dd><dd>課題クリア後は、オンプレ環境でのサーバー構築や運用・保守・監視、社内SE、テクニカルサポート領域などからキャリアを開始。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>【未経験からITへ】教育型SESで現場デビューしやすい</dd><dd>【成長が給与に反映】単価連動型で年収UPを目指せる・給与は案件単価や評価に応じて上がっていく仕組み。</dd><dd>市場価値を意識した“戦略的プロジェクト変更”が可能</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>この求人の大きな特徴は、単価連動型で市場価値が給与に反映されやすいことです。・で構成され、案件単価や社内評価に応じてアップしていきます。</dd><dd>210,000円/月〜</dd><dd>職務手当・諸手当</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>1年あたり月額5〜8万円の昇給を目指せる設計</dd><dd>1年あたり月額5〜8万円の昇給を目指せる</dd><dd>賞与は現在ありません。・賞与回数：賞与なし</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>年末年始休暇、夏季休暇、GW休暇、特別休暇、慶弔・休暇、産休・育休、リフレッシュ休暇、有給休暇、介護休暇</dd><dd>産休・育休（取得＆復職実績あり）</dd><dd>有給休暇は半年以上の勤務で10日付与されます。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>09:00〜18:00・社内勤務時の勤務形態は10:00〜19:00（土日祝休み）です。</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>残業月10時間以下</dd></div><div class="d-row d-remote"><dt>在宅</dt><dd>モート案件あり</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>未経験〜微経験から</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>未経験採用に力を入れており、入社後はヒアリング・基礎研修・課題学習を通じて段階的に成長できます。・ビジネスマナーから学べる・Linux／NW／AWSの基礎に触れられる・専任講師・管理営業・事業部リーダーが伴走</dd><dd>管理営業が伴走・スキルシート作成や案件提案をサポート・事業部リーダーとの1on1</dd><dd>ウェルカムランチやフリードリンクなど交流促進制度あり</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>入社ヒアリングで方向性を整理・その後、希望に応じて各事業部の課題に進みます</dd><dd>履歴書の提出: 必須・職務経歴書の提出: 必須</dd><dd>カジュアル面談の有無 : なし・会社説明会の有無: なし</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集 / 更なる組織強化</dd><dd>毎週月曜日入社が可能なスピード感のある採用です。</dd></div><div class="d-row d-company"><dt>会社</dt><dd>株式会社プラウドデータ</dd><dd>SIer・SES</dd><dd>2013年</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　面接は1回（関東圏外はオンライン相談可）で、土日祝休み・年間休日125日・転勤なしです。未経験からLinux・ネットワーク・AWSを学んで現場デビューを目指せ、コールセンターや販売など異業種出身者の活躍実績もあります。</p>
+    
+    <div class="links"><a class="deck-mini" href="http://www.proud-g.jp/" target="_blank" rel="noopener" aria-label="プラウドデータのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/16J2rgLrphgxT7jwbA7VvSLKzQdreFyKX/view" target="_blank" rel="noopener" aria-label="プラウドデータの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-technopro_engineering" data-key="technopro_engineering" data-name="テクノプロ（テクノプロ・エンジニアリング社）"><details class="fold"><summary><span class="f-head"><span class="f-name">テクノプロ（テクノプロ・エンジニアリング社）</span></span><span class="f-what">完全未経験から始めるITエンジニア（ヘルプデスク・運用/監視業務からスタートし、経験を積みながらIT分野の仕事へ進む）。株式会社テクノプロの社内カンパニー「テクノプロ・エンジニアリング社」の募集。</span><span class="f-meta">当社各支店＋全国の顧客企業先　年収 求人票の想定は360万〜400万円（賞与込み）。固定給だけなら年270万円（月給22.5万円×12）＋賞与（年2回・実績は4か月分＝月給下限で約90万円）</span></summary><div class="fold-body">
+    <h3>テクノプロ（テクノプロ・エンジニアリング社）</h3>
+    <p class="what">完全未経験から始めるITエンジニア（ヘルプデスク・運用/監視業務からスタートし、経験を積みながらIT分野の仕事へ進む）。株式会社テクノプロの社内カンパニー「テクノプロ・エンジニアリング社」の募集。</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給22.5万〜25万円</span><span class="aside">（想定年収360万〜400万円）。賞与は年2回で、実績は4ヶ月（会社の説明）。残業代は全額・1分単位。試用期間は2ヶ月で条件の変更なし。</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd><span class="lead">求人票の想定は</span><span class="main">360万〜400万円</span><span class="aside">（賞与込み）。固定給だけなら年270万円（月給22.5万円×12）＋賞与（年2回・実績は4か月分＝月給下限で約90万円）</span></dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日122日・土曜・日曜の出勤あり</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>当社各支店＋全国の顧客企業先（22拠点。熊谷・さいたまを含む。リモートワークを含む）。完全未経験の入社は政令指定都市の中から選択。</dd><dt>条件</dt><dd>35歳以下・高卒以上。</dd><dt>条件</dt><dd>エンジニア経験がない方が対象。ITパスポートなどの独学は問題にならない（プログラミングスクールや職業訓練校に通った方は、別の枠「学習済み未経験」の案内になる）。</dd><dt>条件</dt><dd>社会人経験1年以上（アルバイトは不可）。</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>クライアントにヒアリングを行い、要求に最適な仕様のシステム開発を行っていただきます。開発の現場において、システム設計や・プログラミングなどの業務を担当します。</dd><dd>都市銀行会員制サービス イノベーション設計・大手通信キャリア 通信料課金基盤設計・総合病院向け医療会計プラットフォーム開発・既存ERPパッケージのクラウド化作業・電力会社向け顧客管理システム モダナイゼーション・官公庁向け電子調達システム…</dd><dd>「Java」・「C言語」などの基礎的なプログラミング言語・「IoT・VR・AI」</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>東証プライム上場企業中心に取引社数896社！</dd><dd>全国に10000件以上の案件を保有しており、多種多様な業界との取引がある</dd><dd>全国（47都道府県）にプロジェクトあり、「地元に帰ってきてもエンジニアを続けられた」UIターン転職者多数在籍！</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>給与形態：月給制</dd><dd>インセンティブ：あり</dd><dd>残業代全額支給</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>賞与回数：2回</dd><dd>賞与年2回</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>有給取得率71.9％</dd><dd>休暇制度：年末年始休暇、特別休暇、慶弔休暇、産休・育休、有</dd><dd>有給休暇</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>09:00〜18:00</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>平均残業時間12.2時間</dd><dd>月間平均残業時間：20時間以下</dd><dd>月平均残業時間は12.2時間</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-remote"><dt>在宅</dt><dd>リモート参画可能なものもあります</dd><dd>部の案件にリモートで参加することも可能です！</dd><dd>在宅勤務制度（プロジェクトによる）</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 学歴不問</dd><dd>【学歴・経験不問】</dd><dd>職種経験: 職種未経験OK</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>ITに関する知識や経験がある方は優遇します＜年数不問・独学OK・ブランクOK＞</dd><dd>周囲と強調して業務を進められるコミュニケーション能力をお持ちである。責任感をもって・業務に取り組んでいただける。</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>社会保険完備</dd><dd>退職金制度、資格取得制度、持株会制度、社員・割引制度</dd><dd>住宅手当・社宅・寮</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>履歴書の提出: 必須・職務経歴書の提出: 必須</dd><dd>Web応募書類による書類選考・面接（1〜2回）★ご希望のエリアで、対面もしくはWEBで実・施！・内定！</dd><dd>2回以下</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-company"><dt>会社</dt><dd>800社、1万件以上のプロジェクトに及ぶ企業と信頼関係を構築し、安定した経営環境を誇っています！</dd><dd>業界売上No.1×東証プライム上場と、安定基盤を持つ当社の開発エンジニア。</dd><dd>幅広い領域に携わることが可能なのは⽇本全国に拠点を持ち、業界No.1の売上を誇るテクノプロ・グループだからこそ。</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　ITの経験がゼロでも、ヘルプデスクや運用/監視の仕事から始められる正社員採用です。Winスクールを自己負担ゼロで受講でき、残業代は1分単位で全額支給されます。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.technopro.com/eng/" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/10pNTo4flfMTOil1gsD4RBAEVUI04BstE/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（採用情報）">採用情報 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/19YLX_zhvdzESszTxLkKKTHFT2FXS2BQN/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-boardlua" data-key="boardlua" data-name="ボードルア"><details class="fold"><summary><span class="f-head"><span class="f-name">ボードルア</span></span><span class="f-what">未経験から、ネットワーク・サーバーのITインフラエンジニア（IT総合職コース）を目指す仕事。研修後は客先のプロジェクトで構築・運用に携わる</span><span class="f-meta">神奈川県　月給 月給21.5万円（固定残業手当3時間分4,807円を含む）・インセンティブ賞与年1回（2年目以降）</span></summary><div class="fold-body">
+    <h3>ボードルア</h3>
+    <p class="what">未経験から、ネットワーク・サーバーのITインフラエンジニア（IT総合職コース）を目指す仕事。研修後は客先のプロジェクトで構築・運用に携わる</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給21.5万円</span><span class="aside">（固定残業手当3時間分4,807円を含む）・インセンティブ賞与年1回（2年目以降）</span></dd></div><div class="stat s-holidays"><dt>休日</dt><dd><span class="main">年間休日125日以上・完全週休2日制</span><span class="aside">（土日祝）</span></dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>神奈川県</dd><dt>条件</dt><dd>公式の中途募集（IT総合職コース）は大卒以上・26歳まで・完全未経験。</dd><dt>条件</dt><dd>マイナビ転職の旧求人（掲載終了）は学歴不問・29歳まで。台帳には「短大・専門卒以上（大学中退可）・2社以内」とあるが、2社以内は公式・媒体に根拠が無く、現行の募集枠は未決着。紹介の前に公式の条件を最も厳しい条件として確かめる。</dd><dt>条件</dt><dd>未経験から可</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>各プロジェクト先</dd><dd>そのようなIT通信環境を支えるのが同社のお仕事です。</dd><dd>一人前に成長した後は本社やプロジェクト先にて実業務を行います。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>1からエンジニアの道を切り開いていけます。</dd><dd>段階的にステップアップをしていくことがでいます。</dd><dd>本人の成長スピードに合わせて、社内企画などの様々なミッションをお任せしていきます。・基本的には挙手制で、社内イベントの企画や、新人の指導・育成、研修講師、採用の面接官など、少しずつ経験を積んでいただきます。・こうしたマネジメント力・企画力…</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>※交通費（一律1000円）</dd><dd>インセンティブ：年収850万円/36歳/月給50万円+賞与</dd><dd>インセンティブ：</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>同時に昇給もしていくため、30歳までに業界平均よりも高く年収を上げる事が可能です。</dd><dd>年に二回の昇給チャンスを通じて昇級頂けます</dd><dd>二年目以降は追加で業績連動賞与も支給されます</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>休暇制度：年末年始休暇、夏季休暇、特別休暇、GW休暇、慶弔・休暇、産休・育休、リフレッシュ休暇、有給休暇、介護休暇・（新婚のハネムーンに）・■ファミリー休暇（子供の運動会や授業参観にも参加しやすい）・■アニバーサリー休暇（結婚記念日なども…</dd><dd>年間有給休暇10日〜20日（下限日数は、入社半年経過後の付与日数となります）</dd><dd>休暇制度：年末年始休暇、夏季休暇、特別休暇</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>9:30 〜 18:30・17:00 〜 10:00</dd><dd>09:30 〜 18:30</dd><dd>09:30~18:30</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>シフト勤務の場合残業は発⽣しにくい（仕事を引継ぐことが可能であるため）</dd><dd>平均残業時間は一日一時間程、少ないケースだと一日30分程度です。</dd><dd>残業月平均9.9時間</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>高卒NG・高卒でエンジニアでの経験があってもNG</dd><dd>既卒可</dd><dd>基本は四大卒以上</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>【文系・未経験歓迎】</dd><dd>フリーターも歓迎☆</dd><dd>・明るくコミュニケーション良好な方。・・明るくコミュニケーション良好な方。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>入社後は社会人の基礎からITの基礎まで、充実した研修があります。・先輩がマンツーマンで教えてもらえるため、文系の方でも安心して入社できます。</dd><dd>600人の全社員がCiscoSystemsの技術者認定資格「CCNA」をはじめ</dd><dd>まずはIT業界の登竜門であるCCNAの資格取得を目指します。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>①書類選考➝一時スキップ➝二次選考(対面)➝最終選考(対面)➝内定・要件：書類選考の要件達成で二次選考対面でいける方</dd><dd>②書類選考➝一時選考(WEB20分)➝二次選考(対面)➝最終選考(対面)➝内定・要件：社数が多い方等・※二次選考の時にその場で合否を伝えCCNA4つあるうちの1つ勉強教材を渡し、</dd><dd>最終面接でテスト</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd><dd>20人〜</dd></div><div class="d-row d-company"><dt>会社</dt><dd>600人の全社員</dd><dd>ボードルアはチームワークがとても強い会社です・毎月レクリエーションを開催し、交流を深めたり。・先輩後輩関係なくコミュニケーションをとることができます。・社員同士の距離が近く、風通しの良い雰囲気がボードルアの社風です。・社風としては、「まず…</dd><dd>当社は20代～30代の若手社員を中心に構成されており・男女比はおよそ7:3で、近年は女性エンジニアも増加中。</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　ITの経験がなくても、研修と資格取得の支援を受けながらネットワーク・サーバーのインフラエンジニアを目指せる</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.baudroie.jp/" target="_blank" rel="noopener" aria-label="ボードルアのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1SDWtwaD7o0CUlbanZHKeuBvQ0UlQ5s5Y/view" target="_blank" rel="noopener" aria-label="ボードルアの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-sse_it" data-key="sse_it" data-name="スタッフサービス・エンジニアリング（IT）"><details class="fold"><summary><span class="f-head"><span class="f-name">スタッフサービス・エンジニアリング（IT）</span></span><span class="f-what">ITエンジニア（未経験可）。バックエンド／フロントエンド／インフラ（サーバー・ネットワーク）／運用保守・ヘルプデスクなど、案件に応じて配属される。</span><span class="f-meta">北海道、青森、岩手、宮城、秋田、山形、福島、東京、神奈川、埼玉、千葉、茨　年収 282万〜400万円</span></summary><div class="fold-body">
+    <h3>スタッフサービス・エンジニアリング（IT）</h3>
+    <p class="what">ITエンジニア（未経験可）。バックエンド／フロントエンド／インフラ（サーバー・ネットワーク）／運用保守・ヘルプデスクなど、案件に応じて配属される。</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給23万円〜23.5万円ほど</span><span class="aside">（エリアにより異なる・想定年収258万〜480万円）。残業代は全額・1分単位（固定残業の設定なし）。</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>282万〜400万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日125日</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>北海道、青森、岩手、宮城、秋田、山形、福島、東京、神奈川、埼玉、千葉、茨</dd><dt>条件</dt><dd>理系（学部・学科卒／工業・高専含む）は経験不問。文系未経験は転居可能・夜勤対応可であることが実質の条件になるが、総合判断のため必須ではない。</dd><dt>条件</dt><dd>雇用形態 契約社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>スタッフサービスの社員として、大手一流メーカー（同社取引先企業）の 研究開発、新製品開発、設計などのプロジェクトメンバーとして業務を行ないます。</dd><dd>自動車・半導体・航空・宇宙・デジタル家電・情報通信機器・ IT・WEB・プラント・化学・バイオ・医薬・ロボット・医療機器・環境・エネルギーなど</dd><dd>配属実績は大手メーカーを中心に7,500社！求人募集を公開していないメーカーも！</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>案件が豊富！・本全国に勤務地があります！</dd><dd>教育制度がかなり充実しているので、未経験からでもキャリアを形成できます！</dd><dd>4万を超える案件の中から、自身にあった・案件を必ず見つけることが出来ます！</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>※想定賃金＝基礎給+就業手当+役職手当 +単身赴任手当 +地域／住宅手当・※地域／住宅手当：就業都道府県により変動 (\0～\20000)</dd><dd>※経験や能力を考慮し、同社規定により優遇</dd><dd>交通費(全額支給)</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>定期昇給型の年次昇給とは異なり、企業評価(請求金額)に連動して給与が変動する変動型人事制度。</dd><dd>請求金額が大幅にアップすれば給与にも反映されるため、仕事での成果や努力が給与に結びつき</dd><dd>適用条件あり(継続的に就業していること、意欲的にスキル向上に努めていること、勤怠状況に問題がないこと、過去に問題行動がないこと)・申請時期：年2回</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>有給休暇の平均取得⽇数12⽇／年（2022年度実績）</dd><dd>休暇制度：年末年始休暇、夏季休暇、慶弔休暇、産休・育休、介・護休暇、有給休暇</dd><dd>有給休暇：入社半年経過後10⽇</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>08:30~17:30</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>残業は月平均10時間（残業手当全額支給）</dd><dd>月間平均残業時間：10時間以下</dd><dd>残業は1⽇1時間程度</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 高卒以上・最終学歴: 高卒以上</dd><dd>職種経験: 職種未経験OK・職種経験: 職種未経験OK</dd><dd>業種経験: 業種未経験OK・業種経験: 業種未経験OK</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>実務経験がある方は歓迎します</dd><dd>スキルを活かして、異分野の製品開発に挑戦したい方（業界不問）</dd><dd>※実務経験は不問です</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>学べる機会や制度も充実していますので、エンジニアとして着実に成長することができます。</dd><dd>未経験からでも豊富な案件に携わることができるのは、・同社の充実した教育制度があるからです。・経験豊富な担当カウンセラーによるフォロー、・『600種類以上の講座』・スクール、受講料補助（年間2万円まで）や・資格取得奨励金制度など、強力なバッ…</dd><dd>一人ひとりのレベルに合わせたプロジェクトからスタートします。・経験の浅い方は、同じチームのベテランエンジニアがサポートします！OJT研修や各種講座を通じてスキルを磨いていきましょう！</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>書類選考→最終面接→内定</dd><dd>※応募者の意思決定ができない場合には2次選考の可能性あり。</dd><dd>応募者の意思決定ができない場合には2次選考の可能性あり。</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd></div><div class="d-row d-company"><dt>会社</dt><dd>株式会社スタッフサービス・エンジニアリング事業本部</dd><dd>その他人材・BPO</dd><dd>1981年</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　エンジニアの60%が未経験からのスタートです。居住エリアでの就業率が92%で、転居しにくい人にも配属の実績があります。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.staffservice-engineering.jp/" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1mvmhuABSzSJRxpq6TI5Bn3TNaD2u9u0L/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）の資料（会社の資料）">会社の資料 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1gRepWrdClzMNKt8jy-U9eWfjBPWavRuW/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリング（IT）の資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-prum" data-key="prum" data-name="PRUM"><details class="fold"><summary><span class="f-head"><span class="f-name">PRUM</span></span><span class="f-what">未経験からのITエンジニア。ITサポート系の客先案件に参画しながら社内アカデミーで学び、自社受託の開発へ進む</span><span class="f-meta">東京都千代田区神田三崎町の本社　年収 276万〜360万円</span></summary><div class="fold-body">
+    <h3>PRUM</h3>
+    <p class="what">未経験からのITエンジニア。ITサポート系の客先案件に参画しながら社内アカデミーで学び、自社受託の開発へ進む</p>
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="lead">未経験エンジニア職は月給</span><span class="main">26万〜50万円＋各種手当</span><span class="aside">（経験・前職給与を考慮。求人媒体 type 2026-11掲載）。給与改定年2回・時間外手当は全額支給</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>276万〜360万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日124日</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>東京都千代田区神田三崎町の本社。転勤なし</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>エンジニアはハードルが高いが、IT業界で働きたい方向けに『ITサポートコース』の案件もご用意しております！！</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>・学歴不問</dd><dd>学歴：高卒以上・最終学歴: 高卒以上・・学歴：高卒以上</dd><dd>実務で PCを使用したことがある（職歴不問）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>◇未経験からでも新しいことに挑戦してみたい方</dd><dd>「エンジニアになりたい」という想いがあれば大丈夫。</dd><dd>・見出しなみがちゃんとしていて清潔感がある方</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>PRUMアカデミーを通じて、未経験からでもエンジニアにチャレンジできる環境を整えています。・研修期間は1年～1年半と比較的長めではありますが</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>書類選考→動画視聴➝対面面接1回（遠方の際は、オンライン可）→結果だし</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd></div><div class="d-row d-company"><dt>会社</dt><dd>株式会社PRUM</dd><dd>その他IT・Webサービス</dd><dd>2019年</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　ご確認中</p>
+    
+    <div class="links"><a class="deck-mini" href="https://prum.jp/" target="_blank" rel="noopener" aria-label="PRUMのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1XDtyrioLTJE0q50X-WqXGd3VMzwTFKto/view" target="_blank" rel="noopener" aria-label="PRUMの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+</div>
+
+<h2>参考動画</h2>
+<ul class="videos">
+  <li><a href="https://www.kts.ksk.co.jp/recruit/infosession/" target="_blank" rel="noopener">会社説明会動画（説明会資料 p12（印字13）の動画・公式の説明会ページ・7本・面接前までに必ず視聴）</a>
+    <span class="meta">KSKテクノサポートの会社の動画</span>
+    <span class="why"></span></li>
+  <li><a href="https://link.directcloud.jp/qj9w0Wzla0" target="_blank" rel="noopener">事業紹介動画（説明会資料 p12（印字13）の動画・2分30秒・KSK の DirectCloud 共有リンク）</a>
+    <span class="meta">KSKテクノサポートの会社の動画</span>
+    <span class="why"></span></li>
+</ul>
+
+</section>
+<section id="industry" data-section="industry" data-no-figure="資料へのリンクの一覧">
+<h2>業界の説明資料</h2>
+<ul class="videos">
+  <li><a href="https://drive.google.com/file/d/1rMe1E4_EpphASnW63x9ubO1gtUm55174/view" target="_blank" rel="noopener">インフラエンジニアの仕事</a>
+    <span class="meta">インフラエンジニアの仕事内容と将来性をまとめた資料</span></li>
+  <li><a href="https://drive.google.com/file/d/1aaqbrGWGHvvOBhfCRVNETd7fdiUqzovh/view" target="_blank" rel="noopener">機械系エンジニアの仕事</a>
+    <span class="meta">機械系エンジニア（開発設計・組み込み・ものづくり）の仕事内容と将来性をまとめた資料</span></li>
+  <li><a href="https://drive.google.com/file/d/1hH4k9m57BCrY0_OQTSqg1CsMrRuFJVHK/view" target="_blank" rel="noopener">営業の仕事</a>
+    <span class="meta">営業の仕事内容と将来性をまとめた資料</span></li>
+</ul>
+</section>
+<section id="flow" data-section="flow" data-chapter="next">
+<h2>これからの進め方</h2>
+<figure class="fig fig-flow-w" data-figure="flow"><svg class="fig-flow" viewBox="0 0 400 212" role="img" aria-labelledby="fig-flow-t fig-flow-d" preserveAspectRatio="xMidYMid meet"><title id="fig-flow-t">これからの進め方</title><desc id="fig-flow-d">1. このページの会社と資料を見て、気になった会社をLINEで教えてください／2. どこが良いと思ったかを一緒に整理して、受ける会社を決めます／3. 書類は私が一緒に整えます。複数社を並行して進めます</desc><defs><marker id="fl-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-a" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="fl-l" x1="20" y1="38" x2="20" y2="76" marker-end="url(#fl-ar)"/><line class="fl-l" x1="20" y1="114" x2="20" y2="152" marker-end="url(#fl-ar)"/><circle class="fl-c" cx="20" cy="20" r="16"/><text class="fl-n" x="20" y="26" text-anchor="middle">1</text><text class="fl-t" x="46" y="26">このページの会社と資料を見て、気になっ</text><text class="fl-t" x="46" y="50">た会社をLINEで教えてください</text><circle class="fl-c" cx="20" cy="96" r="16"/><text class="fl-n" x="20" y="102" text-anchor="middle">2</text><text class="fl-t" x="46" y="102">どこが良いと思ったかを一緒に整理して、</text><text class="fl-t" x="46" y="126">受ける会社を決めます</text><circle class="fl-c" cx="20" cy="172" r="16"/><text class="fl-n" x="20" y="178" text-anchor="middle">3</text><text class="fl-t" x="46" y="178">書類は私が一緒に整えます。複数社を並行</text><text class="fl-t" x="46" y="202">して進めます</text></svg></figure>
+</section>
+</div>
+<footer>※条件は各社の求人票・会社資料（2026年12月5日時点）に書かれている内容です。月給の幅は、これまでの経験と選考での評価で決まります。<br>※「会社のHP →」は各社の公式ホームページに、「会社の資料 →」は会社説明の資料（PDF・画像）につながります。</footer>
+
+</div>
+<script>
+(function live() {
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", live); return; }
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".cards.live > .card"));
+  if (!cards.length) return;
+  var pos = document.querySelector(".band-pos");
+  var NAMES = ["KSKテクノサポート", "プラウドデータ", "テクノプロ（テクノプロ・エンジニアリング社）", "ボードルア", "スタッフサービス・エンジニアリング（IT）", "PRUM"];
+  function off() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--band-offset"));
+    return isNaN(v) ? 56 : v;
+  }
+  function at(line) {  // 上端が line より上にある最後の社
+    var idx = -1;
+    cards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) idx = i; });
+    return idx;
+  }
+  function inZone() {
+    var f = cards[0].getBoundingClientRect(), l = cards[cards.length - 1].getBoundingClientRect();
+    return f.top <= window.innerHeight * 0.6 && l.bottom > off() + 8;
+  }
+  function show() {
+    if (!pos) return;
+    var i = at(off() + window.innerHeight * 0.3);
+    pos.textContent = (inZone() && i >= 0) ? (i + 1) + "/" + cards.length + " 社目 " + NAMES[i] : "";
+  }
+  function goTop(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    window.scrollTo(0, window.scrollY + cards[i].getBoundingClientRect().top - off());
+  }
+  function next() {  // 長い社は残り（判断・資料）を見せてから次の社へ
+    var i = at(off() + 4);
+    if (i < 0) { goTop(0); return; }
+    var r = cards[i].getBoundingClientRect(), page = window.innerHeight - off() - 60;
+    if (r.bottom > window.innerHeight + 4) { window.scrollBy(0, Math.min(r.bottom - window.innerHeight + 24, page)); return; }
+    if (i < cards.length - 1) goTop(i + 1);  // 最後の社は下端まで見せたら止まる
+  }
+  function prev() {
+    var i = at(off() + 4);
+    if (i < 0) { goTop(0); return; }
+    if (cards[i].getBoundingClientRect().top < off() - 4) { goTop(i); return; }
+    goTop(i - 1);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var k = e.key, step = 0;
+    if (k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) step = 1;
+    else if (k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) step = -1;
+    if (!step || !inZone()) return;
+    e.preventDefault();
+    if (step > 0) next(); else prev();
+    show();
+  });
+  window.addEventListener("scroll", show, { passive: true });
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+<script data-fold="js">
+(function fold() {
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fold); return; }
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("details.fold")); };
+  if (!all().length) return;
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return;
+    var id; try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.matches("details.fold") ? el : el.querySelector("details.fold");
+    if (d && !d.open) d.open = true;
+  }
+  window.addEventListener("hashchange", function () { openFor(location.hash); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#card-"]');
+    if (a) openFor(a.getAttribute("href"));
+  }, true);
+  openFor(location.hash);
+  // 当日の送り（shigoto_live_layer の Space＝次の社）が summary・ボタンの上の Space を奪わないよう、そこで止める
+  // （既定の動き＝開閉・押下は残る。押し試験で Space が開閉しなかった）
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (e.key === " " && (tag === "SUMMARY" || tag === "BUTTON")) e.stopPropagation();
+  }, true);
+  Array.prototype.slice.call(document.querySelectorAll(".fold-ctl")).forEach(function (ctl) {
+    ctl.hidden = false;
+    ctl.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-fold-all]");
+      if (!b) return;
+      var open = b.getAttribute("data-fold-all") === "open";
+      all().forEach(function (d) { d.open = open; });
+    });
+  });
+  var saved = null;
+  window.addEventListener("beforeprint", function () {
+    saved = all().map(function (d) { return d.open; });
+    all().forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    if (!saved) return;
+    all().forEach(function (d, i) { d.open = saved[i]; });
+    saved = null;
+  });
+})();
+</script>
+</body>
+</html>
