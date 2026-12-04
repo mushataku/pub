@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gooner 人材事業のしくみ</title>
+<style>
+:root{--ink:#1d2433;--sub:#5b6475;--line:#d9dee8;--bg:#f6f7fb;--blue:#2f6fed;--blue2:#e8f0ff;--green:#14a06f;--green2:#e3f6ee;--red:#e0523a;--red2:#fde9e5;--amber:#d98a00;--amber2:#fff3d6}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory}
+body{margin:0;background:#e9ecf3;color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6;font-feature-settings:"palt"}
+.slide{scroll-snap-align:start;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:3vh 3vw}
+.card{background:#fff;width:min(1200px,100%);aspect-ratio:16/9;border-radius:18px;box-shadow:0 6px 30px rgba(20,30,60,.10);padding:44px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.no{position:absolute;right:28px;bottom:18px;color:#9aa3b5;font-size:14px}
+.kicker{color:var(--blue);font-weight:700;font-size:16px;letter-spacing:.08em}
+h1,h2,h3{word-break:auto-phrase}
+h1{font-size:46px;margin:.2em 0 .1em;line-height:1.3}
+h2{font-size:34px;margin:.1em 0 .5em;line-height:1.35}
+.lead{font-size:20px;color:var(--sub);margin:0}
+.grow{flex:1;display:flex;align-items:center;justify-content:center}
+.note{font-size:14px;color:var(--sub);margin-top:10px}
+b.hl{background:linear-gradient(transparent 60%,#ffe58a 60%)}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:10px;width:100%}
+.step{flex:1;border:2px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center;background:#fff}
+.step .ic{font-size:40px;line-height:1.1}
+.step .t{font-weight:700;font-size:19px;margin-top:6px}
+.step .d{font-size:14px;color:var(--sub);margin-top:4px;line-height:1.45}
+.arrow{align-self:center;font-size:28px;color:#9aa3b5}
+.step.in{border-color:var(--blue);background:var(--blue2)}
+.step.money{border-color:var(--green);background:var(--green2)}
+.step.cost{border-color:var(--red);background:var(--red2)}
+/* big numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%}
+.num{border-radius:16px;padding:26px 20px;text-align:center}
+.num .k{font-size:18px;font-weight:700;color:var(--sub)}
+.num .v{font-size:56px;font-weight:800;line-height:1.15;margin:8px 0}
+.num .v small{font-size:24px;font-weight:700}
+.num .s{font-size:14px;color:var(--sub);line-height:1.5}
+.c-red{background:var(--red2)} .c-red .v{color:var(--red)}
+.c-blue{background:var(--blue2)} .c-blue .v{color:var(--blue)}
+.c-green{background:var(--green2)} .c-green .v{color:var(--green)}
+/* funnel */
+.funnel{width:100%;display:flex;flex-direction:column;gap:5px}
+.fr{display:grid;grid-template-columns:170px 1fr 120px;align-items:center;gap:12px;font-size:16px}
+.fr .lab{text-align:right;font-weight:700}
+.fr .bar{height:26px;border-radius:6px;background:var(--blue);min-width:6px}
+.fr .bar.g{background:var(--green)}
+.fr .val{font-weight:700}
+.fr .val span{color:var(--sub);font-weight:400;font-size:13px;margin-left:4px}
+/* price */
+.price{display:flex;align-items:center;gap:40px;width:100%;justify-content:center}
+.person{font-size:120px;line-height:1}
+.eq{font-size:56px;color:#9aa3b5;font-weight:300}
+.yen{text-align:center}
+.yen .v{font-size:84px;font-weight:800;color:var(--green);line-height:1.1}
+.yen .v small{font-size:36px}
+.yen .s{font-size:18px;color:var(--sub)}
+/* timeline */
+.tl{width:100%}
+.tl svg{width:100%;height:auto;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%}
+.box{border-radius:14px;padding:20px 22px;border:2px solid var(--line)}
+.box h3{margin:0 0 8px;font-size:21px}
+.box ul{margin:0;padding-left:1.2em;font-size:17px}
+.box li{margin:4px 0}
+.nav{position:fixed;right:16px;bottom:14px;display:flex;gap:6px;z-index:9}
+.nav button{border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);border-radius:10px;font-size:18px;width:44px;height:40px;cursor:pointer}
+@media (max-width:900px){.card{aspect-ratio:auto;padding:26px 20px}h1{font-size:32px}h2{font-size:24px}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.nums,.two{grid-template-columns:1fr}.fr{grid-template-columns:110px 1fr 80px;font-size:13px}.price{flex-direction:column;gap:10px}html{scroll-snap-type:none}}
+@media print{html{scroll-snap-type:none}body{background:#fff}.slide{min-height:auto;page-break-after:always;padding:0}.card{box-shadow:none}.nav{display:none}}
+</style>
+</head>
+<body data-skeleton="none">
+
+<!-- 1 -->
+<section class="slide"><div class="card">
+  <div class="grow" style="flex-direction:column;align-items:flex-start;justify-content:center">
+    <div class="kicker">GOONER 人材事業部</div>
+    <h1>広告で人を集めて、<br>入社が決まったら紹介料をいただく</h1>
+    <p class="lead">— 1枚ずつ図で見る、ビジネスのしくみ —</p>
+  </div>
+  <div class="no">1 / 7</div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="card">
+  <div class="kicker">全体像</div>
+  <h2>お金は「広告費」で出て、「紹介料」で入る</h2>
+  <div class="grow">
+    <div class="flow">
+      <div class="step cost"><div class="ic">💸</div><div class="t">広告費</div><div class="d">Indeed に<br>自社求人を出す</div></div>
+      <div class="arrow">→</div>
+      <div class="step in"><div class="ic">📩</div><div class="t">応募</div><div class="d">IT・エンジニア系の<br>若手（18〜34歳）</div></div>
+      <div class="arrow">→</div>
+      <div class="step in"><div class="ic">🗣️</div><div class="t">面談</div><div class="d">CA が希望と<br>経歴を聞く</div></div>
+      <div class="arrow">→</div>
+      <div class="step in"><div class="ic">🏢</div><div class="t">企業へ紹介</div><div class="d">合う求人を提案し<br>推薦・面接</div></div>
+      <div class="arrow">→</div>
+      <div class="step money"><div class="ic">🎉</div><div class="t">入社決定</div><div class="d">企業から<br>紹介料をいただく</div></div>
+    </div>
+  </div>
+  <p class="note">求職者は無料。お金を払うのは採用した企業（成果報酬）。</p>
+  <div class="no">2 / 7</div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="card">
+  <div class="kicker">単価</div>
+  <h2>1人決まると、50万〜150万円</h2>
+  <div class="grow">
+    <div class="price">
+      <div class="person">🧑‍💼</div>
+      <div style="font-size:22px;color:var(--sub);text-align:center">1人<br>入社</div>
+      <div class="eq">＝</div>
+      <div class="yen"><div class="v">50<small>〜</small>150<small>万円</small></div><div class="s">企業・職種によって変わる紹介料</div></div>
+    </div>
+  </div>
+  <p class="note">2026年10月に入社承諾があった5件の売上は計 253.2万円（1件あたり平均 約50万円）。</p>
+  <div class="no">3 / 7</div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="card">
+  <div class="kicker">歩留まり</div>
+  <h2>応募 572件 → 面談 67件 → 入社決定 2件</h2>
+  <div class="grow">
+    <div class="funnel">
+      <div class="fr"><div class="lab">応募</div><div class="bar" style="width:100%"></div><div class="val">572</div></div>
+      <div class="fr"><div class="lab">対象の応募</div><div class="bar" style="width:32.7%"></div><div class="val">187<span>33%</span></div></div>
+      <div class="fr"><div class="lab">面談の予約</div><div class="bar" style="width:13.5%"></div><div class="val">77<span>41%</span></div></div>
+      <div class="fr"><div class="lab">面談</div><div class="bar" style="width:11.7%"></div><div class="val">67<span>87%</span></div></div>
+      <div class="fr"><div class="lab">求人の提案</div><div class="bar" style="width:6.3%"></div><div class="val">36<span>54%</span></div></div>
+      <div class="fr"><div class="lab">企業へ推薦</div><div class="bar" style="width:2.1%"></div><div class="val">12<span>33%</span></div></div>
+      <div class="fr"><div class="lab">書類通過</div><div class="bar" style="width:1.4%"></div><div class="val">8<span>67%</span></div></div>
+      <div class="fr"><div class="lab">企業面接</div><div class="bar" style="width:0.9%"></div><div class="val">5<span>63%</span></div></div>
+      <div class="fr"><div class="lab">入社決定</div><div class="bar g" style="width:0.4%"></div><div class="val">2<span>40%</span></div></div>
+    </div>
+  </div>
+  <p class="note">2026年10月に応募した人のその後（11月30日時点・まだ選考中の人がいるので後ろの段は今後増える）。「対象の応募」＝18〜34歳など面談の対象になる応募。％は前の段に対する率。</p>
+  <div class="no">4 / 7</div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="card">
+  <div class="kicker">広告費と実績（2026年10月）</div>
+  <h2>月100万円の広告で、売上は約2.5倍</h2>
+  <div class="grow">
+    <div class="nums">
+      <div class="num c-red"><div class="k">かけた広告費</div><div class="v">100<small>万円</small></div><div class="s">Indeed 2アカウント＋求人ボックス<br>（応募1件あたり 約1,700円）</div></div>
+      <div class="num c-blue"><div class="k">面談1件の獲得単価</div><div class="v">1.5<small>万円</small></div><div class="s">広告費 ÷ 実施した面談 67件<br>（14,926円）</div></div>
+      <div class="num c-green"><div class="k">ROAS（売上÷広告費）</div><div class="v">253<small>%</small></div><div class="s">10月に入社承諾 5件・売上 253.2万円<br>※Indeed 1アカウントでは 439%</div></div>
+    </div>
+  </div>
+  <p class="note">出典: 社内の広告レポート（MKの月次広告レポート×自社の歩留まり、11月30日時点の集計）。ROAS は「その月に入社承諾が出た売上 ÷ その月の広告費」。</p>
+  <div class="no">5 / 7</div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="card">
+  <div class="kicker">キャッシュフロー</div>
+  <h2>広告費は先に出て、紹介料はあとから入る</h2>
+  <div class="grow tl">
+    <svg viewBox="0 0 1000 330" role="img" aria-label="時間とともに広告費が先に出て、入社後に紹介料が入る図">
+      <line x1="40" y1="165" x2="970" y2="165" stroke="#9aa3b5" stroke-width="2"/>
+      <text x="975" y="170" font-size="16" fill="#5b6475">時間</text>
+      <!-- outflows -->
+      <g fill="#e0523a"><rect x="70" y="165" width="70" height="80" rx="6"/><rect x="200" y="165" width="70" height="80" rx="6"/><rect x="330" y="165" width="70" height="80" rx="6"/><rect x="460" y="165" width="70" height="80" rx="6"/><rect x="590" y="165" width="70" height="80" rx="6"/><rect x="720" y="165" width="70" height="80" rx="6"/></g>
+      <text x="70" y="275" font-size="17" fill="#e0523a" font-weight="700">広告費（毎月出ていく）</text>
+      <!-- inflows -->
+      <g fill="#14a06f"><rect x="460" y="45" width="70" height="120" rx="6"/><rect x="590" y="25" width="70" height="140" rx="6"/><rect x="720" y="15" width="70" height="150" rx="6"/></g>
+      <text x="600" y="315" font-size="0"> </text>
+      <text x="820" y="60" font-size="17" fill="#14a06f" font-weight="700">紹介料</text>
+      <text x="820" y="82" font-size="15" fill="#5b6475">（入社が決まってから入る）</text>
+      <!-- lag arrow -->
+      <path d="M105 120 C 220 40, 360 40, 480 38" fill="none" stroke="#d98a00" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+      <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d98a00"/></marker></defs>
+      <text x="170" y="58" font-size="16" fill="#d98a00" font-weight="700">応募 → 面談 → 選考 → 入社 の時間差</text>
+      <text x="70" y="140" font-size="15" fill="#5b6475">最初の数か月は持ち出し</text>
+    </svg>
+  </div>
+  <div class="two">
+    <div class="box"><h3>💡 だから</h3><ul><li>最初は広告費が先行する（立ち上がりは赤字）</li><li>回り始めると、毎月の紹介料が広告費を上回る</li></ul></div>
+    <div class="box"><h3>🎯 利益を動かすのは</h3><ul><li><b class="hl">入口の単価を下げる</b>（同じ面談をより安く）</li><li>面談から入社までの率を上げる</li></ul></div>
+  </div>
+  <div class="no">6 / 7</div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="card">
+  <div class="kicker">お願いしたいこと</div>
+  <h2>SNS で「広告費のかからない入口」をもう1本</h2>
+  <div class="grow">
+    <div class="flow">
+      <div class="step cost"><div class="ic">💸</div><div class="t">いま</div><div class="d">Indeed 広告だけが入口<br>面談1件 ≒ 1.5万円</div></div>
+      <div class="arrow">＋</div>
+      <div class="step in"><div class="ic">📱</div><div class="t">SNS</div><div class="d">発信 → 公式LINE<br>→ 面談へ</div></div>
+      <div class="arrow">→</div>
+      <div class="step money"><div class="ic">📈</div><div class="t">こうなる</div><div class="d">面談の単価が下がり<br>ROAS が上がる</div></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="box"><h3>👤 届けたい人</h3><ul><li>18〜34歳</li><li>IT・エンジニア・施工管理に興味がある未経験の人</li></ul></div>
+    <div class="box"><h3>🧮 ものさし</h3><ul><li>SNS 経由の面談数</li><li>面談1件あたりのコスト（広告の 1.5万円と比べる）</li></ul></div>
+  </div>
+  <div class="no">7 / 7</div>
+</div></section>
+
+<div class="nav"><button id="prev" aria-label="前へ">↑</button><button id="next" aria-label="次へ">↓</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')];
+function cur(){let b=0,d=1e9;S.forEach((s,i)=>{const t=Math.abs(s.getBoundingClientRect().top);if(t<d){d=t;b=i}});return b}
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+document.getElementById('prev').onclick=()=>go(cur()-1);
+document.getElementById('next').onclick=()=>go(cur()+1);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur()+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur()-1)}});
+</script>
+</body>
+</html>
