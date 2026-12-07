@@ -7,28 +7,34 @@
 <title>ZT 稲玉さんとの通話で分かったこと（2026年12月4日）</title>
 <style>
 :root{
-  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f1eee6; --text:#1d1d1b; --muted:#45453f; --line:#d6d2c6;
+  --bg:#fbfaf7; --surface:#ffffff; --sunk:#f1eee6; --text:#1d1d1b; --muted:#45453f; --line:#d6d2c6; --line-strong:#8a8578;
   --accent:#9c360c; --accent-bg:#fff1e8;
+  --zt:#0b5563; --zt-bg:#e5f3f5;
   --note:#6b4800; --note-bg:#fff6dc;
+  --ok:#1f6b2c; --ok-bg:#e8f5e9;
+  --ng:#9b1c1c; --ng-bg:#fdecec;
   --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:48px;
   --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#161513; --surface:#22211e; --sunk:#2c2a26; --text:#f2f0ea; --muted:#d0cdc4; --line:#45423c;
+    --bg:#161513; --surface:#22211e; --sunk:#2c2a26; --text:#f2f0ea; --muted:#d0cdc4; --line:#45423c; --line-strong:#8f8a7f;
     --accent:#ffa77d; --accent-bg:#3a2418;
+    --zt:#7fd6e3; --zt-bg:#12333a;
     --note:#ffd27a; --note-bg:#33290f;
+    --ok:#8fdc9a; --ok-bg:#16301b;
+    --ng:#ff9d9d; --ng-bg:#3a1717;
   }
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:4.5em}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5em}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.8;letter-spacing:0.01em}
 .band{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:var(--s2) var(--s3);font-size:14px;line-height:1.5;color:var(--muted)}
 .band .in{max-width:46em;margin:0 auto}
 .band .t{display:block;color:var(--text);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .band .where{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.5em}
 main{max-width:46em;margin:0 auto;padding:var(--s4) var(--s3) var(--s5)}
-h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.45;letter-spacing:0}
+h1,h2,h3,h4{word-break:keep-all;overflow-wrap:anywhere;line-height:1.45;letter-spacing:0}
 @supports (word-break:auto-phrase){main > h1{word-break:auto-phrase} main section > :is(h2,h3){word-break:auto-phrase;text-wrap:balance}}
 h1{font-size:1.6rem;margin:0 0 var(--s2)}
 h2{font-size:1.35rem;margin:var(--s5) 0 var(--s3);padding-top:var(--s3);border-top:2px solid var(--line)}
@@ -37,39 +43,194 @@ p,li{max-width:40em}
 p{margin:0 0 var(--s3)}
 ul,ol{padding-left:1.4em;margin:0 0 var(--s3)}
 li{margin:0 0 var(--s1)}
+a{color:var(--accent);overflow-wrap:anywhere}
+.nw{white-space:nowrap}
 .byline{color:var(--muted);margin:0 0 var(--s3)}
 .note{background:var(--note-bg);border-left:5px solid var(--note);border-radius:6px;padding:var(--s2) var(--s3);margin:0 0 var(--s4)}
 .note p{margin:0}
-.top3{background:var(--accent-bg);border:2px solid var(--accent);border-radius:10px;padding:var(--s3) var(--s3) var(--s2);margin:0 0 var(--s4)}
+.lead{font-weight:700;background:var(--sunk);border-radius:8px;padding:var(--s2) var(--s3);margin:0 0 var(--s3)}
+.lead .lb{display:block;color:var(--accent);font-size:14px}
+.unc{font-size:14px;color:var(--note);font-weight:400;white-space:nowrap}
+
+/* まず読む3行 */
+.top3{background:var(--accent-bg);border:2px solid var(--accent);border-radius:10px;padding:var(--s3);margin:0 0 var(--s3)}
 .top3 h2{margin:0 0 var(--s2);padding:0;border:0;font-size:1.15rem}
-.top3 ol{margin-bottom:var(--s2)}
+.top3 ol{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+.top3 li{display:grid;grid-template-columns:2.4em 1fr;gap:var(--s2);align-items:start;background:var(--surface);border-radius:8px;padding:var(--s2) var(--s3);margin:0;max-width:none}
+.top3 .n{display:flex;align-items:center;justify-content:center;width:2em;height:2em;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:700;margin-top:2px}
+.top3 a{font-size:14px;white-space:nowrap}
+.top3 .todo{margin:var(--s2) 0 0;font-size:15px;font-weight:700}
+
 nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s3);margin:0 0 var(--s4)}
 nav.toc h2{margin:0 0 var(--s2);padding:0;border:0;font-size:1.05rem}
 nav.toc ol{margin:0}
-a{color:var(--accent);overflow-wrap:anywhere}
-.nw{white-space:nowrap}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s3);margin:0 0 var(--s3)}
-.card h3{margin-top:0}
-.card ul:last-child,.card p:last-child{margin-bottom:0}
-.tag{display:inline-block;font-size:14px;line-height:1.4;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--text);margin-left:6px;vertical-align:2px;font-weight:400}
-.tablewrap{overflow-x:auto;margin:0 0 var(--s3);border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+
+/* 図の共通 */
+figure.fig{margin:0 0 var(--s4);padding:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+figure.fig figcaption{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 var(--s3);line-height:1.5}
+figure.fig figcaption .fn{display:inline-block;background:var(--sunk);color:var(--text);border-radius:4px;padding:0 6px;margin-right:6px}
+.fig .foot{font-size:14px;color:var(--muted);margin:var(--s3) 0 0;line-height:1.6}
+.fig h4{font-size:15px;margin:var(--s3) 0 var(--s2);padding-top:var(--s3);border-top:1px dashed var(--line)}
+.box{border:2px solid var(--line-strong);border-radius:10px;padding:var(--s2) var(--s3);background:var(--surface);line-height:1.5}
+.box .k{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.box b{font-size:16px}
+.box.zt{border-color:var(--zt);background:var(--zt-bg)}
+.box.zt .k{color:var(--zt)}
+.box.us{border-color:var(--accent);background:var(--accent-bg)}
+.box.us .k{color:var(--accent)}
+.box.ok{border-color:var(--ok);background:var(--ok-bg)}
+.box.ok .k{color:var(--ok)}
+.box.ng{border-color:var(--ng);background:var(--ng-bg)}
+.box.ng .k{color:var(--ng)}
+.box.warn{border-color:var(--note);background:var(--note-bg)}
+.box.warn .k{color:var(--note)}
+.box.dash{border-style:dashed}
+.box small{display:block;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.5}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--line-strong);font-size:22px;line-height:1;min-height:28px}
+.arr .h{display:inline}.arr .v{display:none}
+@media (max-width:620px){.arr .h{display:none}.arr .v{display:inline}}
+.tagx{display:inline-block;font-size:14px;line-height:1.4;padding:1px 8px;border-radius:999px;background:var(--note-bg);color:var(--note);border:1px solid var(--note);font-weight:700;vertical-align:1px}
+.chip{display:inline-block;border-radius:8px;padding:4px 10px;font-size:15px;font-weight:700;line-height:1.4;background:var(--surface);border:2px solid var(--accent)}
+.chip small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+
+/* 図1 体制 */
+.org{display:grid;grid-template-columns:1fr auto 1.6fr auto 1fr;gap:var(--s2);align-items:center}
+.org .people{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.org .p{background:var(--surface);border:1px solid var(--zt);border-radius:999px;padding:2px 10px;font-size:15px;white-space:nowrap}
+.org .ztin{display:grid;gap:var(--s2);margin-top:4px}
+.org .sub{border:1px dashed var(--zt);border-radius:8px;padding:6px 10px;background:var(--surface)}
+.org .sub .k{color:var(--zt)}
+.route{display:grid;grid-template-columns:1fr auto 1.3fr;gap:var(--s2);align-items:center}
+@media (max-width:620px){.org,.route{grid-template-columns:1fr}}
+
+/* 図2 場面ごとの動き */
+.lane{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:5.2em repeat(6,1fr);grid-template-rows:auto auto auto;grid-auto-flow:column;gap:6px}
+.lane > li{display:contents}
+.lane .st,.lane .c,.lane .rl{border-radius:6px;font-size:14px;line-height:1.55;padding:6px 8px}
+.lane .st{font-weight:700;font-size:15px;text-align:center;background:var(--sunk);padding:6px 2px}
+.lane .rl{font-weight:700;display:flex;align-items:center}
+.lane .rl.z{color:var(--zt)} .lane .rl.a{color:var(--accent)}
+.lane .c.z{background:var(--zt-bg);border:2px solid var(--zt)}
+.lane .c.a{background:var(--accent-bg);border:1px solid var(--accent)}
+.lane .c.none{border:1px dashed var(--line);color:var(--muted)}
+.lane .c .t{display:none;font-size:14px;font-weight:700}
+.lane .c.z .t{color:var(--zt)} .lane .c.a .t{color:var(--accent)}
+.lane .rlh{visibility:hidden}
+@media (max-width:620px){
+  .lane{display:block;border-left:3px solid var(--line-strong);margin-left:10px;padding-left:16px}
+  .lane > li{display:block;position:relative;padding-bottom:var(--s3)}
+  .lane > li.lbl{display:none}
+  .lane > li::before{content:"";position:absolute;left:-25px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--zt);border:3px solid var(--zt)}
+  .lane > li.quiet::before{background:var(--surface);border-color:var(--line-strong)}
+  .lane .st{text-align:left;background:none;padding:0 0 4px}
+  .lane .st,.lane .c{display:block}
+  .lane .c{margin-bottom:6px}
+  .lane .c .t{display:block}
+  .lane .c.none{display:none}
+}
+
+/* 図3 理想の分担 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.split .mid{grid-column:1 / -1;text-align:center;border:2px solid var(--line-strong);border-radius:10px;padding:var(--s2);font-weight:700}
+.split .res{grid-column:1 / -1}
+@media (max-width:420px){.split{grid-template-columns:1fr}}
+
+/* 図4 早見表 */
+.tablewrap{overflow-x:auto;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:20em}
-th,td{padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:16px;line-height:1.6}
-thead th{background:var(--sunk)}
-tbody th{font-weight:700;width:5.5em}
+th,td{padding:var(--s2) var(--s2);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.55}
+thead th{background:var(--sunk);font-size:14px}
+tbody th{font-weight:700;width:8.5em}
+tbody th a{color:var(--text);text-decoration-color:var(--accent)}
 tr:last-child th,tr:last-child td{border-bottom:0}
-@media (max-width:520px){
+td .lb{display:none}
+@media (max-width:560px){
   table{min-width:0}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   table,tbody,tr,tbody th,td{display:block;width:auto}
-  tr{border-bottom:1px solid var(--line)}
+  tr{border-bottom:1px solid var(--line);padding-bottom:6px}
   tr:last-child{border-bottom:0}
   tbody th{background:var(--sunk);border-bottom:0}
-  td{border-bottom:0;padding-top:var(--s1)}
-  td:first-of-type{font-weight:700;padding-top:var(--s2)}
+  td{border-bottom:0;padding:4px var(--s2) 0}
+  td .lb{display:inline-block;font-size:14px;font-weight:700;color:var(--muted);margin-right:6px}
 }
-.check li{list-style:none;position:relative}
+
+/* 図5 物差し */
+.scale2{display:grid;grid-template-columns:1fr auto 2fr;gap:var(--s2);align-items:stretch}
+.scale2 .grp{border:2px solid var(--ok);background:var(--ok-bg);border-radius:10px;padding:var(--s2) var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.scale2 .grp.hi{border-color:var(--ng);background:var(--ng-bg)}
+.scale2 .k{font-size:14px;font-weight:700;color:var(--ok)}
+.scale2 .hi .k{color:var(--ng)}
+.scale2 .cos{display:flex;flex-wrap:wrap;gap:6px}
+.scale2 .why{font-size:14px;line-height:1.55;color:var(--muted);margin-top:auto}
+@media (max-width:620px){.scale2{grid-template-columns:1fr}}
+
+/* 図6 待つ期間 */
+.span{display:grid;gap:var(--s2)}
+.span .row{display:grid;grid-template-columns:7em 1fr;gap:var(--s2);align-items:center}
+.span .row > .nm{font-size:15px;font-weight:700;line-height:1.4}
+.span .seg{display:flex;gap:4px;min-width:0}
+.span .seg > div{border-radius:6px;padding:4px 8px;font-size:14px;line-height:1.45;min-width:0}
+.seg .a{background:var(--sunk);border:1px solid var(--line-strong);flex:0 0 auto}
+.seg .b{background:var(--note-bg);border:2px solid var(--note);flex:1}
+.seg .c{background:var(--ok-bg);border:2px solid var(--ok);flex:0 0 auto}
+.span .ca{border-top:1px dashed var(--line);padding-top:var(--s2)}
+@media (max-width:560px){.span .row{grid-template-columns:1fr}.span .seg{flex-wrap:wrap}.seg .b{flex:1 1 100%}}
+
+/* 会社カード */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s3);margin:0 0 var(--s3)}
+.card h3{margin:0 0 var(--s1)}
+.card .one{font-weight:700;color:var(--accent);margin:0 0 var(--s2)}
+.card ul:last-child,.card p:last-child{margin-bottom:0}
+.card figure.fig{margin:var(--s2) 0 var(--s3);background:var(--bg)}
+
+/* 流れ（横→縦） */
+.path{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s2);align-items:center}
+.path.three{grid-template-columns:1fr auto 1fr auto 1fr}
+.path .forks{display:grid;gap:var(--s2)}
+@media (max-width:620px){.path,.path.three{grid-template-columns:1fr}}
+
+/* 図8・9 推薦 */
+.steps3{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:var(--s2);align-items:stretch}
+.steps3 li{margin:0;max-width:none}
+.steps3 .box{height:100%}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:700;font-size:14px;margin-right:6px}
+@media (max-width:620px){.steps3{grid-template-columns:1fr}}
+.tiers{display:grid;gap:var(--s2)}
+.tier{display:grid;grid-template-columns:8em 1fr;gap:var(--s2);align-items:stretch}
+.tier .lv{border-radius:8px;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;font-weight:700;line-height:1.4}
+.tier .lv small{font-weight:400;font-size:14px}
+.tier.t1 .lv{background:var(--accent);color:var(--surface)}
+.tier.t2 .lv{background:var(--sunk);color:var(--text);border:2px solid var(--line-strong)}
+.tier .cos{display:flex;flex-wrap:wrap;gap:6px;align-content:center}
+@media (max-width:420px){.tier{grid-template-columns:1fr}}
+
+/* 図10 面接 */
+.time{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:center;margin-bottom:var(--s3)}
+.time .clock{font-size:14px;font-weight:700;background:var(--accent);color:var(--surface);border-radius:8px;padding:6px 12px;text-align:center;line-height:1.4}
+.time .clock b{display:block;font-size:22px}
+.time p{margin:0;font-size:15px;line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.tile{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:var(--surface)}
+.tile .hd{background:var(--sunk);font-weight:700;padding:6px 10px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.tile .hd svg{flex:none}
+.tile .o,.tile .x{font-size:14px;line-height:1.55;padding:6px 10px}
+.tile .o{background:var(--ok-bg)}
+.tile .x{background:var(--ng-bg);flex:1}
+.tile .o::before{content:"○ ";color:var(--ok);font-weight:700}
+.tile .x::before{content:"× ";color:var(--ng);font-weight:700}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}}
+
+/* 図12 訴求 */
+.branch{display:grid;grid-template-columns:1fr auto 1.3fr;gap:var(--s2);align-items:center}
+.branch .ways{display:grid;gap:var(--s2)}
+@media (max-width:620px){.branch{grid-template-columns:1fr}}
+.order{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.order .gap{font-size:14px;color:var(--muted);text-align:center;line-height:1.4}
+
 .check{padding-left:1.6em}
+.check li{list-style:none;position:relative}
 .check li::before{content:"□";position:absolute;left:-1.4em;color:var(--accent)}
 footer{max-width:46em;margin:0 auto;padding:0 var(--s3) var(--s5);color:var(--muted);font-size:14px}
 @media print{.band{display:none} body{background:#fff}}
@@ -78,77 +239,159 @@ footer{max-width:46em;margin:0 auto;padding:0 var(--s3) var(--s5);color:var(--mu
 <body>
 <div class="band" data-chrome aria-hidden="true"><div class="in"><span class="t">ZT 稲玉さんとの通話で分かったこと</span><span class="where" id="where">まず読む3行</span></div></div>
 <main>
-<h1>ZT 稲玉さんとの通話で<wbr>分かったこと<wbr><span class="nw">（2026年12月4日）</span></h1>
-<p class="byline">武者野 まとめ・2026年12月5日（土）</p>
-
-<div class="note"><p>12月4日（金）の夜、ZTの稲玉さんと約80分話した内容を、CAの動きに役立つ形に並べ直しました。録音の自動文字起こしから起こしているので、聞き取りが怪しい固有名詞・数字には〔聞き取り不確か〕を付けています。</p></div>
+<h1>ZT 稲玉さんとの通話で<wbr><span class="nw">分かったこと</span><wbr><span class="nw">（2026年12月4日）</span></h1>
+<p class="byline">武者野 まとめ・2026年12月7日（月）改訂</p>
 
 <section class="top3" id="top3">
 <h2>まず読む3行</h2>
 <ol>
-<li>ZTには<strong>いつでも電話で相談してよい</strong>。面接の前など勝負どころこそ連絡を。承諾期限の延長などの作戦も一緒に考えてくれる。</li>
-<li>面接は<strong>目線・服装・背景・口調</strong>で決まる部分が大きい。面接が15〜20分と短いので、ここを整えるだけで通りやすくなる。</li>
-<li>離職歴やブランクがある人も<strong>諦めなくていい</strong>。経緯の説明を作り込み、1社に絞らず複数社に推薦する。</li>
+<li><span class="n" aria-hidden="true">1</span><div><strong>稲玉さんには電話一本で相談してよい</strong>。面談・面接の前など、勝負どころこそ連絡を（ほかの人への夜・土日の連絡は相手を選ぶ）。<a href="#s1">→ 1章</a></div></li>
+<li><span class="n" aria-hidden="true">2</span><div>面接は<strong>目線・服装・背景・口調</strong>を整えるのが大前提。ここを整えるだけで通りやすくなる。<a href="#s4">→ 4章</a></div></li>
+<li><span class="n" aria-hidden="true">3</span><div>離職歴やブランクがある人も<strong>諦めなくていい</strong>。経緯の説明を作り込み、1社に絞らず複数社に推薦する。<a href="#s3">→ 3章</a></div></li>
 </ol>
+<p class="todo"><a href="#s6-todo">→ こちらでやること（チェックリスト）へ</a></p>
 </section>
+
+<div class="note"><p>12月4日（金）の夜、ZTの稲玉さんと約80分話した内容を、CAの動きに役立つ形に並べ直しました。録音の自動文字起こしから起こしているので、聞き取りが怪しい固有名詞・数字には〔聞き取り不確か〕を付けています。図の中の位置や順番は、稲玉さんの話から読んだ<strong>目安</strong>です。</p></div>
 
 <nav class="toc" aria-labelledby="toc-h">
 <h2 id="toc-h">目次</h2>
 <ol>
 <li><a href="#s1">ZTの使い方</a></li>
 <li><a href="#s2">企業別の特徴</a></li>
-<li><a href="#s3">面接で見られるところ</a></li>
-<li><a href="#s4">訴求の考え方</a></li>
-<li><a href="#s5">稲玉さんが約束してくれたこと・こちらでやること</a></li>
+<li><a href="#s3">離職歴・ブランクのある人の推薦の組み方</a></li>
+<li><a href="#s4">面接で見られるところ</a></li>
+<li><a href="#s5">訴求の考え方</a></li>
+<li><a href="#s6">稲玉さんが約束してくれたこと・こちらでやること</a></li>
 </ol>
 </nav>
 
+<!-- ============ 1 ============ -->
 <section id="s1">
 <h2>1. ZTの使い方</h2>
+<p class="lead"><span class="lb">この章のひとこと</span>迷ったら電話。ZTは「CAと候補者の味方」で、一番困るのは状況が分からないこと。</p>
 
-<h3>体制</h3>
+<h3 id="s1-org">体制と連絡の順番</h3>
+<figure class="fig" role="group" aria-labelledby="fig1c">
+<figcaption id="fig1c"><span class="fn">図1</span>Gooner の CA と ZT と提携企業のつながり</figcaption>
+<div class="org">
+  <div class="box us"><span class="k">Gooner</span><b>CA（4人）</b><small>候補者と面談し、推薦する</small></div>
+  <div class="arr" aria-hidden="true"><span class="h">⇄</span><span class="v">⇅</span></div>
+  <div class="box zt"><span class="k">ZT</span>
+    <div class="ztin">
+      <div class="sub"><span class="k">事業部長・営業</span><div class="people"><span class="p">後藤さん</span></div></div>
+      <div class="sub"><span class="k">RA（企業側の担当）</span><div class="people"><span class="p">稲玉さん</span><span class="p">田中さん</span><span class="p">竹村さん<span class="unc">〔聞き取り不確か〕</span></span></div></div>
+    </div>
+    <small>提携企業が多く、1社ずつ深い話をする時間が取りにくい</small>
+  </div>
+  <div class="arr" aria-hidden="true"><span class="h">⇄</span><span class="v">⇅</span></div>
+  <div class="box"><span class="k">提携企業</span><b>100社超</b></div>
+</div>
+<h4>連絡がつかないとき</h4>
+<div class="route">
+  <div class="box warn"><span class="k">後藤さん</span>打ち合わせに入っていて、電話がつながらないことが多い</div>
+  <div class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+  <div class="box zt"><span class="k">そのときは</span><b>遠慮なく稲玉さんへ</b><small>「チームの皆さんに伝えてほしい」とのこと</small></div>
+</div>
+</figure>
 <ul>
-<li>RA側は<strong>稲玉さん・田中さん・竹村さん</strong>〔竹村さんは聞き取り不確か〕の3人。</li>
-<li>事業部長は<strong>後藤さん</strong>。営業も後藤さんが担っている。</li>
 <li>ZTの提携企業は100社を超える。1社ずつ深い話をする時間が取りにくいので、稲玉さんのほうから「手伝えることがあれば」と声をかけてくれた。</li>
+<li>稲玉さんは夜22〜23時ごろまで稼働していることが多く、土日も少し仕事をしている。ただし<strong>ZTの全員がそうではない</strong>。夜・土日は相手を選んで連絡する。</li>
 </ul>
 
-<h3>いつ相談するか</h3>
-<ul>
-<li><strong>電話一本でいつでも相談してよい</strong>、というのが稲玉さんのスタンス。</li>
-<li>面接の前など<strong>勝負どころ</strong>での相談は「決定につながるなら全然OK」。</li>
-<li>「この人は絶対に決めたい」という候補者がいるときは、人事と関係のいい企業なら稲玉さんから直接口添えもできる。</li>
-<li>内定承諾の期限の延長など、「本人を急かさずに決定まで持っていきたい」といった作戦も相談できる。ZTは<strong>CAと候補者の味方</strong>という立場。</li>
-<li>ZTが一番困るのは<strong>状況が分からないこと</strong>。迷ったら早めに共有する。</li>
-<li>承諾期限は、期限の当日になって企業側から延長の話が出ることもあるため、ZTは期限の前日までにリマインドを入れている。こちらも期限が近い人は早めに相談する。</li>
-</ul>
+<h3 id="s1-when">場面ごとの動き方</h3>
+<figure class="fig" role="group" aria-labelledby="fig2c">
+<figcaption id="fig2c"><span class="fn">図2</span>選考の流れと、ZTに相談すること・CAがやること</figcaption>
+<ol class="lane">
+  <li class="lbl" aria-hidden="true"><span class="st rlh">場面</span><span class="rl z">ZTに相談</span><span class="rl a">CAが<br>やること</span></li>
+  <li class="quiet"><span class="st">応募</span><span class="c none">—</span><span class="c a"><span class="t">CAがやること</span>電話して面談を組む</span></li>
+  <li><span class="st">面談</span><span class="c z"><span class="t">ZTに相談</span>誰をどこに出すか迷ったら</span><span class="c a"><span class="t">CAがやること</span>志向を聞く。KSK候補なら喫煙を確認</span></li>
+  <li class="quiet"><span class="st">推薦</span><span class="c none">—</span><span class="c a"><span class="t">CAがやること</span>複数社に出す。「経験者」の定義を確認</span></li>
+  <li><span class="st">面接前</span><span class="c z"><span class="t">ZTに相談</span>勝負どころは電話。「絶対決めたい」人は口添えも</span><span class="c a"><span class="t">CAがやること</span>見た目と話し方の4点を伝える</span></li>
+  <li><span class="st">内定</span><span class="c z"><span class="t">ZTに相談</span>承諾までの進め方</span><span class="c a"><span class="t">CAがやること</span>入社前の資格取得などの間もこまめに連絡</span></li>
+  <li><span class="st">承諾期限</span><span class="c z"><span class="t">ZTに相談</span>延長などの話は、遅くとも前日までに</span><span class="c a"><span class="t">CAがやること</span>期限が近い人は早めに状況を共有</span></li>
+</ol>
+<p class="foot">「口添え」は、人事と関係のいい企業なら稲玉さんから直接できる、という話。承諾期限は、当日になって企業側から延長の話が出ることもあるので、稲玉さんは期限の前にリマインドを入れている。</p>
+</figure>
 
-<h3>連絡のつき方</h3>
-<ul>
-<li>稲玉さんは夜22〜23時ごろまで稼働していることが多く、土日も少し仕事をしている。</li>
-<li>ただし<strong>ZTの全員がそうではない</strong>。夜・土日は相手を選んで連絡する。</li>
-<li>後藤さんは打ち合わせで電話がつながらないことが多い。<strong>後藤さんにつながらないときは、遠慮なく稲玉さんたちに連絡してよい</strong>（チーム全員に伝えてほしい、とのこと）。</li>
-</ul>
-
-<h3>説明会に出る</h3>
+<h3 id="s1-seminar">説明会に出る</h3>
 <ul>
 <li>ZTは主要な提携企業の説明会を開いている。案内が来たら、時間がある人は出て企業の理解を深める。</li>
 <li>企業ごとの温度感や、どんな人が通るかは説明会と稲玉さんたちへの質問で埋めていくのが早い。</li>
 </ul>
 
-<h3>稲玉さんが考える理想の分担</h3>
-<ul>
-<li>CAの面談にRAが同席し、<strong>求人の提案はRA</strong>、<strong>候補者との関係づくりはCA</strong>が持つ。これが決定率が高く、決まるまでの期間も短い、というのが稲玉さんの考え。</li>
-<li>CAの価値は、求人を横流しすることではなく、候補者がその先ちゃんと暮らしていけるよう導くこと。</li>
-</ul>
+<h3 id="s1-ideal">稲玉さんが考える理想の分担</h3>
+<figure class="fig" role="group" aria-labelledby="fig3c">
+<figcaption id="fig3c"><span class="fn">図3</span>CAの面談にRAが同席する形（稲玉さんの考える理想）</figcaption>
+<div class="split">
+  <div class="box us"><span class="k">CAが持つ</span><b>候補者との関係づくり</b></div>
+  <div class="box zt"><span class="k">RAが持つ</span><b>求人の提案</b></div>
+  <div class="mid">同じ面談に2人で入る</div>
+  <div class="box ok res"><span class="k">稲玉さんの見立て</span><b>決定率が高く、決まるまでの期間も短い</b></div>
+</div>
+<p class="foot">CAの価値は、求人を横流しすることではなく、候補者がその先ちゃんと暮らしていけるよう導くこと。</p>
+</figure>
 </section>
 
+<!-- ============ 2 ============ -->
 <section id="s2">
 <h2>2. 企業別の特徴</h2>
-<p>共通の物差しは<strong>「覚悟感」</strong>。開発・インフラの案件しか持たない企業は、配属待ちを減らしたいので、本人の学習意欲を強く問う。案件の幅が広い企業ほど、そこはゆるくなる。</p>
+<p class="lead"><span class="lb">この章のひとこと</span>推薦の前に、該当の会社をここで引く。共通の物差しは「覚悟感」。</p>
 
-<div class="card">
+<h3 id="s2-list">7社の早見表</h3>
+<figure class="fig" role="group" aria-labelledby="fig4c">
+<figcaption id="fig4c"><span class="fn">図4</span>向く人と、押さえる1点（社名を押すと詳しい説明へ）</figcaption>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="fig4c">
+<table>
+<thead><tr><th scope="col">会社</th><th scope="col">向く人</th><th scope="col">押さえる1点</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#c-ksk">KSK</a></th><td><span class="lb">向く人</span>勉強し続ける覚悟がある人</td><td><span class="lb">押さえる</span>喫煙に厳しい。早めに確認</td></tr>
+<tr><th scope="row"><a href="#c-boodle">ボードル系列</a> <span class="unc">〔社名の聞き取り不確か〕</span></th><td><span class="lb">向く人</span>自分でCCNAを取り切れる人（合えば内定は出やすい）</td><td><span class="lb">押さえる</span>入社前にCCNA必須。その間のフォロー</td></tr>
+<tr><th scope="row"><a href="#c-staff">スタッフサービス系</a></th><td><span class="lb">向く人</span>「ITもいいかな」くらいの温度の人</td><td><span class="lb">押さえる</span>インフラ志望には遠回り</td></tr>
+<tr><th scope="row"><a href="#c-cd">クラウドデータ</a></th><td><span class="lb">向く人</span>方向性が固まり、自分で勉強を進めている人</td><td><span class="lb">押さえる</span>志望領域と理由まで聞かれる</td></tr>
+<tr><th scope="row"><a href="#c-open">オープンアップ</a></th><td><span class="lb">向く人</span>（ZT側の情報が古く、再ヒアリング待ち）</td><td><span class="lb">押さえる</span>稲玉さんからの共有を待ちつつ、こちらからも聞く</td></tr>
+<tr><th scope="row"><a href="#c-brexa">ブレクサ</a></th><td><span class="lb">向く人</span>短期離職などで経歴に不安がある人</td><td><span class="lb">押さえる</span>経歴を汚さずに職種を変えられる制度</td></tr>
+<tr><th scope="row"><a href="#c-eco">エコリング</a></th><td><span class="lb">向く人</span>（向く人の話は出なかった）</td><td><span class="lb">押さえる</span>選考が約1か月半と長い。給与体系の改定あり</td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<h3 id="s2-scale">覚悟感の物差し</h3>
+<figure class="fig" role="group" aria-labelledby="fig5c">
+<figcaption id="fig5c"><span class="fn">図5</span>本人の覚悟・学習意欲をどこまで問うか（覚悟感の物差し） <span class="tagx">目安</span></figcaption>
+<div class="scale2">
+  <div class="grp"><span class="k">ゆるめ</span>
+    <div class="cos"><span class="chip">スタッフサービス系<small>案件が豊富で配属できないことがない</small></span></div>
+    <div class="why">理由: 案件の幅が広く、配属先に困らない</div></div>
+  <div class="arr" aria-hidden="true"><span class="h">⇔</span><span class="v">⇕</span></div>
+  <div class="grp hi"><span class="k">強く問う（3社は同じ向き・順不同）</span>
+    <div class="cos"><span class="chip">KSK<small>「人生を預ける覚悟」。越えられる人にはそこまで高くない</small></span><span class="chip">ボードル系列 <span class="unc">〔社名の聞き取り不確か〕</span><small>入社前のCCNA取得で、口だけでなく行動を見る</small></span><span class="chip">クラウドデータ<small>覚悟感に加えて、すでに勉強を進めていること</small></span></div>
+    <div class="why">理由: 開発・インフラの案件だけの会社は、配属待ちを減らしたい</div></div>
+</div>
+</figure>
+
+<h3 id="s2-wait">本人の熱が冷めやすい期間がある2社</h3>
+<figure class="fig" role="group" aria-labelledby="fig6c">
+<figcaption id="fig6c"><span class="fn">図6</span>待つ期間の長さと、その間にやること</figcaption>
+<div class="span">
+  <div class="row"><span class="nm">ボードル系列</span>
+    <div class="seg"><div class="a">内定</div><div class="b">入社前にCCNAを自分で勉強。多くの人が<b>1〜2か月</b>（研修は週1回）</div><div class="c">入社</div></div>
+  </div>
+  <div class="row"><span class="nm">エコリング</span>
+    <div class="seg"><div class="a">推薦</div><div class="b">選考に<b>約1か月半</b>。面接1〜2回と適性検査を挟む</div><div class="c">結果</div></div>
+  </div>
+  <div class="row ca"><span class="nm" style="color:var(--accent)">CAがやること</span>
+    <div style="font-size:15px;line-height:1.6">この間に気持ちが離れて辞退になることがある。<strong>こまめに連絡して本人の熱を保つ</strong>。</div>
+  </div>
+</div>
+</figure>
+
+<h3 id="s2-detail">各社の詳しい説明</h3>
+
+<div class="card" id="c-ksk">
 <h3>KSK（ケイエスケイ）</h3>
+<p class="one">推薦先に入れておきたい本命。喫煙だけは早めに確認。</p>
 <ul>
 <li>CCNAの取得を会社が手厚く支援してくれる。稲玉さんは「推薦先にマストで入れてもいい」という評価。</li>
 <li>エンジニアとして勉強し続けるので、「人生を預ける覚悟があるか」はしっかり問われる。逆に、そこを越えられる人にとってはハードルはそこまで高くない。</li>
@@ -156,138 +399,202 @@ footer{max-width:46em;margin:0 auto;padding:0 var(--s3) var(--s5);color:var(--mu
 </ul>
 </div>
 
-<div class="card">
-<h3>ボードル系列（子会社群）<span class="tag">〔社名の聞き取り不確か〕</span></h3>
+<div class="card" id="c-boodle">
+<h3>ボードル系列（子会社群）<span class="unc">〔社名の聞き取り不確か〕</span></h3>
+<p class="one">受け入れ数が多く、合えば内定は出やすい。親会社と子会社を一緒に受け、内定後のフォローを厚く。</p>
+<figure class="fig" role="group" aria-labelledby="fig7c">
+<figcaption id="fig7c"><span class="fn">図7</span>親会社と子会社を一緒に受ける</figcaption>
+<div class="path">
+  <div class="box"><span class="k">まず受ける</span><b>親会社</b></div>
+  <div class="arr" aria-hidden="true"><span class="h">＋</span><span class="v">＋</span></div>
+  <div class="box ok"><span class="k">一緒に受ける</span><b>子会社（5社ほど）</b><small>親会社より通りやすい</small></div>
+</div>
+<p class="foot">配属は、採用人数が足りていない子会社から順に埋めていく形。グループ内で会社を移れるので、経歴に傷が付きにくい。</p>
+</figure>
 <ul>
-<li>子会社が5社ほどあり、<strong>子会社のほうが親会社より通りやすい</strong>。親会社を受けつつ、子会社も一緒に受ける使い方ができる。</li>
-<li>グループ内で会社を移れるので、経歴に傷が付きにくい。</li>
-<li>配属は、採用人数が足りていない子会社から順に埋めていく形。受け入れ数が多いので内定は出やすい。</li>
-<li><strong>入社前にCCNAの取得が必須</strong>（系列の全社がこの形）。入社前の研修は週1回で、あとは自分で勉強し、多くの人が1〜2か月で取る。</li>
-<li>内定は出やすい反面、資格を取る期間に気持ちが離れて辞退になることがある。<strong>内定後のフォローが要る</strong>。ZTでも直近の決定はこの系列が多い。</li>
+<li><strong>入社前にCCNAの取得が必須</strong>（系列の全社がこの形・図6）。</li>
+<li>内定は出やすい反面、資格を取る期間に気持ちが離れて辞退になることがある。ZTでも直近の決定はこの系列が多い。</li>
 </ul>
 </div>
 
-<div class="card">
+<div class="card" id="c-staff">
 <h3>スタッフサービス系</h3>
+<p class="one">覚悟感は問われにくいが、インフラ志望には遠回りになりやすい。</p>
 <ul>
-<li>最初は製造・ものづくり系の配属から入り、IT案件に触れてからIT案件へ移る流れが多い。<strong>インフラ志望の人には遠回り</strong>になりやすい。</li>
+<li>最初は製造・ものづくり系の配属から入り、IT案件に触れてからIT案件へ移る流れが多い。</li>
 <li>案件が豊富で配属できないことがないので、覚悟感はそれほど問われない。</li>
-<li>機械系の経験がある人や、「ITもいいかな」くらいの温度の人には合う。</li>
+<li>機械系の案件も手広くあるので、「ITもいいかな」くらいの温度の人には合う。</li>
 </ul>
 </div>
 
-<div class="card">
+<div class="card" id="c-cd">
 <h3>クラウドデータ</h3>
+<p class="one">方向性が固まりつつあり、すでに自分で勉強を進めている人向け。</p>
 <ul>
 <li>覚悟感に加えて、<strong>ITパスポートやCCNAの勉強を自分で進めながら就活している人</strong>でないと通りにくくなっている。</li>
-<li>「どの領域のエンジニアをやりたいか」「なぜその領域か」「その会社にどの領域の案件が多いか知っているか」まで固まっているかを見られる。未経験でも、方向性が固まりつつある人が向く。</li>
+<li>「どの領域のエンジニアをやりたいか」「なぜその領域か」「その会社にどの領域の案件が多いか知っているか」まで固まっているかを見られる。</li>
 <li>派遣先でかわいがられそうか、というコミュニケーション面も見られる。</li>
 <li>うちのチームからも1件決定が出ている。</li>
 </ul>
 </div>
 
-<div class="card">
+<div class="card" id="c-open">
 <h3>オープンアップ（ネクストエンジニア）</h3>
+<p class="one">いまの通過のポイントは、稲玉さんが再ヒアリングしてくれる（6章）。</p>
 <ul>
 <li>以前は内定が出ていた。当時はエリア内の出張・転勤が必須で、コミュニケーション力があり、住む場所や案件先を柔軟に変えられる人が通っていた印象とのこと。</li>
-<li>最新の求人内容と、いまの通過のポイントは稲玉さんも把握できていない。<strong>稲玉さんが再ヒアリングしてくれる</strong>ことになった（5章）。</li>
+<li>最新の求人内容と、いまの通過のポイントは稲玉さんも把握できていない。</li>
 </ul>
 </div>
 
-<div class="card">
+<div class="card" id="c-brexa">
 <h3>ブレクサ（ブレクサシフト）</h3>
+<p class="one">経歴を汚さずに職種を変えられる。経歴に不安がある人への訴求になる。</p>
 <ul>
-<li>キャリアチェンジ制度（リスキリング制度）がある。<strong>経歴を汚さずに職種を変えられる</strong>のが強み。</li>
+<li>キャリアチェンジ制度（リスキリング制度）がある。</li>
 <li>すでに短期離職などで経歴に不安がある人には大きなメリットになる。他の大手派遣にも似た制度はあるが、怖がらずに職種を変えられて、フォローも手厚い、という訴求ができる。</li>
 </ul>
 </div>
 
-<div class="card">
+<div class="card" id="c-eco">
 <h3>エコリング（リユース）</h3>
+<p class="one">選考が長い（1か月半は見る）。その間、本人の熱を冷まさない（図6）。</p>
 <ul>
-<li><strong>選考期間が長い</strong>。1か月半は見ておく。面接は1回で終わる人も2回の人もいて、適性検査も挟む。</li>
-<li>その間に本人の熱が冷めないよう、こまめに連絡を取る。</li>
+<li>面接は1回で終わる人も2回の人もいて、適性検査も挟む。</li>
 <li>来年1月から給与体系の改定がある（基本給を全国一律にし、エリアの売上に応じた賞与を年2回、という形）。提案するときは最新の条件を確認する。</li>
 </ul>
 </div>
-
-<h3 id="s2-level">離職歴・ブランクのある経験者を出すときの目安</h3>
-<p>インフラ（運用監視）経験があり、CCNAは未取得、という人を想定した稲玉さんの見立て。</p>
-<div class="tablewrap" tabindex="0" role="region" aria-labelledby="s2-level">
-<table>
-<thead><tr><th scope="col">位置づけ</th><th scope="col">企業</th><th scope="col">メモ</th></tr></thead>
-<tbody>
-<tr><th scope="row">本命の候補</th><td>KSK・クラウドデータ・テクノプロ系</td><td>各社のマスト要件の「経験者」の定義を事前に確認する。テクノプロ系は完全未経験は通りにくいので、未経験寄りの求人として送る</td></tr>
-<tr><th scope="row">滑り止め</th><td>ボードル系列〔聞き取り不確か〕・スタッフサービス系</td><td>受け入れ数が多い。ボードル系列は入社前のCCNA取得が条件</td></tr>
-</tbody>
-</table>
-</div>
 </section>
 
+<!-- ============ 3 ============ -->
 <section id="s3">
-<h2>3. 面接で見られるところ</h2>
-<p>面接は15〜20分と短い。ここに挙げることを前提として整えるだけで内定率が上がる、というのが稲玉さんの話。求職者には面接前に必ず伝える。</p>
+<h2>3. 離職歴・<wbr><span class="nw">ブランクのある人の</span><wbr>推薦の組み方</h2>
+<p class="lead"><span class="lb">この章のひとこと</span>諦めなくていい。志向を聞き、経緯を話せる形にし、本命と併願を混ぜて複数社へ。</p>
 
-<h3>見た目と話し方</h3>
-<ul class="check">
-<li><strong>目線</strong>を合わせる。目線が合わない・視線が泳ぐ人は嫌われる。リユース業界で苦戦した例でも、落ちた理由として「目線が定まらなかった」と返ってきた。稲玉さんも「それはとても大事」と言っていた。</li>
-<li><strong>スーツをきちんと着る</strong>。<strong>ネクタイも締める</strong>。</li>
-<li>オンライン面接は<strong>背景を白い壁</strong>にする。後ろに服や雑多な物が見えるのはNG。</li>
-<li><strong>口調</strong>。「〜なんすよ」「あざーす」のようなくだけた言い方は好まれない。</li>
-</ul>
-<p>特にリユース（高額品の買取・販売）は、富裕層のお客さんへの対応を想定しているので、こうした品位をよく見られる。</p>
-
-<h3>配属先面談のコミュニケーション力</h3>
+<h3 id="s3-flow">3つの手順</h3>
+<figure class="fig" role="group" aria-labelledby="fig8c">
+<figcaption id="fig8c"><span class="fn">図8</span>推薦までの3手</figcaption>
+<ol class="steps3">
+  <li><div class="box us"><span class="num">1</span><b>志向を聞く</b><small>大手に入りたいのか、ベンチャーでもいいからその領域に戻りたいのか。これで振り先が変わる</small></div></li>
+  <li class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></li>
+  <li><div class="box us"><span class="num">2</span><b>ストーリーを作る</b><small>一度業界を離れた経緯と、なぜ今戻るのかは必ず深掘りされる。話せる形に一緒に作り込む</small></div></li>
+  <li class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></li>
+  <li><div class="box us"><span class="num">3</span><b>複数社に推薦</b><small>未経験扱いか経験者扱いかは企業ごとにまちまち。1社に絞らない（大手SESからベンチャーまで）</small></div></li>
+</ol>
+</figure>
 <ul>
-<li>インフラ系でも、派遣先（大手メーカーなど）との配属先面談があるので、コミュニケーション力は強く見られる。</li>
-<li>目安は「携帯販売の仕事に受かるくらいのコミュニケーション力」。</li>
-</ul>
-</section>
-
-<section id="s4">
-<h2>4. 訴求の考え方</h2>
-
-<h3>事務志望の人には「手に職」</h3>
-<ul>
-<li>事務の無期雇用は年収が合いにくい。「まず手に職をつけて、そのあとオフィスワークへ」と案内し、施工管理やエンジニアを提案するパターンがある。</li>
-<li>稲玉さんの肌感では、決まりやすさは<strong>施工管理・販売職の次か、その次くらいにエンジニア</strong>。</li>
-<li>エンジニアは、資格を取って年収を上げられることと、IT業界のブランド・安定感で訴求する。</li>
-<li>「事務はAIに仕事を取られる」と危機感をあおる訴求はしない。</li>
-</ul>
-
-<h3>「最初は携帯販売、そのあとエンジニア」という求人の見方</h3>
-<ul>
-<li>最初の半年ほど携帯販売に出てから開発エンジニアへ、という未経験OKの求人について、稲玉さんの見方は慎重。</li>
-<li>携帯販売で身につくのは主に対人スキルで、開発の技術は磨かれにくい。<strong>開発エンジニア志望の人には遠回り</strong>。</li>
-<li>エンジニア案件に入る確約がないまま販売に出ると、そのまま販売が続く可能性もある。</li>
-<li>ほかで通らず、ステップとして選ぶ人はいる。提案するなら、この流れを本人が理解したうえで選べるようにする。</li>
-</ul>
-
-<h3>離職歴・ブランクのある人の場合</h3>
-<ul>
-<li><strong>諦めなくていい</strong>。IT業界にも、過去の経歴より「これからどうしたいか」を重視する企業はある。</li>
-<li>一度業界を離れた経緯と、なぜ今戻るのかは必ず深掘りされる。<strong>話せるストーリーを一緒に作り込む</strong>。</li>
-<li>未経験扱いになるか経験者扱いになるかは企業ごとにまちまち。<strong>1社に絞らず、複数社に推薦</strong>する（大手SESからベンチャーまで）。</li>
+<li>IT業界にも、過去の経歴より「これからどうしたいか」を重視する企業はある。</li>
 <li>資格がないと未経験扱いになりやすい。30歳手前で未経験スタートだと、希望の年収に届くかは事前に確認する。</li>
-<li>本人の志向（大手に入りたいのか、ベンチャーでもいいからその領域に戻りたいのか）で振り先が変わる。まずそこを聞く。</li>
-<li>具体的な振り先の目安は2章の表を参照。</li>
+<li>経歴に不安がある人には、経歴を汚さずに職種を変えられる<a href="#c-brexa">ブレクサ</a>も選択肢になる。</li>
 </ul>
+
+<h3 id="s3-tier">振り先の段（目安）</h3>
+<p>インフラ（運用監視）経験があり、CCNAは未取得、という人を想定した稲玉さんの見立て。</p>
+<figure class="fig" role="group" aria-labelledby="fig9c">
+<figcaption id="fig9c"><span class="fn">図9</span>本命と併願を混ぜて出す <span class="tagx">目安</span></figcaption>
+<div class="tiers">
+  <div class="tier t1"><div class="lv">本命の候補<small>レベル感として狙える</small></div>
+    <div class="cos"><span class="chip">KSK</span><span class="chip">クラウドデータ</span><span class="chip">テクノプロ系<small>完全未経験は通りにくい。未経験寄りの求人として送る</small></span></div></div>
+  <div class="tier t2"><div class="lv">併願<small>受け入れ数が多い</small></div>
+    <div class="cos"><span class="chip">ボードル系列 <span class="unc">〔社名の聞き取り不確か〕</span><small>入社前のCCNA取得が条件</small></span><span class="chip">スタッフサービス系</span></div></div>
+</div>
+<p class="foot">本命の各社は、マスト要件の「経験者」の定義を事前に確認する。</p>
+</figure>
 </section>
 
+<!-- ============ 4 ============ -->
+<section id="s4">
+<h2>4. 面接で見られるところ</h2>
+<p class="lead"><span class="lb">この章のひとこと</span>目線・服装・背景・口調は大前提。整えるだけで内定率が上がる。</p>
+
+<h3 id="s4-look">見た目と話し方の4点</h3>
+<figure class="fig" role="group" aria-labelledby="fig10c">
+<figcaption id="fig10c"><span class="fn">図10</span>面接前に求職者へ必ず伝える4点</figcaption>
+<div class="time">
+  <div class="clock"><b>15〜20分</b>リユース系の面接</div>
+  <p>リユース系の面接で出た話。面接が短いので、ここで決まる部分が大きい。ほかの業界でも通じる基本として伝える。</p>
+</div>
+<div class="tiles">
+  <div class="tile"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>目線</div><div class="o">相手と目線を合わせる</div><div class="x">目線が合わない・視線が泳ぐ</div></div>
+  <div class="tile"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2l4 4 4-4 5 3v17H3V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6l-1.5 4L12 20l1.5-10z" fill="currentColor"/></svg>服装</div><div class="o">スーツをきちんと着て、ネクタイも締める</div><div class="x">ネクタイなし</div></div>
+  <div class="tile"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22h8M12 18v4" stroke="currentColor" stroke-width="2"/></svg>背景</div><div class="o">オンラインは白い壁を背に</div><div class="x">後ろに服や雑多な物が見える</div></div>
+  <div class="tile"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H8l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>口調</div><div class="o">ていねいな言い方</div><div class="x">「〜なんすよ」「あざーす」</div></div>
+</div>
+<p class="foot">目線は、実際に不合格の理由として返ってくることがある。稲玉さんも「それはとても大事」と言っていた。リユース（高額品の買取・販売）は富裕層のお客さんへの対応を想定しているので、こうした品位を特によく見られる。</p>
+</figure>
+
+<h3 id="s4-comm">配属先面談のコミュニケーション力</h3>
+<figure class="fig" role="group" aria-labelledby="fig11c">
+<figcaption id="fig11c"><span class="fn">図11</span>インフラ系でも、配属先面談がある</figcaption>
+<div class="path">
+  <div class="box"><span class="k">選考</span><b>企業の面接</b></div>
+  <div class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+  <div class="box zt"><span class="k">配属の前</span><b>派遣先（大手メーカーなど）との配属先面談</b><small>ここがあるので、コミュニケーション力が強く見られる</small></div>
+</div>
+<p class="foot">目安は「<strong>携帯販売の仕事に受かるくらい</strong>のコミュニケーション力」。</p>
+</figure>
+</section>
+
+<!-- ============ 5 ============ -->
 <section id="s5">
-<h2>5. 稲玉さんが約束してくれたこと・こちらでやること</h2>
+<h2>5. 訴求の考え方</h2>
+<p class="lead"><span class="lb">この章のひとこと</span>志望と道筋がずれる人には、近道か遠回りかを見せてから選んでもらう。</p>
 
-<h3>稲玉さんが約束してくれたこと</h3>
-<ul>
-<li><strong>オープンアップ（ネクストエンジニア）への再ヒアリング</strong>。先方と打ち合わせをして、通過のポイントと求める人物像を聞き、こちらに共有してくれる。時期は未定で、先方の返事次第のところもある。</li>
-<li>説明会の案内は引き続き送ってくれる。</li>
-</ul>
+<h3 id="s5-jimu">事務志望の人には「手に職」</h3>
+<figure class="fig" role="group" aria-labelledby="fig12c">
+<figcaption id="fig12c"><span class="fn">図12</span>事務志望の人への案内の分かれ道</figcaption>
+<div class="branch">
+  <div class="box"><span class="k">事務志望</span>事務の無期雇用は年収が合いにくい</div>
+  <div class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+  <div class="ways">
+    <div class="box ok"><span class="k">案内する</span><b>まず手に職 → そのあとオフィスワークへ</b><small>施工管理やエンジニアを提案する</small></div>
+    <div class="box ng dash"><span class="k">しない</span>「事務はAIに仕事を取られる」と危機感をあおる</div>
+  </div>
+</div>
+<h4>決まりやすさの順（稲玉さんの肌感） <span class="tagx">目安</span></h4>
+<div class="order">
+  <span class="chip">施工管理・販売職</span>
+  <span class="gap">→ その次か、<br>次の次くらい →</span>
+  <span class="chip">エンジニア<small>資格で年収を上げられる・IT業界のブランドと安定感で訴求</small></span>
+</div>
+</figure>
 
-<h3>こちらでやること</h3>
+<h3 id="s5-keitai">「最初は携帯販売、そのあとエンジニア」という求人の見方</h3>
+<figure class="fig" role="group" aria-labelledby="fig13c">
+<figcaption id="fig13c"><span class="fn">図13</span>開発エンジニア志望の人にとっての道筋</figcaption>
+<div class="path">
+  <div class="box warn"><span class="k">最初の半年ほど</span><b>携帯販売</b><small>身につくのは主に対人スキル。開発の技術は磨かれにくい</small></div>
+  <div class="arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>
+  <div class="forks">
+    <div class="box ok"><span class="k">うまくいけば</span>開発エンジニアへ</div>
+    <div class="box ng dash"><span class="k">確約がないと</span>そのまま販売が続く可能性も</div>
+  </div>
+</div>
+<p class="foot">稲玉さんの見方は慎重で、<strong>開発エンジニア志望の人には遠回り</strong>。ほかで通らず、ステップとして選ぶ人はいる。提案するなら、この流れを本人が理解したうえで選べるようにする。</p>
+</figure>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+<h2>6. 稲玉さんが<wbr><span class="nw">約束してくれたこと・</span><wbr>こちらでやること</h2>
+<p class="lead"><span class="lb">この章のひとこと</span>ZTからの情報は待つだけにしない。こちらは面接前の準備と、勝負どころの電話。</p>
+
+<figure class="fig" role="group" aria-labelledby="fig14c">
+<figcaption id="fig14c"><span class="fn">図14</span>稲玉さんが約束してくれたこと</figcaption>
+<div class="path">
+  <div class="box zt"><span class="k">約束1</span><b>オープンアップ（ネクストエンジニア）への再ヒアリング</b><small>通過のポイントと求める人物像を聞いて共有してくれる。時期は未定で、先方の返事次第のところもある</small></div>
+  <div class="arr" aria-hidden="true"><span class="h">＋</span><span class="v">＋</span></div>
+  <div class="box zt"><span class="k">約束2</span><b>説明会の案内</b><small>引き続き送ってくれる</small></div>
+</div>
+</figure>
+
+<h3 id="s6-todo">こちらでやること（チェックリスト）</h3>
 <ul class="check">
-<li>面接の前に、求職者へ目線・スーツとネクタイ・白い壁の背景・口調を伝える。</li>
-<li>面接前や承諾期限の前など、勝負どころではZTに電話で相談する。</li>
-<li>後藤さんにつながらないときは、稲玉さん・田中さん・竹村さんに連絡する。</li>
+<li>面接の前に、求職者へ目線・スーツとネクタイ・白い壁の背景・口調を伝える。（4章）</li>
+<li>面談・面接の前や承諾期限の前など、勝負どころでは稲玉さんに電話で相談する。（1章）</li>
+<li>後藤さんにつながらないときは、稲玉さんに連絡する。（1章）</li>
+<li>KSKに出す人は、喫煙の有無を早い段階で確認する。（2章）</li>
+<li>ボードル系列・エコリングに出した人は、待つ期間もこまめに連絡する。（2章）</li>
 <li>ZTの説明会の案内が来たら、出られる人は出る。</li>
 <li>オープンアップの情報は待つだけにせず、こちらからも様子を聞く。</li>
 </ul>
@@ -315,11 +622,12 @@ footer{max-width:46em;margin:0 auto;padding:0 var(--s3) var(--s5);color:var(--mu
     for (var i = 0; i < hs.length; i++){ if (hs[i].getBoundingClientRect().top < line) last = hs[i]; }
     if (!last){ where.textContent = 'まず読む3行'; return; }
     var ch = chapterOf(last);
-    var sec = last.tagName === 'H3' ? last.textContent.replace(/\s+/g,' ').trim() : '';
+    var sec = last.tagName === 'H3' ? last.textContent.replace(/〔[^〕]*〕/g,'').replace(/\s+/g,' ').trim() : '';
     where.textContent = sec ? ch + ' ／ ' + sec : ch;
   }
   window.addEventListener('scroll', upd, {passive:true});
   window.addEventListener('resize', upd);
+  window.addEventListener('hashchange', function(){ setTimeout(upd, 50); });
   upd();
 })();
 </script>
