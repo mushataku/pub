@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>冷蔵庫から時短レシピ</title>
+<style>
+:root{--bg:#fffaf3;--fg:#2b2118;--sub:#7a6a5a;--card:#fff;--line:#eadfd2;--acc:#e8642c;--acc2:#fde3d4;--ok:#2f8f5b;--warn:#fff3b0;--warnfg:#6b5400}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1814;--fg:#f3ebe2;--sub:#b3a595;--card:#27211c;--line:#3b332b;--acc:#ff8a52;--acc2:#4a2c1d;--ok:#5fd394;--warn:#4d4316;--warnfg:#ffe78a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0}
+.badge{display:inline-block;font-size:.75rem;background:var(--acc2);color:var(--acc);padding:2px 10px;border-radius:99px;font-weight:700}
+.lead{color:var(--sub);margin:.3em 0 1em}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+h2{font-size:1rem;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--fg);padding:7px 12px;border-radius:99px;font-size:.95rem;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:1rem}
+.add button,.go{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 14px;font-size:1rem;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.go{width:100%;padding:14px;font-size:1.1rem;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0;font-size:1.15rem}
+.meta{color:var(--sub);font-size:.88rem}
+.time{font-weight:800;color:var(--acc)}
+.have{color:var(--ok);font-weight:700}
+.need{background:var(--warn);color:var(--warnfg);padding:1px 8px;border-radius:6px;font-size:.85rem}
+.ai{background:var(--warn);color:var(--warnfg);font-size:.75rem;padding:2px 8px;border-radius:99px;font-weight:700;margin-left:6px}
+ol{padding-left:1.3em;margin:.5em 0 0}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.foot{color:var(--sub);font-size:.8rem;text-align:center;margin-top:30px}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">見本で動く体験版</span>
+<h1>🍳 冷蔵庫から時短レシピ</h1>
+<p class="lead">いま家にある具材と調味料をタップするだけ。作れる時短レシピを提案します。</p>
+
+<section class="box">
+<h2>🥬 具材</h2>
+<div class="chips" id="ing"></div>
+<div class="add"><input id="ingIn" placeholder="ほかの具材を追加（例: ちくわ）"><button data-t="ing">追加</button></div>
+</section>
+
+<section class="box">
+<h2>🧂 調味料</h2>
+<div class="chips" id="sea"></div>
+<div class="add"><input id="seaIn" placeholder="ほかの調味料を追加（例: 豆板醤）"><button data-t="sea">追加</button></div>
+</section>
+
+<section class="box">
+<h2>⏱ 使える時間</h2>
+<div class="chips" id="tm"></div>
+</section>
+
+<button class="go" id="go">レシピを提案してもらう</button>
+<div id="out"></div>
+<p class="foot">見本のレシピ集で動く体験版です。分量はおおよその目安です。</p>
+</div>
+
+<script>
+const ING=["卵","豚肉","鶏肉","ひき肉","ベーコン","ツナ缶","豆腐","キャベツ","玉ねぎ","にんじん","じゃがいも","もやし","ほうれん草","長ねぎ","きのこ","トマト","ピーマン","なす","ご飯","うどん","パスタ","チーズ"];
+const SEA=["醤油","みりん","砂糖","塩","こしょう","味噌","酒","酢","ごま油","オリーブオイル","バター","マヨネーズ","ケチャップ","めんつゆ","鶏ガラスープ","コンソメ","にんにく","しょうが","ポン酢","カレー粉"];
+const TIMES=[5,10,15,20,30];
+const ALIAS={"豚こま":"豚肉","豚バラ":"豚肉","ねぎ":"長ねぎ","青ねぎ":"長ねぎ","しめじ":"きのこ","えのき":"きのこ","まいたけ":"きのこ","しいたけ":"きのこ","エリンギ":"きのこ","たまご":"卵","玉子":"卵","鶏もも":"鶏肉","鶏むね":"鶏肉","ささみ":"鶏肉","合いびき":"ひき肉","にんにくチューブ":"にんにく","しょうがチューブ":"しょうが","生姜":"しょうが","ごはん":"ご飯","白米":"ご飯","スパゲッティ":"パスタ","ミニトマト":"トマト","しょうゆ":"醤油","マヨ":"マヨネーズ"};
+const R=[
+{n:"豚キャベツの味噌炒め",t:10,i:["豚肉","キャベツ"],s:["味噌","砂糖","酒"],o:["にんにく"],st:["豚肉を中火で炒め、色が変わったらキャベツを加える","味噌・砂糖・酒を混ぜて回し入れ、30秒炒め合わせる"]},
+{n:"ふわとろ卵とトマトの炒め",t:5,i:["卵","トマト"],s:["塩","砂糖"],o:["鶏ガラスープ"],st:["卵に塩ひとつまみを入れて溶き、半熟で一度取り出す","トマトを炒めて砂糖少々、卵を戻してさっと混ぜる"]},
+{n:"もやしとひき肉のレンジ蒸し",t:8,i:["もやし","ひき肉"],s:["醤油","ごま油"],o:["しょうが","ポン酢"],st:["耐熱皿にもやし、上にひき肉を広げて醤油をかける","ラップして600Wで5分、ごま油をたらして混ぜる"]},
+{n:"ツナと玉ねぎの和風パスタ",t:15,i:["パスタ","ツナ缶","玉ねぎ"],s:["醤油","バター"],o:["にんにく","きのこ"],st:["パスタをゆでる間に玉ねぎとツナをバターで炒める","ゆで汁少しと醤油で味をととのえ、パスタを和える"]},
+{n:"親子丼",t:15,i:["鶏肉","卵","玉ねぎ","ご飯"],s:["めんつゆ"],o:["長ねぎ"],st:["めんつゆを水で割り、玉ねぎと鶏肉を5分煮る","溶き卵を回し入れてふたをし、半熟でご飯にのせる"]},
+{n:"ほうれん草とベーコンのバターソテー",t:5,i:["ほうれん草","ベーコン"],s:["バター","こしょう"],o:["醤油"],st:["ベーコンをバターで炒め、ほうれん草を加える","しんなりしたらこしょう、香りづけに醤油少々"]},
+{n:"豆腐ステーキ きのこあんかけ",t:15,i:["豆腐","きのこ"],s:["醤油","みりん"],o:["しょうが","長ねぎ"],st:["水切りした豆腐を両面こんがり焼いて皿へ","きのこを炒め、醤油・みりん・水で煮立て、かける"]},
+{n:"なすの甘辛炒め",t:10,i:["なす"],s:["醤油","みりん","砂糖"],o:["ひき肉","しょうが"],st:["なすを多めの油で炒める","醤油・みりん・砂糖を絡めて照りを出す"]},
+{n:"レンジで肉じゃが",t:20,i:["じゃがいも","玉ねぎ","豚肉"],s:["めんつゆ","砂糖"],o:["にんじん"],st:["具材を一口大に切り耐熱容器へ、めんつゆ・砂糖・水を入れる","ラップして600Wで10分、混ぜてさらに3分"]},
+{n:"焼きうどん",t:10,i:["うどん","キャベツ"],s:["醤油"],o:["豚肉","にんじん","バター"],st:["具材を炒め、うどんを加えてほぐす","醤油（あればバターも）で仕上げる"]},
+{n:"卵チャーハン",t:10,i:["ご飯","卵","長ねぎ"],s:["鶏ガラスープ","塩","こしょう"],o:["ベーコン","ごま油"],st:["強火で溶き卵を炒め、すぐご飯を加えて切るように炒める","ねぎ・鶏ガラ・塩こしょうで味をととのえる"]},
+{n:"ピーマンとツナの無限炒め",t:5,i:["ピーマン","ツナ缶"],s:["ごま油","鶏ガラスープ"],o:["にんにく"],st:["細切りピーマンとツナをごま油で炒める","鶏ガラをふって1分で完成"]},
+{n:"鶏肉のケチャップ照り焼き",t:15,i:["鶏肉"],s:["ケチャップ","醤油","砂糖"],o:["玉ねぎ"],st:["鶏肉を皮目からじっくり焼き、裏返して火を通す","ケチャップ・醤油・砂糖を絡めて照りを出す"]},
+{n:"トマトとチーズのオムレツ",t:10,i:["卵","トマト","チーズ"],s:["塩","オリーブオイル"],o:["こしょう"],st:["卵に塩を入れて溶き、オリーブオイルで半熟に焼く","トマトとチーズをのせて包む"]},
+{n:"キャベツとベーコンのコンソメスープ",t:10,i:["キャベツ","ベーコン"],s:["コンソメ"],o:["玉ねぎ","にんじん","こしょう"],st:["水を沸かし、具材とコンソメを入れて5分煮る","こしょうで味をととのえる"]},
+{n:"豚肉のしょうが焼き",t:10,i:["豚肉","玉ねぎ"],s:["醤油","みりん","しょうが"],o:["酒"],st:["豚肉と玉ねぎを炒める","醤油・みりん・しょうがを絡める"]},
+{n:"じゃがいものカレー炒め",t:15,i:["じゃがいも"],s:["カレー粉","塩"],o:["ベーコン","玉ねぎ"],st:["細切りのじゃがいもをレンジで3分加熱","炒めてカレー粉と塩をふる"]},
+{n:"もやしのナムル",t:5,i:["もやし"],s:["ごま油","鶏ガラスープ"],o:["にんにく","にんじん"],st:["もやしをレンジで2分","ごま油と鶏ガラで和える"]},
+{n:"豆腐とねぎの味噌汁",t:5,i:["豆腐","長ねぎ"],s:["味噌"],o:["きのこ"],st:["湯を沸かし豆腐とねぎを入れる","火を止めて味噌を溶く"]},
+{n:"ツナマヨ丼",t:5,i:["ご飯","ツナ缶"],s:["マヨネーズ","醤油"],o:["卵"],st:["ツナとマヨネーズ、醤油少々を混ぜる","ご飯にのせる（あれば目玉焼きも）"]},
+{n:"きのこのバター醤油パスタ",t:15,i:["パスタ","きのこ"],s:["バター","醤油"],o:["ベーコン","にんにく"],st:["パスタをゆでる間にきのこをバターで炒める","醤油とゆで汁で和える"]}
+];
+const norm=w=>{w=w.trim();return ALIAS[w]||w};
+const st={ing:new Set(),sea:new Set(),tm:15,extra:{ing:[],sea:[]}};
+function chips(id,list,set){const el=document.getElementById(id);el.innerHTML="";list.forEach(w=>{const b=document.createElement("button");b.className="chip"+(set.has(w)?" on":"");b.textContent=w;b.onclick=()=>{set.has(w)?set.delete(w):set.add(w);b.classList.toggle("on")};el.appendChild(b)})}
+function tchips(){const el=document.getElementById("tm");el.innerHTML="";TIMES.forEach(t=>{const b=document.createElement("button");b.className="chip"+(st.tm===t?" on":"");b.textContent=t+"分以内";b.onclick=()=>{st.tm=t;tchips()};el.appendChild(b)})}
+function render(){chips("ing",[...ING,...st.extra.ing],st.ing);chips("sea",[...SEA,...st.extra.sea],st.sea);tchips()}
+function addW(k){const inp=document.getElementById(k+"In");inp.value.split(/[、,，\s]+/).filter(Boolean).forEach(raw=>{const w=norm(raw);const base=k==="ing"?ING:SEA;if(!base.includes(w)&&!st.extra[k].includes(w))st.extra[k].push(w);st[k].add(w)});inp.value="";render()}
+document.querySelectorAll(".add button").forEach(b=>b.onclick=()=>addW(b.dataset.t));
+["ing","sea"].forEach(k=>document.getElementById(k+"In").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addW(k)}}));
+
+function suggest(ing,sea,tm){
+ const res=[];
+ for(const r of R){
+  if(r.t>tm)continue;
+  const hi=r.i.filter(x=>ing.has(x)),hs=r.s.filter(x=>sea.has(x));
+  if(hi.length===0)continue;
+  const need=[...r.i.filter(x=>!ing.has(x)),...r.s.filter(x=>!sea.has(x))];
+  const opt=r.o.filter(x=>ing.has(x)||sea.has(x));
+  const total=r.i.length+r.s.length,score=(hi.length*2+hs.length)/(r.i.length*2+r.s.length)+opt.length*0.05;
+  if(need.length>2)continue;
+  res.push({...r,need,opt,score,rate:Math.round((hi.length+hs.length)/total*100)});
+ }
+ res.sort((a,b)=>b.score-a.score||a.t-b.t);
+ const top=res.slice(0,5);
+ if(top.length<2&&ing.size)top.push(arrange(ing,sea));
+ return top;
+}
+function arrange(ing,sea){
+ const P=["豚肉","鶏肉","ひき肉","ベーコン","ツナ缶","卵","豆腐"];
+ const items=[...ing];const main=items.find(x=>P.includes(x))||items[0];const others=items.filter(x=>x!==main).slice(0,2);
+ let flav,step,name;
+ if(sea.has("醤油")&&(sea.has("みりん")||sea.has("砂糖"))){flav="甘辛";step="醤油と"+(sea.has("みりん")?"みりん":"砂糖")+"を同量ずつ絡めて照りを出す"}
+ else if(sea.has("味噌")){flav="味噌";step="味噌を少量の水か酒でのばして絡める"}
+ else if(sea.has("ポン酢")){flav="ポン酢";step="火を止めてポン酢を回しかける"}
+ else if(sea.has("バター")){flav="バター"+(sea.has("醤油")?"醤油":"");step="バター"+(sea.has("醤油")?"と醤油":"")+"で香りよく仕上げる"}
+ else if(sea.has("醤油")){flav="醤油";step="鍋肌から醤油を回し入れて香りを立てる"}
+ else if(sea.has("塩")){flav="塩";step="塩・こしょうでシンプルに味をととのえる"}
+ else {flav="シンプル";step="お好みの調味料で味をととのえる（塩ひとつまみから）"}
+ name=[main,...others].join("と")+"の"+flav+"炒め";
+ return {n:name,t:10,ai:true,need:[],opt:[],rate:null,st:[[main,...others].join("・")+"を食べやすい大きさに切る",(main==="卵"?"卵を半熟で炒めて一度取り出し、":"")+"火の通りにくい順に中火で炒める",step]};
+}
+document.getElementById("go").onclick=()=>{
+ const out=document.getElementById("out");
+ if(!st.ing.size){out.innerHTML='<div class="card"><h3>まず具材を1つ以上えらんでください 🥕</h3></div>';return}
+ const list=suggest(st.ing,st.sea,st.tm);
+ out.innerHTML=`<h2 style="margin-top:20px">🍽 ${st.tm}分以内で作れるレシピ ${list.length}品</h2>`+list.map(r=>`
+ <div class="card">
+  <h3>${r.n}${r.ai?'<span class="ai">AIのアレンジ案・要確認</span>':''}</h3>
+  <div class="meta"><span class="time">⏱ 約${r.t}分</span>${r.rate!=null?` ・ 手持ちでそろう度 ${r.rate}%`:''}</div>
+  ${r.rate!=null?`<div class="bar"><i style="width:${r.rate}%"></i></div>`:''}
+  ${r.need.length?`<div>あと少し: ${r.need.map(x=>`<span class="need">${x}</span>`).join(" ")}</div>`:'<div class="have">✓ 手持ちだけで作れます</div>'}
+  ${r.opt.length?`<div class="meta">＋あれば追加: ${r.opt.join("・")}</div>`:''}
+  <ol>${r.st.map(s=>`<li>${s}</li>`).join("")}</ol>
+ </div>`).join("");
+ out.scrollIntoView({behavior:"smooth"});
+};
+render();
+</script>
+</body>
+</html>
