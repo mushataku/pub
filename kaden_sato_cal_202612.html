@@ -101,7 +101,7 @@ function render(){
   var nAp=0,nSato=0,nSatoIn=0,quick=0,inWinAp=0;
   D.p.forEach(function(p){
     if(day(p.a)===cur){nAp++;evs["応募"].push({m:mins(p.a),p:p,t:hm(p.a)+" "+p.n+"　"+p.m,k:"ap"});
-      if(w&&hm(p.a)>=w[1]&&hm(p.a)<w[2]){inWinAp++;var f=p.u[0];if(f&&f[1]==="佐藤"&&(mins(f[0])-mins(p.a))<=5&&day(f[0])===cur)quick++;}}
+      if(w&&hm(p.a)>=w[1]&&hm(p.a)<w[2]){inWinAp++;var f=p.u[0];if(f&&f[1]==="佐藤"&&(new Date(f[0].replace(" ","T"))-new Date(p.a.replace(" ","T")))<=300000)quick++;}}
     if(p.s&&day(p.s)===cur)evs["応募"].push({m:mins(p.s),p:p,t:"📌 "+hm(p.s)+" 面談設定 "+p.n,k:"st"});
     p.u.forEach(function(u){if(day(u[0])!==cur||COLS.indexOf(u[1])<1)return;
       if(u[1]==="佐藤"){nSato++;if(w&&hm(u[0])>=w[1]&&hm(u[0])<w[2])nSatoIn++;}
