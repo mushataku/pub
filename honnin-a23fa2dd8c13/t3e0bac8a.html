@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><!--gp-portal:s--><meta name="x-build" content="c1529d04a4"><style id="gp-portal-style">#gp-portal-nav,#gp-portal-nav *{all:revert !important;}#gp-portal-nav{display:block !important;box-sizing:border-box !important;grid-column:1/-1 !important;flex-basis:100% !important;width:100% !important;max-width:none !important;margin:0 !important;padding:6px 8px !important;background:#f4f6f8 !important;border-bottom:1px solid #d0d7de !important;overflow-x:auto !important;white-space:nowrap !important;position:static !important;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","Meiryo",sans-serif !important;font-size:15px !important;color:#1f2328 !important;line-height:1.5 !important;letter-spacing:normal !important;text-align:left !important;visibility:visible !important;opacity:1 !important;z-index:auto !important;}#gp-portal-nav.gp-bottom{border-top:1px solid #d0d7de !important;border-bottom:0 !important;}#gp-portal-nav ul{display:inline-flex !important;gap:6px !important;list-style:none !important;margin:0 !important;padding:0 !important;}#gp-portal-nav li{display:inline-block !important;margin:0 !important;padding:0 !important;}#gp-portal-nav a{display:inline-block !important;padding:8px 12px !important;border-radius:6px !important;color:#0b5cad !important;background:#ffffff !important;border:1px solid #d0d7de !important;text-decoration:none !important;font:inherit !important;cursor:pointer !important;pointer-events:auto !important;}#gp-portal-nav a[aria-current="page"]{color:#ffffff !important;background:#0b5cad !important;border-color:#0b5cad !important;font-weight:bold !important;}@media (max-width:640px){#gp-portal-nav li.gp-cur{order:-1 !important;}}</style><!--gp-portal:e-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>書類のフィードバック</title>
+<style>
+:root{--bg:#fdfcfa;--fg:#241f1a;--muted:#6f665d;--line:#e6e0d6;--card:#fff;--before:#8a8178;--after:#c2622f;--afterbg:#fdf3ec;--beforebg:#f4f2ef;--good:#2f6b45;--goodbg:#eef6f0;--ask:#2d5f8a;--askbg:#eef4fa}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--fg);margin:0;padding:0 0 48px;font-family:-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;line-height:1.75}
+.band{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 26px;font-size:.88rem;color:var(--muted)}
+.band b{color:var(--fg)}
+.band .now{color:var(--after);font-weight:700}
+.wrap{max-width:960px;margin:0 auto;padding:28px 26px 0}
+h1{font-size:1.6rem;margin:0 0 8px;letter-spacing:.02em}
+.lead{font-size:1rem;margin:0 0 10px}
+h2{margin:44px 0 6px;font-size:1.28rem;padding-bottom:6px;border-bottom:3px solid var(--after);letter-spacing:.02em}
+h2.g{border-color:var(--good)}
+.h2sub{margin:6px 0 0;font-size:.95rem;color:var(--muted)}
+.sect{margin:32px 0 0;font-size:1.1rem;font-weight:700;color:var(--after)}
+.goods{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 0}
+.gd{flex:1 1 280px;background:var(--goodbg);border:1px solid #cfe3d5;border-radius:12px;padding:14px 16px}
+.gd h3{margin:0 0 6px;font-size:1rem;color:var(--good)}
+.gd p{margin:0;font-size:.95rem;line-height:1.75}
+.gd .src{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.pair{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.col{flex:1 1 380px;min-width:260px;border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.col.b{background:var(--beforebg)}
+.col.a{background:var(--afterbg);border-color:var(--after)}
+.label{font-size:.82rem;font-weight:700;letter-spacing:.08em;margin:0 0 8px}
+.col.b .label{color:var(--before)} .col.a .label{color:var(--after)}
+.quote{font-size:.97rem;line-height:1.85;margin:0}
+.quote em{font-style:normal;background:linear-gradient(transparent 62%,rgba(194,98,47,.28) 62%);font-weight:700}
+.why{margin:14px 0 0;padding:15px 18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:0 12px 12px 0;font-size:.96rem;line-height:1.85}
+.why .k{font-size:.82rem;font-weight:700;letter-spacing:.1em;color:var(--good);margin-right:.6em}
+.said{margin:12px 0 0;padding:12px 16px;border-left:5px solid var(--after);background:var(--afterbg);border-radius:0 10px 10px 0;font-size:.97rem}
+.said .who{display:block;margin-top:4px;font-size:.82rem;color:var(--muted)}
+.fill{background:var(--askbg);color:var(--ask);font-weight:700;padding:0 .25em;border-radius:4px}
+.reason{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.reason h3{margin:0 0 4px;font-size:1.05rem}
+.reason .q{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.reason ol{margin:0;padding-left:1.4em}
+.reason li{margin:6px 0;font-size:.96rem;line-height:1.75}
+.note{margin:10px 0 0;padding:10px 14px;background:var(--beforebg);border-radius:10px;font-size:.9rem;color:var(--fg)}
+.holes{margin:14px 0 0;padding:0;list-style:none}
+.holes li{margin:8px 0;padding:10px 14px;background:var(--askbg);border:1px solid #cfdeec;border-radius:10px;font-size:.96rem}
+.foot{margin:36px 0 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:1rem;line-height:1.9}
+.foot b{color:var(--after)}
+hr.turn{margin:48px 0 0;border:0;border-top:2px dashed var(--line)}
+.next{margin:28px 0 0;text-align:center;font-size:1.25rem;font-weight:700;letter-spacing:.02em}
+.next span{border-bottom:3px solid var(--after);padding-bottom:3px}
+@media(max-width:720px){h1{font-size:1.3rem}.wrap{padding:22px 16px 0}.band{padding:8px 16px}h2{font-size:1.15rem}}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body><!--gp-portal:s--><nav id="gp-portal-nav" aria-label="ページのタブ"><ul><li><a href="./?v=c1529d04a4">ホーム</a></li><li><a href="./te0ad9776.html?v=c1529d04a4">部長コメント</a></li><li class="gp-cur"><a href="./t3e0bac8a.html?v=c1529d04a4" aria-current="page">書類のフィードバック</a></li></ul></nav><!--gp-portal:e-->
+<div class="band"><b>書類のフィードバック</b>　和田さんへ／担当 武者野<span id="cur"></span></div>
+<div class="wrap">
+
+<h1>書類のフィードバック</h1>
+<p class="lead">和田さん、部長のコメントの続きです。いただいた<b>履歴書と職務経歴書</b>を一行ずつ読み、<b>このまま活かしたいところ</b>と、<b>書き方ひとつで見え方が変わるところ</b>をまとめました。</p>
+<p class="lead">経歴や資格は、和田さんの書類と、面談・LINEで教えていただいたことだけを使っています。書いていないことを足したり、盛ったりはしていません。</p>
+
+<h2 class="g" id="s1" data-band="1. 良かったところ">1. 良かったところ（このまま活かします）</h2>
+<p class="h2sub">部長が挙げた3つの強み（数字と資料／調整／やり切る・教える）は、書類のこの箇所から伝わっていました。</p>
+<div class="goods">
+  <div class="gd">
+    <h3>実績に「数字」が入っている</h3>
+    <p>「<b>26kgのポンプ</b>を運ぶ背負子」「<b>直径400mm・重量72kg</b>のベアリング」。何を、どのくらいの規模でやったかが一読で浮かびます。数字のある実績は、読み手の記憶に残ります。</p>
+    <p class="src">職務経歴書・履歴書　ファンテクノロジーの【実績・取り組み】</p>
+  </div>
+  <div class="gd">
+    <h3>Excelで「できること」が具体的</h3>
+    <p>「最大値・最小値・平均・標準偏差の算出」「既存マクロは、<b>調べながら一部の修正が可能</b>」。できる範囲を正直に、具体的に書いているので、事務の採用担当が一番知りたい「入ってすぐ何ができるか」に答えています。</p>
+    <p class="src">職務経歴書「活かせる経験・知識・技術」</p>
+  </div>
+  <div class="gd">
+    <h3>事務を選ぶ理由が経験とつながっている</h3>
+    <p>「資料作成や数値を扱う業務の経験を活かし、データ入力・事務など、<b>決められた手順に沿って正確に進める仕事</b>を希望」。設計からの方向転換が「逃げ」でなく「強みの使い道を選んだ」に読めます。</p>
+    <p class="src">履歴書「概要」</p>
+  </div>
+  <div class="gd">
+    <h3>人と調整し、人に教えてきた</h3>
+    <p>仕入先との仕様・納期の調整、設計部署・組立部署との折衝、そして<b>後輩への設計業務OJT（約1年）</b>。一人で黙々とだけではなく、周りと仕事を回してきたことが分かります。</p>
+    <p class="src">職務経歴書 アルトナーの【業務内容】・「活かせる経験」</p>
+  </div>
+</div>
+
+<h2 id="s2" data-band="2. 見え方で損しているところ">2. 見え方で損しているところと、書き換え例</h2>
+<p class="h2sub">中身は良いのに、並べ方・書いていない箇所のせいで、部長の2つの理由（職歴の短さ／客観的な指標）に見えてしまっているところです。左がいまの書類、右が書き換え例です。</p>
+
+<p class="sect" id="s2-1" data-band="2. 見え方 ― ① 最初の数行">① 最初の数行で「通算約7年・最初の会社で約6年」を見せる</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの書類（職務要約）</p>
+<p class="quote">名古屋工業大学大学院を修了後、3社で機械設計に携わりました。株式会社アルトナーでは自動車駆動部品の設計・開発、東明工業株式会社では新幹線車両の試験装置の設計・試験、株式会社ファンテクノロジーでは運搬機器や治具の設計・製作を担当しました。…</p></div>
+<div class="col a"><p class="label">書き換え例</p>
+<p class="quote">名古屋工業大学大学院を修了後、<em>通算約7年</em>、機械設計に携わってきました。<em>最初の株式会社アルトナーでは約6年</em>、自動車駆動部品の設計・開発を担当し、後輩のOJTも約1年務めました。その後、東明工業株式会社で新幹線車両の試験装置、株式会社ファンテクノロジーで運搬機器や治具の設計・製作を担当しました。いずれの職場でも、Excelでの数値の集計・確認、試験結果の整理、出図資料・組立指示書・取扱説明書の作成を続けてきました。</p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>いまの要約は「3社で」から始まるので、読み手の頭に最初に残るのが<b>社数</b>になります。しかも職務経歴が新しい順なので、本文の一番上が<b>約4か月</b>のファンテクノロジーです。和田さんの経歴の一番の土台は<b>同じ会社で約6年</b>続けたこと。それを最初の2行に置くだけで、「短い職歴の人」から「6年続けた人が、その後2回動いた」に見え方が変わります。職務経歴の本文も、<b>古い順（アルトナーが一番上）</b>に並べ替えるのがおすすめです。<br>
+※「取扱説明書の作成」は、LINEで教えていただいた東明工業でのExcel・Wordの使い方から足しました。</div>
+
+<p class="sect" id="s2-2" data-band="2. 見え方 ― ② 空白期間">② 空白期間を、自分の言葉で1行ずつ埋める</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの書類</p>
+<p class="quote">（東明工業 2025年5月まで → ファンテクノロジー 2025年12月から の間：記載なし）<br>（2026年4月の退職以降：記載なし）</p></div>
+<div class="col a"><p class="label">書き換え例</p>
+<p class="quote">2026年4月　株式会社ファンテクノロジー 退職<br><em>退職後は、これまでの経験や今後の働き方を整理しながら、求人情報の確認を進めてきました。</em><br><br>2025年6月〜11月　<span class="fill">【この期間に何をしていたか、教えてください】</span></p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>書いていない期間は、読み手が自分で引き算をして、<b>悪い方に想像しがち</b>です。1行あるだけで「説明できる人」になります。2026年4月以降の1行は、和田さんがLINEで送ってくれた文をそのまま使いました。2025年6月〜11月の約6か月は、まだ伺えていないので空けてあります。作り話はせず、実際にしていたことを短く書きます。</div>
+<div class="said">「退職後は、これまでの経験や今後の働き方を整理しながら、求人情報の確認を進めてきました。」<span class="who">和田さんのLINE（12月8日）</span></div>
+
+<p class="sect" id="s2-3" data-band="2. 見え方 ― ③ 長く働く意思">③ 「次は長く働きたい」を、和田さんの言葉で書く</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの書類（自己PRの締め）</p>
+<p class="quote">…これらの経験により、手順に沿って確実に業務を進める能力と、成果物を納品まで完遂する実務スキルを有しています。<br>（今後どう働きたいかの記載なし）</p></div>
+<div class="col a"><p class="label">書き換え例（自己PRの最後に1段足す）</p>
+<p class="quote">【今後について】<br>これからは一つの会社に腰を据えて働き、<em>「事務のことならこの人に任せれば大丈夫」と頼られる存在</em>になることを目指しています。</p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>部長の1つ目の理由は「次は長く続けてもらえるか、書類だけでは見通せなかった」でした。面談で和田さんが20年後の自分について話してくれたことは、まさにその答えです。書類に書いてあれば、面接でも自分の体験として話せます。右の文は書き換え例なので、言い回しが違うと感じたら直します。</div>
+<div class="said">「事務のことだったら任せられる」「なるべく同じ会社でずっと働いてて」「とにかく抜けられたら困る」<span class="who">和田さん（12月7日の面談で）</span></div>
+
+<p class="sect" id="s2-4" data-band="2. 見え方 ― ④ 自己PRの順番">④ 自己PRの順番を、応募先に合わせて入れ替える</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの書類（自己PRの見出しの順）</p>
+<p class="quote">1. 設計から試験・納品まで一貫して担当した経験<br>2. 数値整理と資料作成を継続して実施した実務力<br>3. 外部調整と関係者連携による業務遂行力</p></div>
+<div class="col a"><p class="label">書き換え例</p>
+<p class="quote"><b>事務に出すとき</b><br>1. <em>数値整理と資料作成を継続して実施した実務力</em><br>2. 外部調整と関係者連携による業務遂行力<br>3. 任された仕事を最後までやり切る力（設計〜納品の一貫担当）<br><br><b>機械系の会社（自社勤務）に出すとき</b><br>いまの順番のままでOK</p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>中身は3つともそのまま使えます。変えるのは<b>どれを先頭に置くか</b>だけ。事務の読み手には「資料と数字を正確に扱える」が一番刺さり、機械系の会社には「設計から納品まで一人で回せる」が一番刺さります。1つの書類を、応募先ごとに並べ替えるだけで両方に使えます。</div>
+
+<p class="sect" id="s2-5" data-band="2. 見え方 ― ⑤ 資格欄">⑤ 資格欄に、もう持っているものを載せる</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの書類（職務経歴書の資格欄）</p>
+<p class="quote">・普通自動車第一種運転免許（AT限定）</p></div>
+<div class="col a"><p class="label">書き換え例</p>
+<p class="quote">・普通自動車第一種運転免許（AT限定）　2015年12月取得<br>・<em>TOEIC <span class="fill">【スコアと受験年月】</span></em><br>・<em>日商簿記3級　<span class="fill">【学習を始めたら：学習中・◯年◯月受験予定】</span></em></p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>履歴書の「言語」欄には<b>TOEIC 500点〜549点・英語の文書マニュアルを読める</b>と書いてあるのに、職務経歴書の資格欄には出ていません。持っているものは全部、資格欄に集めます。簿記は、面談で「必要だったら簿記とかそういった資格とかそういったものも取得するような形で」と話してくれていました。<b>まだ始めていないことは書きません。</b>始めた日から「学習中」と書けます（詳しくは次の章）。</div>
+
+<p class="sect" id="s2-6" data-band="2. 見え方 ― ⑥ 抜けている実績">⑥ 履歴書にあって職務経歴書に無い実績を戻す</p>
+<div class="pair">
+<div class="col b"><p class="label">いまの職務経歴書（ファンテクノロジーの実績）</p>
+<p class="quote">・顧客から狭い場所や軽量化の要望にこたえる形で、ポンプ運搬用の軽量な背負子を製作し、取り付け方や背負い方を説明して納品しました。</p></div>
+<div class="col a"><p class="label">書き換え例（1行足す）</p>
+<p class="quote">（上の1行はそのまま）<br>・<em>既存の軽量物向け装置では寸法・重量が合わない、直径400mm・重量72kgのベアリングの取り出しに対し、新たな機構を提案し、設計検討を実施しました。</em></p></div>
+</div>
+<div class="why"><span class="k">なぜ</span>履歴書には書いてあるのに、職務経歴書では抜けていました。「既存のやり方で合わないものに、自分から案を出した」は、事務でも「業務のやり方を工夫できる人」と読まれます。アルトナーの実績（「高精度な設計を実現」「スムーズに管理」）も、<span class="fill">【何を・どのくらい】</span>が1つ分かれば数字の入った文に直せます。</div>
+
+<h2 id="s3" data-band="3. 部長の2つの理由への打ち手">3. 部長の2つの理由への打ち手</h2>
+<p class="h2sub">上の書き換えを、部長が挙げた理由ごとに並べ直すとこうなります。</p>
+
+<div class="reason">
+  <h3>理由1　直近の職歴の短さ</h3>
+  <p class="q">部長：「書類だけで『次は長く続けてもらえる』と見通すところまでは確かめきれなかった」</p>
+  <ol>
+    <li><b>最初の2行で「通算約7年・最初の会社で約6年」</b>を見せ、職務経歴を古い順に並べる（2-①）</li>
+    <li><b>空白期間を1行ずつ埋める</b>。2026年4月以降は和田さんのLINEの文をそのまま、2025年6〜11月は和田さんに伺って書く（2-②）</li>
+    <li><b>「腰を据えて、頼られる存在に」</b>を和田さんの言葉で自己PRの最後に置く（2-③）</li>
+    <li>応募先を<b>自社で正社員として働ける会社</b>に絞っていることも、長く働く意思の裏づけになります。面談で話してくれた「その場の…正社員として入ってその場で働けるのがいいのかなとも思っている」を、志望動機に入れられます</li>
+  </ol>
+</div>
+
+<div class="reason">
+  <h3>理由2　興味や努力の跡が分かる客観的な指標</h3>
+  <p class="q">部長：「事務に向けた資格や学習の記録が書類に形として出ていると、本気度が一目で伝わる」</p>
+  <ol>
+    <li><b>もう持っているものを資格欄に集める</b>：TOEIC・運転免許の取得年月（2-⑤）。Excelの具体（標準偏差・マクロの修正）は「活かせる経験」にすでにあるので、そのまま残す</li>
+    <li><b>簿記の学習を始める</b>。始めた時点で「日商簿記3級　学習中（◯年◯月受験予定）」と書けます。日付の入った1行は、部長の言う「努力の跡」そのものです</li>
+    <li><b>AIを自分で試していること</b>も興味の跡になります。面談で話してくれた、ChatGPT・Claude・Geminiを並べて確率の計算やフェルミ推定を試している話は、事務でも「新しい道具を自分から使ってみる人」と伝わります。自己PRか、趣味・関心の欄に1行入れられます</li>
+  </ol>
+  <p class="note">★書くのは<b>実際にしていること・始めたことだけ</b>です。「学習中」は学習を始めてから書きます。</p>
+</div>
+
+<p class="sect" id="s3-ask" data-band="3. 教えてほしいこと">教えていただきたいこと（書類の【　】の部分）</p>
+<p class="h2sub">LINEでも、12月10日（木）の面談でお話しいただく形でも大丈夫です。</p>
+<ul class="holes">
+  <li>① 2025年6月〜11月（東明工業とファンテクノロジーの間）に、何をしていたか</li>
+  <li>② TOEICのスコアと、受けた年月</li>
+  <li>③ 簿記の学習を始めるか。始めるなら、いつ頃の試験を目指すか</li>
+  <li>④ アルトナーの実績で、数字で言えるもの（例：担当した部品の数・期間・減らせた原価など、覚えている範囲で）</li>
+</ul>
+
+<div class="foot">
+最後に1つだけ。<b>書いてあることを、面接で全部そのまま自分の言葉で話せるか。</b>書き換え例を声に出して読んでみて、言いにくいところや「ちょっと違う」と感じるところがあれば、そのまま教えてください。直します。<br>
+並べ替えた書類は、<b>事務にも、機械系の会社にも、同じ1つを使えます</b>。応募先ごとに変えるのは、自己PRの順番と、志望動機の最後の1文だけです。
+</div>
+
+<hr class="turn">
+<p class="next" id="s4" data-band="このあと"><span>和田さんに合う会社は「ご紹介したお仕事」のタブにまとめています</span></p>
+
+</div>
+<script>
+(function(){
+  var cur=document.getElementById('cur');
+  var marks=[].slice.call(document.querySelectorAll('[data-band]'));
+  function upd(){
+    var top=70,label='';
+    for(var i=0;i<marks.length;i++){
+      if(marks[i].getBoundingClientRect().top<=top){label=marks[i].getAttribute('data-band');}
+    }
+    cur.innerHTML=label?'　<span class="now">▶ '+label+'</span>':'';
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+})();
+</script>
+<!--gp-portal:s--><nav id="gp-portal-nav" class="gp-bottom" aria-label="ページのタブ"><ul><li><a href="./?v=c1529d04a4">ホーム</a></li><li><a href="./te0ad9776.html?v=c1529d04a4">部長コメント</a></li><li class="gp-cur"><a href="./t3e0bac8a.html?v=c1529d04a4" aria-current="page">書類のフィードバック</a></li></ul></nav><!--gp-portal:e--></body>
+</html>
