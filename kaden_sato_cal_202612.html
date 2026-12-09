@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>佐藤さんの架電当番と応募・架電のカレンダー（11/24〜12/9）</title>
+<style>
+:root{--ink:#1f2328;--sub:#57606a;--line:#d0d7de;--bg:#f6f8fa;--win:#efe3fb;--winb:#8250df;--h:96px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;font-size:14px;line-height:1.5;font-feature-settings:"palt"}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px}
+h1{font-size:17px;margin:0;word-break:auto-phrase}
+.meta{font-size:12px;color:var(--sub);margin:2px 0 6px}
+.days{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.days button{flex:none;border:1px solid var(--line);background:#fff;border-radius:18px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.days button.on{background:#0969da;border-color:#0969da;color:#fff}
+.days button.dw{border-color:var(--winb)}
+.days button.dw::before{content:"●";color:var(--winb);margin-right:2px}
+.days button.on.dw::before{color:#fff}
+.sum{font-size:13px;margin:6px 0 0}
+.sum b{font-size:15px}
+.leg{font-size:12px;color:var(--sub);margin:4px 0 0}
+.wrap{overflow:auto;max-height:calc(100vh - 170px)}
+.grid{display:grid;position:relative;min-width:980px}
+.colh{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);text-align:center;font-weight:700;padding:6px 2px;font-size:13px}
+.colh.sato{color:var(--winb)}
+.tcol{position:relative}
+.tick{position:absolute;right:6px;font-size:11px;color:var(--sub);transform:translateY(-7px)}
+.col{position:relative;border-left:1px solid var(--line)}
+.hl{position:absolute;left:0;right:0;border-top:1px solid #eaeef2}
+.win{position:absolute;left:0;right:0;background:var(--win);border-top:2px solid var(--winb);border-bottom:2px solid var(--winb)}
+.winlab{position:absolute;left:4px;top:2px;font-size:12px;font-weight:700;color:var(--winb)}
+.ev{position:absolute;border-radius:4px;padding:1px 4px;font-size:11.5px;line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;border:1px solid rgba(0,0,0,.12);color:#1f2328}
+.ev.ap{font-weight:700}
+.ev.st{background:#fff8c5!important;border-color:#bf8700}
+.ev.dim{opacity:.18}
+.ev.sel{outline:2px solid #1f2328;z-index:3;opacity:1}
+.now{position:absolute;left:0;right:0;border-top:2px solid #cf222e;z-index:2}
+#info{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:10px 14px;max-width:min(680px,94vw);font-size:13px;display:none}
+#info .x{float:right;border:0;background:none;font-size:18px;cursor:pointer;line-height:1}
+#info ol{margin:4px 0 0;padding-left:1.4em}
+@media (max-width:600px){:root{--h:96px}.grid{min-width:980px}.leg{display:none}h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+<h1>佐藤さんの架電当番と、応募・架電のカレンダー</h1>
+<p class="meta">2026年11月24日（火）〜12月9日（水）15:00 時点／紫の帯＝佐藤さんが申告した架電当番（その時間は PC に張りついて新しい応募に即電・それ以外は掘り起こし）／<a href="kaden_sato_shift_202612.html">まとめの資料へ</a></p>
+<div class="days" id="days"></div>
+<p class="sum" id="sum"></p>
+<p class="leg">「応募」列＝その時刻に来た有効応募（姓・流入元）。各 CA の列＝その人が掛けた時刻（🟢通電 🔴不在・留守電 ❔結果未入力）。同じ求職者は同じ色。押すとその人の流れだけが残ります。黄色＝面談設定。</p>
+</header>
+<div class="wrap" id="wrap"><div class="grid" id="grid"></div></div>
+<div id="info"></div>
+<script src="kaden_sato_cal_202612_data.js"></script>
+<script>
+(function(){
+var D=window.KD, B="https://gooner-recruit-server-vlu26jpgea-an.a.run.app/console/c/";
+var COLS=["応募","佐藤","武者野","中原","横尾","小野","齋藤"];
+var HPX=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--h'))||96, EVH=20;
+var winOf={}; D.win.forEach(function(w){winOf[w[0]]=w;});
+D.p.forEach(function(p,i){p.i=i;p.col="hsl("+((i*137)%360)+" 70% 86%)";});
+function day(s){return s.slice(0,10);} function hm(s){return s.slice(11,16);}
+function mins(s){return +s.slice(11,13)*60+ +s.slice(14,16);}
+function md(s){return (+s.slice(5,7))+"/"+(+s.slice(8,10));}
+var days=[], d=new Date(2026,10,24), end=new Date(2026,11,9), W="日月火水木金土";
+while(d<=end){var k=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);days.push({k:k,l:(d.getMonth()+1)+"/"+d.getDate()+"（"+W[d.getDay()]+"）"});d.setDate(d.getDate()+1);}
+function okDay(k){return days.some(function(x){return x.k===k;});}
+var cur=okDay(location.hash.slice(1))?location.hash.slice(1):"2026-12-09", sel=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function drawDays(){
+  var el=document.getElementById("days"); el.innerHTML="";
+  days.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x.l;b.className=(x.k===cur?"on ":"")+(winOf[x.k]?"dw":"");
+    b.title=winOf[x.k]?"佐藤さんの当番 "+winOf[x.k][1]+"〜"+winOf[x.k][2]:"佐藤さんの当番なし";
+    b.onclick=function(){if(cur===x.k)return;cur=x.k;sel=null;history.replaceState(null,"","#"+cur);render();};el.appendChild(b);
+    if(x.k===cur)setTimeout(function(){b.scrollIntoView({inline:"center",block:"nearest"});},0);});
+}
+function stack(evs){ // 重なる札は横に割らず、すぐ下へずらして積む（文字を切らない・正確な時刻は札の文字）
+  evs.sort(function(a,b){return a.m-b.m;}); var bottom=-1;
+  evs.forEach(function(e){e.y=Math.max(e.m/60*HPX,bottom+1);bottom=e.y+EVH;}); return evs;
+}
+function render(){
+  drawDays();
+  var g=document.getElementById("grid"); g.innerHTML="";
+  g.style.gridTemplateColumns="48px repeat("+COLS.length+",minmax(130px,1fr))";
+  var tot=24*HPX, cols={}, w=winOf[cur];
+  var h0=document.createElement("div");h0.className="colh";g.appendChild(h0);
+  COLS.forEach(function(c){var h=document.createElement("div");h.className="colh"+(c==="佐藤"?" sato":"");
+    h.textContent=c==="応募"?"応募（流入元）":c==="佐藤"?"佐藤さん（当番）":c==="武者野"?"武者野":c+"さん";g.appendChild(h);});
+  var t=document.createElement("div");t.className="tcol";t.style.height=tot+"px";
+  for(var h=0;h<=24;h++){var s=document.createElement("div");s.className="tick";s.style.top=h*HPX+"px";s.textContent=h+":00";t.appendChild(s);}
+  g.appendChild(t);
+  COLS.forEach(function(c){var col=document.createElement("div");col.className="col";col.style.height=tot+"px";
+    for(var h=0;h<24;h++){var l=document.createElement("div");l.className="hl";l.style.top=h*HPX+"px";col.appendChild(l);}
+    if(w){var a=mins(cur+" "+w[1]),b=mins(cur+" "+w[2]);var r=document.createElement("div");r.className="win";r.style.top=a/60*HPX+"px";r.style.height=(b-a)/60*HPX+"px";
+      if(c==="佐藤"){var lb=document.createElement("div");lb.className="winlab";lb.textContent="架電当番 "+w[1]+"〜"+w[2];r.appendChild(lb);}col.appendChild(r);}
+    cols[c]=col;g.appendChild(col);});
+  if(day(D.asof)===cur){COLS.forEach(function(c){var n=document.createElement("div");n.className="now";n.style.top=mins(D.asof)/60*HPX+"px";n.title="集計の時点 "+hm(D.asof);cols[c].appendChild(n);});}
+  var evs={}; COLS.forEach(function(c){evs[c]=[];});
+  var nAp=0,nSato=0,nSatoIn=0,quick=0,inWinAp=0;
+  D.p.forEach(function(p){
+    if(day(p.a)===cur){nAp++;evs["応募"].push({m:mins(p.a),p:p,t:hm(p.a)+" "+p.n+"　"+p.m,k:"ap"});
+      if(w&&hm(p.a)>=w[1]&&hm(p.a)<w[2]){inWinAp++;var f=p.u[0];if(f&&f[1]==="佐藤"&&(mins(f[0])-mins(p.a))<=5&&day(f[0])===cur)quick++;}}
+    if(p.s&&day(p.s)===cur)evs["応募"].push({m:mins(p.s),p:p,t:"📌 "+hm(p.s)+" 面談設定 "+p.n,k:"st"});
+    p.u.forEach(function(u){if(day(u[0])!==cur||COLS.indexOf(u[1])<1)return;
+      if(u[1]==="佐藤"){nSato++;if(w&&hm(u[0])>=w[1]&&hm(u[0])<w[2])nSatoIn++;}
+      evs[u[1]].push({m:mins(u[0]),p:p,t:hm(u[0])+" "+u[2]+" "+p.n+(day(p.a)!==cur?"（"+md(p.a)+"応募）":""),k:"call"});});
+  });
+  COLS.forEach(function(c){stack(evs[c]).forEach(function(e){
+    var el=document.createElement("div");el.className="ev "+e.k;el.style.background=e.p.col;
+    el.style.top=e.y+"px";el.style.height=EVH+"px";el.style.left="2px";el.style.right="2px";
+    el.textContent=e.t;el.title=e.t;el.dataset.i=e.p.i;
+    el.onclick=function(ev){ev.stopPropagation();sel=sel===e.p.i?null:e.p.i;mark();};
+    cols[c].appendChild(el);});});
+  document.getElementById("sum").innerHTML=(w?"佐藤さんの当番 <b>"+w[1]+"〜"+w[2]+"</b>　当番中の応募 <b>"+inWinAp+"人</b>（佐藤さんが5分以内に掛けた <b>"+quick+"人</b>）　":"佐藤さんの当番 <b>なし</b>　")+"この日の応募 <b>"+nAp+"人</b>　佐藤さんの架電 <b>"+nSato+"件</b>"+(w?"（当番の中 "+nSatoIn+"件）":"");
+  mark();
+  var first=w?mins(cur+" "+w[1]):480; document.getElementById("wrap").scrollTop=Math.max(0,(first/60-1)*HPX);
+}
+function mark(){
+  document.querySelectorAll(".ev").forEach(function(el){var on=sel!==null&&+el.dataset.i===sel;el.classList.toggle("sel",on);el.classList.toggle("dim",sel!==null&&!on);});
+  var box=document.getElementById("info");
+  if(sel===null){box.style.display="none";return;}
+  var p=D.p[sel], li=p.u.map(function(u){return"<li>"+esc(u[1])+" "+md(u[0])+" "+hm(u[0])+" "+u[2]+"</li>";}).join("")||"<li>⚫ 誰も掛けていない</li>";
+  if(p.s)li+="<li>📌 面談設定 "+md(p.s)+" "+hm(p.s)+"</li>";
+  box.innerHTML='<button type="button" class="x" aria-label="閉じる">×</button><b>'+(p.c?'<a href="'+B+esc(p.c)+'" target="_blank" rel="noopener">'+esc(p.n)+"</a>":esc(p.n))+"</b>　"+esc(p.m)+"　応募 "+md(p.a)+" "+hm(p.a)+"<ol>"+li+"</ol>";
+  box.style.display="block"; box.querySelector(".x").onclick=function(){sel=null;mark();};
+}
+document.getElementById("grid").addEventListener("click",function(){if(sel!==null){sel=null;mark();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sel!==null){sel=null;mark();}});
+render();
+})();
+</script>
+</body>
+</html>
