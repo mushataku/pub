@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>規範の置き場の全数表 第2版（2026-12-10）</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mut:#5b6470;--line:#d8d4cc;--acc:#2563eb;--bar:#fbfaf7ee;--th:#efece5}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--mut:#9aa3ad;--line:#353a42;--acc:#7aa7ff;--bar:#16181cee;--th:#22262c}}
+html{scroll-padding-top:4.2rem}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;line-height:1.8;font-size:16px}
+.bar{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.45rem 1rem;font-size:.85rem;line-height:1.4}
+.bar .t{font-weight:700} .bar .s{color:var(--mut)}
+main{max-width:72rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+h1{font-size:1.5rem;margin:2.6rem 0 .8rem;padding-bottom:.3rem;border-bottom:2px solid var(--line)}
+h2{font-size:1.2rem;margin:2rem 0 .6rem} h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+h1,h2,h3{scroll-margin-top:4.2rem;line-height:1.5}
+p,li{max-width:46rem} li{margin:.2rem 0}
+code{font-size:.88em;background:var(--th);padding:.05em .3em;border-radius:3px;word-break:break-all}
+.tw{overflow-x:auto;margin:.8rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;font-size:.86rem;line-height:1.6;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .55rem;vertical-align:top;text-align:left}
+th{background:var(--th);position:sticky;top:0;white-space:nowrap}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--th) 35%,transparent)}
+nav.toc{border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem;margin:1rem 0;font-size:.92rem}
+nav.toc ul{margin:.2rem 0;padding-left:1.2rem}
+a{color:var(--acc)} svg{color:var(--fg);display:block;margin:.8rem 0}
+</style></head><body>
+<div class="bar"><span class="t">規範の置き場の全数表 第2版（2026-12-10）</span><br><span class="s" id="cur">まとめ</span></div>
+<main>
+<nav class="toc"><strong>目次</strong><div class="toc">
+<ul>
+<li><a href="#_1">まとめ</a><ul>
+<li><a href="#_2">結論</a></li>
+<li><a href="#_3">基底（置き場の座標）</a></li>
+<li><a href="#2026-12-10">決めたこと（2026-12-10）</a></li>
+<li><a href="#403">処置の合計（403行）</a></li>
+<li><a href="#_4">直す順</a></li>
+<li><a href="#_5">まだ読んでいない範囲</a></li>
+</ul>
+</li>
+<li><a href="#149">グローバル層の全数表（149行）</a></li>
+<li><a href="#repo-254">repo 層の全数表（254行）</a></li>
+</ul>
+</div>
+</nav>
+<h1 id="_1">まとめ</h1>
+<h2 id="_2">結論</h2>
+<ul>
+<li>Claude の振る舞いを縛る規範を載せている置き場を <strong>403行</strong>（グローバル層149・repo 層254）数えた。今の置き場で正しいのは <strong>159行（39%）</strong> だけで、残り244行は移す・割る・まとめる・消す・データへ戻す・親条文につなぎ直すのどれかが要る。</li>
+<li>直す量が一番多い源は <strong>setup-project の雛形</strong>。repo 層の「そのまま以外」148行のうち56行（38%）が雛形から来ている。雛形を7か所直せば、新しい repo ではこの56行が生まれなくなる。既存の repo には配り直す仕組みが無いので、1本ずつ直す。</li>
+<li>グローバル CLAUDE.md は <strong>本文20節＋手がかりの1行を集めた節＋授権の鎖の節</strong> に組み直す。出ていく10節ほどは、触る瞬間に載る rules・skill・hook へ移す。</li>
+</ul>
+<h2 id="_3">基底（置き場の座標）</h2>
+<p>置き場は2本の軸で1マスに決まる。</p>
+<p><svg viewBox="0 0 720 330" role="img" aria-label="届く範囲と本文の引き金の2軸の表" style="max-width:100%;height:auto"></p>
+<style>
+.ax{font:600 13px sans-serif;fill:currentColor}
+.cell{font:12px sans-serif;fill:currentColor}
+.hd{font:600 12px sans-serif;fill:currentColor}
+.box{fill:none;stroke:currentColor;stroke-opacity:.35}
+.hl{fill:#3b82f6;fill-opacity:.12;stroke:#3b82f6;stroke-opacity:.6}
+</style>
+<p><text x="10" y="20" class="ax">軸1 届く範囲 ↓ ／ 軸2 本文が載るきっかけ →</text>
+<g transform="translate(0,34)">
+<rect x="0" y="0" width="110" height="40" class="box"/>
+<rect x="110" y="0" width="150" height="40" class="box"/><text x="118" y="25" class="hd">起動時に載る</text>
+<rect x="260" y="0" width="150" height="40" class="box"/><text x="268" y="18" class="hd">機械がその瞬間に</text><text x="268" y="33" class="hd">載せる</text>
+<rect x="410" y="0" width="150" height="40" class="box"/><text x="418" y="18" class="hd">機械が止める・直す</text><text x="418" y="33" class="hd">（自分が家）</text>
+<rect x="560" y="0" width="150" height="40" class="box"/><text x="568" y="18" class="hd">引かれる</text><text x="568" y="33" class="hd">（Claude か人が）</text>
+<rect x="0" y="40" width="110" height="60" class="box"/><text x="8" y="66" class="hd">org</text><text x="8" y="84" class="cell">今は器なし</text>
+<rect x="110" y="40" width="600" height="60" class="box"/><text x="118" y="75" class="cell">（値としては在りうるが、今の席には器が無い）</text>
+<rect x="0" y="100" width="110" height="70" class="box"/><text x="8" y="128" class="hd">user</text><text x="8" y="146" class="cell">全 repo</text>
+<rect x="110" y="100" width="150" height="70" class="hl"/><text x="118" y="124" class="cell">グローバル CLAUDE.md</text><text x="118" y="141" class="cell">paths 無し rules</text><text x="118" y="158" class="cell">SessionStart 注入（S）</text>
+<rect x="260" y="100" width="150" height="70" class="box"/><text x="268" y="124" class="cell">paths つき rules</text><text x="268" y="141" class="cell">hook の追加文脈</text>
+<rect x="410" y="100" width="150" height="70" class="box"/><text x="418" y="124" class="cell">正本を持たない hook</text><text x="418" y="141" class="cell">permissions の deny</text>
+<rect x="560" y="100" width="150" height="70" class="box"/><text x="568" y="124" class="cell">skill 本文</text><text x="568" y="141" class="cell">context/<em>.md</text>
+<rect x="0" y="170" width="110" height="70" class="box"/><text x="8" y="198" class="hd">repo</text><text x="8" y="216" class="cell">その repo だけ</text>
+<rect x="110" y="170" width="150" height="70" class="box"/><text x="118" y="194" class="cell">repo CLAUDE.md</text><text x="118" y="211" class="cell">PHILOSOPHY の目次</text><text x="118" y="228" class="cell">MEMORY.md の索引</text>
+<rect x="260" y="170" width="150" height="70" class="box"/><text x="268" y="194" class="cell">repo の paths rules</text><text x="268" y="211" class="cell">repo の hook</text>
+<rect x="410" y="170" width="150" height="70" class="box"/><text x="418" y="194" class="cell">repo の番人 hook</text>
+<rect x="560" y="170" width="150" height="70" class="box"/><text x="568" y="194" class="cell">PHILOSOPHY 本文</text><text x="568" y="211" class="cell">repo の skill</text><text x="568" y="228" class="cell">memory 本文</text>
+<rect x="0" y="240" width="110" height="50" class="box"/><text x="8" y="262" class="hd">セッション</text><text x="8" y="280" class="cell">1本だけ</text>
+<rect x="110" y="240" width="150" height="50" class="box"/><text x="118" y="262" class="cell">指示書</text><text x="118" y="279" class="cell">agents/</em>.md</text>
+<rect x="260" y="240" width="450" height="50" class="box"/><text x="268" y="270" class="cell">（今は実例なし）</text>
+</g>
+</svg></p>
+<ul>
+<li><strong>軸の外の制約＝授権の鎖</strong>: どの条文も、親の条文か拓也の日時つきの発言を指す。3段＝①可逆・内向き・上の条文の具体化は Claude が書いて親を挙げ事後報告 ②決めてある線を緩める・2ゲート・設計判断・人物像は候補（止めない） ③拓也の命令は逐語＋日時＋期限ですぐ規範。</li>
+<li><strong>手がかりの1行</strong>（「X のときは Y を読め」）も家を1つ持つ条文。本文は持たない。</li>
+<li><strong>執行者</strong>（別の器の条文を止めるだけの hook・permissions の ask）は器ではなく、指し先を持つ。</li>
+<li><strong>データ</strong>（人物像・事実・事例）は規範の器に居たら置き違い。</li>
+</ul>
+<h2 id="2026-12-10">決めたこと（2026-12-10）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>時刻</th>
+<th>決めたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02:58</td>
+<td>FSRP に「同型の枝は畳む」を吸収／導出可能性の番人は「FSRP を至上命題にする理由」</td>
+</tr>
+<tr>
+<td>03:12</td>
+<td>数字で測れるもの（字数の線）は原則でなく計器</td>
+</tr>
+<tr>
+<td>03:16</td>
+<td>層＝規範に固定した断面で器の基底を探す（データが居たら置き違い）</td>
+</tr>
+<tr>
+<td>04:05</td>
+<td>PHILOSOPHY は方向性を判断する役に読ませる・子には票で判断軸の指し先を渡す／雛形から先に直す／案1〜2・code-structure 条4〜8・DP2L を採る</td>
+</tr>
+<tr>
+<td>04:25</td>
+<td>critic（fable）4往復で基底が決着（上の図）</td>
+</tr>
+<tr>
+<td>04:36</td>
+<td>auto-memory はその repo の規範の家（授権①）として認める／決めてある軸で決めきれない方向性の判断は司令塔が決めて事後報告（B）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="403">処置の合計（403行）</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>処置</th>
+<th>グローバル</th>
+<th>repo</th>
+<th>計</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>そのまま</td>
+<td>53</td>
+<td>106</td>
+<td><strong>159</strong></td>
+</tr>
+<tr>
+<td>割る</td>
+<td>19</td>
+<td>51</td>
+<td><strong>70</strong></td>
+</tr>
+<tr>
+<td>データへ</td>
+<td>11</td>
+<td>33</td>
+<td><strong>44</strong></td>
+</tr>
+<tr>
+<td>移す</td>
+<td>29</td>
+<td>13</td>
+<td><strong>42</strong></td>
+</tr>
+<tr>
+<td>まとめる</td>
+<td>7</td>
+<td>29</td>
+<td><strong>36</strong></td>
+</tr>
+<tr>
+<td>鎖を直す</td>
+<td>13</td>
+<td>13</td>
+<td><strong>26</strong></td>
+</tr>
+<tr>
+<td>消す</td>
+<td>8</td>
+<td>9</td>
+<td><strong>17</strong></td>
+</tr>
+<tr>
+<td>作る</td>
+<td>9</td>
+<td>—</td>
+<td><strong>9</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_4">直す順</h2>
+<ol>
+<li><strong>雛形（setup-project）を7か所直す</strong>: 体制は指し先1行／L35 の「3カテゴリ」を2ゲートへ／技術スタック・リポジトリは SPEC と README へ／TODO.tmpl は指し先1行／読み込み表の KNOWLEDGE 行を短く／PHILOSOPHY.tmpl の「置いてはいけないもの」に子宛ての準則を足す／paths つき rules の口を作る。</li>
+<li><strong>新しく作る器</strong>: user 範囲で Claude が書いてよい規範の家／<code>rules/hook-authoring.md</code>（hook を触る瞬間に載る）／<code>rules/docs-roles.md</code>（docs を触る瞬間に載る）／凍結の解除条件の欄／hook の docstring の「親条文・自分が正本」宣言／写しのずれの計器。</li>
+<li><strong>グローバル CLAUDE.md を組み直す</strong>: 本文20節＋手がかりの節（節頭に「承認不要・本文を持たない」）＋授権の鎖の節。設計判断 (c) を「判断軸そのものを作る・変える判断」に書き直す（04:36 の B）。</li>
+<li><strong>PHILOSOPHY の子宛て準則33件（11 repo）を割る</strong>: bot-lab 12件が最多。移し先は paths つき rules・SPEC の不変条件・指示書テンプレ。</li>
+<li><strong>auto-memory にある全 repo 向けの規範10本を、2で作る家へ移す</strong>（凍結の札など）。</li>
+<li><strong>鎖切れ26件をつなぎ直す</strong>: 廃止した「書込ゲート」「3ゲート」「②」の表記・写しの元が不明な PHILOSOPHY など。</li>
+</ol>
+<h2 id="_5">まだ読んでいない範囲</h2>
+<ul>
+<li>recruit の PHILOSOPHY 本文・<code>.claude/rules/dev-ops.md</code>（39KB）・<code>gyomu.md</code> は一次分類を引き継いだだけ。</li>
+<li>全 repo の SKILL.md 本文（数だけ: recruit 24・sns 21 ほか）と hook の docstring。</li>
+<li>直す票を切るときは、行ごとに実物を読んでから切る。</li>
+</ul>
+<h1 id="149">グローバル層の全数表（149行）</h1>
+<p><strong>日時</strong>: 2026-12-10　<strong>基底</strong>: <code>claude-ops/reports/2026-12/2026-12-10_0340_norm-placement-census.md</code> §8（範囲 org/user/repo/セッション × 本文の引き金 起動(述語)/機械が載せる/機械が止める・直す/引かれる＋授権の鎖＋本文/標識）と、拓也 12-10 04:36 の決定 ①auto-memory は授権①の repo 範囲の規範の家（repo × 引かれる・索引 MEMORY.md は起動） ②採択済みの判断軸で司令塔が決めきれない方向性の判断は、司令塔が決めて事後報告する（B）。
+<strong>読み方</strong>: 「S」＝<code>~/.claude/context/shireitou-context.md</code>。注入は <code>hooks/inject_discipline.py</code>（対話＝全文／print の非 impl＝ポインタ3行／実装の子＝思考OS だけ）なので、S の座標は「user × 起動(対話=全文・print非impl=標識)」。「CLAUDE.md」＝<code>~/.claude/CLAUDE.md</code>（339行・35,946B）。行番号は 12-10 04:40 時点の実物。
+<strong>実物を読んだ範囲</strong>: CLAUDE.md 全節／S 全節／context 14本（頭と見出し・guard-details と placement-table は全文）／rules 9本（frontmatter と見出し）／agents 6本（frontmatter と「CLAUDE.md の代わりに持つ決まり」）／thinking.md L111-116／claude-ops memory 65本（frontmatter の type 全数＋規範らしい14本は本文の頭）／settings.json permissions／hooks の dispatch_table と代表6本の docstring。</p>
+<h3 id="_6">表</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>今の置き場（ファイル:節名 または行）</th>
+<th>中身の要旨</th>
+<th>種類</th>
+<th>今の座標</th>
+<th>あるべき家</th>
+<th>処置</th>
+<th>一言の理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>グローバル CLAUDE.md（36節）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>CLAUDE.md:L1-3 冒頭の凡例（→R／→S／→ctx）</td>
+<td>指し先の記号の読み方</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>user×起動(全役)・CLAUDE.md の標識節</td>
+<td>まとめる</td>
+<td>標識節の頭に移す（8-2-1・標識は1節に集める）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CLAUDE.md:L5「拓也について」→S</td>
+<td>S の人物欄への指し先</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>指し先の S は起動で載る器＝標識が要らない／中身はデータ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLAUDE.md:L8「思考スタイルと癖」→S</td>
+<td>同上</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CLAUDE.md:L11「接し方」→S</td>
+<td>同上</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>同上。日本語の1行だけ本文として CLAUDE.md へ（#46）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CLAUDE.md:L14-22「セッション開始時のルール」</td>
+<td>読み込み表が正・KNOWLEDGE は引く・読まずに始めない</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×起動(全役)・CLAUDE.md</td>
+<td>そのまま</td>
+<td>実装の子・クラウドにも要る起動の手順</td>
+</tr>
+<tr>
+<td>6</td>
+<td>CLAUDE.md:L24-31「役割分担」表</td>
+<td>司令塔/実行/拓也/Claude.ai の分担と禁止</td>
+<td>本文＋データ</td>
+<td>user×起動(全役)</td>
+<td>本文「司令塔は実装しない・実行は2ゲートを破らない」＝CLAUDE.md／Claude.ai の専管・体制の記述＝データ（人生・事業 wiki）</td>
+<td>割る</td>
+<td>体制はデータ・禁止事項だけが規範</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CLAUDE.md:L33「不変条件: 司令塔と実行は別セッション」</td>
+<td>バトン・Cowork 読み替え</td>
+<td>本文＋標識</td>
+<td>user×起動(全役)</td>
+<td>本文＝CLAUDE.md（8-2-6・撒く前に要る）／「Cowork＝司令塔」読み替え＝標識節（用語）</td>
+<td>割る</td>
+<td>読み替えは用語の索引で本文でない</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CLAUDE.md:L35-41「3階層と設計判断の境界線」</td>
+<td>ビジネス判断は必ず拓也へ・実装中の設計判断で止まる</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×起動(全役)・CLAUDE.md「設計判断は狭く」へ統合</td>
+<td>鎖を直す</td>
+<td>「必ず拓也へ」が 04:36 (B) と食い違う。(B) を親に、上げるのは (a)〜(c) を名乗れるものだけと書き直し、境界の1行は SSOT 節へ寄せる</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CLAUDE.md:L43-50「自走の既定」2ゲート</td>
+<td>外部発信・課金だけ止まる・押すか引かれるか・実行場所で財布</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>全役が毎回要る核</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CLAUDE.md:L52-62「書込ゲートは廃止」</td>
+<td>本番書込で止まらない・見せる・PR は自分でマージ</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>核。執行者 <code>check_writegate_stall.py</code> は指し先の宣言だけ足す（#102）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CLAUDE.md:L62「旧表記」</td>
+<td>書込ゲート・3ゲート・①②③は無い</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>user×起動(全役)・標識節（用語の読み替え）</td>
+<td>まとめる</td>
+<td>読み替えの用語は標識節に集める</td>
+</tr>
+<tr>
+<td>12</td>
+<td>CLAUDE.md:L64-68「ラウンドは再訪を待たない」</td>
+<td>判断事項を溜めて次ラウンドへ進む</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×撒く行為の引き金・skill <code>shireitou-round</code> 本文（引かれる）</td>
+<td>移す</td>
+<td>8-2-6 で決着済み。実装の子には不要</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CLAUDE.md:L70-78「長い実装の最後は判断事項一覧」</td>
+<td>5タグ・なしも明記・閉じてよいかの1行</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>本文の核（5タグ・なし明記）＝CLAUDE.md／閉じてよいかの数え方＝guard-details と <code>check_close_verdict.py</code></td>
+<td>そのまま</td>
+<td>全役の締めに要る。細目は既に ctx・hook</td>
+</tr>
+<tr>
+<td>14</td>
+<td>CLAUDE.md:L80-84「§7 は畳みの入力」</td>
+<td>判断ゼロで ✅・器は session_mark</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる・<code>check_decision_summary.py</code>／<code>session_mark.py</code> の合図文＋guard-details</td>
+<td>移す</td>
+<td>Claude がする行動は「なしを書く」だけで #13 に含まれる。仕組みの説明は機械側</td>
+</tr>
+<tr>
+<td>15</td>
+<td>CLAUDE.md:L86-99「設計判断は狭く」(a)〜(c)</td>
+<td>計上してよい条件・検算1問</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同＋(B) の1行</td>
+<td>鎖を直す</td>
+<td>04:36 (B)（採択済みの軸で決まらない方向性は司令塔が決めて事後報告）を親として cite する1行を足し、(c) との境目を書く</td>
+</tr>
+<tr>
+<td>16</td>
+<td>CLAUDE.md:L101-112「発散は資産・刃は出口」</td>
+<td>可逆ならやって報告・狭めない・上書き関係</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>核。「上書きするもの」の段は授権の鎖そのもの</td>
+</tr>
+<tr>
+<td>17</td>
+<td>CLAUDE.md:L114-115「成果物の可視化」→S</td>
+<td>S への指し先</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>指し先は起動の器</td>
+</tr>
+<tr>
+<td>18</td>
+<td>CLAUDE.md:L117「実装の子も読む1行」pub と帯</td>
+<td>共有 HTML は pub・帯を既定</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×起動(全役)・CLAUDE.md が家（8-2-2）</td>
+<td>そのまま</td>
+<td>8-2-2 で家と決着。S 側を指し先に替える（#53）</td>
+</tr>
+<tr>
+<td>19</td>
+<td>CLAUDE.md:L119 前半「特定の相手の成果物は本人の名前」</td>
+<td>宛名と二人称は本人の名前</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>全役（指示書を書く側の1問も含む）</td>
+</tr>
+<tr>
+<td>20</td>
+<td>CLAUDE.md:L119 後半「recruit の check_test_pii・pub_publish_dir.py --allow-names」</td>
+<td>recruit の道具名と exit 3 の扱い</td>
+<td>本文(repo)</td>
+<td>user×起動(全役)</td>
+<td>repo(recruit)×機械が載せる・<code>pub_publish_dir.py</code> の止める文面＋recruit CLAUDE.md</td>
+<td>移す</td>
+<td>repo 固有の道具の手順が user 範囲に在る＝範囲の置き違い</td>
+</tr>
+<tr>
+<td>21</td>
+<td>CLAUDE.md:L122-126「予約リンク」</td>
+<td>ctx:scheduling-links を引く・求職者に渡さない</td>
+<td>標識＋本文</td>
+<td>user×起動(全役)</td>
+<td>標識＝標識節／「求職者には渡さない」＝ctx 本文</td>
+<td>まとめる</td>
+<td>ctx は自前の標識の器を持たない＝標識だけ残す</td>
+</tr>
+<tr>
+<td>22</td>
+<td>CLAUDE.md:L128-142「実行場所の既定はクラウド」</td>
+<td>状態は外・ローカル2クラス・鍵は同じ・許可ドメインの正本</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同（細目は ctx:cloud-env-procedures）</td>
+<td>そのまま</td>
+<td>置き場を決める瞬間は誰も信号を出せない＝常時</td>
+</tr>
+<tr>
+<td>23</td>
+<td>CLAUDE.md:L144-153「境界は事業ごと」</td>
+<td>資源・repo・物は事業ごと</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>作る前の1問＝常時</td>
+</tr>
+<tr>
+<td>24</td>
+<td>CLAUDE.md:L155-172「実行の分担優先順位」</td>
+<td>口・権限・向き・人手3クラス・時間待ちは機械</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同（細目 guard-details）</td>
+<td>そのまま</td>
+<td>人に振りかける瞬間は常時</td>
+</tr>
+<tr>
+<td>25</td>
+<td>CLAUDE.md:L174-185「待ちは起こされる形」</td>
+<td>最初に知るのは誰か・宣言①〜③・保険に計器</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる（<code>_wait_naming.py</code> が待ちのコード・票に触れた瞬間）＋本文は guard-details／CLAUDE.md に標識1行</td>
+<td>移す</td>
+<td>発火は待ちを書く瞬間で機械が拾える。ただし票を書く瞬間に届くかを試験で測ってから</td>
+</tr>
+<tr>
+<td>26</td>
+<td>CLAUDE.md:L187-191「決めるのも測るのも使う瞬間で」</td>
+<td>選択は使う入口に・計器は同じ環境</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる・<code>rules/code-structure-rules.md</code>（paths: コード）</td>
+<td>移す</td>
+<td>要るのはコード・道具を書く瞬間</td>
+</tr>
+<tr>
+<td>27</td>
+<td>CLAUDE.md:L193-197「予算超過の合図」</td>
+<td>線を動かして黙らせない・閉じ方2つ</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>線は hook・設定・報告・票のどこでも動く＝信号が1つに決まらない</td>
+</tr>
+<tr>
+<td>28</td>
+<td>CLAUDE.md:L199-203「番人は直して通す」</td>
+<td>直し方が1つなら updatedInput</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる・新設 <code>rules/hook-authoring.md</code>（paths: <code>**/hooks/**/*.py</code>）</td>
+<td>移す</td>
+<td>要るのは hook を書く瞬間だけ。器が無いので作る（②-4）</td>
+</tr>
+<tr>
+<td>29</td>
+<td>CLAUDE.md:L205-212「異常の知らせは司令塔へ」</td>
+<td>通知は alert_route を通す・人の画面は3クラスだけ</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる（通知の出口を書く瞬間の合図）＋CLAUDE.md に標識1行</td>
+<td>移す</td>
+<td>要るのは通知コードを書く瞬間。paths で拾えないので載せる hook を作る（②-6）まで常駐のまま</td>
+</tr>
+<tr>
+<td>30</td>
+<td>CLAUDE.md:L214-218「ブラウザは共有の関数」</td>
+<td>browserkit を import・skill を引く</td>
+<td>標識＋本文</td>
+<td>user×起動(全役)</td>
+<td>user×引かれる・skill <code>browser-automation-routes</code>（説明文が自前の標識）</td>
+<td>移す</td>
+<td>skill は自前の標識の器を持つ＝CLAUDE.md の標識は要らない。「browserkit を import」を説明文へ</td>
+</tr>
+<tr>
+<td>31</td>
+<td>CLAUDE.md:L220-224「秘密はポップアップ」</td>
+<td>頼まれる前に secret_prompt・貼らせない</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>要ると分かった瞬間は常時。執行者 <code>check_secret_intake.py</code></td>
+</tr>
+<tr>
+<td>32</td>
+<td>CLAUDE.md:L226-236「画面を持つ成果物」</td>
+<td>押し試験・screen-sweep・2ボタン・カレンダー部品</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>押し試験＝<code>rules/test-rules.md</code>（paths・既に正本）／指示書の完了条件＝skill <code>code-instruction</code>／2ボタン・カレンダー＝skill <code>ja-web-page</code>／screen-sweep＝自前の説明文</td>
+<td>割る</td>
+<td>4本とも発火の違う器に家がある</td>
+</tr>
+<tr>
+<td>33</td>
+<td>CLAUDE.md:L238-246「数字と情報はデータ層から」</td>
+<td>データ層の口から読む・別源で埋めない</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同（細目 ctx:data-shape・guard-details）</td>
+<td>そのまま</td>
+<td>数字を出す瞬間は常時</td>
+</tr>
+<tr>
+<td>34</td>
+<td>CLAUDE.md:L248-256「コードは仕様の状態関数」</td>
+<td>検算1問・Tell Don't Ask</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>検算1問（票を書く側）＝skill <code>code-instruction</code>／Tell Don't Ask＝<code>rules/code-structure-rules.md</code></td>
+<td>割る</td>
+<td>票を書く瞬間とコードを書く瞬間で発火が違う</td>
+</tr>
+<tr>
+<td>35</td>
+<td>CLAUDE.md:L258-262「N回目チェック」</td>
+<td>前例を retrieve</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>着手前＝常時</td>
+</tr>
+<tr>
+<td>36</td>
+<td>CLAUDE.md:L264-279「再発明チェック」</td>
+<td>世の中では何と呼ぶか・語彙を渡す</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>着手前＝常時。<code>check_reinvention_check.py</code> は載せる側の補助</td>
+</tr>
+<tr>
+<td>37</td>
+<td>CLAUDE.md:L281-289「作ったら索引に載せる」</td>
+<td>新規資産に導線1本</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>作る瞬間は全役・全種類のファイル</td>
+</tr>
+<tr>
+<td>38</td>
+<td>CLAUDE.md:L291-298 機械化の階段・不可・自動化→S</td>
+<td>S への指し先3本</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>指し先は起動の器</td>
+</tr>
+<tr>
+<td>39</td>
+<td>CLAUDE.md:L300-312「ドキュメント体系」表</td>
+<td>PLAN/SPEC/TODO/KNOWLEDGE/CLAUDE.md の役目</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる・新設 <code>rules/docs-roles.md</code>（paths: <code>**/docs/*.md</code>・<code>**/CLAUDE.md</code>）／「新 repo に読み込み表」＝skill <code>setup-project</code></td>
+<td>移す</td>
+<td>要るのは docs を書く瞬間</td>
+</tr>
+<tr>
+<td>40</td>
+<td>CLAUDE.md:L314-318「KNOWLEDGE 単一責任」開始時に読まない</td>
+<td>開始時に読まず grep で引く</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>起動時の行動＝起動の器</td>
+</tr>
+<tr>
+<td>41</td>
+<td>CLAUDE.md:L320「帰結2・3 は S」</td>
+<td>S への指し先</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>なし</td>
+<td>消す</td>
+<td>指し先は起動の器</td>
+</tr>
+<tr>
+<td>42</td>
+<td>CLAUDE.md:L322-329「置き場の振り分け」</td>
+<td>ctx:placement-table を引く・共通ルールの変更は拓也の承認・memory は承認不要・モデル名を書かない</td>
+<td>標識＋本文</td>
+<td>user×起動(全役)</td>
+<td>標識＝標識節／採択の規則（承認・memory 承認不要）＝CLAUDE.md 本文（授権の鎖の節）／モデル名＝settings.json がデータ</td>
+<td>割る</td>
+<td>標識と採択の規則と所在が同居</td>
+</tr>
+<tr>
+<td>43</td>
+<td>CLAUDE.md:L327 旧名「Cowork wiki」</td>
+<td>人生・事業 wiki の旧名</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>標識節（用語）</td>
+<td>まとめる</td>
+<td>読み替えは1か所に</td>
+</tr>
+<tr>
+<td>44</td>
+<td>CLAUDE.md:L331-333「運用ルールの正本一覧」</td>
+<td>ctx:placement-table を引く</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>標識節</td>
+<td>まとめる</td>
+<td>中身の索引はこの全数表で置き換え候補</td>
+</tr>
+<tr>
+<td>45</td>
+<td>CLAUDE.md:L335-339「Compact instructions」</td>
+<td>要約に残す4点＋子と原則</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×機械が載せる・<code>check_precompact_instructions.py</code>（PreCompact）</td>
+<td>まとめる</td>
+<td>2か所に同じ指示。PreCompact だけで要約器に届くと試験で測れたら CLAUDE.md 側を消す</td>
+</tr>
+<tr>
+<td>46</td>
+<td>（新設）CLAUDE.md 本文「拓也に見せる文は日本語」</td>
+<td>S L19 から昇格</td>
+<td>本文</td>
+<td>—</td>
+<td>user×起動(全役)・CLAUDE.md</td>
+<td>作る</td>
+<td>実装の子・critic・researcher も要る（agents が MEMORY を出典に写している）。8-2-2 の「全役に要る部分を広い器へ」</td>
+</tr>
+<tr>
+<td>47</td>
+<td>（新設）CLAUDE.md 標識節（節頭「承認不要・本文を持たない」）</td>
+<td>ctx・rules(paths無し)・R の標識と用語の読み替え</td>
+<td>標識</td>
+<td>—</td>
+<td>user×起動(全役)・CLAUDE.md</td>
+<td>作る</td>
+<td>8-2-1</td>
+</tr>
+<tr>
+<td>48</td>
+<td>（新設）CLAUDE.md 授権の鎖の節</td>
+<td>3段の授権・(B)・auto-memory を①の家と認める</td>
+<td>本文</td>
+<td>—</td>
+<td>user×起動(全役)・CLAUDE.md</td>
+<td>作る</td>
+<td>04:36 の決定2つと 8-1 の鎖に家が無い</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong>S＝context/shireitou-context.md（節ごと）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>49</td>
+<td>S:L1 冒頭「実装の子以外に全文」</td>
+<td>器の宣言</td>
+<td>標識</td>
+<td>user×起動(非impl)</td>
+<td>同・述語を実装と合わせる（対話=全文・print非impl=標識・impl=なし）</td>
+<td>鎖を直す</td>
+<td>宣言と inject_discipline の実際の分岐（print はポインタだけ）が違う。分冊の理由1行も無い</td>
+</tr>
+<tr>
+<td>50</td>
+<td>S:L3-7「拓也について」</td>
+<td>博士休学・軽貨物・MNP・目標</td>
+<td>データ</td>
+<td>user×起動(対話)</td>
+<td>データ・persona／人生・事業 wiki（引かれる）</td>
+<td>データへ</td>
+<td>人物像はデータ。中身も古い</td>
+</tr>
+<tr>
+<td>51</td>
+<td>S:L9-15「思考スタイルと癖」</td>
+<td>ENTP・弱点・広げすぎ・半自動化の主語</td>
+<td>データ＋本文</td>
+<td>user×起動(対話)</td>
+<td>人物像＝persona（データ）／「広げることを止めない」「半自動化は拓也の手の選び方」＝CLAUDE.md「発散は資産」の写しなのでそちらへ</td>
+<td>割る</td>
+<td>人物像と規範の写しが同居</td>
+</tr>
+<tr>
+<td>52</td>
+<td>S:L17-25「接し方」</td>
+<td>日本語・共感スキップ・盲点指摘・参謀・FSRP 批評・顔が見える</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>日本語＝CLAUDE.md（#46）／残り＝S のまま（対話の器）</td>
+<td>割る</td>
+<td>日本語だけ全役に要る</td>
+</tr>
+<tr>
+<td>53</td>
+<td>S:L29-30 可視化「FSRP 構造で出す」「pub が既定」</td>
+<td>平文の構造・pub の手順と経緯</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>FSRP 構造＝S（対話の出力）／pub の家＝CLAUDE.md（#18）で S は指し先1行、作り方の手順＝ctx 化</td>
+<td>割る</td>
+<td>8-2-2（L118 の pub と帯は CLAUDE.md が家・S は指し先）</td>
+</tr>
+<tr>
+<td>54</td>
+<td>S:L31-32 可視化「表示 URL・tree-map/dataviz/slide・デザイン主管の順」</td>
+<td>skill の振り分けと衝突順</td>
+<td>標識</td>
+<td>user×起動(対話)</td>
+<td>user×引かれる・各 skill の説明文（自前の標識）／主管順は <code>ja-web-page</code>・<code>artifact-design</code> の本文</td>
+<td>移す</td>
+<td>skill は自前の標識を持つ</td>
+</tr>
+<tr>
+<td>55</td>
+<td>S:L33-35 文体の2段構え</td>
+<td>常駐の圧縮規律・重装は skill</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>毎ターンの出力に薄く当てる＝対話の起動</td>
+</tr>
+<tr>
+<td>56</td>
+<td>S:L36 HTML 読み物は図解主体・critic 3回・帯</td>
+<td>図1枚＋3〜5文・読者 critic・sticky 帯</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>user×引かれる・skill <code>ja-web-page</code> 本文（帯は CLAUDE.md #18 が家）</td>
+<td>移す</td>
+<td>発火は読み物 HTML を作る瞬間。実装の子にも要るのに今は届かない</td>
+</tr>
+<tr>
+<td>57</td>
+<td>S:L40-50「機械化の階段」</td>
+<td>閉じる前に機械側へ写す・昇格の契機</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同（非impl）</td>
+<td>そのまま</td>
+<td>何を機械化するかは票を切る側の仕事</td>
+</tr>
+<tr>
+<td>58</td>
+<td>S:L52-60「不可と書きかけたら」</td>
+<td>文脈を捨てて要件だけで1本・課金前に自前で</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>user×起動(全役)・CLAUDE.md（核2行）＋R</td>
+<td>移す</td>
+<td>実装の子も「不可」を書く。執行者 <code>check_untested_denial.py</code>・<code>check_search_giveup.py</code> の親もここ</td>
+</tr>
+<tr>
+<td>59</td>
+<td>S:L62-74「自動化が詰まったら」</td>
+<td>否定は判定できない・当事者に聞く</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>自動化を設計する側の原理</td>
+</tr>
+<tr>
+<td>60</td>
+<td>S:L76-78 KNOWLEDGE 帰結の前置き</td>
+<td>帰結1は CLAUDE.md</td>
+<td>標識</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>分界の説明</td>
+</tr>
+<tr>
+<td>61</td>
+<td>S:L80-87 帰結2「再発防止の階段」</td>
+<td>想起漏れは N=1 で機械へ・昇格と降格</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>機械化を決めるのは司令塔</td>
+</tr>
+<tr>
+<td>62</td>
+<td>S:L89-91 帰結3「責任の分界」</td>
+<td>KNOWLEDGE は事例・行動の条文は hook/skill</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>user×機械が載せる・<code>rules/docs-roles.md</code>（paths: <code>**/KNOWLEDGE*.md</code>）</td>
+<td>移す</td>
+<td>KNOWLEDGE を書くのは実装の子も＝今は書く者に届かない</td>
+</tr>
+<tr>
+<td>63</td>
+<td>S:L93-97 セッション分割の要約</td>
+<td>baton を引け・親で実装しない・Impl はクラウド</td>
+<td>本文＋標識</td>
+<td>user×起動(対話)</td>
+<td>「親で実装しない」＝S のまま（撒く前に要る・8-2-6）／標識＝S のまま</td>
+<td>そのまま</td>
+<td>撒く前の既定</td>
+</tr>
+<tr>
+<td>64</td>
+<td>S:L99-104「実装は親でやらない」倒し方</td>
+<td>-Handover で子へ</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>65</td>
+<td>S:L106-110「どこで走るか」越えられない壁①〜⑦・ローカルに倒れたら</td>
+<td>cloud_route の判定・壁・-LocalWhy の形</td>
+<td>本文＋データ</td>
+<td>user×起動(対話)</td>
+<td>user×撒く行為の引き金・<code>context/baton-procedures.md</code>（引かれる）＋執行者 <code>new_session.ps1</code> exit 9／壁の表のデータ＝<code>cloud_route_walls.py</code></td>
+<td>移す</td>
+<td>約5KB の細目は撒く瞬間にだけ要り、道具が文面で教える</td>
+</tr>
+<tr>
+<td>66</td>
+<td>S:L112-114 例外・小票レーン</td>
+<td>Edit/Write 5回以内・small_ticket の門</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>例外の目安＝S のまま／小票レーンの手順＝baton-procedures＋<code>check_small_ticket_entry.py</code> の合図文</td>
+<td>割る</td>
+<td>目安は既定、手順は撒く瞬間</td>
+</tr>
+<tr>
+<td>67</td>
+<td>S:L115 <code>-Model sonnet</code> を明示・ModelWhy</td>
+<td>モデル指定と exit 9</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>user×機械が止める・直す・<code>new_session.ps1</code>（自分が家）＋baton-procedures</td>
+<td>移す</td>
+<td>道具が止めて形を出す</td>
+</tr>
+<tr>
+<td>68</td>
+<td>S:L116 既定の位置づけ</td>
+<td>投げ先の判定より手前</td>
+<td>本文</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>—</td>
+</tr>
+<tr>
+<td>69</td>
+<td>S:L118-121 投げ先の判定</td>
+<td>baton への標識</td>
+<td>標識</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>baton は自前の標識を持たない引く器</td>
+</tr>
+<tr>
+<td>70</td>
+<td>S:L123-134「いつ切るか」L*・強制の線</td>
+<td>実測 k<em>=2・L</em>≈300k・ctx_enforce の線・切ってはいけない3つ</td>
+<td>本文＋データ</td>
+<td>user×起動(対話)</td>
+<td>実測値＝データ（claude-ops docs/session-split-theory.md）／線の値＝<code>tools/compact_window.json</code>・<code>check_context_enforce.py</code>／「切ってはいけない3つ」＝S のまま</td>
+<td>割る</td>
+<td>規範とデータ・機械の値が同居</td>
+</tr>
+<tr>
+<td>71</td>
+<td>S:L136-149 司令塔の切り時・どう渡す・何を渡す</td>
+<td>baton への標識＋要約</td>
+<td>標識</td>
+<td>user×起動(対話)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>*<em>context/<em>.md（ファイルごと・データが混ざる節は節ごと）</em></em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>72</td>
+<td>context/baton-procedures.md（4節）</td>
+<td>投げ先・切り時・渡し方・何を渡すか</td>
+<td>本文</td>
+<td>user×引かれる</td>
+<td>user×撒く行為の引き金・同</td>
+<td>そのまま</td>
+<td>8-2-6 の家。#65・#66 の受け皿</td>
+</tr>
+<tr>
+<td>73</td>
+<td>context/cloud-child-land-steps.md</td>
+<td>クラウドの子の着地・運搬の手順（旗で節を選ぶ）</td>
+<td>本文</td>
+<td>セッション(クラウドの子)×引かれる（種が指す）</td>
+<td>同</td>
+<td>そのまま</td>
+<td>種が旗で指す＝標識は種が持つ</td>
+</tr>
+<tr>
+<td>74</td>
+<td>context/cloud-env-procedures.md</td>
+<td>許可ドメイン・鍵・Pixel 経路</td>
+<td>本文＋データ</td>
+<td>user×引かれる</td>
+<td>手順＝同／鍵の列挙と経路＝データ（cloud_accounts.json・KNOWLEDGE）</td>
+<td>そのまま</td>
+<td>小さく、列挙は手順の一部</td>
+</tr>
+<tr>
+<td>75</td>
+<td>context/data-shape.md</td>
+<td>答える問いを先に試験に</td>
+<td>本文</td>
+<td>user×引かれる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>CLAUDE.md の標識から引かれる</td>
+</tr>
+<tr>
+<td>76</td>
+<td>context/guard-details.md（7節）</td>
+<td>番人が文面で教える細目の原文</td>
+<td>本文</td>
+<td>user×引かれる＋機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>各節末に番人名あり＝執行者の指し先として正しい</td>
+</tr>
+<tr>
+<td>77</td>
+<td>context/guard-details.md「実行の分担」ゆうと・末尾5444 の SMS</td>
+<td>人の名前・電話番号末尾</td>
+<td>データ</td>
+<td>user×引かれる</td>
+<td>データ・人生・事業 wiki（人物）＋mobile-control の docs</td>
+<td>データへ</td>
+<td>人物と回線の事実が規範の器に</td>
+</tr>
+<tr>
+<td>78</td>
+<td>context/guard-details.md「画面を持つ成果物」🐞の届け先は事業ごと</td>
+<td>届け先の振り分け</td>
+<td>本文＋データ</td>
+<td>user×引かれる</td>
+<td>規範（形は共通・届け先は事業）＝同／ch・鍵＝各 repo</td>
+<td>そのまま</td>
+<td>規範部分は短い</td>
+</tr>
+<tr>
+<td>79</td>
+<td>context/guarded-hosts-probe-seed.md</td>
+<td>表へ書く python の写し</td>
+<td>データ</td>
+<td>user×引かれる</td>
+<td>データ・tools/ 側</td>
+<td>データへ</td>
+<td>規範でなく道具の写し</td>
+</tr>
+<tr>
+<td>80</td>
+<td>context/nlm-procedures.md</td>
+<td>NLM の投入・トークン・層化</td>
+<td>本文</td>
+<td>user×引かれる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>nlm-research から引かれる</td>
+</tr>
+<tr>
+<td>81</td>
+<td>context/placement-table.md「置き場の振り分け」表</td>
+<td>何をどこに書くか</td>
+<td>標識</td>
+<td>user×引かれる</td>
+<td>同（列に範囲×引き金を足し、この全数表の軸で引き直す）</td>
+<td>割る</td>
+<td>軸の無い1列の一覧（§3 所見）。store_map が見出しを読むので見出しは保つ</td>
+</tr>
+<tr>
+<td>82</td>
+<td>context/placement-table.md「SPEC」節</td>
+<td>spec_docs・節は家1つ（拓也承認 12-04）</td>
+<td>本文</td>
+<td>user×引かれる</td>
+<td>user×機械が載せる・<code>rules/docs-roles.md</code>（paths: <code>**/docs/SPEC*.md</code>）</td>
+<td>移す</td>
+<td>索引のファイルに本文が住んでいる＝単一責任違反</td>
+</tr>
+<tr>
+<td>83</td>
+<td>context/ponytail_ladder.md</td>
+<td>作り方の梯子（A/B の B 群だけ）</td>
+<td>本文</td>
+<td>セッション(B群)×機械が載せる（inject_ladder_ab）</td>
+<td>同</td>
+<td>そのまま</td>
+<td>試験中の注入。分冊理由は票に在る</td>
+</tr>
+<tr>
+<td>84</td>
+<td>context/scheduling-links.md</td>
+<td>予約 URL と渡し分け</td>
+<td>データ＋本文</td>
+<td>user×引かれる</td>
+<td>URL＝データ（人生・事業 wiki が正）／渡し分けの規範＝同</td>
+<td>そのまま</td>
+<td>引く語が決まっている小さな器</td>
+</tr>
+<tr>
+<td>85</td>
+<td>context/slack-entrances.md「3層・口・足し方」</td>
+<td>どの口で読む書くか</td>
+<td>本文</td>
+<td>user×引かれる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>—</td>
+</tr>
+<tr>
+<td>86</td>
+<td>context/slack-entrances.md「いまの台帳」</td>
+<td>ワークスペースの一覧</td>
+<td>データ</td>
+<td>user×引かれる</td>
+<td>データ・<code>tools/slack_workspaces.json</code></td>
+<td>データへ</td>
+<td>台帳の写し</td>
+</tr>
+<tr>
+<td>87</td>
+<td>context/tenkaiten-check.md</td>
+<td>展開点チェック（4種の手の直前）</td>
+<td>本文</td>
+<td>user×機械が載せる（check_tenkaiten_check）</td>
+<td>同</td>
+<td>そのまま</td>
+<td>hook が載せる本文の家</td>
+</tr>
+<tr>
+<td>88</td>
+<td>context/thinking-os-snapshot.md</td>
+<td>thinking.md の [code-os] 行の写し</td>
+<td>データ</td>
+<td>user×起動(全役)（クラウドで源が無いとき）</td>
+<td>データ（運搬用の写し）</td>
+<td>そのまま</td>
+<td>写しの運搬手段で規範の家ではない。中身の扱いは #99-103</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>*<em>rules/<em>.md（paths の有無）</em></em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>89</td>
+<td>rules/model-effort-rules.md（paths 無し）クイックリファレンス</td>
+<td>考える/動かす/調べる/雑用のモデル・effort</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>user×撒く行為の引き金・baton-procedures＋<code>new_session.ps1</code>（-Model 判定）／対話の自分の /model は S</td>
+<td>移す</td>
+<td>モデルを選ぶのは撒く側と対話だけ＝実装の子に常駐は過剰</td>
+</tr>
+<tr>
+<td>90</td>
+<td>rules/model-effort-rules.md「現在: opus」「Opus 5.5」</td>
+<td>settings.json の値</td>
+<td>データ</td>
+<td>user×起動(全役)</td>
+<td>データ・settings.json</td>
+<td>データへ</td>
+<td>CLAUDE.md が禁じる「モデル名を書く」と同型</td>
+</tr>
+<tr>
+<td>91</td>
+<td>rules/model-effort-rules.md デバッグは考える側</td>
+<td>原因未特定は上位モデル</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>同上（撒く行為）・執行者 <code>check_spawn_model_cause_unknown.py</code></td>
+<td>移す</td>
+<td>撒く瞬間の規範</td>
+</tr>
+<tr>
+<td>92</td>
+<td>rules/model-effort-rules.md「セッション分割」各節</td>
+<td>baton への標識（S と同じ並び）</td>
+<td>標識</td>
+<td>user×起動(全役)</td>
+<td>S 側の標識1本</td>
+<td>まとめる</td>
+<td>S と二重の標識</td>
+</tr>
+<tr>
+<td>93</td>
+<td>rules/model-effort-rules.md「実装の子に当たる行」</td>
+<td>compact の窓・継投・小票</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>セッション(impl)×引かれる・skill <code>cowork-impl</code>（本文で「正本は cowork-impl」と自認）</td>
+<td>移す</td>
+<td>正本が別に在る写し</td>
+</tr>
+<tr>
+<td>94</td>
+<td>rules/nlm-research.md（paths 無し）</td>
+<td>権威文書型/分布型の判定・分布型の作法</td>
+<td>本文</td>
+<td>user×起動(全役)</td>
+<td>本文＝user×引かれる（ctx か skill）／「調査の着手前にこれを読み型を1行宣言」＝CLAUDE.md 標識節</td>
+<td>割る</td>
+<td>5KB の本文を全役に常駐させる理由（paths が無い）は標識1行で解ける。researcher は既に Read する</td>
+</tr>
+<tr>
+<td>95</td>
+<td>rules/nlm-research.md 冒頭「NLM＝Gemini Notebook」</td>
+<td>呼び名の対応</td>
+<td>データ</td>
+<td>user×起動(全役)</td>
+<td>データ・人生・事業 wiki の用語＋標識節の読み替え1行</td>
+<td>データへ</td>
+<td>用語の事実</td>
+</tr>
+<tr>
+<td>96</td>
+<td>rules/canon-write-rules.md（paths: canons）</td>
+<td>canon に書く規律</td>
+<td>本文</td>
+<td>user×機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>97</td>
+<td>rules/cloud-cost-rules.md（paths: deploy・Dockerfile）</td>
+<td>費用のポインタ</td>
+<td>標識</td>
+<td>user×機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>98</td>
+<td>rules/code-structure-rules.md（paths: コード）</td>
+<td>構造の条・第1級・strangler</td>
+<td>本文</td>
+<td>user×機械が載せる</td>
+<td>同（#26・#34 の受け皿）</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>99</td>
+<td>rules/deploy-rules.md（paths: cloudbuild・Dockerfile）</td>
+<td>main push が唯一の反映・箱の設計・初回手順</td>
+<td>本文＋手順</td>
+<td>user×機械が載せる</td>
+<td>本文＝同／「導入時の初回手順」＝skill <code>setup-project</code></td>
+<td>割る</td>
+<td>25KB。初回手順は repo を作る瞬間の引き金</td>
+</tr>
+<tr>
+<td>100</td>
+<td>rules/numbers-page-checklist.md（paths: 数字の画面）</td>
+<td>数字の画面のチェック</td>
+<td>本文</td>
+<td>user×機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>101</td>
+<td>rules/skills-source-rules.md（paths: skills）</td>
+<td>skills-src が編集起点</td>
+<td>本文</td>
+<td>user×機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅（Bash 経路は hook が執行）</td>
+</tr>
+<tr>
+<td>102</td>
+<td>rules/test-rules.md（paths: コード・html）</td>
+<td>出力証拠・設計原則・押し試験・報告形式</td>
+<td>本文</td>
+<td>user×機械が載せる</td>
+<td>同（#32 の受け皿）</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>103</td>
+<td>rules/code-structure-map.html</td>
+<td>構造の図</td>
+<td>データ</td>
+<td>（.md でないので載らない）</td>
+<td>データ・claude-ops docs</td>
+<td>データへ</td>
+<td>規範の器のディレクトリに置かれた図</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>*<em>agents/<em>.md（範囲＝セッション×起動(subagent)）</em></em></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>104</td>
+<td>agents/critic.md「CLAUDE.md の代わりに持つ決まり」</td>
+<td>PII・日本語・送信課金しない（omitClaudeMd の写し）</td>
+<td>本文(写し)</td>
+<td>セッション×起動(subagent)</td>
+<td>同（除外理由1行あり＝8-2-2 の写しの例外）</td>
+<td>鎖を直す</td>
+<td>「日本語」の出典が「各 repo の MEMORY.md の feedback」＝親は S L19（移した後は CLAUDE.md #46）。ずれの計器も無い</td>
+</tr>
+<tr>
+<td>105</td>
+<td>agents/critic.md 本体（進め方・観点・persona-critic）</td>
+<td>批判の手順</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>106</td>
+<td>agents/researcher.md「CLAUDE.md の代わりに持つ決まり」</td>
+<td>nlm-research を Read・送信課金しない・(b)・PII・日本語</td>
+<td>本文(写し)</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>鎖を直す</td>
+<td>日本語の出典が #104 と同じ誤り</td>
+</tr>
+<tr>
+<td>107</td>
+<td>agents/researcher.md 本体</td>
+<td>役割・制約の読み込み・報告形式</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>108</td>
+<td>agents/crowdsourcing-hakase.md</td>
+<td>正本・版ゲート・安全境界</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>鎖を直す</td>
+<td>description の「ビジネス判断（②は拓也へ）」が廃止表記「②」。中身はそのまま</td>
+</tr>
+<tr>
+<td>109</td>
+<td>agents/line-hakase.md</td>
+<td>同型（LINE）</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>鎖を直す</td>
+<td>同上「②は拓也へ」</td>
+</tr>
+<tr>
+<td>110</td>
+<td>agents/funding-law-hakase.md</td>
+<td>同型（資金・法務）</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>そのまま</td>
+<td>表記は現行</td>
+</tr>
+<tr>
+<td>111</td>
+<td>agents/meta-reviewer.md</td>
+<td>hook・agent のレビュー</td>
+<td>本文</td>
+<td>セッション×起動(subagent)</td>
+<td>同</td>
+<td>鎖を直す</td>
+<td>「実装はユーザーの判断を待つ」が「発散は資産」「自走の既定」と逆向き＝親が切れている</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td><strong>persona の [code-os]（thinking.md・全セッションに注入）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>112</td>
+<td>thinking.md:L111 DP2L</td>
+<td>決定論と確率論の二層設計</td>
+<td>データ（本文として読まれている）</td>
+<td>user×起動(全役)</td>
+<td>人物像＝persona（データ・引かれる）／設計の原理としての本文＝授権②の候補→採択されたら CLAUDE.md</td>
+<td>割る</td>
+<td>採択を経ないデータが全役の起動に載っている（§3 案1）。人物像は授権②＝候補</td>
+</tr>
+<tr>
+<td>113</td>
+<td>thinking.md:L112 FSRP</td>
+<td>フラクタル単一責任</td>
+<td>データ（同）</td>
+<td>user×起動(全役)</td>
+<td>同上（批評のレンズとしては S「接し方」L24 が既に本文）</td>
+<td>割る</td>
+<td>本文は S に在る＝注入の分は二重</td>
+</tr>
+<tr>
+<td>114</td>
+<td>thinking.md:L113 理想理論はズレ検出器</td>
+<td>美しさの効用は欠落の可視化</td>
+<td>データ</td>
+<td>user×起動(全役)</td>
+<td>データ・persona（引かれる）</td>
+<td>データへ</td>
+<td>行動を指定しない人物像</td>
+</tr>
+<tr>
+<td>115</td>
+<td>thinking.md:L114 思考OSの母語は物理アナロジー</td>
+<td>説明は物理の構図で</td>
+<td>データ（対話の接し方として読まれる）</td>
+<td>user×起動(全役)</td>
+<td>接し方として使うなら S（対話）へ授権②候補／他はデータ</td>
+<td>割る</td>
+<td>実装の子には不要</td>
+</tr>
+<tr>
+<td>116</td>
+<td>thinking.md:L116 決裁者を押さえる</td>
+<td>最後に決めるのは誰かを最初に聞く</td>
+<td>データ＋本文</td>
+<td>user×起動(全役)</td>
+<td>拓也 11-19「グローバルに残そう」＝授権③の命令として本文化（家は S「接し方」か CLAUDE.md）／人物像はデータ</td>
+<td>割る</td>
+<td>命令が逐語で在るのに家がデータの注入</td>
+</tr>
+<tr>
+<td>117</td>
+<td>hooks/inject_discipline.py の思考OS 注入（実装の子にも）</td>
+<td>[code-os] を全役に載せる仕組み</td>
+<td>器</td>
+<td>user×機械が載せる(全役)</td>
+<td>採択済みの本文だけを載せる（データの注入をやめる）</td>
+<td>鎖を直す</td>
+<td>載せる行の親（採択）が無い</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td><strong>auto-memory（claude-ops・65本）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>118</td>
+<td>memory/MEMORY.md 入口「置くもの: 環境の手口・拓也の癖・進行中の事情」</td>
+<td>索引と入口の宣言</td>
+<td>標識</td>
+<td>repo×起動</td>
+<td>repo×起動（04:36 ①）・宣言を「repo 範囲の授権①の規範＋環境の手口」に書き直す</td>
+<td>割る</td>
+<td>「拓也の癖」は persona（データ）。①の家と認めた以上、規範を置くことを入口に書く</td>
+</tr>
+<tr>
+<td>119</td>
+<td>memory/adopt-trend-essence-fusion.md（feedback）</td>
+<td>外の良いものは本質を抜いて融合</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・user 範囲の授権①の家（②-2 で作る）</td>
+<td>移す</td>
+<td>拓也 11-07 の発話で全 repo の行動を決める＝範囲の置き違い</td>
+</tr>
+<tr>
+<td>120</td>
+<td>memory/vetted-external-code-run-ok.md（feedback）</td>
+<td>確かめた外部コードは実行してよい</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>同上</td>
+<td>移す</td>
+<td>同上（11-05）</td>
+</tr>
+<tr>
+<td>121</td>
+<td>memory/public-url-via-pages-repo.md（feedback）</td>
+<td>外向けは pub で URL</td>
+<td>本文(写し)</td>
+<td>repo×引かれる</td>
+<td>なし（CLAUDE.md #18 が家）</td>
+<td>消す</td>
+<td>上位に家がある写し。経緯は R に在る</td>
+</tr>
+<tr>
+<td>122</td>
+<td>memory/thinking-os-in-artifacts.md（feedback）</td>
+<td>成果物に DP2L/FSRP を写す</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×起動(対話)・S「接し方」/可視化（授権②候補）</td>
+<td>移す</td>
+<td>全 repo の成果物を変える人物由来の規範</td>
+</tr>
+<tr>
+<td>123</td>
+<td>memory/fsrp-substrate-not-slot.md（feedback）</td>
+<td>FSRP をスロット名にしない</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・skill 群の設計（structure-surgery 本文）か②-2</td>
+<td>移す</td>
+<td>skill 設計の規範で repo を問わない</td>
+</tr>
+<tr>
+<td>124</td>
+<td>memory/writing-ab-needs-human-judge.md（feedback）</td>
+<td>文章 A/B は拓也の読感が上</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・skill <code>natural-writing</code>/<code>craft-writing</code> の評価節</td>
+<td>移す</td>
+<td>発火は文章 skill の A/B を回す瞬間</td>
+</tr>
+<tr>
+<td>125</td>
+<td>memory/virtual-stakeholder-critic-review.md（feedback）</td>
+<td>決裁者向け資料は仮想決裁者 critic</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・agent <code>critic</code> か skill <code>critic-rounds</code> 本文</td>
+<td>移す</td>
+<td>発火は決裁者向け資料を仕上げる瞬間</td>
+</tr>
+<tr>
+<td>126</td>
+<td>memory/chrome-tab-hygiene-automation.md（feedback）</td>
+<td>作ったタブは閉じて終わる</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・skill <code>claude-in-chrome</code>／<code>browser-automation-routes</code></td>
+<td>移す</td>
+<td>ブラウザを使う瞬間の規範で repo を問わない</td>
+</tr>
+<tr>
+<td>127</td>
+<td>memory/approval-prompt-observation-protocol.md（feedback）</td>
+<td>承認プロンプトは拓也の「出た」で判定</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>repo×引かれる（claude-ops）</td>
+<td>そのまま</td>
+<td>権限の切り分けは claude-ops の仕事＝04:36 ① の家</td>
+</tr>
+<tr>
+<td>128</td>
+<td>memory/core-ticket-critic-gate-shape.md（feedback）</td>
+<td>核の票は害の表を重/軽・触るファイル欄</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×引かれる・skill <code>code-instruction</code>＋<code>critic_gate</code> の止める文面</td>
+<td>移す</td>
+<td>全 repo の核の票に当たり、門が exit 17 で教えるべき形</td>
+</tr>
+<tr>
+<td>129</td>
+<td>memory/cloud-child-events-before-judging.md（project）</td>
+<td>子の報告と記録が食い違えば events を読む</td>
+<td>本文</td>
+<td>repo×引かれる</td>
+<td>user×撒く行為の引き金・baton-procedures</td>
+<td>移す</td>
+<td>司令塔の規範で repo を問わない</td>
+</tr>
+<tr>
+<td>130</td>
+<td>memory/land-pc-handoff-auto-spawns-stage2.md（feedback）</td>
+<td>pc= があれば中継係が2段目を撒く</td>
+<td>データ（仕組みの事実）</td>
+<td>repo×引かれる</td>
+<td>データ・claude-ops KNOWLEDGE</td>
+<td>データへ</td>
+<td>行動の指定でなく仕組みの説明</td>
+</tr>
+<tr>
+<td>131</td>
+<td>memory/local-spawn-freeze-20261203.md（project）</td>
+<td>12-03〜 ローカルの子を撒かない</td>
+<td>本文（期限つき命令）</td>
+<td>repo×引かれる</td>
+<td>user×機械が止める・直す・<code>local_impl_freeze.local.json</code>＋<code>new_session.ps1</code> exit 9（自分が家）。解除条件は②-7</td>
+<td>移す</td>
+<td>8-2-8。user 範囲の命令が claude-ops の memory に在る</td>
+</tr>
+<tr>
+<td>132</td>
+<td>memory/cloud-spawn-all-repos-gooner-hold.md（project）</td>
+<td>撒き先アカウントの割当と経緯</td>
+<td>データ（状態）</td>
+<td>repo×引かれる</td>
+<td>データ・<code>repo_accounts</code> の設定（正本）＋経緯は報告書</td>
+<td>データへ</td>
+<td>設定の写しと経緯</td>
+</tr>
+<tr>
+<td>133</td>
+<td>memory/cloud-vm-critic-gate-cannot-close-dotfiles-tickets.md</td>
+<td>（12-03 解消）PC へ倒す理由にならない</td>
+<td>データ</td>
+<td>repo×引かれる</td>
+<td>なし</td>
+<td>消す</td>
+<td>解消済みの事例。索引の行も消す</td>
+</tr>
+<tr>
+<td>134</td>
+<td>memory/travel-form-identity.md（user）</td>
+<td>拓也の基本情報＋私が打てない欄の線引き</td>
+<td>データ＋本文</td>
+<td>repo×引かれる</td>
+<td>基本情報＝人生・事業 wiki（PII）／打てない欄の線引き＝user 範囲（「本人の意思」の具体化）</td>
+<td>割る</td>
+<td>PII が開発 repo の memory に在る</td>
+</tr>
+<tr>
+<td>135</td>
+<td>memory/takuya-mvv-core.md・takuya-email-accounts.md・gooner-jinzai-revenue-goals.md・research-code-location.md・next-pc-requirement.md</td>
+<td>人物・事業・所在の事実 5本</td>
+<td>データ</td>
+<td>repo×引かれる</td>
+<td>データ・persona／人生・事業 wiki</td>
+<td>データへ</td>
+<td>置き場の振り分け表で人物・事業は wiki</td>
+</tr>
+<tr>
+<td>136</td>
+<td>memory の環境の手口（feedback 型の手口12本＋reference 16＋project 約18＋environment 1 ≒ 47本）</td>
+<td>heredoc・CRLF・浅い clone 等</td>
+<td>データ</td>
+<td>repo×引かれる</td>
+<td>同（事例＝データ）</td>
+<td>そのまま</td>
+<td>件数だけ。04:36 ① の家で手口は引かれるデータとして同居可</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td><strong>settings.json の permissions（塊）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>137</td>
+<td>permissions.deny 8行（force push×4・gcloud projects delete×2・firestore databases delete×2）</td>
+<td>取り返せない削除と上書きを止める</td>
+<td>本文（自分が家）</td>
+<td>user×機械が止める・直す</td>
+<td>同＋META.md の台帳に「自分が家・親条文なし・L54 の例外かを確認中」の行</td>
+<td>作る</td>
+<td>8-2-3。L54「削除で止まらない」との関係が条文に無い</td>
+</tr>
+<tr>
+<td>138</td>
+<td>permissions.ask 2行（send_confirm×2）</td>
+<td>外部発信の確定で人に聞く</td>
+<td>執行者</td>
+<td>user×機械が止める・直す</td>
+<td>同・親＝CLAUDE.md「自走の既定」外部発信ゲート（台帳に指し先1行）</td>
+<td>鎖を直す</td>
+<td>執行者は指し先を持つ（8-1）。今は書いた場所が無い</td>
+</tr>
+<tr>
+<td>139</td>
+<td>permissions.allow 151行・defaultMode・additionalDirectories 13</td>
+<td>許可の一覧と設定</td>
+<td>データ</td>
+<td>user×—</td>
+<td>データ（設定）</td>
+<td>そのまま</td>
+<td>規範ではない</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td><strong>hooks（代表と総数）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>140</td>
+<td>hooks 総数: dispatch 経由 215（PreToolUse 124・PostToolUse 24・Stop 25・SessionStart 30・UserPromptSubmit 10・Pre/PostCompact 各1）・<code>check_*.py</code> 173・<code># class: ritual</code> 53／<code>harm</code> 65</td>
+<td>器と執行者の群</td>
+<td>器／執行者</td>
+<td>user×機械が載せる／止める・直す</td>
+<td>同。docstring に「親条文: &lt;器:節&gt;」か「自分が正本」の1行</td>
+<td>作る</td>
+<td>宣言は 0/全ファイル（「親条文」「自分が正本」の語が grep で0件）。8-1 の決まりが未実装</td>
+</tr>
+<tr>
+<td>141</td>
+<td>hooks/check_spawn_model_cause_unknown.py</td>
+<td>原因未特定の sonnet 撒きを opus へ直して通す</td>
+<td>執行者</td>
+<td>user×機械が止める・直す</td>
+<td>同・親＝撒く行為の器のデバッグ行（#91 の移し先）</td>
+<td>鎖を直す</td>
+<td>docstring は条文の場所を文で書いている＝宣言の形に揃え、移した先を指す</td>
+</tr>
+<tr>
+<td>142</td>
+<td>hooks/check_reply_language.py</td>
+<td>英語中心の応答を止める</td>
+<td>執行者</td>
+<td>user×機械が止める・直す</td>
+<td>同・親＝CLAUDE.md #46</td>
+<td>鎖を直す</td>
+<td>親が S（対話だけ）なのに全セッションの Stop で止める＝親の範囲が執行より狭い</td>
+</tr>
+<tr>
+<td>143</td>
+<td>hooks/check_close_verdict.py・check_decision_summary.py・check_design_judgment_calibration.py・check_writegate_stall.py・check_external_artifact_link.py</td>
+<td>§7・設計判断・書込ゲート廃止・pub を見る</td>
+<td>執行者</td>
+<td>user×機械が止める・直す</td>
+<td>同・親＝CLAUDE.md の各節（#13・#15・#10・#18）</td>
+<td>そのまま</td>
+<td>親は在る。宣言行だけ #140 で足す</td>
+</tr>
+<tr>
+<td>144</td>
+<td>hooks/inject_discipline.py・session_context_inject.py・inject_ladder_ab.py・check_tenkaiten_check.py・check_precompact_instructions.py</td>
+<td>S・PHILOSOPHY 目次・梯子・展開点・compact 指示を載せる</td>
+<td>器（載せる）</td>
+<td>user×機械が載せる</td>
+<td>同</td>
+<td>そのまま</td>
+<td>載せる本文の家は ctx/S 側に在る（#45・#117 を除く）</td>
+</tr>
+<tr>
+<td>145</td>
+<td>hooks/check_context_enforce.py・check_small_ticket_budget.py・check_l0_budget.py・check_cowork_claude_md_size.py</td>
+<td>線の値（300k/400k・15分・L0・CLAUDE.md の大きさ）で止める</td>
+<td>本文（自分が家）＋データ</td>
+<td>user×機械が止める・直す</td>
+<td>同。値は設定の表（compact_window.json 等）に寄せ、docstring で「自分が正本」と宣言</td>
+<td>鎖を直す</td>
+<td>線の値が S（#70）と hook の両方に在る＝予算の線の家が2つ</td>
+</tr>
+<tr>
+<td><strong>J</strong></td>
+<td><strong>空き（作る）</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>146</td>
+<td>（空き）user 範囲の授権①の規範の家</td>
+<td>可逆・内向き・上位の具体化で全 repo に当たる Claude の規範</td>
+<td>—</td>
+<td>—</td>
+<td>user×引かれる＋標識節に1行（例 <code>context/user-feedback.md</code>）</td>
+<td>作る</td>
+<td>auto-memory は repo 範囲だけ。#119-#126 の移し先が無い</td>
+</tr>
+<tr>
+<td>147</td>
+<td>（空き）凍結の解除条件の置き場</td>
+<td>札の期限・解除条件・誰が外すか</td>
+<td>—</td>
+<td>—</td>
+<td>user×機械が止める・直す・<code>local_impl_freeze.local.json</code> に <code>until</code>/<code>release_when</code>/<code>set_by</code> 欄＋exit 9 の文面に出す</td>
+<td>作る</td>
+<td>8-2-8。memory 本文にも解除条件が無い</td>
+</tr>
+<tr>
+<td>148</td>
+<td>（空き）写しのずれの計器</td>
+<td>omitClaudeMd の agent・S の指し先と CLAUDE.md の本文</td>
+<td>—</td>
+<td>—</td>
+<td>user×機械が載せる（lint）</td>
+<td>作る</td>
+<td>8-2-2「作るまで無監視と票に書く」</td>
+</tr>
+<tr>
+<td>149</td>
+<td>（空き）通知の出口を書く瞬間に載せる信号</td>
+<td>MessageBox・toast・popup のコードに触れたら alert_route の1行</td>
+<td>—</td>
+<td>—</td>
+<td>user×機械が載せる（PreToolUse の内容判定）</td>
+<td>作る</td>
+<td>#29 を移す前提</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1-149">① 処置ごとの件数（149行・表の「処置」列を機械で数えた値）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>処置</th>
+<th>件数</th>
+<th>行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>そのまま</td>
+<td>53</td>
+<td>5,9,10,13,16,18,19,22,23,24,27,31,33,35,36,37,40,55,57,59,60,61,63,64,68,69,71,72,73,74,75,76,78,80,83,84,85,87,88,96,97,98,100,101,102,105,107,110,127,136,139,143,144</td>
+</tr>
+<tr>
+<td>移す</td>
+<td>29</td>
+<td>12,14,20,25,26,28,29,30,39,54,56,58,62,65,67,82,89,91,93,119,120,122,123,124,125,126,128,129,131</td>
+</tr>
+<tr>
+<td>割る</td>
+<td>19</td>
+<td>6,7,32,34,42,51,52,53,66,70,81,94,99,112,113,115,116,118,134</td>
+</tr>
+<tr>
+<td>鎖を直す</td>
+<td>13</td>
+<td>8,15,49,104,106,108,109,111,117,138,141,142,145</td>
+</tr>
+<tr>
+<td>データへ</td>
+<td>11</td>
+<td>50,77,79,86,90,95,103,114,130,132,135</td>
+</tr>
+<tr>
+<td>作る</td>
+<td>9</td>
+<td>46,47,48,137,140,146,147,148,149</td>
+</tr>
+<tr>
+<td>消す</td>
+<td>8</td>
+<td>2,3,4,17,38,41,121,133</td>
+</tr>
+<tr>
+<td>まとめる</td>
+<td>7</td>
+<td>1,11,21,43,44,45,92</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>グローバル CLAUDE.md（A 群 45行＋新設3）: そのまま 17／移す 9／割る 5／消す 6／まとめる 6／鎖を直す 2／作る 3。</li>
+<li>「移す」の 29 のうち 10 本（#119・#120・#122〜#126・#128・#129・#131）は auto-memory から user 範囲への範囲の置き違い。04:36 ① で auto-memory は repo 範囲の家と決まったので、repo を問わない規範は出ていく側になる。</li>
+<li>移す前に信号で本当に届くかを測る行（§7 の2行目）: #25・#29・#45。届くと試験で示せるまで常駐のまま。</li>
+</ul>
+<h3 id="2">② 「作る」が要る空き</h3>
+<ol>
+<li><strong>CLAUDE.md の標識節</strong>（節頭「承認不要・本文を持たない」）。ctx・paths 無し rules・R への標識と、用語の読み替え（Cowork＝司令塔・Cowork wiki・旧表記・NLM＝Gemini Notebook）をここに集める（8-2-1）。</li>
+<li><strong>user 範囲の授権①の規範の家</strong>。auto-memory は 04:36 で repo 範囲の家と決まったので、全 repo に当たる Claude 由来の規範（外の良いものは融合・確かめた外部コードは実行可 など）の行き先が無い。<code>context/</code> に1本作り、標識節に1行。</li>
+<li><strong>CLAUDE.md の授権の鎖の節</strong>。3段の授権、04:36 の (B)（採択済みの軸で決まらない方向性は司令塔が決めて事後報告）、auto-memory を①の家と認めたこと、を拓也の日時つきで置く。(B) と設計判断 (c) の境目もここか SSOT 節に1行。</li>
+<li><strong>hook を書く瞬間に載せる paths rule</strong>（<code>rules/hook-authoring.md</code>・paths <code>**/hooks/**/*.py</code>）。「番人は直して通す」と、docstring の宣言（「親条文: …」か「自分が正本」）の決まりの家。</li>
+<li><strong>docs を書く瞬間に載せる paths rule</strong>（<code>rules/docs-roles.md</code>・paths <code>**/docs/*.md</code>・<code>**/KNOWLEDGE*.md</code>・<code>**/docs/SPEC*.md</code>）。ドキュメント体系の表・KNOWLEDGE の分界（帰結3）・SPEC の分け方の家。今は実装の子が KNOWLEDGE を書くときに届いていない。</li>
+<li><strong>通知の出口を書く瞬間に載せる信号</strong>（PreToolUse の内容判定）。「異常の知らせは司令塔へ」を常駐から外すための前提。</li>
+<li><strong>凍結の解除条件の置き場</strong>。<code>local_impl_freeze.local.json</code> に期限・解除条件・札を立てた発話の欄を足し、exit 9 の文面に出す（8-2-8）。</li>
+<li><strong>hook の docstring の宣言行</strong>。dispatch 経由の 215 本で宣言 0。執行者は指し先、自分が家のもの（線の値を持つ予算 hook・freeze）は「自分が正本」。</li>
+<li><strong>permissions の台帳行</strong>（META.md）。deny 8 は「自分が家・親なし・L54 の例外か確認中」、ask 2 は親＝外部発信ゲート。</li>
+<li><strong>写しのずれの計器</strong>。omitClaudeMd の agent（critic・researcher）の写しの行と、S の指し先と CLAUDE.md の本文が食い違ったら鳴らす。</li>
+<li><strong>対話だけの器の宣言</strong>は新しく作らなくてよい。<code>inject_discipline.py</code> が既に分けている（対話＝全文・print の非 impl＝ポインタ・impl＝なし）。足りないのは S の冒頭の宣言（今は「実装の子以外に全文」で実際と違う）と分冊の理由1行だけ。</li>
+</ol>
+<h3 id="3-claudemd">③ グローバル CLAUDE.md を基底どおりに直した後の節</h3>
+<p><strong>残る節（user × 起動(全役) の本文）</strong>
+1. セッション開始時のルール
+2. 役割分担（禁止事項と「司令塔と実行は別セッション」だけ。体制の記述と Claude.ai の専管はデータへ）
+3. 自走の既定（2ゲート）＋書込ゲートは廃止
+4. 長い実装の最後は判断事項一覧（5タグ・なしの明記・閉じてよいかの1行まで。畳みの仕組みの説明は出す）
+5. 設計判断は狭く（SSOT・3階層の境界の1行を吸収・(B) を親にした1行を追加）
+6. 発散は資産・刃は出口
+7. 成果物（pub と帯・本人の名前で書く。recruit の道具名は出す）
+8. 実行場所の既定はクラウド
+9. 境界は事業ごと
+10. 実行の分担優先順位
+11. 予算超過の合図
+12. 秘密はポップアップ
+13. 数字と情報はデータ層から
+14. N回目チェック・再発明チェック
+15. 作ったら索引に載せる
+16. KNOWLEDGE.md は開始時に読まない（1行）
+17. 「不可」と書きかけたら（S から昇格・核2行）
+18. 拓也に見せる文は日本語（S から昇格）
+19. 授権の鎖（新設: 3段・(B)・auto-memory は①の家・共通ルールの変更は拓也の承認・memory は承認不要）
+20. Compact instructions（PreCompact だけで要約器に届くと試験で測れるまでは残す）</p>
+<p><strong>標識の節に集める行（承認不要・本文を持たない）</strong>
+- 凡例（→R・→ctx の読み方）
+- 予約リンク → ctx:scheduling-links
+- 置き場の振り分け・運用ルールの正本一覧 → ctx:placement-table（全数表の軸で引き直した版）
+- 調査の着手前に <code>rules/nlm-research.md</code>（移した後は ctx）を読み型を1行宣言
+- 待ちは起こされる形・異常の知らせ → guard-details（載せる hook ができるまでは本文で残す）
+- 数字はデータ層 → ctx:data-shape、実行場所 → ctx:cloud-env-procedures（今の → ctx の行）
+- 用語の読み替え: 旧「Cowork」＝司令塔／「Cowork wiki」＝人生・事業 wiki／旧表記（書込ゲート・3ゲート・①②③）は無い／NLM＝NotebookLM＝Gemini Notebook</p>
+<p><strong>出ていく節と行き先</strong>
+| 節 | 行き先 |
+|---|---|
+| 拓也について・思考スタイル・接し方・成果物の可視化（→S）・機械化の階段・自動化が詰まったら（→S）・帰結2・3（→S） | 標識を消す（S は起動で載る）。人物像は persona・wiki へ |
+| ラウンドは再訪を待たない | skill <code>shireitou-round</code> 本文 |
+| §7 は畳みの入力 | <code>check_decision_summary.py</code>／<code>session_mark.py</code> の合図文＋guard-details |
+| 決めるのも測るのも使う瞬間で | <code>rules/code-structure-rules.md</code> |
+| コードは仕様の状態関数 | 検算1問→skill <code>code-instruction</code>／Tell Don't Ask→<code>rules/code-structure-rules.md</code> |
+| 番人は直して通す | 新設 <code>rules/hook-authoring.md</code> |
+| ブラウザは共有の関数 | skill <code>browser-automation-routes</code> の説明文 |
+| 画面を持つ成果物 | <code>rules/test-rules.md</code>（既に正本）・skill <code>code-instruction</code>・skill <code>ja-web-page</code>・skill <code>screen-sweep</code> |
+| ドキュメント体系 | 新設 <code>rules/docs-roles.md</code>＋skill <code>setup-project</code> |
+| 待ちは起こされる形・異常の知らせ | 載せる hook が届くと試験で測れたら guard-details と hook へ（それまでは残す） |
+| 予約リンク・置き場の振り分け・運用ルールの正本一覧 | 標識の節へ |</p>
+<h1 id="repo-254">repo 層の全数表（254行）</h1>
+<p><strong>日時</strong>: 2026-12-10　<strong>基底</strong>: <code>claude-ops/reports/2026-12/2026-12-10_0340_norm-placement-census.md</code> §8（範囲＝org/user/repo/セッション × 引き金＝起動(述語)/機械が載せる/機械が止める・直す/引かれる。本文／標識／データ。授権の鎖）＋拓也 04:36 の決定（①auto-memory は repo 範囲の規範の家として認める ②判断軸で決めきれない方向性は司令塔が決めて事後報告＝B）。
+<strong>読んだ範囲</strong>: 全 repo の CLAUDE.md 全文・PHILOSOPHY 全文（recruit だけは未読＝下記）・TODO の冒頭の決まり・雛形（CLAUDE.md.tmpl・docs-templates 5本）・line-bot <code>.claude/rules/llm-rules.md</code> の frontmatter・recruit <code>.claude/rules/*.md</code> は frontmatter だけ。
+<strong>数え方</strong>: 1行＝CLAUDE.md の <code>##</code> 節1つ／PHILOSOPHY の <code>##</code> 節1つ（bot-lab は <code>###</code> の判断軸2つを別に数える）／TODO の冒頭の決まり1つ（あれば）／<code>.claude/rules</code> 1本。H1 直下の前置きは規範かデータを含むときだけ1行。</p>
+<p><strong>除外</strong>: <code>_secrets</code>・<code>_snap</code>（器でない）／<code>_startbranch-spawn-base--*</code> 2本（recruit の worktree）／<code>bot-lab-runner-*</code> 7本（bot-lab の worktree・中身は bot-lab と同じ）。
+<strong>規範の器が0の repo</strong>（CLAUDE.md・PHILOSOPHY・rules が無い＝数えない）: browserkit・walkthrough-kit・pub・takuya-yoyaku・ip-explainer・disposable-email-explained・面談カンペ・bot-lab-handbook。★browserkit・walkthrough-kit は「共有の道具」でグローバル CLAUDE.md が名指しで使えと言う repo なのに、repo 側に読み込み表が無い（グローバルの「新プロジェクトには読み込み表を必ず置く」と食い違う＝作る候補）。</p>
+<p><strong>未確認（親が別の働き手に渡す分）</strong>:
+- recruit <code>docs/PHILOSOPHY.md</code> の本文（L58-78 の子宛て準則は §8-2-4 の既知分だけで数えた。他の節は未読）
+- recruit <code>.claude/rules/dev-ops.md</code>（39KB）・<code>gyomu.md</code>（8KB）の本文（§5 の一次分類「体制・構造データが混在＝割る」を引き継いだ。gyomu は仮に「そのまま」）
+- 全 repo の <code>.claude/skills/*/SKILL.md</code> の本文（数だけ: recruit 24・sns 21・note-mcp 7・bot-lab-training 5・bot-lab 4・line-bot 4）。引き方: <code>grep -ln "Cowork\|3カテゴリ\|3ゲート\|書込ゲート\|②判断" &lt;repo&gt;/.claude/skills/*/SKILL.md</code> で鎖切れだけ先に拾うのが安い
+- <code>.claude/hooks</code>（数だけ・ls の項目数。dispatch_table.json・<strong>pycache</strong> を含む）: recruit 244／line-bot 13（.py 11）／bot-lab 7（.py 4＋.sh 1）／bot-lab-runner-* 各6／他は 0。hook の docstring に「親条文」か「自分が正本」の宣言があるか（§8-1）は未調査</p>
+<hr />
+<h3 id="1-repo">(1) repo ごとの集計</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>repo</th>
+<th>節の数</th>
+<th>そのまま</th>
+<th>移す</th>
+<th>割る</th>
+<th>まとめる</th>
+<th>消す</th>
+<th>データへ</th>
+<th>鎖を直す</th>
+<th>主な問題（一言）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>雛形（setup-project）</td>
+<td>12</td>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>「Cowork」「3カテゴリ」「[実機確認が要る]」の旧語を新 repo に焼く。体制の写し・技術スタック・リポジトリを規範の器に生む</td>
+</tr>
+<tr>
+<td>_general</td>
+<td>11</td>
+<td>9</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>ほぼ健全。umbrella が claude-ops と同じ文</td>
+</tr>
+<tr>
+<td>claude-ops</td>
+<td>12</td>
+<td>4</td>
+<td>0</td>
+<td>3</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>入口判定・プチ仕様駆動が CLAUDE.md／PHILOSOPHY／グローバルで3重。PHILOSOPHY に分割の経緯（データ）</td>
+</tr>
+<tr>
+<td>bunshin</td>
+<td>11</td>
+<td>5</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>体制に goal-seek 配線の古い段落。PII 節が「3カテゴリ相当」</td>
+</tr>
+<tr>
+<td>chat-bridge</td>
+<td>10</td>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td><code>core/</code> の不変条件が常駐の CLAUDE.md と PHILOSOPHY に2回（家は paths rule か試験）</td>
+</tr>
+<tr>
+<td>collusion-detectability</td>
+<td>10</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>「外に触れない」が CLAUDE.md と PHILOSOPHY に二重</td>
+</tr>
+<tr>
+<td>gpu-runner</td>
+<td>10</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>「3カテゴリ」見出し。PHILOSOPHY に共通層の準則</td>
+</tr>
+<tr>
+<td>mobile-control</td>
+<td>10</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>PHILOSOPHY に「消費側の名前を知らない」準則と経緯。リポジトリ節にエミュの禁則</td>
+</tr>
+<tr>
+<td>pushkit</td>
+<td>9</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>PHILOSOPHY に historyId の準則（SPEC／paths の担当）</td>
+</tr>
+<tr>
+<td>webparts</td>
+<td>9</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>PHILOSOPHY に部品の準則（ES5・事業語なし）</td>
+</tr>
+<tr>
+<td>whisper-writer</td>
+<td>9</td>
+<td>4</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>技術スタック・リポジトリ節に禁則が混入。PHILOSOPHY に「②判断」旧語</td>
+</tr>
+<tr>
+<td>sns-kit</td>
+<td>7</td>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>「守ること」と PHILOSOPHY 判断軸が重なる</td>
+</tr>
+<tr>
+<td>session-board</td>
+<td>10</td>
+<td>5</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>127.0.0.1・コピー禁止が CLAUDE.md と PHILOSOPHY で二重</td>
+</tr>
+<tr>
+<td>freelance</td>
+<td>15</td>
+<td>6</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>1</td>
+<td>廃止済みの書込ゲート（「グローバル規約①」）が現役。PHILOSOPHY の半分が個人史・ロードマップ</td>
+</tr>
+<tr>
+<td>sns</td>
+<td>14</td>
+<td>7</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>「3ゲート」旧表記。リポジトリ節・相互参照節に規範とデータが同居（recruit と写し）</td>
+</tr>
+<tr>
+<td>video-subtitle-pipeline</td>
+<td>14</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+<td>常駐の CLAUDE.md が runbook・ID台帳・成果物 URL。確定規約・再発防止は <code>modal_subtitle.py</code> を触る瞬間の規範。PHILOSOPHY が「読まない」</td>
+</tr>
+<tr>
+<td>line-bot</td>
+<td>22</td>
+<td>8</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>グローバルの写し（設計判断・再発明・プチ・テスト）と、paths rule が自分で載るのに書いた標識</td>
+</tr>
+<tr>
+<td>note-mcp</td>
+<td>9</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>上流（他人）が書いた CLAUDE.md＝授権の鎖が拓也に繋がらない。「ユーザー承認」がグローバルの自走と衝突</td>
+</tr>
+<tr>
+<td>claude-memory</td>
+<td>12</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+<td>旧 Cowork 時代の写し5節（私について・開発体制・行動ルール・好み・ID早見表）と状態データ</td>
+</tr>
+<tr>
+<td>bot-lab</td>
+<td>17</td>
+<td>7</td>
+<td>2</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>本番書込節に MNP・LP 支払いの個別授権が積み上がる。仕事の型に引き金の違う約20本。PHILOSOPHY 技術基盤に子宛て準則</td>
+</tr>
+<tr>
+<td>bot-lab-training</td>
+<td>9</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>PHILOSOPHY が bot-lab 2代目の写し（題が bot-lab・無い「自走の範囲」節を指す・この repo に無い名簿・実応募を語る）</td>
+</tr>
+<tr>
+<td>gooner-recruit-tools</td>
+<td>12</td>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>読み込み表 約28KB のうち約47行が道具の標識。司令塔ラウンドの器 5.7KB が常駐。PHILOSOPHY・dev-ops は一部未読</td>
+</tr>
+<tr>
+<td><strong>合計</strong></td>
+<td><strong>254</strong></td>
+<td><strong>106</strong></td>
+<td><strong>13</strong></td>
+<td><strong>51</strong></td>
+<td><strong>29</strong></td>
+<td><strong>9</strong></td>
+<td><strong>33</strong></td>
+<td><strong>13</strong></td>
+<td>そのまま以外 148 行（58%）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="2_1">(2) そのまま以外の明細</h3>
+<p>凡例: 範囲×引き金は §8-1 の値。「写し」はグローバル CLAUDE.md（または雛形）と同じ文の繰り返しで、家はグローバル側・repo 側は消すか1行の指し先へ。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>repo</th>
+<th>ファイル:節名</th>
+<th>中身の要旨</th>
+<th>種類</th>
+<th>あるべき家（範囲×引き金・器）</th>
+<th>処置</th>
+<th>一言の理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>雛形</td>
+<td>CLAUDE.md.tmpl:体制</td>
+<td>Cowork=設計・Code=実装の役割表＋時限情報を書くな</td>
+<td>本文（写し）＋本文</td>
+<td>役割＝user×起動（グローバル「役割分担」）／「時限情報を書くな」＝user×機械が載せる（CLAUDE.md を触るときの paths rule か <code>check_claude_md_size</code> 系 hook）</td>
+<td>割る</td>
+<td>L24「Cowork」が旧名＝11 repo に旧語を焼いた源。写しは指し先1行にする</td>
+</tr>
+<tr>
+<td>2</td>
+<td>雛形</td>
+<td>CLAUDE.md.tmpl:本番書込/外部送信/金銭（3カテゴリ）</td>
+<td>dry-run 既定＋外部送信はフラグ</td>
+<td>本文（写し）</td>
+<td>user×起動（グローバル「自走の既定」）。repo 側は固有の対象（どのスクリプトが何に書くか）だけ</td>
+<td>鎖を直す</td>
+<td>「3カテゴリ」は現行の2ゲートで無い（§8-2-7）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>雛形</td>
+<td>CLAUDE.md.tmpl:技術スタック</td>
+<td><code>{{TECH_STACK}}</code></td>
+<td>データ</td>
+<td>repo×引かれる（SPEC「技術選定」か README）</td>
+<td>データへ</td>
+<td>構造データが常駐の規範の器に入る（§5 外へ45件の主因）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>雛形</td>
+<td>CLAUDE.md.tmpl:リポジトリ</td>
+<td>ディレクトリ地図</td>
+<td>データ</td>
+<td>repo×引かれる（README か code_map）</td>
+<td>データへ</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>5</td>
+<td>雛形</td>
+<td>docs-templates/TODO.md.tmpl:冒頭</td>
+<td>完了は削除・[実機確認が要る]だけ残す</td>
+<td>本文（写し）</td>
+<td>user×起動（グローバル「ドキュメント体系」）</td>
+<td>鎖を直す</td>
+<td>「[実機確認が要る]」は現行のタグ（<code>[実機確認:class]</code>／<code>[ゲート工程あり]</code>）と食い違う。写しなので1行の指し先に</td>
+</tr>
+<tr>
+<td>6</td>
+<td>雛形</td>
+<td>docs-templates/PHILOSOPHY.md.tmpl:置いてはいけないもの</td>
+<td>体制・PLAN・SPEC を置くな</td>
+<td>標識</td>
+<td>repo×引かれる（そのまま）</td>
+<td>鎖を直す</td>
+<td>§8-2-4「子宛ての準則は割って repo CLAUDE.md か paths rules へ」が欄に無い＝下の8 repo の PHILOSOPHY に準則が溜まった間接の源</td>
+</tr>
+<tr>
+<td>7</td>
+<td>_general</td>
+<td>CLAUDE.md:前置き</td>
+<td>単一責任＋2026-08-23 分割の経緯</td>
+<td>本文＋データ</td>
+<td>単一責任＝repo×起動（そのまま）／経緯＝report</td>
+<td>割る</td>
+<td>経緯はデータ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>_general</td>
+<td>CLAUDE.md:umbrella</td>
+<td>junction は rmdir（/s を付けない）</td>
+<td>本文</td>
+<td>user×機械が止める（<code>rmdir /s</code> を見る hook）か、claude-ops 1か所</td>
+<td>まとめる</td>
+<td>claude-ops と同じ文。C:\claude-dev 全体の規範＝repo 範囲でない</td>
+</tr>
+<tr>
+<td>9</td>
+<td>claude-ops</td>
+<td>CLAUDE.md:前置き</td>
+<td>単一責任＋旧名 <code>_general</code></td>
+<td>本文＋データ</td>
+<td>旧名・経緯＝report／memory</td>
+<td>割る</td>
+<td>経緯はデータ</td>
+</tr>
+<tr>
+<td>10</td>
+<td>claude-ops</td>
+<td>CLAUDE.md:入口判定</td>
+<td>変更を要求する主体で家を決める</td>
+<td>本文</td>
+<td>repo×起動。家は1つ（CLAUDE.md 側に置き PHILOSOPHY 側は指し先、か逆）</td>
+<td>まとめる</td>
+<td>PHILOSOPHY「入口判定」と二重</td>
+</tr>
+<tr>
+<td>11</td>
+<td>claude-ops</td>
+<td>CLAUDE.md:役割分担</td>
+<td>知識→claude-memory・作業→ここ・苗床</td>
+<td>本文</td>
+<td>user×引かれる（ctx:placement-table）</td>
+<td>まとめる</td>
+<td>置き場の表の写し</td>
+</tr>
+<tr>
+<td>12</td>
+<td>claude-ops</td>
+<td>CLAUDE.md:プチ仕様駆動</td>
+<td>docs 5点と PLAN→…→実装の順</td>
+<td>本文（写し）</td>
+<td>user×起動（グローバル「ドキュメント体系」）</td>
+<td>まとめる</td>
+<td>グローバル・PHILOSOPHY と3重</td>
+</tr>
+<tr>
+<td>13</td>
+<td>claude-ops</td>
+<td>CLAUDE.md:umbrella</td>
+<td>junction の外し方</td>
+<td>本文</td>
+<td>#8 と同じ家</td>
+<td>まとめる</td>
+<td>_general と同文</td>
+</tr>
+<tr>
+<td>14</td>
+<td>claude-ops</td>
+<td>PHILOSOPHY:立ち位置</td>
+<td>旧記述の失効・分割の経緯・旧名</td>
+<td>データ＋本文</td>
+<td>経緯＝report（<code>2026-08-23_2230_general-split.md</code> 既存）</td>
+<td>割る</td>
+<td>魂の器に経緯3段</td>
+</tr>
+<tr>
+<td>15</td>
+<td>claude-ops</td>
+<td>PHILOSOPHY:プチ仕様駆動</td>
+<td>同上＋qiita 参照</td>
+<td>本文（写し）</td>
+<td>#12</td>
+<td>まとめる</td>
+<td>3重の1つ</td>
+</tr>
+<tr>
+<td>16</td>
+<td>claude-ops</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>再発防止は機械側へ（他は固有）</td>
+<td>本文</td>
+<td>該当1行＝user×起動（グローバル「再発防止の階段」）</td>
+<td>割る</td>
+<td>1行だけ写し</td>
+</tr>
+<tr>
+<td>17</td>
+<td>bunshin</td>
+<td>CLAUDE.md:体制</td>
+<td>役割の写し＋goal-seek 配線の保持先（takuya-agent）＋フォールバックの注記</td>
+<td>本文（写し）＋データ</td>
+<td>写し＝グローバル／配線＝skill <code>takuya-agent</code> 本文（user×引かれる）</td>
+<td>割る</td>
+<td>配線は既に skill が持つと自分で書いている＝repo に残る理由が無い</td>
+</tr>
+<tr>
+<td>18</td>
+<td>bunshin</td>
+<td>CLAUDE.md:PII・データ境界（3カテゴリ相当）</td>
+<td>restricted/ を外部へ出さない・拓也の行だけ抽出</td>
+<td>本文</td>
+<td>repo×起動（そのまま）。抽出の詳細は SPEC</td>
+<td>鎖を直す</td>
+<td>見出しの「3カテゴリ相当」が旧語</td>
+</tr>
+<tr>
+<td>19</td>
+<td>bunshin</td>
+<td>CLAUDE.md:技術スタック・リポジトリ</td>
+<td>Python・データ源・ディレクトリ</td>
+<td>データ</td>
+<td>SPEC／README</td>
+<td>データへ（2行）</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>20</td>
+<td>bunshin</td>
+<td>PHILOSOPHY:なぜ分身を作るか</td>
+<td>動画の到達点＋拓也の勝ち筋・初期資産</td>
+<td>本文＋データ</td>
+<td>初期資産の列挙＝PLAN</td>
+<td>割る</td>
+<td>時間で変わる資産一覧が魂に</td>
+</tr>
+<tr>
+<td>21</td>
+<td>chat-bridge</td>
+<td>CLAUDE.md:魂</td>
+<td><code>core/</code> は Discord を知らない（grep 0件）</td>
+<td>本文</td>
+<td>repo×機械が止める（grep を試験に）＋repo×機械が載せる（paths <code>chat_bridge/core/**</code>）</td>
+<td>移す</td>
+<td>常駐より「core を触る瞬間」に載せて「着地の門」で止める方が確実に届く。PHILOSOPHY と二重</td>
+</tr>
+<tr>
+<td>22</td>
+<td>chat-bridge</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>依存ゼロとその理由・Discord</td>
+<td>本文＋データ</td>
+<td>依存ゼロ＝paths rule（<code>chat_bridge/**</code>）／他＝SPEC</td>
+<td>割る</td>
+<td>禁則がデータ節に混入</td>
+</tr>
+<tr>
+<td>23</td>
+<td>chat-bridge</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>指示書・_secrets の場所</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>24</td>
+<td>chat-bridge</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>アダプタ境界を割らない（準則）＋価値の掛け算・やらないこと</td>
+<td>本文</td>
+<td>準則＝#21 の家／他＝そのまま</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>25</td>
+<td>collusion</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭</td>
+<td>触らない・必要なら発行者へ</td>
+<td>本文</td>
+<td>repo×起動。1か所（CLAUDE.md）</td>
+<td>まとめる</td>
+<td>PHILOSOPHY 判断軸と二重</td>
+</tr>
+<tr>
+<td>26</td>
+<td>collusion</td>
+<td>CLAUDE.md:技術スタック・リポジトリ</td>
+<td>ディレクトリ・言語</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ（2行）</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>27</td>
+<td>gpu-runner</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭（3カテゴリ）</td>
+<td>Modal <code>--execute</code> は課金ゲート・$30 クランプ</td>
+<td>本文</td>
+<td>repo×起動（中身はそのまま）</td>
+<td>鎖を直す</td>
+<td>見出しの「3カテゴリ」</td>
+</tr>
+<tr>
+<td>28</td>
+<td>gpu-runner</td>
+<td>CLAUDE.md:技術スタック・リポジトリ</td>
+<td>依存・ディレクトリ</td>
+<td>データ</td>
+<td>SPEC／README</td>
+<td>データへ（2行）</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>29</td>
+<td>gpu-runner</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>共通層は呼び出し側の語彙を知らない・プロファイル無しでも動く</td>
+<td>本文</td>
+<td>準則＝paths rule（<code>gpu_runner/**</code>）／動作の仕様＝SPEC</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>30</td>
+<td>mobile-control</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭（3カテゴリ）</td>
+<td>外部送信なし・Apple $99 は課金</td>
+<td>本文＋データ</td>
+<td>repo×起動／$99 の件＝TODO（既に在る）</td>
+<td>鎖を直す</td>
+<td>見出しの旧語</td>
+</tr>
+<tr>
+<td>31</td>
+<td>mobile-control</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>依存の列挙</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>32</td>
+<td>mobile-control</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>ディレクトリ＋エミュは IP ローテと SMS に使えない</td>
+<td>データ＋本文</td>
+<td>禁則＝paths rule（<code>tools/android/emu.py</code>）／地図＝README</td>
+<td>割る</td>
+<td>禁則がデータ節に</td>
+</tr>
+<tr>
+<td>33</td>
+<td>mobile-control</td>
+<td>PHILOSOPHY:なぜやるか</td>
+<td>3つの側＋2026-08-23 切り出しの経緯</td>
+<td>本文＋データ</td>
+<td>経緯＝report</td>
+<td>割る</td>
+<td>経緯はデータ</td>
+</tr>
+<tr>
+<td>34</td>
+<td>mobile-control</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>検算1問「このファイルは消費側 repo の名前を知っているか」・SEND_SMS の射程</td>
+<td>本文</td>
+<td>準則＝paths rule（<code>tools/**</code>・<code>mobile_control/**</code>）／原理＝そのまま</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>35</td>
+<td>pushkit</td>
+<td>CLAUDE.md:体制</td>
+<td>役割の写し＋単一責任・写しで取り込む・実環境に触らない</td>
+<td>本文（写し）＋本文</td>
+<td>写し＝グローバル／他＝repo×起動</td>
+<td>割る</td>
+<td>写しの1行だけ消す</td>
+</tr>
+<tr>
+<td>36</td>
+<td>pushkit</td>
+<td>CLAUDE.md:技術スタック・リポジトリ</td>
+<td>依存・指示書の場所</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ（2行）</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>37</td>
+<td>pushkit</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>次の起点は応答の historyId・印を確かめてから進める・不変条件は試験名で</td>
+<td>本文</td>
+<td>準則＝SPEC の不変条件＋paths rule（<code>src/pushkit/**</code>）</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>38</td>
+<td>webparts</td>
+<td>CLAUDE.md:体制</td>
+<td>#35 と同型</td>
+<td>本文（写し）＋本文</td>
+<td>同上</td>
+<td>割る</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>39</td>
+<td>webparts</td>
+<td>CLAUDE.md:技術スタック・リポジトリ</td>
+<td>素の JS・部品の地図</td>
+<td>データ</td>
+<td>README（既に在る）</td>
+<td>データへ（2行）</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>40</td>
+<td>webparts</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>部品は事業の語を持たない・ビルドを要求しない・版は部品ごと</td>
+<td>本文</td>
+<td>準則＝paths rule（<code>*/*.js</code>・<code>*/*.css</code>）</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>41</td>
+<td>whisper-writer</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>依存＋「claude -p の作法は SPEC S5 が絶対規則」</td>
+<td>データ＋標識</td>
+<td>標識＝paths rule（<code>claude -p</code> を呼ぶファイル）／他＝README</td>
+<td>割る</td>
+<td>絶対規則の標識が常駐のデータ節に</td>
+</tr>
+<tr>
+<td>42</td>
+<td>whisper-writer</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>corrections_* の名で docs を作るな・README は upstream のまま消すな・毎朝のタスク</td>
+<td>本文＋データ</td>
+<td>禁則2本＝repo×起動の短い節／タスク＝SPEC</td>
+<td>割る</td>
+<td>禁則がデータ節に</td>
+</tr>
+<tr>
+<td>43</td>
+<td>whisper-writer</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>原文を上書きする口を作らない・判定不能は [不明]・枠を超える拡張は「②判断」</td>
+<td>本文</td>
+<td>準則＝paths rule（記録・話者ラベルのコード）／「②判断」→「設計判断」</td>
+<td>割る</td>
+<td>子宛ての準則＋旧語</td>
+</tr>
+<tr>
+<td>44</td>
+<td>sns-kit</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>事業語彙なし・<code>--root</code> 明示・dry-run 既定・2事業で確定のみ</td>
+<td>本文</td>
+<td>1・3＝CLAUDE.md「守ること」と1か所へ／2＝SPEC</td>
+<td>割る</td>
+<td>二重＋準則</td>
+</tr>
+<tr>
+<td>45</td>
+<td>sns-kit</td>
+<td>CLAUDE.md:利用している事業 repo</td>
+<td>sns の vendor 位置</td>
+<td>データ</td>
+<td>SPEC「版と取り込み」</td>
+<td>データへ</td>
+<td>データ</td>
+</tr>
+<tr>
+<td>46</td>
+<td>session-board</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭</td>
+<td>ゲート非該当・127.0.0.1 のみ・メモ2つの書き方</td>
+<td>本文＋データ</td>
+<td>bind＝paths rule（<code>session_board.py</code>）か試験／メモの仕様＝SPEC</td>
+<td>割る</td>
+<td>PHILOSOPHY と二重</td>
+</tr>
+<tr>
+<td>47</td>
+<td>session-board</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>標準ライブラリのみ・playwright</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>48</td>
+<td>session-board</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>scripts の地図＋「操作を足した周は両方回す」</td>
+<td>データ＋本文</td>
+<td>規範＝paths rule（<code>scripts/shoot.py</code>・<code>verify_ops.py</code>）か指示書テンプレ／地図＝README</td>
+<td>割る</td>
+<td>規範がデータ節に</td>
+</tr>
+<tr>
+<td>49</td>
+<td>session-board</td>
+<td>PHILOSOPHY:判断軸</td>
+<td>判定は持たない（コピー禁止）・kill しろと言わない・127.0.0.1</td>
+<td>本文</td>
+<td>準則＝CLAUDE.md「据え置いた依存」に一本化＋paths rule</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>50</td>
+<td>freelance</td>
+<td>CLAUDE.md:体制</td>
+<td>Cowork の写し＋提案送信・納品は拓也が手動</td>
+<td>本文（写し）＋本文</td>
+<td>写し＝グローバル／手動送信＝repo×起動</td>
+<td>割る</td>
+<td>Cowork 旧語</td>
+</tr>
+<tr>
+<td>51</td>
+<td>freelance</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭（3カテゴリ）</td>
+<td>「グローバル規約①どおり dry-run→拓也OK→実行」・Claude API 課金</td>
+<td>本文</td>
+<td>repo×起動。シート書込は承認なしで実行（書込ゲート廃止）／API 実費＝課金ゲート（見積り→承認）</td>
+<td>鎖を直す</td>
+<td>廃止済み書込ゲートを現役として指す（§8-3 鎖切れ①）</td>
+</tr>
+<tr>
+<td>52</td>
+<td>freelance</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>依存＋秘匿ファイル（コミット禁止）</td>
+<td>データ＋本文</td>
+<td>秘匿＝.gitignore と user の規範で足りる／他＝SPEC</td>
+<td>割る</td>
+<td>禁則がデータ節に</td>
+</tr>
+<tr>
+<td>53</td>
+<td>freelance</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>scripts の地図</td>
+<td>データ</td>
+<td>README</td>
+<td>データへ</td>
+<td>雛形由来</td>
+</tr>
+<tr>
+<td>54</td>
+<td>freelance</td>
+<td>CLAUDE.md:やってはいけないこと</td>
+<td>曖昧な要件で受注しない・最初の評価を優先</td>
+<td>本文</td>
+<td>repo×引かれる（PHILOSOPHY「初受注」節＝提案文を扱うときだけ読む）</td>
+<td>移す</td>
+<td>提案文を書く瞬間の規範で、コードの子には無関係</td>
+</tr>
+<tr>
+<td>55</td>
+<td>freelance</td>
+<td>PHILOSOPHY:原体験・気づき</td>
+<td>2026年初夏の配送と Cowork の体験</td>
+<td>データ</td>
+<td>人生・事業 wiki／persona</td>
+<td>データへ（2行）</td>
+<td>個人史</td>
+</tr>
+<tr>
+<td>56</td>
+<td>freelance</td>
+<td>PHILOSOPHY:プラットフォーム受注への温度感</td>
+<td>動機・宇宙さん経由ルート・月3〜5万</td>
+<td>本文＋データ</td>
+<td>期待値・別ルート＝PLAN／wiki</td>
+<td>割る</td>
+<td>時間で変わる見積り</td>
+</tr>
+<tr>
+<td>57</td>
+<td>freelance</td>
+<td>PHILOSOPHY:このプロジェクトが目指す先</td>
+<td>フェーズ1〜3</td>
+<td>データ</td>
+<td>PLAN</td>
+<td>データへ</td>
+<td>ロードマップ</td>
+</tr>
+<tr>
+<td>58</td>
+<td>sns</td>
+<td>CLAUDE.md:本番書込/外部送信/金銭（3ゲート）</td>
+<td>金銭・外部送信・本番書込のゲート＋実投稿の票に必ず書く文</td>
+<td>本文（写し）＋本文</td>
+<td>写し＝グローバル／「実投稿の票に書く」＝セッション（指示書テンプレ／code-instruction の repo 差分）</td>
+<td>鎖を直す</td>
+<td>「3ゲート」旧表記（§8-3 鎖切れ②）。書込はゲートでない</td>
+</tr>
+<tr>
+<td>59</td>
+<td>sns</td>
+<td>CLAUDE.md:技術スタック</td>
+<td>sns-kit の写しを使う</td>
+<td>データ</td>
+<td>SPEC「技術選定」（既に在る）</td>
+<td>データへ</td>
+<td>二重</td>
+</tr>
+<tr>
+<td>60</td>
+<td>sns</td>
+<td>CLAUDE.md:リポジトリ</td>
+<td>媒体別の地図＋No-Go は即 feedback.py add・templates は生成時必読・下書きの正本は drafts</td>
+<td>データ＋本文</td>
+<td>規範＝paths rule（<code>*/drafts/**</code>）か skill <code>sns-draft</code>／地図＝README</td>
+<td>割る</td>
+<td>下書きを書く瞬間の規範が常駐のデータ節に</td>
+</tr>
+<tr>
+<td>61</td>
+<td>sns</td>
+<td>CLAUDE.md:相互repo参照</td>
+<td>add-dir 配線・正本の配置・PII は一方通行</td>
+<td>データ＋本文</td>
+<td>PII＝paths rule（<code>*/drafts/**</code>）／配線＝settings（データ）</td>
+<td>割る</td>
+<td>recruit と同文（#78）</td>
+</tr>
+<tr>
+<td>62</td>
+<td>sns</td>
+<td>PHILOSOPHY:ターゲット</td>
+<td>施工管理士の求職者</td>
+<td>データ</td>
+<td>SPEC（ペルソナ）</td>
+<td>データへ</td>
+<td>変わる値</td>
+</tr>
+<tr>
+<td>63</td>
+<td>video</td>
+<td>CLAUDE.md:読み込み表</td>
+<td>PHILOSOPHY・handoffs を「読まない」</td>
+<td>標識</td>
+<td>PHILOSOPHY の目次＝repo×起動(非impl)（§8-2-4）</td>
+<td>鎖を直す</td>
+<td>判断軸がどの起動にも載らない</td>
+</tr>
+<tr>
+<td>64</td>
+<td>video</td>
+<td>CLAUDE.md:一言</td>
+<td>1ファイルで完結・honban 実績</td>
+<td>データ</td>
+<td>README／report</td>
+<td>データへ</td>
+<td>状態</td>
+</tr>
+<tr>
+<td>65</td>
+<td>video</td>
+<td>CLAUDE.md:実行コマンド</td>
+<td>honban の1行・フラグ一覧・from-srt の検品方針</td>
+<td>データ＋本文</td>
+<td>runbook＝repo×引かれる（<code>docs/runbook.md</code> か skill）／検品方針＝SPEC §9</td>
+<td>割る</td>
+<td>実ID入りの runbook が常駐</td>
+</tr>
+<tr>
+<td>66</td>
+<td>video</td>
+<td>CLAUDE.md:新動画チェックリスト</td>
+<td>新しい1本の5手順</td>
+<td>本文</td>
+<td>repo×引かれる（skill 化。引き金＝新しい動画を受けた）</td>
+<td>移す</td>
+<td>毎回は要らない</td>
+</tr>
+<tr>
+<td>67</td>
+<td>video</td>
+<td>CLAUDE.md:自動監視</td>
+<td>仕組み・稼働状況・E2E 実証・OAuth の誤解</td>
+<td>データ</td>
+<td>SPEC §9／KNOWLEDGE</td>
+<td>データへ</td>
+<td>状態と事例</td>
+</tr>
+<tr>
+<td>68</td>
+<td>video</td>
+<td>CLAUDE.md:鍵・ID</td>
+<td>SA・Secret 名・Drive ID＋Secret 追加時は deploy</td>
+<td>データ＋本文</td>
+<td>ID＝<code>docs/IDS.md</code>／規範＝#70 と一本化</td>
+<td>割る</td>
+<td>台帳が常駐</td>
+</tr>
+<tr>
+<td>69</td>
+<td>video</td>
+<td>CLAUDE.md:成果物</td>
+<td>Drive の URL と版</td>
+<td>データ</td>
+<td>report／IDS.md</td>
+<td>データへ</td>
+<td>状態</td>
+</tr>
+<tr>
+<td>70</td>
+<td>video</td>
+<td>CLAUDE.md:破ってはいけない確定規約</td>
+<td>initial_prompt 禁止・文単位分割・表示タイミング・2行×16字・劇場句読点 等</td>
+<td>本文</td>
+<td>repo×機械が載せる（paths rule <code>modal_subtitle.py</code>）</td>
+<td>移す</td>
+<td>このファイルを触る瞬間だけ要る約4KB</td>
+</tr>
+<tr>
+<td>71</td>
+<td>video</td>
+<td>CLAUDE.md:再発防止チェックリスト</td>
+<td>Secret 追加後は deploy・deployed≠稼働・台帳7日失効</td>
+<td>本文</td>
+<td>同上（paths rule）。Secret→deploy は hook 化の候補</td>
+<td>移す</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>72</td>
+<td>video</td>
+<td>CLAUDE.md:作業スタイル</td>
+<td>Modal 優先・KNOWLEDGE 追記・PowerShell は UTF8</td>
+<td>本文（一部写し）</td>
+<td>KNOWLEDGE 追記＝グローバル／Modal 優先＝そのまま</td>
+<td>割る</td>
+<td>半分写し</td>
+</tr>
+<tr>
+<td>73</td>
+<td>video</td>
+<td>PHILOSOPHY:③ ビジネス・人生の方向性</td>
+<td>知人の動画の無料対応の発端・横展開</td>
+<td>データ＋本文</td>
+<td>発端＝PLAN／「③」は旧語</td>
+<td>割る</td>
+<td>旧語＋経緯</td>
+</tr>
+<tr>
+<td>74</td>
+<td>video</td>
+<td>PHILOSOPHY:技術選択に効いた判断軸（節名の原文のまま #allow-banned-expression）</td>
+<td>initial_prompt に用語集を渡さない・配布 SRT に機械分割を入れない</td>
+<td>本文</td>
+<td>準則＝#70 の paths rule と一本化／値の序列だけ残す</td>
+<td>割る</td>
+<td>子宛ての準則（#4 表）</td>
+</tr>
+<tr>
+<td>75</td>
+<td>line-bot</td>
+<td>CLAUDE.md:(a) の印の表</td>
+<td>postback 名・書く列・LLM プロンプト・金・ステップ増で止める</td>
+<td>本文</td>
+<td>repo×機械が載せる（paths rule <code>handlers/**</code>・<code>services/**</code>）＋skill <code>impl-pr</code>（共同開発者の入口）</td>
+<td>移す</td>
+<td>PR を作る瞬間の規範で約2KB</td>
+</tr>
+<tr>
+<td>76</td>
+<td>line-bot</td>
+<td>CLAUDE.md:指示書ガードレール追加項目</td>
+<td>route_events 経由の試験・PENDING の自由記述</td>
+<td>本文</td>
+<td>repo×機械が載せる（paths rule <code>docs/instructions/**</code>＝票を書く瞬間）</td>
+<td>移す</td>
+<td>票を書くときだけ要る</td>
+</tr>
+<tr>
+<td>77</td>
+<td>line-bot</td>
+<td>CLAUDE.md:line-bot 固有差分</td>
+<td>deploy＝main への push・push してよい機械・大きいファイルを壊した実績</td>
+<td>本文＋データ</td>
+<td>push の規範＝repo×起動／実績＝KNOWLEDGE</td>
+<td>割る</td>
+<td>事実と規範の同居</td>
+</tr>
+<tr>
+<td>78</td>
+<td>line-bot</td>
+<td>CLAUDE.md:やってはいけないこと</td>
+<td>製品 DON'T の指し先＋lazy import 禁止</td>
+<td>標識＋本文</td>
+<td>指し先＝そのまま／lazy import＝user×機械が止める（グローバル hook <code>check_function_import</code> が家・docstring に親条文1行）</td>
+<td>割る</td>
+<td>執行者が既に在る規範の本文を repo に再掲</td>
+</tr>
+<tr>
+<td>79</td>
+<td>line-bot</td>
+<td>PHILOSOPHY:方向性判断</td>
+<td>事業ビジョン（ヤマト・横展開・バー・リブランド）</td>
+<td>データ</td>
+<td>人生・事業 wiki</td>
+<td>割る</td>
+<td>事業データ（指し先の1行はそのまま）</td>
+</tr>
+<tr>
+<td>80</td>
+<td>line-bot</td>
+<td>PHILOSOPHY:開発哲学・判断基準</td>
+<td>技術選定パターン・後回し一覧・ドライバー理解・過去に迷って決めた表</td>
+<td>本文＋データ</td>
+<td>ドライバー理解＝そのまま／選定・後回し・決定表＝SPEC「技術選定」「棄却」／冒頭の「拓也の頭の中」定義は魂の定義と食い違い</td>
+<td>割る</td>
+<td>決定ログが魂に</td>
+</tr>
+<tr>
+<td>81</td>
+<td>line-bot</td>
+<td>CLAUDE.md:知らせ（見張り）</td>
+<td>dev-safety-job の通知の中身</td>
+<td>データ</td>
+<td>SPEC</td>
+<td>データへ</td>
+<td>仕組みの記述</td>
+</tr>
+<tr>
+<td>82</td>
+<td>line-bot</td>
+<td>CLAUDE.md:キーパーソン</td>
+<td>宇宙さん・航大さん・ドライバー名</td>
+<td>データ</td>
+<td>人生・事業 wiki（people）</td>
+<td>データへ</td>
+<td>人物</td>
+</tr>
+<tr>
+<td>83</td>
+<td>line-bot</td>
+<td>CLAUDE.md:LLM関数の実装規則</td>
+<td>「services/llm を触ると rules が自動ロードされる」</td>
+<td>標識</td>
+<td>不要（paths rule は自分で載る＝§8-2-1 で標識を持つのは自前の標識の無い引く器だけ）</td>
+<td>消す</td>
+<td>機械が載せる器に標識は要らない</td>
+</tr>
+<tr>
+<td>84</td>
+<td>line-bot</td>
+<td>写し（まとめる3・消す2）</td>
+<td>写し: 開発体制の前置き（役割分担）・設計判断 (a)(b)(c)（(a) の判定は #75 へ）・新機能提案前に必ず問うこと（再発明チェック＋設計判断）／消す: 開発哲学: プチ仕様駆動・テスト注意事項</td>
+<td>本文（写し）</td>
+<td>user×起動（グローバル）</td>
+<td>まとめる×3・消す×2</td>
+<td>共同開発者向けには CONTRIBUTING.md が別に在る</td>
+</tr>
+<tr>
+<td>85</td>
+<td>note-mcp</td>
+<td>CLAUDE.md:Project Constitution・Development Principles</td>
+<td>Article 1〜11・TDD でテストをユーザーに承認させる・docs 変更はユーザー承認</td>
+<td>本文</td>
+<td>授権が上流（drillan）。拓也の殻での上書きを1行（CLAUDE.local.md か repo 冒頭）で宣言</td>
+<td>鎖を直す（2行）</td>
+<td>親条文が拓也でない。グローバル「自走の既定」「設計判断は狭く」と衝突</td>
+</tr>
+<tr>
+<td>86</td>
+<td>note-mcp</td>
+<td>CLAUDE.md:MCP Server Development・Key Development Guidelines</td>
+<td>Pydantic 検証・Playwright はログインだけ・命名・docstring</td>
+<td>本文</td>
+<td>repo×機械が載せる（paths rule <code>src/**</code>・<code>**/*.py</code>）</td>
+<td>移す（2行）</td>
+<td>コードを触るときの準則</td>
+</tr>
+<tr>
+<td>87</td>
+<td>note-mcp</td>
+<td>CLAUDE.md:Available Skills</td>
+<td>skill の一覧</td>
+<td>標識</td>
+<td>不要（skill の説明文が常時載る）</td>
+<td>消す</td>
+<td>二重</td>
+</tr>
+<tr>
+<td>88</td>
+<td>note-mcp</td>
+<td>CLAUDE.md:Technology Stack・Recent Changes</td>
+<td>依存の版・変更履歴</td>
+<td>データ</td>
+<td>README／git log</td>
+<td>データへ（2行）</td>
+<td>データ</td>
+</tr>
+<tr>
+<td>89</td>
+<td>claude-memory</td>
+<td>CLAUDE.md:プロジェクト一覧</td>
+<td>7事業の表</td>
+<td>データ</td>
+<td><code>memory/index.md</code>（wiki の入口）</td>
+<td>データへ</td>
+<td>一覧は wiki の担当</td>
+</tr>
+<tr>
+<td>90</td>
+<td>claude-memory</td>
+<td>CLAUDE.md:現在の状況（＋運用ルール）</td>
+<td>監視・判断待ちの状態行と移し先の決まり</td>
+<td>データ＋本文</td>
+<td>状態＝wiki／TODO／移し先の決まり＝wiki 側の Lint</td>
+<td>データへ</td>
+<td>状態が常駐</td>
+</tr>
+<tr>
+<td>91</td>
+<td>claude-memory</td>
+<td>CLAUDE.md:Wiki ワークフロー</td>
+<td>Ingest・Auto-capture・Query・Lint</td>
+<td>本文</td>
+<td>Ingest・Query・Lint＝repo×引かれる（skill。引き金の語は既に書いてある）／Auto-capture＝repo×起動のまま</td>
+<td>割る</td>
+<td>引き金の違う4本</td>
+</tr>
+<tr>
+<td>92</td>
+<td>claude-memory</td>
+<td>写し（消す5）</td>
+<td>写し: 私について（旧 Cowork 体制・persona の写し）・ID早見表（line-bot <code>docs/IDS.md</code> の写し）・開発体制ルール（Cowork・「3カテゴリ」）・行動ルール（Cowork への注意）・好み・スタンス（接し方の写し）</td>
+<td>本文（写し）＋データ</td>
+<td>user×起動（グローバル）／persona／line-bot IDS.md</td>
+<td>消す×5</td>
+<td>Cowork は 2026-08-10 に退役。古い写しが常駐</td>
+</tr>
+<tr>
+<td>93</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:前置き</td>
+<td>3代目の主語・2代目の研究の位置</td>
+<td>本文＋データ</td>
+<td>主語＝repo×起動（そのまま）／世代の経緯＝git・report</td>
+<td>割る</td>
+<td>経緯（§5 と同じ）</td>
+</tr>
+<tr>
+<td>94</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:テスト・デプロイ</td>
+<td>名指しの試験だけ・deploy/rollback コマンド・学習は Kaggle 既定</td>
+<td>本文＋データ</td>
+<td>試験＝repo×起動／コマンド＝SPEC「Cloud Run 公開版」／学習＝執行者 hook <code>check_training_backend.py</code>（docstring に親条文）</td>
+<td>割る</td>
+<td>規範・実行例・個別 ID の混在</td>
+</tr>
+<tr>
+<td>95</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:本番書込・外部送信・金銭</td>
+<td>制御を外れた送信だけ止める＋MNP タイプB の同意押し・LP 額の式・Google Pay 払い元・LP は全部 lp_gpay</td>
+<td>本文（拓也の日時つき授権③）</td>
+<td>原則＝repo×起動（そのまま）／MNP・LP の4項＝repo×機械が載せる（paths rule <code>sites/linksmate/**</code>）＋SPEC「MNP業者コンソール」</td>
+<td>割る</td>
+<td>約2.5KB の個別授権が全起動に載る。授権は日時つきで鎖は繋がっている</td>
+</tr>
+<tr>
+<td>96</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:自走の範囲（表）</td>
+<td>可逆は聞かない・2ゲートだけ止まる</td>
+<td>本文（写し）</td>
+<td>user×起動（グローバル「自走の既定」）。repo 固有の行（顧客の依頼が閉じた本番操作）だけ #95 に寄せる</td>
+<td>まとめる</td>
+<td>グローバルと同じ表</td>
+</tr>
+<tr>
+<td>97</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:例外＝reCAPTCHA アーク</td>
+<td>鍵は捨て垢・(A) は拓也の実プロファイルで n=10 上限・育てる</td>
+<td>本文＋データ</td>
+<td>repo×機械が載せる（paths rule <code>attack/**recaptcha*</code>・<code>measure/recaptcha*</code>）／経緯＝KNOWLEDGE</td>
+<td>移す</td>
+<td>reCAPTCHA を触る瞬間の規範（§5 常駐過剰）</td>
+</tr>
+<tr>
+<td>98</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:共進化ラウンドの既定</td>
+<td>どかっと直す・攻守を混ぜない・器 coevo_next</td>
+<td>本文</td>
+<td>セッション×起動（指示書テンプレ <code>docs/instructions/templates/coevo-round.md</code>＝撒く行為の引き金・§8-2-6）</td>
+<td>移す</td>
+<td>共進化の巡の子だけの規範</td>
+</tr>
+<tr>
+<td>99</td>
+<td>bot-lab</td>
+<td>CLAUDE.md:仕事の型</td>
+<td>約20本: git の作法・Drive は mushik・🐞の行き先・Android は read_screen・あんスタは fleet_launch・pia の着地手順・使い捨て Chrome・構造 map・CAPTCHA 指標2つ・HTML 報告・待ちの形・クラウドの子</td>
+<td>本文</td>
+<td>repo×起動に残す: Drive の置き場・🐞・HTML 報告／paths rule へ: Android（<code>lib/screen_read.py</code> 周り）・あんスタ（<code>sites/anstars/**</code>）・pia（<code>measure/pia*</code>）・Chrome（ブラウザを起こすコード）・ラベル盤（<code>measure/*label*</code>）／写し→消す: 待ちの形・クラウドの子・git add 明示</td>
+<td>割る</td>
+<td>引き金の違う規範の束（§5 と同じ）</td>
+</tr>
+<tr>
+<td>100</td>
+<td>bot-lab</td>
+<td>PHILOSOPHY:前置き</td>
+<td>主語の書き換え3代の経緯</td>
+<td>データ</td>
+<td>git・report</td>
+<td>データへ</td>
+<td>経緯</td>
+</tr>
+<tr>
+<td>101</td>
+<td>bot-lab</td>
+<td>PHILOSOPHY:技術基盤の判断軸</td>
+<td>理解が成果物・観測できないものは作らない・測る前に対策しない・d×p を grep で測る・min の verdict で読まない・名簿駆動を崩さない・可逆に承認不要（写し）・CAPTCHA 学習は修行</td>
+<td>本文</td>
+<td>原理＝repo×引かれる（そのまま）／準則＝研究の子の指示書テンプレ（セッション）か paths rule（<code>measure/**</code>・<code>attack/**</code>）／「可逆に承認不要」＝グローバルの写し→消す</td>
+<td>割る</td>
+<td>子宛ての準則（§8-2-4 の既知分。#4 表）</td>
+</tr>
+<tr>
+<td>102</td>
+<td>bot-lab</td>
+<td>TODO.md:冒頭</td>
+<td>完了は削除（写し）＋docs/rounds への移送・640B で畳む・書き出し1行の型</td>
+<td>本文</td>
+<td>写し＝グローバル／移送と書き方＝repo×機械が載せる（paths rule <code>docs/TODO.md</code>）か移送器の docstring</td>
+<td>割る</td>
+<td>半分写し</td>
+</tr>
+<tr>
+<td>103</td>
+<td>bot-lab-training</td>
+<td>CLAUDE.md:的サーバ</td>
+<td>起動コマンドと出力の読み方</td>
+<td>データ</td>
+<td><code>defend/testbed/README.md</code>（既に在る）</td>
+<td>データへ</td>
+<td>二重</td>
+</tr>
+<tr>
+<td>104</td>
+<td>bot-lab-training</td>
+<td>CLAUDE.md:本番書込・外部送信・金銭</td>
+<td>閉じている・2ゲートは原理的に発生しない</td>
+<td>本文（写し）</td>
+<td>user×起動</td>
+<td>まとめる</td>
+<td>グローバルの言い換え</td>
+</tr>
+<tr>
+<td>105</td>
+<td>bot-lab-training</td>
+<td>CLAUDE.md:仕事の型</td>
+<td>bot-lab からの写し＋/next・/report</td>
+<td>本文</td>
+<td>写し部分＝消す／/next・/report＝repo×起動</td>
+<td>割る</td>
+<td>bot-lab の写し</td>
+</tr>
+<tr>
+<td>106</td>
+<td>bot-lab-training</td>
+<td>PHILOSOPHY:なぜやるか・判断軸</td>
+<td>題が「bot-lab」・2代目（09-08）の写し・名簿・実応募・「CLAUDE.md『自走の範囲』が正」を指す</td>
+<td>本文</td>
+<td>repo×引かれる。この repo の学習者向けに書き直す</td>
+<td>鎖を直す（2行）</td>
+<td>指し先の節がこの repo に無い＝鎖切れ（§8-3 ③を確認）</td>
+</tr>
+<tr>
+<td>107</td>
+<td>recruit</td>
+<td>CLAUDE.md:読み込み表の道具の行（約47行）</td>
+<td>「◯◯したいときは scripts/xxx.py」の標識</td>
+<td>標識</td>
+<td>repo×引かれる（道具の目次 <code>docs/</code> 1枚＋常駐は1行の指し先）か repo skill の description（説明文が標識になる）</td>
+<td>移す</td>
+<td>約28KB のうち大半。起動の器に載せる必要が無い</td>
+</tr>
+<tr>
+<td>108</td>
+<td>recruit</td>
+<td>CLAUDE.md:司令塔ラウンドの器</td>
+<td>round.json・判定器・着地器・受信箱など14器の表</td>
+<td>標識＋データ</td>
+<td>repo×引かれる（skill <code>shireitou-round</code> が引く docs。§8-2-6）</td>
+<td>移す</td>
+<td>司令塔だけが使う 5.7KB が全起動に</td>
+</tr>
+<tr>
+<td>109</td>
+<td>recruit</td>
+<td>CLAUDE.md:魂</td>
+<td>利益・売上追求の指し先＋旧4条を開発規約へ降格した経緯</td>
+<td>標識＋データ</td>
+<td>指し先＝そのまま／経緯＝report</td>
+<td>割る</td>
+<td>経緯の混入</td>
+</tr>
+<tr>
+<td>110</td>
+<td>recruit</td>
+<td>CLAUDE.md:体制</td>
+<td>🐞の行き先・Cowork の役割表・dev-ops の標識・全量 pytest 禁止・land の <code>--tests</code> 既定</td>
+<td>本文（一部写し）</td>
+<td>🐞・全量禁止＝repo×起動／Cowork の行＝グローバル（鎖: 旧名）／<code>--tests</code> の既定＝paths rule dev-ops.md（着地を撃つ子の規範）／dev-ops の標識＝消す（paths rule は自分で載る）</td>
+<td>割る</td>
+<td>引き金と範囲の違う5本</td>
+</tr>
+<tr>
+<td>111</td>
+<td>recruit</td>
+<td>CLAUDE.md:相互repo参照</td>
+<td>add-dir 配線・正本の配置・PII 一方通行</td>
+<td>データ＋本文</td>
+<td>#61 と同じ（PII＝paths rule／配線＝データ）。1か所に書き、片方は指し先</td>
+<td>割る</td>
+<td>sns と同文</td>
+</tr>
+<tr>
+<td>112</td>
+<td>recruit</td>
+<td>.claude/rules/dev-ops.md</td>
+<td>開発運用規約 39KB（§5: 体制・構造データが混在）</td>
+<td>本文＋データ</td>
+<td>本文＝paths rule のまま／構造データ＝SPEC・README</td>
+<td>割る</td>
+<td>本文は未再読（未確認）</td>
+</tr>
+<tr>
+<td>113</td>
+<td>recruit</td>
+<td>PHILOSOPHY:開発規約（L58-78 付近）</td>
+<td>子宛ての準則（silent failure 禁止・捏造せず要確認・PII 非保持・シンプル最優先 など旧4条）</td>
+<td>本文</td>
+<td>repo×機械が載せる（dev-ops.md）か repo CLAUDE.md の短い節</td>
+<td>割る</td>
+<td>§8-2-4 の既知分。本文の再読はしていない（未確認）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="3">(3) 雛形が原因の行</h3>
+<p><strong>数え方</strong>: 雛形（CLAUDE.md.tmpl・TODO.md.tmpl）の節がそのまま育った行で、処置が「そのまま」以外のもの。雛形自身の6行は別に数える。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>雛形の節</th>
+<th>当たる repo（処置）</th>
+<th>行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>体制（Cowork の役割表＋「グローバルに重複記載しない」）</td>
+<td>まとめる: chat-bridge・collusion・gpu-runner・mobile-control・whisper-writer・sns・video／割る: bunshin・freelance・pushkit・webparts（＋recruit #110 の Cowork 行）</td>
+<td>11</td>
+</tr>
+<tr>
+<td>TODO の冒頭（完了は削除・[実機確認が要る]）</td>
+<td>まとめる: bunshin・chat-bridge・collusion・gpu-runner・mobile-control・pushkit・webparts・whisper-writer・session-board・sns／割る: bot-lab</td>
+<td>11</td>
+</tr>
+<tr>
+<td>技術スタック</td>
+<td>データへ: bunshin・collusion・gpu-runner・mobile-control・pushkit・webparts・sns・session-board／割る（禁則が混入）: chat-bridge・whisper-writer・freelance</td>
+<td>11</td>
+</tr>
+<tr>
+<td>リポジトリ</td>
+<td>データへ: bunshin・chat-bridge・collusion・gpu-runner・pushkit・webparts・freelance／割る（規範が混入）: mobile-control・whisper-writer・sns・session-board</td>
+<td>11</td>
+</tr>
+<tr>
+<td>本番書込/外部送信/金銭（3カテゴリ）</td>
+<td>鎖を直す: bunshin（「3カテゴリ相当」）・gpu-runner・mobile-control・freelance・sns（「3ゲート」）／まとめる: collusion</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>計</strong></td>
+<td></td>
+<td><strong>50</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>割合</strong>: そのまま以外 148 行のうち、雛形由来 <strong>50 行＝34%</strong>（雛形自身の6行を足すと 56/148＝38%）。</li>
+<li><strong>間接</strong>（数に入れていない）: PHILOSOPHY.md.tmpl の「置いてはいけないもの」に「子宛ての準則」が無いため、PHILOSOPHY の判断軸に準則が溜まった 8 行（chat-bridge #24・gpu-runner #29・mobile-control #34・pushkit #37・webparts #40・whisper-writer #43・session-board #49・sns-kit #44）。欄に1行足せば新 repo では生まれにくくなる。</li>
+<li><strong>ずれの計器が無い</strong>: 既存 repo へ雛形の変更を配る機械は無い（§8-2-7）。雛形を直しても上の 50 行は残る＝配るか、1 repo ずつ直す票が要る。</li>
+</ul>
+<p><strong>雛形を直せば新 repo で消える行</strong>（直す場所 → 新 repo で消えるもの）:
+1. CLAUDE.md.tmpl L22-26「体制」→ 指し先1行（「役割分担はグローバル」）だけに縮め、「時限情報を書かない」はグローバル側の機械（CLAUDE.md の paths rule か <code>check_claude_md_size</code> 系 hook）へ → 体制の写しと「Cowork」の旧語（11行の型）が消える
+2. CLAUDE.md.tmpl L35「3カテゴリ」→「2ゲート（外部発信・課金）に当たる操作」に直し、本文は「この repo で何が当たるか」だけを書かせる → 旧語の鎖切れ（6行の型）が消える
+3. CLAUDE.md.tmpl L41-47「技術スタック」「リポジトリ」→ 節ごと削って SPEC.md.tmpl（技術選定）と README へ。禁則を書きたくなったら paths rule に書くよう1行の注意書き → データの混入と、データ節への禁則の混入（22行の型）が消える
+4. TODO.md.tmpl L3-4 → 写しを消して「書式はグローバル『ドキュメント体系』」の指し先1行。「[実機確認が要る]」の旧タグが消える（11行の型）
+5. 読み込み表 KNOWLEDGE 行の長い説明（グローバルの写し）→ 「開始時は読まない・grep で引く」の短い形に（写しの温床。今回は「そのまま」で数えたが、ほぼ全 repo の読み込み表に同じ文が在る）
+6. PHILOSOPHY.md.tmpl の「置いてはいけないもの」に「子に向けた準則（コードの書き方・試験の作法）→ repo CLAUDE.md か paths rule」を足す → 間接の8行の型が消えにくくなる
+7. （作る）雛形に「<code>.claude/rules/</code> を paths つきで置く」口が無い。paths rule を使っているのは recruit と line-bot だけ（§5 と同じ）＝今回「移す」13行の家の多くは、まだどの repo にも無い器</p>
+<hr />
+<h3 id="4-philosophy">(4) PHILOSOPHY にある子宛ての準則（全件）</h3>
+<p><strong>判定</strong>: 「実装の子がコードを書く・試験する・報告するときの作法」で、原理（方向性の判断軸）ではないもの。原理は「repo×引かれる」でそのまま残る。行番号は各 repo の <code>docs/PHILOSOPHY.md</code>。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>repo</th>
+<th>行</th>
+<th>要旨</th>
+<th>移し先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>chat-bridge</td>
+<td>L29-31</td>
+<td><code>core/</code> はチャットサービス固有の概念を知らない（アダプタ境界）</td>
+<td>試験（<code>grep -rn discord chat_bridge/core/</code> が0件）＝機械が止める＋paths rule <code>chat_bridge/core/**</code>。CLAUDE.md「魂」の再掲も同じ家へ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>gpu-runner</td>
+<td>L11</td>
+<td>共通層に呼び出し側の固有パスを書かない（GpuProfile が宣言）</td>
+<td>paths rule <code>gpu_runner/**</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>gpu-runner</td>
+<td>L12</td>
+<td>プロファイル無しでも動く（最小構成）</td>
+<td>SPEC（動作の仕様）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>mobile-control</td>
+<td>L45-47</td>
+<td>検算1問「このファイルは特定の消費側 repo の名前を知っているか」</td>
+<td>paths rule <code>tools/**</code>・<code>mobile_control/**</code>（試験で名前の grep も可）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>pushkit</td>
+<td>L14</td>
+<td>次の起点は常に応答の historyId・印を確かめてから進める・不変条件は試験名で固定</td>
+<td>SPEC の不変条件（既に試験名で固定されている）＋paths rule <code>src/pushkit/**</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>pushkit</td>
+<td>L15</td>
+<td>鳴る条件はコード（用途の match）に置き、Gmail のフィルタ・ラベルに置かない</td>
+<td>paths rule <code>src/pushkit/**</code>（消費側の repo にも同じ線が要る＝skill <code>gmail-push</code> の本文が家の候補）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>webparts</td>
+<td>L14</td>
+<td>部品は事業の語を持たない（ラベル・単位・誤りの文は使う側）</td>
+<td>paths rule <code>*/*.js</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>webparts</td>
+<td>L15-16</td>
+<td>ビルドの道を要求しない（素の JS・ES5）・版は部品ごと・manifest で照合</td>
+<td>paths rule <code>*/*.js</code>／版の手順は README（既に在る）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>whisper-writer</td>
+<td>L12</td>
+<td>原文 <code>transcripts/*.md</code> を上書きする口を作らない・後処理は写し</td>
+<td>paths rule（記録を書くモジュール）＋試験</td>
+</tr>
+<tr>
+<td>10</td>
+<td>whisper-writer</td>
+<td>L13</td>
+<td>判定不能の話者は <code>[不明]</code>・測れない数字を0にしない</td>
+<td>paths rule（話者ゲート・集計のモジュール）</td>
+</tr>
+<tr>
+<td>11</td>
+<td>session-board</td>
+<td>L21-24</td>
+<td>判定ロジックを <code>session_status.py</code> からコピーして持ち込まない</td>
+<td>CLAUDE.md「据え置いた依存」に一本化（既に在る）＋paths rule <code>session_board.py</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>session-board</td>
+<td>L26-27</td>
+<td>stalled でも「kill しろ」と画面に出さない</td>
+<td>paths rule（表示のコード）＋試験</td>
+</tr>
+<tr>
+<td>13</td>
+<td>session-board</td>
+<td>L28-30</td>
+<td>読み取り側は読み取り専用・<code>127.0.0.1</code> にだけバインド</td>
+<td>試験（bind 先の検査）＋paths rule。CLAUDE.md「本番書込」の再掲も同じ家へ</td>
+</tr>
+<tr>
+<td>14</td>
+<td>sns-kit</td>
+<td>L12</td>
+<td>事業ルートは <code>--root</code> か <code>SNS_KIT_ROOT</code> で明示・暗黙の cwd を使わない</td>
+<td>SPEC＋paths rule <code>sns_kit/**</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>sns-kit</td>
+<td>L13</td>
+<td>投稿は dry-run 既定・投稿前に汎用検査と事業プラグインの両方を通す</td>
+<td>CLAUDE.md「守ること」に一本化（既に半分在る）</td>
+</tr>
+<tr>
+<td>16</td>
+<td>video-subtitle-pipeline</td>
+<td>L19</td>
+<td>Whisper <code>initial_prompt</code> に用語集を渡さない</td>
+<td>paths rule <code>modal_subtitle.py</code>（CLAUDE.md「確定規約」と一本化）</td>
+</tr>
+<tr>
+<td>17</td>
+<td>video-subtitle-pipeline</td>
+<td>L20</td>
+<td>配布用 SRT に表示都合の機械分割を入れない（文単位までは可）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>18</td>
+<td>line-bot</td>
+<td>L60（決定表の行）</td>
+<td>ドライバー識別は user_id（display_name を使わない）</td>
+<td>SPEC（既に決定として在るはず）＋paths rule <code>handlers/**</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>line-bot</td>
+<td>L29-32・L39-44</td>
+<td>OpenAI・Notion・TimeTree の採否と「後回し」一覧</td>
+<td>SPEC「技術選定の理由」「棄却」（CLAUDE.md がすでにそこを指している）</td>
+</tr>
+<tr>
+<td>20</td>
+<td>bot-lab</td>
+<td>L70</td>
+<td>白箱: 攻めが <code>detect.py</code> を読むのはズルではない</td>
+<td>攻め側の指示書テンプレ（セッション）か paths rule <code>attack/**</code></td>
+</tr>
+<tr>
+<td>21</td>
+<td>bot-lab</td>
+<td>L87-88</td>
+<td>「動きました」で閉じない・何が分かったかを数字と根拠で言う</td>
+<td>研究の子の指示書テンプレ（報告の完了条件）</td>
+</tr>
+<tr>
+<td>22</td>
+<td>bot-lab</td>
+<td>L89-90</td>
+<td>変更で変わるシグナルを先に言えないなら作らない</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>23</td>
+<td>bot-lab</td>
+<td>L91-92</td>
+<td>測る前に対策しない（指紋・タイミングは測ってから）</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>24</td>
+<td>bot-lab</td>
+<td>L93-94</td>
+<td>的の設計要求は10,000件並列</td>
+<td>SPEC（的サーバ）</td>
+</tr>
+<tr>
+<td>25</td>
+<td>bot-lab</td>
+<td>L97-99</td>
+<td>p は直感で置かず HTML とヘッダを grep して測る・測れない軸は <code>[未到達]</code></td>
+<td>paths rule <code>measure/**</code> か <code>docs/detection-catalog.md</code> の冒頭</td>
+</tr>
+<tr>
+<td>26</td>
+<td>bot-lab</td>
+<td>L100-102</td>
+<td>min 規則の verdict だけで「動かなかった」と読まない</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>27</td>
+<td>bot-lab</td>
+<td>L117-122</td>
+<td>実験は的、本番は実サイト・実サイトを実験台にしない</td>
+<td>CLAUDE.md「本番書込」に一本化（既に「運用条件は CLAUDE.md が正」と書いてある）</td>
+</tr>
+<tr>
+<td>28</td>
+<td>bot-lab</td>
+<td>L123-124</td>
+<td>名簿駆動を崩さない（手入力を発生させない）</td>
+<td>paths rule（送信機構のコード）</td>
+</tr>
+<tr>
+<td>29</td>
+<td>bot-lab</td>
+<td>L125-130</td>
+<td>可逆な操作に承認は要らない・止まるのは2ゲート</td>
+<td>グローバル「自走の既定」の写し→消す（CLAUDE.md「自走の範囲」も同じ）</td>
+</tr>
+<tr>
+<td>30</td>
+<td>bot-lab</td>
+<td>L131-132</td>
+<td>CAPTCHA 学習の報告は工程と苦しみを主に</td>
+<td>学習の子の指示書テンプレ／skill（報告の型）</td>
+</tr>
+<tr>
+<td>31</td>
+<td>bot-lab</td>
+<td>L48-49</td>
+<td>ゲーム内の CAPTCHA は拓也に一言知らせてから解く</td>
+<td><code>docs/game-automation-playbook.md</code>（既に指している）＝repo×引かれる</td>
+</tr>
+<tr>
+<td>32</td>
+<td>bot-lab-training</td>
+<td>L37-77</td>
+<td>bot-lab 2代目の判断軸の写し（#21〜23・25〜29 と同文＋「本番は的・実サイトは副産物」の旧向き）</td>
+<td>写しを捨て、学習者向けの判断軸に書き直す（鎖を直す）。準則はこの repo の CLAUDE.md へ</td>
+</tr>
+<tr>
+<td>33</td>
+<td>gooner-recruit-tools</td>
+<td>L58-78（§8-2-4 既知・再読なし）</td>
+<td>開発規約: silent failure 禁止・捏造せず要確認・PII 非保持・シンプル最優先 ほか</td>
+<td>paths rule <code>.claude/rules/dev-ops.md</code>（<code>**/*.py</code> で載る）。全件の列挙は未確認</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>準則が無い PHILOSOPHY</strong>: _general（出口の手順はセッション全般の運用で子宛てではない）・bunshin・collusion・claude-ops・freelance・sns（判断軸は全部原理）。
+<strong>抜き出したあとの PHILOSOPHY</strong>: 判断軸の原理だけが残り、§8-2-4 どおり「本文は repo×引かれる・目次は非impl の起動」で載せる。拓也 04:36 の決定②（判断軸で決めきれない方向性は司令塔が決めて事後報告）により、子の相談口（§8-2-5）が引くのはこの原理の節。準則が PHILOSOPHY に残っていると「子が原理を読みに行った先で作法を拾う」形になり、相談口の判定（票と票が指す判断軸で決まるか）がぶれる。</p>
+</main>
+<script>
+const cur=document.getElementById('cur');let h1t='';
+const hs=[...document.querySelectorAll('main h1, main h2')];
+const ob=new IntersectionObserver(es=>{
+  let top=null;for(const h of hs){if(h.getBoundingClientRect().top<90)top=h;}
+  if(!top)return;let p=top;if(top.tagName==='H2'){let i=hs.indexOf(top);while(i>=0&&hs[i].tagName!=='H1')i--;p=hs[i];}
+  cur.textContent=(p&&p!==top?p.textContent+' ／ ':'')+top.textContent;
+},{rootMargin:'-80px 0px -70% 0px'});
+hs.forEach(h=>ob.observe(h));
+addEventListener('scroll',()=>{let top=null;for(const h of hs){if(h.getBoundingClientRect().top<90)top=h;}if(top){let i=hs.indexOf(top),p=top;if(top.tagName==='H2'){while(i>=0&&hs[i].tagName!=='H1')i--;p=hs[i];}cur.textContent=(p&&p!==top?p.textContent+' ／ ':'')+top.textContent;}},{passive:true});
+</script>
+</body></html>
