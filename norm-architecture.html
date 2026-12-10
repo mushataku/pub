@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>規律層の設計図（2026年12月11日時点）</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1c1c1a; --muted:#45453f;
+  --line:#d6d3cc; --accent:#1f5fa8; --accent-bg:#e8f0fa;
+  --data:#7a4b00; --data-bg:#fbf1e0; --norm:#1f5fa8; --norm-bg:#e8f0fa; --exec:#7a1f3d; --exec-bg:#f8e6ec;
+  --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem;
+  --band-h:3.25rem;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16171a; --surface:#1e2024; --text:#ecebe7; --muted:#c9c7c0;
+    --line:#3a3d44; --accent:#8cbcf2; --accent-bg:#1d2a3a;
+    --data:#f0c27a; --data-bg:#2e2414; --norm:#8cbcf2; --norm-bg:#1d2a3a; --exec:#f0a3bc; --exec-bg:#33202a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--band-h) + .75rem)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.85;letter-spacing:.01em}
+.band{position:sticky;top:0;z-index:10;height:var(--band-h);display:flex;align-items:center;gap:.75rem;padding:0 var(--s2);background:var(--surface);border-bottom:1px solid var(--line);font-size:14px;line-height:1.4;overflow:hidden}
+.band .t{font-weight:700;white-space:nowrap}
+.band .now{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:46rem;margin:0 auto;padding:var(--s4) var(--s2) var(--s5)}
+main p, main li{max-width:40em}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.45;letter-spacing:.01em}
+@supports (word-break:auto-phrase){main > :is(h1,h2,h3), main section > :is(h2,h3){word-break:auto-phrase;text-wrap:balance}}
+h1{font-size:1.75rem;margin:0 0 var(--s2)}
+h2{font-size:1.35rem;margin:var(--s5) 0 var(--s2);padding-top:var(--s1);border-top:2px solid var(--line)}
+p{margin:0 0 1.1em}
+.lead{background:var(--accent-bg);border-left:4px solid var(--accent);padding:var(--s2) var(--s3);border-radius:4px}
+.lead p:last-child{margin-bottom:0}
+.meta{color:var(--muted);font-size:15px}
+nav.toc{font-size:15px;margin:var(--s3) 0}
+nav.toc ol{padding-left:1.4em;margin:0}
+a{color:var(--accent)}
+figure{margin:var(--s3) 0}
+figure svg{display:block;width:100%;height:auto;max-width:460px}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;margin:var(--s2) 0;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--accent-bg);font-weight:700}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+blockquote{margin:var(--s2) 0;padding:.25rem var(--s2);border-left:3px solid var(--line);color:var(--muted)}
+.svg-t{fill:var(--text);font-family:var(--font)}
+.svg-m{fill:var(--muted);font-family:var(--font)}
+.svg-line{stroke:var(--muted);fill:none;stroke-width:1.5}
+.b-data{fill:var(--data-bg);stroke:var(--data)}
+.b-norm{fill:var(--norm-bg);stroke:var(--norm)}
+.b-exec{fill:var(--exec-bg);stroke:var(--exec)}
+.b-plain{fill:var(--surface);stroke:var(--line)}
+.b-hl{fill:var(--accent-bg);stroke:var(--accent)}
+</style>
+</head>
+<body>
+<header class="band" data-chrome aria-hidden="true"><span class="t">規律層の設計図</span><span class="now" id="now">はじめに</span></header>
+<main>
+<h1>規律層の設計図<wbr>（2026年12月11日時点）</h1>
+<p class="meta">武者野さんが「規律層の全体をどう設計したか」を思い出すためのページです。Claude が実際に読む正本は <code>~/.claude/context/placement-table.md</code>「設計の考え方」で、設計を変えたらこのページも同じ日に直します。</p>
+
+<div class="lead">
+<p><b>ひとことで:</b> Claude の振る舞いを縛る文書（規律層）は、「データ → 採択 → 規範」の流れで分け、規範の下に守らせる機械（執行）を付けています。新しい規範は、下の問1〜3で置き場が決まり、問4で誰が書いてよいかが決まります。</p>
+<p>人が読む説明（このページと経緯の文書）は規範層の外へ出しました。Claude は書く瞬間と置き場を決める瞬間にだけ短い決まりを読み、武者野さんはこのページで全体を見ます。</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 360 400" role="img" aria-label="新しい規範を書くときの4つの問い">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-m"/></marker></defs>
+<rect x="10" y="5" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="34" class="svg-t" font-size="17" font-weight="700">問1 これは規範か</text>
+<text x="24" y="60" class="svg-m" font-size="15">違えばデータか人向けの説明（1・2章）</text>
+<line x1="180" y1="77" x2="180" y2="99" class="svg-line" marker-end="url(#ar)"/>
+<rect x="10" y="102" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="131" class="svg-t" font-size="17" font-weight="700">問2 どこまで届くべきか</text>
+<text x="24" y="157" class="svg-m" font-size="15">全 repo／1つの repo／1本（2章）</text>
+<line x1="180" y1="174" x2="180" y2="196" class="svg-line" marker-end="url(#ar)"/>
+<rect x="10" y="199" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="228" class="svg-t" font-size="17" font-weight="700">問3 いつ要るか</text>
+<text x="24" y="254" class="svg-m" font-size="15">分かれば遅く載る所・不明なら起動時（2章）</text>
+<line x1="180" y1="271" x2="180" y2="293" class="svg-line" marker-end="url(#ar)"/>
+<rect x="10" y="296" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="325" class="svg-t" font-size="17" font-weight="700">問4 誰が書いてよいか</text>
+<text x="24" y="351" class="svg-m" font-size="15">①②③の3段で決まる（5章）</text>
+<text x="180" y="392" text-anchor="middle" class="svg-m" font-size="14">マスの中は文書の役目で選ぶ・家は1つ（2・3章）</text>
+</svg>
+<figcaption>図0　問1〜3は置き場、問4は書き手の問い。問1の規範は「Claude は〜する」の形の文。</figcaption>
+</figure>
+
+<nav class="toc" aria-label="目次">
+<ol>
+<li><a href="#layers">3つの層と採択</a></li>
+<li><a href="#axes">規範の置き場は2本の軸で決まる</a></li>
+<li><a href="#fsrp">家は1つだけ（FSRP）</a></li>
+<li><a href="#meters">線は原則でなく計器</a></li>
+<li><a href="#chain">誰が書いてよいか</a></li>
+<li><a href="#readers">どこを読めば何が分かるか</a></li>
+<li><a href="#history">決めた順番</a></li>
+</ol>
+</nav>
+
+<section>
+<h2 id="layers">1. 3つの層と採択</h2>
+<figure>
+<svg viewBox="0 0 360 330" role="img" aria-label="データが採択を経て規範になり、執行が規範を守らせる図">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="svg-m"/></marker></defs>
+<rect x="10" y="5" width="340" height="80" rx="8" class="b-data" stroke-width="1.5"/>
+<text x="24" y="35" class="svg-t" font-size="17" font-weight="700">データ「〜である」</text>
+<text x="24" y="63" class="svg-m" font-size="15">persona・wiki・KNOWLEDGE・canon</text>
+<line x1="180" y1="85" x2="180" y2="125" class="svg-line" marker-end="url(#ar1)"/>
+<text x="190" y="111" class="svg-t" font-size="15" font-weight="700">採択（日時つき）</text>
+<rect x="10" y="130" width="340" height="80" rx="8" class="b-norm" stroke-width="1.5"/>
+<text x="24" y="160" class="svg-t" font-size="17" font-weight="700">規範「Claude は〜する」</text>
+<text x="24" y="188" class="svg-m" font-size="15">CLAUDE.md・rules・context・skill ほか</text>
+<line x1="180" y1="210" x2="180" y2="245" class="svg-line"/>
+<text x="190" y="233" class="svg-m" font-size="15">条文を指して守らせる</text>
+<rect x="10" y="245" width="340" height="80" rx="8" class="b-exec" stroke-width="1.5"/>
+<text x="24" y="275" class="svg-t" font-size="17" font-weight="700">執行</text>
+<text x="24" y="303" class="svg-m" font-size="15">hook・permissions の deny</text>
+</svg>
+<figcaption>図1　データは採択を通ってはじめて規範になる。執行は規範の条文を指して守らせる機械。</figcaption>
+</figure>
+<p>データは「武者野さんはこう考える」という観測記録で、正しさとは関係がありません。規範は「Claude はこう振る舞う」という決まりです。「である」から「べき」は誰かが決めないと出てこないので、間に武者野さんの採択（「この考え方を規範に採る」という日時つきの発言）を挟みます。</p>
+<p>規範の文書にデータが混ざっていたら置き違いです。規範は関数、データは引数と考えます。たとえば条文は「説明は相手が既に持っている構図で」とだけ書き、相手が武者野さんなら「物理の構図で理解する」を persona から引きます。こうすると同じ条文がほかの人にも使えます。</p>
+<blockquote>「personaは『俺という人間の思考を言語化したただの辞書』であって本来正しさとは無縁のものだよね」（12月10日 02:05）</blockquote>
+</section>
+
+<section>
+<h2 id="axes">2. 規範の置き場は2本の軸で決まる</h2>
+<p class="meta">縦が「どこまで届くか」、横が「いつ載るか」（左ほど早い）。</p>
+<div class="tw" role="region" aria-labelledby="axes" tabindex="0">
+<table>
+<thead><tr><th>範囲＼載る時</th><th>起動時</th><th>触った瞬間</th><th>引かれたら</th></tr></thead>
+<tbody>
+<tr><th>全 repo</th><td>グローバル CLAUDE.md・起動時の注入</td><td>paths つき rules</td><td>skill・context</td></tr>
+<tr><th>1つの repo</th><td>repo の CLAUDE.md・memory の索引</td><td>repo の rules・hook が差し込む文</td><td>PHILOSOPHY・skill・memory 本文</td></tr>
+<tr><th>1本だけ</th><td>指示書・agent の指示</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>置き場は「どこまで届くべきか」と「いつ要るか」の2問で表のマスが決まります。マスの中に器が複数あるときは、文書の役目で選びます（条文なら rules や CLAUDE.md、手順なら skill、その場面で従う細則なら context（事実の資料は canon・KNOWLEDGE でデータ）。各文書の役目は <code>~/.claude/rules/docs-roles.md</code>）。いつ要るかが分かるなら、載るのが一番遅い置き場（表の右寄り）に置きます。起動時に載る量は毎ターンの費用になり、多いほど1つ1つの条文が守られにくくなるからです。起動時に載せるのは、いつ要るか予測できないものだけです。</p>
+<p>「引かれたら」の context は、起動時の注入とは別の、要るときに Claude が開く文書です。「1本だけ」の行は、そのセッションにだけ渡す指示（実装の子への指示書や、subagent を起こすときの依頼）です。執行（hook・deny）は表のマスではなく、どこかのマスの条文に付く番人です。hook が差し込む文は規範（条文）で、差し込む仕組みと止める仕組みが執行です。</p>
+<p>軸がこの2本で足りるのは、マスが違えば届く範囲か載るきっかけのどちらかが必ず違い、マスの中の選び分けは文書の役目で済むからです。12月10日の全数表では、規範の行 403行をこの表で1つずつに振れました。読み手（Claude か人か）は軸にしません。規範層に置いた物は「Claude が従う物」で、誰が読むかとは別の話だからです（Claude は persona や経緯の文書も読みますが、それらは規範ではありません）。人だけが読む説明（このページ）は従う物ではないので、規範層の外に置きます。</p>
+<p>グローバル CLAUDE.md は独立した層ではなく、規範層の玄関です。いつ要るか予測できない条文（ここが正本）と、ほかの規範への入口（「X のときは Y を読め」の1行）だけを常に載せます。既に在る規範はこの1行で指し、写しを作りません。12月10日の短縮で、270行を 127行にしました。</p>
+</section>
+
+<section>
+<h2 id="fsrp">3. 家は1つだけ（FSRP）</h2>
+<figure>
+<svg viewBox="0 0 360 380" role="img" aria-label="FSRP の4つの壊れ方と、正規・直交・完全との対応">
+<text x="10" y="22" class="svg-t" font-size="15" font-weight="700">問い「この単位は何が変わったら変わるか」</text>
+<rect x="10" y="38" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="66" class="svg-t" font-size="16" font-weight="700">答えが2つ → 割る</text>
+<text x="24" y="93" class="svg-m" font-size="14">正規の破れ（責任が多すぎる）</text>
+<rect x="10" y="120" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="148" class="svg-t" font-size="16" font-weight="700">答えが無い → 消す</text>
+<text x="24" y="175" class="svg-m" font-size="14">正規の破れ（責任が無い）</text>
+<rect x="10" y="202" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="230" class="svg-t" font-size="16" font-weight="700">同じ答えが2か所 → まとめる</text>
+<text x="24" y="257" class="svg-m" font-size="14">直交の破れ（写しがある）</text>
+<rect x="10" y="284" width="340" height="72" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="312" class="svg-t" font-size="16" font-weight="700">担い手がいない → 作る</text>
+<text x="24" y="339" class="svg-m" font-size="14">別の問い「この責任を誰が担うか」・完全の破れ</text>
+</svg>
+<figcaption>図2　上の3つは単位への問い、4つ目だけは責任の側からの問い（完全さは単位の側からは測れない）。「同じか」は見た目でなく、変わる理由で測る。</figcaption>
+</figure>
+<p>FSRP はフラクタル単一責任（Fractal Single Responsibility Principle）の略で、武者野さんが 7月12日に言語化した原則です。単語・文・関数・ファイル・文書のどの大きさの単位も、責任とちょうど一対一であるべき、という考えです。12月10日に「基底は正規直交で完全であれ」と言い直し、壊れ方を4つにしました。</p>
+<p>規範に当てると「1つの規範は家を1つだけ持つ」になります。至上命題にしている理由は、少数の一般規則から全部の振る舞いを導ける状態を守るためです。12月10日の全数表では、規範の行 403行のうち、今の置き場で正しかったのは 159行（39%）でした。残りをどこまで直したかは、このページでは追っていません（直す順は7章の末尾の全数表の報告書にあります）。</p>
+</section>
+
+<section>
+<h2 id="meters">4. 線は原則でなく計器</h2>
+<div class="tw" role="region" aria-labelledby="meters" tabindex="0">
+<table>
+<thead><tr><th>置き場</th><th>線</th><th>超えたら</th></tr></thead>
+<tbody>
+<tr><td>グローバル CLAUDE.md</td><td>16,000B・200行未満</td><td>hook が止める</td></tr>
+<tr><td>起動時の注入（1本）</td><td>9,000字（1万字で切れる手前に余裕）</td><td>試験が落ちる</td></tr>
+<tr><td>触った瞬間・引かれたら読むもの</td><td>1本 4万字</td><td>先頭だけ読まれる（計器はまだ無い）</td></tr>
+</tbody>
+</table>
+</div>
+<p>字数や行数のように数字で決まるものは、原則ではなく計器として扱います。線の根拠は Anthropic の公式資料です（CLAUDE.md は200行未満、hook の出力は1万字で切れる、条件つきで読む文書は4万字を超えると先頭だけ読まれる）。</p>
+<p>線を超えたときは、線を上げて黙らせず、原因を実測して減らすか、増えた内訳を示して引き直します。</p>
+<blockquote>「かちっと数字で決定論的に測れるものは原則じゃなくて計器に使うものって感覚がある」（12月10日 03:12）</blockquote>
+</section>
+
+<section>
+<h2 id="chain">5. 誰が書いてよいか</h2>
+<figure>
+<svg viewBox="0 0 360 330" role="img" aria-label="授権の鎖の3段">
+<rect x="10" y="5" width="340" height="100" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="35" class="svg-t" font-size="16" font-weight="700">① 戻せる・内向きの具体化</text>
+<text x="24" y="62" class="svg-m" font-size="15">Claude が書いて事後報告</text>
+<text x="24" y="88" class="svg-m" font-size="14">全 repo 共通の規則だけは先に承認</text>
+<rect x="10" y="115" width="340" height="100" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="145" class="svg-t" font-size="16" font-weight="700">② 線を緩める・2ゲート・設計判断</text>
+<text x="24" y="172" class="svg-m" font-size="15">Claude は候補を出し、</text>
+<text x="24" y="198" class="svg-m" font-size="15">武者野さんが採る</text>
+<rect x="10" y="225" width="340" height="100" rx="8" class="b-plain" stroke-width="1.5"/>
+<text x="24" y="255" class="svg-t" font-size="16" font-weight="700">③ 武者野さんの命令</text>
+<text x="24" y="282" class="svg-m" font-size="15">発言そのまま・日時・有効期限を</text>
+<text x="24" y="308" class="svg-m" font-size="15">付けて、すぐ規範にする</text>
+</svg>
+<figcaption>図3　どの条文も、親の条文か武者野さんの日時つきの発言を指す。</figcaption>
+</figure>
+<p>2ゲートは、Claude が自走を止めて承認を待つ2つの線です。外部の人に届く発信と、お金が動く操作がこれに当たります。</p>
+<p>全 repo に共通する規則（グローバル CLAUDE.md と <code>~/.claude/rules/</code>）は、①の中身でも武者野さんの承認を得てから書きます。司令塔（各 repo の設計を受け持つ Claude の対話セッション）が自分で決めてよいのは、決めてある判断軸の内側に収まる方向性だけです。これは②の設計判断（判断軸そのものを作る・変える）には当たらず、①と同じく決めて事後に報告します。</p>
+</section>
+
+<section>
+<h2 id="readers">6. どこを読めば何が分かるか</h2>
+<div class="tw" role="region" aria-labelledby="readers" tabindex="0">
+<table>
+<thead><tr><th>読み手</th><th>読む瞬間</th><th>置き場</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td>条文を書く・直す</td><td><code>~/.claude/rules/norm-writing.md</code></td></tr>
+<tr><td>Claude</td><td>何をどこに書くか決める</td><td><code>~/.claude/context/placement-table.md</code></td></tr>
+<tr><td>武者野さん</td><td>全体の設計を思い出す</td><td>このページ</td></tr>
+<tr><td>両方</td><td>1つの条文の経緯を知る</td><td>claude-ops <code>docs/global-claude-md-rationale.md</code> ほか</td></tr>
+</tbody>
+</table>
+</div>
+<p>Claude が読む文書は短く保ち、経緯は人が読む側へ寄せています。Claude に要るのは「いつ・何をするか」で、「なぜそう決めたか」は直すときにだけ要るからです。ただし置き場の設計の考え方は、Claude が置き場を判断するときに使うので Claude の側（<code>placement-table.md</code>）が正本で、このページはその写真です。</p>
+</section>
+
+<section>
+<h2 id="history">7. 決めた順番</h2>
+<div class="tw" role="region" aria-labelledby="history" tabindex="0">
+<table>
+<thead><tr><th>日時</th><th>決めたこと</th></tr></thead>
+<tbody>
+<tr><td>12月10日 02:05</td><td>persona はデータで、規範とは分ける</td></tr>
+<tr><td>12月10日 03:12</td><td>数字で測れるものは計器</td></tr>
+<tr><td>12月10日 03:16</td><td>置き場を探す範囲を規範に絞る（データが混ざっていたら置き違いと言える）</td></tr>
+<tr><td>12月10日 04:25</td><td>2本の軸の表が決着</td></tr>
+<tr><td>12月10日 04:36</td><td>repo の auto-memory を、その repo の規範の家と認める／判断軸の内側の方向性は司令塔が決める</td></tr>
+<tr><td>12月10日 23:11</td><td>常に載る規範を公式の線まで削る</td></tr>
+<tr><td>12月11日 05:14</td><td>Claude が従う規範と、人が読む説明を分ける（このページ）</td></tr>
+</tbody>
+</table>
+</div>
+<p>詳しい経緯は claude-ops の報告書にあります。全数表と直す順は <code>reports/2026-12/2026-12-10_0455_norm-census-v2.md</code>、23:11 の短縮の基準値は <code>reports/2026-12/2026-12-10_2320_resident-norm-cut-baseline.md</code>、消した条文の原文は <code>docs/global-claude-md-rationale.md</code> です。</p>
+</section>
+</main>
+<script>
+(function(){
+  var now=document.getElementById('now');
+  var hs=[].slice.call(document.querySelectorAll('main h2'));
+  function upd(){
+    var cur='はじめに', y=window.innerHeight*0.25;
+    for(var i=0;i<hs.length;i++){ if(hs[i].getBoundingClientRect().top<y) cur=hs[i].textContent; }
+    now.textContent=cur;
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(upd,{rootMargin:'0px 0px -70% 0px'});
+    hs.forEach(function(h){io.observe(h)});
+  }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+</body>
+</html>
