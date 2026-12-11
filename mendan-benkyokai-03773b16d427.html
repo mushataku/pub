@@ -4,175 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>面談の型をそろえる — 繋ぎ方・採用は投資・へこへこしない</title>
+<title>面談で僕が話していること — 繋ぎ方・採用は投資・へこへこしない</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--sub:#5b6270;--line:#d9d4c7;--accent:#c2552b;--accent2:#2b6cb0;--soft:#fbeee6;--soft2:#e8f0fa}
-@media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--ink:#e8e6e1;--sub:#a3a9b5;--line:#3a3f48;--accent:#f08a5d;--accent2:#7fb2ee;--soft:#3a2a22;--soft2:#1f2c3d}}
+:root{
+  --W:min(96vw, calc((100vh - 40px) * 16 / 9));
+  --bg:#e9e6df; --paper:#fffdf8; --ink:#1d2430; --sub:#6a7180; --line:#e3ddd0;
+  --navy:#1f2a44;
+  --c1:#2f6fb5; --c1s:#e7f0fa;   /* 第1章 繋ぐ */
+  --c2:#d0612e; --c2s:#fcece3;   /* 第2章 投資 */
+  --c3:#2f8a63; --c3s:#e4f3ec;   /* 第3章 へこへこしない */
+}
 *{box-sizing:border-box}
-html{scroll-snap-type:y proximity}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
-.slide{position:relative;width:min(1100px,94vw);aspect-ratio:16/9;margin:28px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4.2% 5.5% 3.5%;display:flex;flex-direction:column;scroll-snap-align:center;overflow:hidden;word-break:auto-phrase;text-wrap:pretty;font-size:clamp(13px,1.75vw,20px)}
-.slide.free{aspect-ratio:auto;min-height:56vw}
-@media (max-width:700px){.slide{aspect-ratio:auto;min-height:60vh;font-size:15px;padding:22px 18px}}
-.slide h1,.slide h2,.slide h3{text-wrap:balance;margin:0;word-break:auto-phrase}
-.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:.72em;color:var(--sub);margin-bottom:1.1em;gap:1em}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;line-height:1.55}
+.slide{--k:var(--c1);--ks:var(--c1s);
+  position:relative;width:var(--W);aspect-ratio:16/9;margin:20px auto;background:var(--paper);
+  border-radius:calc(var(--W)/90);box-shadow:0 6px 24px rgba(0,0,0,.08);
+  padding:calc(var(--W)/22) calc(var(--W)/16) calc(var(--W)/30);
+  display:flex;flex-direction:column;overflow:hidden;scroll-snap-align:center;
+  font-size:calc(var(--W)/52);word-break:auto-phrase;text-wrap:pretty}
+.slide[data-c="2"]{--k:var(--c2);--ks:var(--c2s)}
+.slide[data-c="3"]{--k:var(--c3);--ks:var(--c3s)}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--W)/90);background:var(--k)}
+.slide h1,.slide h2,.slide h3{margin:0;text-wrap:balance;word-break:auto-phrase}
+.hd{display:flex;justify-content:space-between;align-items:center;font-size:.68em;color:var(--sub);margin-bottom:1.2em}
+.ch{color:var(--k);font-weight:700;letter-spacing:.06em}
 .pg{font-variant-numeric:tabular-nums;white-space:nowrap}
-h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
-.cover{justify-content:center;background:linear-gradient(135deg,var(--card) 55%,var(--soft) 100%)}
-.cover h1{font-size:2.5em;line-height:1.3}
-.cover .by{margin-top:1.4em;color:var(--sub)}
-.cover .tag{display:inline-block;margin-bottom:1em;padding:.2em .8em;border:1px solid var(--accent);color:var(--accent);border-radius:99px;font-size:.8em}
-.center{flex:1;display:flex;flex-direction:column;justify-content:center}
-.flow{display:flex;align-items:stretch;gap:.6em;flex-wrap:wrap}
-.flow .bx{flex:1 1 0;min-width:7em;border:2px solid var(--line);border-radius:12px;padding:.8em .7em;text-align:center;background:var(--card)}
-.flow .bx b{display:block;font-size:1.12em}
-.flow .bx small{color:var(--sub)}
-.flow .bx.hot{border-color:var(--accent);background:var(--soft)}
-.flow .bx.cool{border-color:var(--accent2);background:var(--soft2)}
-.flow .ar{align-self:center;font-size:1.6em;color:var(--sub)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1em;align-content:center}
-@media (max-width:700px){.two{grid-template-columns:1fr}}
-.card{border:2px solid var(--line);border-radius:12px;padding:.9em 1em}
-.card.hot{border-color:var(--accent);background:var(--soft)}
-.card.cool{border-color:var(--accent2);background:var(--soft2)}
-.card h3{margin:0 0 .4em;font-size:1.1em}
-.card p{margin:0}
-.quote{font-size:1.55em;font-weight:700;border-left:6px solid var(--accent);padding:.3em .7em;margin:.2em 0;line-height:1.45}
-.quote small{display:block;font-size:.5em;font-weight:400;color:var(--sub);margin-top:.4em}
-.note{font-size:.8em;color:var(--sub);margin-top:auto}
-.toc li{margin:.45em 0;font-size:1.15em}
-.toc li span{color:var(--sub);font-size:.85em;margin-left:.6em}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;align-content:center}
-@media (max-width:700px){.sum{grid-template-columns:1fr}}
-.sum div{border:2px solid var(--line);border-radius:12px;padding:.8em;text-align:center}
-.sum div.hot{border-color:var(--accent);background:var(--soft)}
-.sum b{display:block;font-size:1.15em}
-.sum small{color:var(--sub)}
-.money{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;justify-content:center}
-.money div{text-align:center;border:2px solid var(--line);border-radius:12px;padding:.6em 1em;min-width:7.5em}
-.money div.hot{border-color:var(--accent);background:var(--soft)}
-.money b{display:block;font-size:2em;color:var(--accent);white-space:nowrap;line-height:1.2}
-.money small{color:var(--sub)}
-.money .op{font-size:1.8em;color:var(--sub)}
-.free ul,.free ol{margin:.2em 0 .6em;padding-left:1.3em}
-.free li{margin:.3em 0}
-.free table{border-collapse:collapse;width:100%;font-size:.88em}
-.free th,.free td{border:1px solid var(--line);padding:.35em .5em;vertical-align:top;text-align:left}
-.free th{background:var(--soft2)}
-.free h3{margin:.7em 0 .3em;font-size:1.05em;color:var(--accent)}
-.free p{margin:.3em 0}
-.free blockquote{margin:.4em 0;padding:.4em .8em;border-left:4px solid var(--accent);background:var(--soft);font-size:.92em}
-.free a{color:var(--accent2)}
-@media print{.slide{page-break-after:always;margin:0 auto;border:none}}
+h2{font-size:2.05em;line-height:1.32;font-weight:800;letter-spacing:.01em}
+h2 em{font-style:normal;color:var(--k)}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-top:.6em}
+.go{position:absolute;right:calc(var(--W)/16);bottom:calc(var(--W)/40);font-size:.62em;color:var(--sub)}
+
+/* 表紙 */
+.cover{background:var(--navy);color:#fff;justify-content:center}
+.cover::before{background:linear-gradient(var(--c1),var(--c2),var(--c3))}
+.cover .tag{font-size:.8em;letter-spacing:.12em;opacity:.75;margin-bottom:1.2em}
+.cover h1{font-size:2.9em;line-height:1.28;font-weight:800}
+.cover .subt{font-size:1.3em;margin-top:.8em;display:flex;gap:.6em;flex-wrap:wrap}
+.cover .subt span{padding:.15em .7em;border-radius:99px;font-weight:700}
+.cover .by{margin-top:2.2em;opacity:.75;font-size:.85em}
+
+/* まとめ・結論の3本柱 */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;width:100%}
+.pillar{border-radius:.6em;padding:1.1em 1em 1.2em;background:var(--ks);border-top:.35em solid var(--k);text-align:center}
+.pillar[data-c="1"]{--k:var(--c1);--ks:var(--c1s)}
+.pillar[data-c="2"]{--k:var(--c2);--ks:var(--c2s)}
+.pillar[data-c="3"]{--k:var(--c3);--ks:var(--c3s)}
+.pillar .n{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--k);color:#fff;font-weight:800;margin-bottom:.5em}
+.pillar b{display:block;font-size:1.35em;color:var(--k);margin-bottom:.3em}
+.pillar span{color:var(--ink);font-size:.95em}
+
+/* 索引 */
+.toclist{list-style:none;padding:0;margin:0;width:100%;display:grid;gap:.7em}
+.toclist li{display:flex;align-items:center;gap:1em;padding:.75em 1.1em;border-radius:.55em;background:var(--ks);border-left:.35em solid var(--k)}
+.toclist li[data-ch="1"],.toclist li[data-ch="B1"]{--k:var(--c1);--ks:var(--c1s)}
+.toclist li[data-ch="2"],.toclist li[data-ch="B2"]{--k:var(--c2);--ks:var(--c2s)}
+.toclist li[data-ch="3"],.toclist li[data-ch="B3"]{--k:var(--c3);--ks:var(--c3s)}
+.toclist .no{font-size:1.5em;font-weight:800;color:var(--k);width:2.2em}
+.toclist .nm{font-size:1.3em;font-weight:800}
+.toclist .q{margin-left:auto;color:var(--sub);font-size:.9em}
+
+/* 流れ図 */
+.steps{display:flex;align-items:stretch;width:100%;gap:0}
+.step{flex:1 1 0;position:relative;padding:1em .9em 1.1em;border-radius:.55em;background:#fff;border:2px solid var(--line);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.step .n{font-size:.75em;font-weight:800;color:var(--sub);letter-spacing:.1em}
+.step b{display:block;font-size:1.3em;margin:.15em 0 .35em}
+.step small{display:block;color:var(--sub);font-size:.88em;line-height:1.4}
+.step.on{background:var(--ks);border-color:var(--k)}
+.step.on b,.step.on .n{color:var(--k)}
+.arrow{flex:0 0 1.6em;display:grid;place-items:center;color:var(--k);font-size:1.4em;font-weight:800}
+
+/* お金の式 */
+.eq{display:flex;align-items:center;justify-content:center;gap:.7em;width:100%}
+.eq .t{flex:1 1 0;text-align:center;padding:.9em .6em;border-radius:.6em;background:#fff;border:2px solid var(--line)}
+.eq .t b{display:block;font-size:2.4em;font-weight:800;color:var(--ink);white-space:nowrap;line-height:1.15}
+.eq .t small{color:var(--sub);font-size:.85em}
+.eq .t.total{background:var(--k);border-color:var(--k)}
+.eq .t.total b,.eq .t.total small{color:#fff}
+.eq .op{font-size:2em;font-weight:800;color:var(--k)}
+.bar{width:100%;margin-top:1.3em;display:flex;height:2.2em;border-radius:.4em;overflow:hidden;font-size:.8em;font-weight:700;color:#fff}
+.bar div{display:grid;place-items:center}
+
+/* 3つの観点 */
+.lens{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;width:100%}
+.lens div{text-align:center;padding:1.2em .8em;border-radius:.6em;background:var(--ks)}
+.lens svg{width:3em;height:3em;stroke:var(--k);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lens b{display:block;font-size:1.45em;color:var(--k);margin:.3em 0 .2em}
+.lens small{color:var(--ink);font-size:.92em}
+
+/* 引用 */
+.bigq{position:relative;width:100%;padding:1em 1.4em 1em 2.6em;background:var(--ks);border-radius:.6em}
+.bigq::before{content:"“";position:absolute;left:.25em;top:-.15em;font-size:5em;line-height:1;color:var(--k);font-family:Georgia,serif}
+.bigq p{margin:0;font-size:1.75em;font-weight:800;line-height:1.45}
+.bigq small{display:block;margin-top:.7em;color:var(--sub);font-size:.85em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1em;width:100%;margin-top:1em}
+.vs div{padding:.7em 1em;border-radius:.5em;font-size:.95em}
+.vs .ng{background:#f1efea;color:var(--sub)}
+.vs .ok{background:#fff;border:2px solid var(--k)}
+.vs b{display:block;font-size:.8em;letter-spacing:.08em;margin-bottom:.2em}
+.vs .ok b{color:var(--k)}
+
+/* 分かれ道 */
+.fork{width:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:.7em 1.2em;text-align:center}
+.fork .top{grid-column:1/3;justify-self:center;padding:.55em 1.6em;border-radius:99px;background:var(--navy);color:#fff;font-weight:800;font-size:1.1em}
+.fork .opt{padding:1em;border-radius:.6em;border:2px solid var(--k);background:var(--ks)}
+.fork .opt.alt{--k:var(--c1);--ks:var(--c1s)}
+.fork .opt b{display:block;font-size:1.35em;color:var(--k)}
+.fork .opt small{font-size:.92em}
+.fork .bot{grid-column:1/3;justify-self:center;font-weight:800;color:var(--k);font-size:1.15em}
+
+/* 結論の行動カード */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;width:100%}
+.act{border-radius:.6em;padding:1.1em 1em;background:#fff;border:2px solid var(--k)}
+.act[data-c="1"]{--k:var(--c1)} .act[data-c="2"]{--k:var(--c2)} .act[data-c="3"]{--k:var(--c3)}
+.act .box{display:inline-block;width:1.1em;height:1.1em;border:2px solid var(--k);border-radius:.2em;vertical-align:-.15em;margin-right:.4em}
+.act{padding:1.4em 1.2em}.act b{font-size:1.35em;color:var(--k)}
+.act p{margin:.6em 0 0;font-size:1.05em}
+
+/* 補足（文字多め） */
+.slide.free{aspect-ratio:auto;min-height:calc(var(--W)*9/16);font-size:calc(var(--W)/66)}
+.free h2{font-size:1.75em;margin-bottom:.6em}
+.free ul,.free ol{margin:.2em 0 .6em;padding-left:1.4em}
+.free li{margin:.35em 0}
+.free table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95em;border:1px solid var(--line);border-radius:.5em;overflow:hidden}
+.free th,.free td{padding:.5em .7em;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+.free tr:last-child td{border-bottom:none}
+.free th{background:var(--ks);color:var(--k);font-weight:800}
+.free td:first-child{font-weight:700;white-space:nowrap}
+.free h3{margin:1em 0 .35em;font-size:1.08em;color:var(--k)}
+.free p{margin:.35em 0}
+.free blockquote{margin:.5em 0;padding:.6em 1em;border-left:.3em solid var(--k);background:var(--ks);border-radius:0 .4em .4em 0}
+.free a{color:var(--k)}
+.free .toclist .nm{font-size:1.2em}
+
+@media (max-width:700px){
+  :root{--W:96vw}
+  .slide{aspect-ratio:auto;min-height:60vh;font-size:15px;padding:22px 18px 30px 24px}
+  .slide.free{font-size:14px}
+  .pillars,.lens,.acts,.vs,.fork{grid-template-columns:1fr}
+  .fork .top,.fork .bot{grid-column:1}
+  .steps,.eq{flex-direction:column}
+  .arrow{transform:rotate(90deg);flex-basis:1.4em}
+  .toclist li{flex-wrap:wrap}
+  .toclist .q{margin-left:0}
+}
+@media print{body{background:#fff}.slide{box-shadow:none;margin:0 auto;page-break-after:always}}
 </style>
 </head>
 <body data-skeleton="talk">
 
 <!-- ===== 本編 ===== -->
 <section class="slide cover" data-role="cover">
-  <div><span class="tag">人材事業部 勉強会｜面談能力の標準化</span></div>
-  <h1>面談で僕が話していること<br>— 繋ぎ方・採用は投資・へこへこしない</h1>
-  <div class="by">2026年12月11日（金）｜武者野</div>
+  <div class="tag">人材事業部 勉強会 ｜ 面談能力の標準化</div>
+  <h1>面談で僕が<br>話していること</h1>
+  <div class="subt"><span style="background:var(--c1)">繋ぎ方</span><span style="background:var(--c2)">採用は投資</span><span style="background:var(--c3)">へこへこしない</span></div>
+  <div class="by">2026年12月11日（金） ｜ 武者野</div>
 </section>
 
 <section class="slide" data-role="summary">
   <div class="hd"><span class="ch">まとめ</span><span class="pg">02/18</span></div>
-  <h2>企業の目線を持った<br>対等なプロとして話す</h2>
-  <div class="sum">
-    <div><b>繋ぐ</b><small>新規の最後に<br>日時つきの約束</small></div>
-    <div class="hot"><b>採用は投資</b><small>未経験1人に<br>約300万円</small></div>
-    <div><b>へこへこしない</b><small>違うと思ったら<br>「違いますよ」</small></div>
+  <h2>企業の目線を持った、<br>対等なプロとして話す</h2>
+  <div class="stage">
+    <div class="pillars">
+      <div class="pillar" data-c="1"><div class="n">1</div><b>繋ぐ</b><span>新規の最後に<br>日時つきの約束</span></div>
+      <div class="pillar" data-c="2"><div class="n">2</div><b>採用は投資</b><span>未経験1人に<br>約300万円</span></div>
+      <div class="pillar" data-c="3"><div class="n">3</div><b>へこへこしない</b><span>違うと思ったら<br>「違いますよ」</span></div>
+    </div>
   </div>
 </section>
 
-<section class="slide toc" data-role="toc">
+<section class="slide" data-role="toc">
   <div class="hd"><span class="ch">索引</span><span class="pg">03/18</span></div>
   <h2>面談の流れの順に3章</h2>
-  <ol class="toc">
-    <li data-ch="1">共有面談への繋ぎ方<span>— 新規の最後に何を約束するか？</span></li>
-    <li data-ch="2">採用は投資<span>— 企業は何を見て採るか？</span></li>
-    <li data-ch="3">へこへこしない<span>— どの立ち位置で話すか？</span></li>
-  </ol>
+  <div class="stage">
+    <ol class="toclist">
+      <li data-ch="1"><span class="no">1</span><span class="nm">共有面談への繋ぎ方</span><span class="q">新規の最後に何を約束するか？</span></li>
+      <li data-ch="2"><span class="no">2</span><span class="nm">採用は投資</span><span class="q">企業は何を見て採るか？</span></li>
+      <li data-ch="3"><span class="no">3</span><span class="nm">へこへこしない</span><span class="q">どの立ち位置で話すか？</span></li>
+    </ol>
+  </div>
 </section>
 
-<section class="slide" data-sec="1-1">
+<section class="slide" data-sec="1-1" data-c="1">
   <div class="hd"><span class="ch">第1章 共有面談への繋ぎ方</span><span class="pg">1-1｜04/18</span></div>
-  <h2>新規面談の最後に<br>「日時つきの約束」を置く</h2>
-  <div class="center flow">
-    <div class="bx"><b>推薦を上げる</b><small>「今日すぐ出します」</small></div>
-    <div class="ar">→</div>
-    <div class="bx hot"><b>日時を決める</b><small>「明日18時に結果を」</small></div>
-    <div class="ar">→</div>
-    <div class="bx cool"><b>FBを約束</b><small>「面接官目線で」</small></div>
+  <h2>新規面談の最後に<br><span style="white-space:nowrap"><em>「日時つきの約束」</em>を置く</span></h2>
+  <div class="stage">
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><b>推薦を上げる</b><small>「今日すぐ出します」</small></div>
+      <div class="arrow">›</div>
+      <div class="step on"><span class="n">STEP 2</span><b>日時を決める</b><small>「明日18時に<br>結果をお持ちします」</small></div>
+      <div class="arrow">›</div>
+      <div class="step"><span class="n">STEP 3</span><b>FBを約束</b><small>「面接官の目線で<br>フィードバックします」</small></div>
+    </div>
   </div>
-  <div class="note">→ B1-1</div>
+  <div class="go">→ B1-1</div>
 </section>
 
-<section class="slide" data-sec="1-2">
+<section class="slide" data-sec="1-2" data-c="1">
   <div class="hd"><span class="ch">第1章 共有面談への繋ぎ方</span><span class="pg">1-2｜05/18</span></div>
-  <h2>共有面談は<br>見送りから提案まで1本でつなぐ</h2>
-  <div class="center flow">
-    <div class="bx"><b>結果</b><small>見送り</small></div>
-    <div class="ar">→</div>
-    <div class="bx"><b>聞き直す</b><small>今の心境は？</small></div>
-    <div class="ar">→</div>
-    <div class="bx cool"><b>FB</b><small>良かった点と懸念</small></div>
-    <div class="ar">→</div>
-    <div class="bx hot"><b>提案</b><small>だからこの会社</small></div>
+  <h2>共有面談は、見送りから<br>提案まで<em>1本の話</em>でつなぐ</h2>
+  <div class="stage">
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>結果</b><small>先に言い切る</small></div>
+      <div class="arrow">›</div>
+      <div class="step"><span class="n">2</span><b>聞き直す</b><small>今の心境は？</small></div>
+      <div class="arrow">›</div>
+      <div class="step"><span class="n">3</span><b>FB</b><small>良かった点と懸念</small></div>
+      <div class="arrow">›</div>
+      <div class="step on"><span class="n">4</span><b>提案</b><small>だからこの会社</small></div>
+    </div>
   </div>
-  <div class="note">→ B1-2</div>
+  <div class="go">→ B1-2</div>
 </section>
 
-<section class="slide" data-sec="2-1">
+<section class="slide" data-sec="2-1" data-c="2">
   <div class="hd"><span class="ch">第2章 採用は投資</span><span class="pg">2-1｜06/18</span></div>
-  <h2>未経験を1人採るのは<br>約300万円の投資</h2>
-  <div class="center money">
-    <div><b>約100万</b><small>採用費</small></div>
-    <div class="op">＋</div>
-    <div><b>約200万</b><small>研修中の給料と教える人</small></div>
-    <div class="op">→</div>
-    <div class="hot"><b>回収3年</b><small>そこから利益</small></div>
+  <h2>未経験を1人採るのは<br><em>約300万円</em>の投資</h2>
+  <div class="stage" style="flex-direction:column">
+    <div class="eq">
+      <div class="t"><b>約100万</b><small>採用費</small></div>
+      <div class="op">＋</div>
+      <div class="t"><b>約200万</b><small>研修中の給料・教える人</small></div>
+      <div class="op">＝</div>
+      <div class="t total"><b>約300万</b><small>回収に約3年</small></div>
+    </div>
   </div>
-  <div class="note">→ B2-1</div>
+  <div class="go">→ B2-1</div>
 </section>
 
-<section class="slide" data-sec="2-2">
+<section class="slide" data-sec="2-2" data-c="2">
   <div class="hd"><span class="ch">第2章 採用は投資</span><span class="pg">2-2｜07/18</span></div>
-  <h2>だから企業が見るのは<br>「回収できる人か」</h2>
-  <div class="center flow">
-    <div class="bx hot"><b>続くか</b><small>短期離職の懸念</small></div>
-    <div class="bx hot"><b>伸びるか</b><small>努力の跡・資格</small></div>
-    <div class="bx hot"><b>時間があるか</b><small>年齢</small></div>
+  <h2>だから企業が見るのは<br><em>「回収できる人か」</em></h2>
+  <div class="stage">
+    <div class="lens">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg><b>続くか</b><small>短期離職の懸念</small></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><b>伸びるか</b><small>努力の跡・資格</small></div>
+      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>時間があるか</b><small>年齢</small></div>
+    </div>
   </div>
-  <div class="note">→ B2-2</div>
+  <div class="go">→ B2-2</div>
 </section>
 
-<section class="slide" data-sec="3-1">
+<section class="slide" data-sec="3-1" data-c="3">
   <div class="hd"><span class="ch">第3章 へこへこしない</span><span class="pg">3-1｜08/18</span></div>
-  <h2>下手に出すぎると<br>求職者の「わがまま」を育てる</h2>
-  <div class="center">
-    <div class="quote">「それはもう僕、はっきり<br>現実見ろよって言っちゃいます」<small>新規面談での武者野の発言</small></div>
+  <h2>下手に出すぎると<br>求職者の<em>「わがまま」</em>を育てる</h2>
+  <div class="stage">
+    <div class="bigq"><p>それはもう僕、はっきり<br>現実見ろよって言っちゃいます</p><small>新規面談での武者野の発言</small></div>
   </div>
-  <div class="note">→ B3-1</div>
+  <div class="go">→ B3-1</div>
 </section>
 
-<section class="slide" data-sec="3-2">
+<section class="slide" data-sec="3-2" data-c="3">
   <div class="hd"><span class="ch">第3章 へこへこしない</span><span class="pg">3-2｜09/18</span></div>
-  <h2>現実を出して、<br>決めるのは本人に任せる</h2>
-  <div class="center two">
-    <div class="card hot"><h3>夢を仕事にする</h3><p>最初は大変。覚悟を決める</p></div>
-    <div class="card cool"><h3>割り切る</h3><p>給料・条件をしっかり取る</p></div>
+  <h2>現実を出して、<br><em>決めるのは本人</em>に任せる</h2>
+  <div class="stage">
+    <div class="fork">
+      <div class="top">現実を出す</div>
+      <div class="opt"><b>夢を仕事にする</b><small>最初は大変。覚悟を決める</small></div>
+      <div class="opt alt"><b>割り切る</b><small>給料・条件をしっかり取る</small></div>
+      <div class="bot">どちらを選ぶかは、本人が決める</div>
+    </div>
   </div>
-  <div class="note">→ B3-2</div>
+  <div class="go">→ B3-2</div>
 </section>
 
 <section class="slide" data-role="conclusion">
   <div class="hd"><span class="ch">結論</span><span class="pg">10/18</span></div>
   <h2>次の面談から、この3つ</h2>
-  <div class="sum">
-    <div><b>新規の最後</b><small>結果を返す日時を<br>その場で決める</small></div>
-    <div class="hot"><b>300万円の話</b><small>自分の言葉で<br>1回話してみる</small></div>
-    <div><b>違うと思ったら</b><small>「それは違いますよ」と<br>はっきり伝える</small></div>
+  <div class="stage">
+    <div class="acts">
+      <div class="act" data-c="1"><span class="box"></span><b>新規の最後</b><p>結果を返す日時を、<br>その場で決める</p></div>
+      <div class="act" data-c="2"><span class="box"></span><b>300万円の話</b><p>自分の言葉で、<br>1回話してみる</p></div>
+      <div class="act" data-c="3"><span class="box"></span><b>違うと思ったら</b><p>「それは違いますよ」と<br>はっきり伝える</p></div>
+    </div>
   </div>
 </section>
 
@@ -180,14 +284,14 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
 <section class="slide free" data-role="backup">
   <div class="hd"><span class="ch">補足の索引</span><span class="pg">11/18</span></div>
   <h2>質問が来たら開く</h2>
-  <ol class="toc">
-    <li data-ch="B1">繋ぎ方の細部<span>— 実際にどう言ったか？見送りが言えない回は？</span></li>
-    <li data-ch="B2">投資の話の細部<span>— どの順で話すか？部長は何を見るか？</span></li>
-    <li data-ch="B3">へこへこしないの細部<span>— 根拠は？高圧との違いは？言い方の例は？</span></li>
+  <ol class="toclist">
+    <li data-ch="B1"><span class="no">B1</span><span class="nm">繋ぎ方の細部</span><span class="q">実際にどう言ったか？見送りが言えない回は？</span></li>
+    <li data-ch="B2"><span class="no">B2</span><span class="nm">投資の話の細部</span><span class="q">どの順で話すか？部長は何を見るか？</span></li>
+    <li data-ch="B3"><span class="no">B3</span><span class="nm">へこへこしないの細部</span><span class="q">根拠は？高圧との違いは？言い方の例は？</span></li>
   </ol>
 </section>
 
-<section class="slide free" data-sec="B1-1">
+<section class="slide free" data-sec="B1-1" data-c="1">
   <div class="hd"><span class="ch">補足B1 繋ぎ方の細部</span><span class="pg">B1-1｜12/18</span></div>
   <h2>新規面談の締め（実際の言い方）</h2>
   <p>ある新規面談の最後の5分を、文字起こしから読みやすく整えたもの。</p>
@@ -207,7 +311,7 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   <p>あわせて「ご縁が無かった場合は、他の求人も一緒にご紹介します」の一言を入れておく。共有面談での提案が「急に別の話」にならない。</p>
 </section>
 
-<section class="slide free" data-sec="B1-2">
+<section class="slide free" data-sec="B1-2" data-c="1">
   <div class="hd"><span class="ch">補足B1 繋ぎ方の細部</span><span class="pg">B1-2｜13/18</span></div>
   <h2>共有面談の入り方（実際の流れ）</h2>
   <table>
@@ -221,7 +325,7 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   <p>新規面談で「推薦を上げます」と言っていない回は、「見送りでした」が話としてつながらない。その回は提案への同意だけを取り、見送りは次の回に回す。</p>
 </section>
 
-<section class="slide free" data-sec="B2-1">
+<section class="slide free" data-sec="B2-1" data-c="2">
   <div class="hd"><span class="ch">補足B2 投資の話の細部</span><span class="pg">B2-1｜14/18</span></div>
   <h2>投資の話をする順番</h2>
   <ol>
@@ -236,7 +340,7 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   <p>※ 300万円・3年は面談で使っている概算。企業ごとの実額ではない。</p>
 </section>
 
-<section class="slide free" data-sec="B2-2">
+<section class="slide free" data-sec="B2-2" data-c="2">
   <div class="hd"><span class="ch">補足B2 投資の話の細部</span><span class="pg">B2-2｜15/18</span></div>
   <h2>「回収できるか」で見られる3点と、話し方</h2>
   <table>
@@ -253,7 +357,7 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   </ul>
 </section>
 
-<section class="slide free" data-sec="B3-1">
+<section class="slide free" data-sec="B3-1" data-c="3">
   <div class="hd"><span class="ch">補足B3 へこへこしないの細部</span><span class="pg">B3-1｜16/18</span></div>
   <h2>根拠: 下手に出すぎも、高圧も、どちらも離れる</h2>
   <ul>
@@ -267,7 +371,7 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   <p><b>対等なプロの伴走者</b>。土台は傾聴、権威は専門性、決めるのは本人。</p>
 </section>
 
-<section class="slide free" data-sec="B3-2">
+<section class="slide free" data-sec="B3-2" data-c="3">
   <div class="hd"><span class="ch">補足B3 へこへこしないの細部</span><span class="pg">B3-2｜17/18</span></div>
   <h2>言い方の例</h2>
   <table>
@@ -292,5 +396,19 @@ h2{font-size:1.75em;line-height:1.35;margin-bottom:.9em}
   </ul>
 </section>
 
+<script>
+// ←→ / PageUp/PageDown / スペースで1枚ずつ送る
+(function(){
+  var S=[].slice.call(document.querySelectorAll('section.slide'));
+  function cur(){var m=innerHeight/2,b=0,d=1e9;S.forEach(function(s,i){var r=s.getBoundingClientRect(),c=Math.abs(r.top+r.height/2-m);if(c<d){d=c;b=i}});return b}
+  addEventListener('keydown',function(e){
+    var k=e.key,n=null;
+    if(k==='ArrowRight'||k==='PageDown'||k===' ')n=cur()+1;
+    if(k==='ArrowLeft'||k==='PageUp')n=cur()-1;
+    if(n===null)return;e.preventDefault();
+    n=Math.max(0,Math.min(S.length-1,n));S[n].scrollIntoView({block:'center'});
+  });
+})();
+</script>
 </body>
 </html>
