@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お仕事のご紹介</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --paper: #ffffff;
+  --ink: #1d2433;
+  --sub: #5a6478;
+  --line: #e1e5ec;
+  --accent: #1f6feb;
+  --accent-soft: #e8f0fe;
+  --good: #1a7f4b;
+  --good-soft: #e6f4ec;
+  --note: #8a5a00;
+  --note-soft: #fff6e0;
+  --pass-soft: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --paper: #1a202b; --ink: #e8ecf3; --sub: #a3adbf; --line: #2c3444;
+    --accent: #6ea8ff; --accent-soft: #1c2a44; --good: #5cc98f; --good-soft: #17301f;
+    --note: #f0c060; --note-soft: #33290f; --pass-soft: #232a38;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --paper: #1a202b; --ink: #e8ecf3; --sub: #a3adbf; --line: #2c3444;
+  --accent: #6ea8ff; --accent-soft: #1c2a44; --good: #5cc98f; --good-soft: #17301f;
+  --note: #f0c060; --note-soft: #33290f; --pass-soft: #232a38;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 17px; line-height: 1.7;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 48px; }
+header h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+header { position: relative; }
+header .date { color: var(--sub); margin: 0 0 20px; }
+.deck-mini {
+  display: inline-block; font-size: 13.5px; font-weight: 600; color: var(--accent);
+  text-decoration: none; white-space: nowrap;
+}
+.deck-mini:hover { text-decoration: underline; }
+.deck-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+td.co .deck-mini { display: block; margin-top: 4px; }
+.axis {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px;
+  padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+}
+.axis .label { font-weight: 700; margin-right: 4px; align-self: center; }
+.chip {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 15px;
+}
+h2 { font-size: 22px; margin: 36px 0 6px; }
+h2 + .lead { margin: 0 0 14px; color: var(--sub); }
+.chosen {
+  display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+  background: var(--good-soft); color: var(--good); font-size: 12.5px; font-weight: 700;
+  vertical-align: middle; white-space: nowrap;
+}
+td small { display: block; color: var(--sub); font-size: 14px; }
+.table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { color: var(--sub); font-weight: 600; font-size: 14px; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.co { font-weight: 700; }
+td.num { white-space: normal; }
+@media (min-width: 761px) { .table-wrap thead th:nth-child(1) { width: 16%; } .table-wrap thead th:nth-child(2) { width: 34%; } .table-wrap thead th:nth-child(3) { width: 18%; } }
+.also {
+  margin: 12px 0 0; padding: 10px 14px; border-radius: 10px;
+  background: var(--note-soft); color: var(--ink); font-size: 15px;
+}
+.videos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.videos li { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.videos a { font-weight: 700; color: var(--accent); text-decoration: none; }
+.videos a:hover { text-decoration: underline; }
+.videos .meta { display: block; color: var(--sub); font-size: 14px; margin-top: 2px; }
+.videos .why { display: block; margin-top: 6px; font-size: 15px; }
+footer { margin-top: 32px; color: var(--sub); font-size: 14px; }
+@media (max-width: 860px) {
+  header h1 { font-size: 24px; }
+}
+@media (max-width: 760px) {
+  table { min-width: 0; }
+  thead { display: none; }
+  tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  tr:last-child { border-bottom: none; }
+  td { display: block; border: none; padding: 1px 0; white-space: normal; }
+  td.co { font-size: 17px; margin-bottom: 2px; }
+  td:nth-child(3)::before { content: "勤務地\3000"; color: var(--sub); }
+  td:nth-child(4)::before { content: "月給\3000"; color: var(--sub); }
+  td:nth-child(5)::before { content: "休日\3000"; color: var(--sub); }
+  td.num br { display: none; }
+}
+@media print {
+  body { background: #fff; }
+  .table-wrap, .axis { break-inside: avoid; }
+}
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#documents .deck-mini { padding: 4px 14px; border: 1px solid var(--accent); border-radius: 999px; }
+#documents .deck-mini:hover { text-decoration: none; background: var(--accent-soft); }
+.thanks { margin: 0 0 20px; padding: 16px 18px; border-radius: 14px; background: var(--good-soft); border: 1px solid var(--line); }
+.thanks p { margin: 0 0 6px; }
+.thanks p:last-child { margin: 0; }
+.page-nav { margin: 0 0 24px; }
+.page-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.page-nav a {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  font-size: 14.5px; text-decoration: none;
+}
+.page-nav a:hover { text-decoration: underline; }
+.page-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decision {
+  margin: 0 0 32px; padding: 16px 18px; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 14px;
+}
+.decision h2 { margin: 0 0 10px; font-size: 20px; }
+.decision ul { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.decision li { padding: 4px 12px; border-radius: 999px; background: var(--good-soft); color: var(--ink); font-size: 15px; }
+.decision li b { color: var(--good); }
+.decision p { margin: 8px 0 0; font-size: 15px; }
+.decision p.yardstick { color: var(--sub); }
+.decision h3.tier-h { margin: 16px 0 6px; font-size: 16px; }
+.decision h3.tier-h.t-sent { color: var(--good); }
+.decision h3.tier-h.t-next { color: var(--accent); }
+.decision h3.tier-h.t-later { color: var(--note); }
+.decision h3.tier-h.t-pass { color: var(--sub); }
+.decision ul.t-next li { background: var(--accent-soft); }
+.decision ul.t-next li b { color: var(--accent); }
+.decision ul.t-later li { background: var(--note-soft); }
+.decision ul.t-later li b { color: var(--note); }
+.decision ul.t-pass li { background: var(--pass-soft); }
+.decision p.tier-note { margin: 0 0 6px; color: var(--sub); font-size: 14.5px; }
+.decision ul.tier-more { display: block; margin: 0 0 6px; }
+.decision ul.tier-more li { display: block; border-radius: 10px; background: var(--note-soft); margin: 0 0 6px; padding: 6px 12px; font-size: 14.5px; }
+.decision ul.tier-more li b { color: var(--note); }
+.verdict {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--pass-soft); color: var(--ink);
+  font-size: 15px; line-height: 1.65; font-weight: 400; white-space: normal;
+}
+.verdict.is-sent { background: var(--good-soft); border-color: var(--good); }
+.verdict.is-next { background: var(--accent-soft); border-color: var(--accent); }
+.is-next .vbadge { background: var(--accent); color: var(--paper); }
+.verdict.is-later { background: var(--note-soft); border-color: var(--note); }
+.is-later .vbadge { background: var(--note); color: var(--paper); }
+.verdict .vhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 4px; }
+.verdict .vlabel { font-size: 13px; font-weight: 600; color: var(--sub); }
+.vbadge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  background: var(--sub); color: var(--paper);
+}
+.is-sent .vbadge { background: var(--good); color: var(--paper); }
+.verdict p { margin: 0; }
+tr.has-verdict td { border-bottom: none; padding-bottom: 6px; }
+tr.verdict-row td { padding-top: 0; }
+@media (max-width: 760px) {
+  tr.has-verdict { border-bottom: none; padding-bottom: 4px; }
+  tr.verdict-row { padding-top: 0; }
+}
+
+/* ---- 会社カード（shigoto_card_layer）---- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 20px 18px; display: flex; flex-direction: column; min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.4; letter-spacing: .01em; }
+.card .chosen { background: transparent; border: 1px solid var(--good); }
+.card .what { margin: 0 0 12px; color: var(--sub); font-size: 14px; line-height: 1.6; }
+.card dl { margin: 0; }
+.card dd { margin: 0; }
+.card .mirai { margin: 0 0 12px; font-size: 14px; line-height: 1.65; }
+.card .mirai .m-head { color: var(--good); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.card .mirai dt:not(.m-head) { color: var(--sub); font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.card .nums {
+  display: grid; padding: 10px 0; margin: 0 0 12px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.card .stat { padding-bottom: 10px; }
+.card .stat:last-child { padding-bottom: 0; }
+.card .stat dt { color: var(--sub); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1.4; }
+.card .s-salary dt::after { content: "（月額）"; font-weight: 400; }
+.card .s-salary.is-yearly dt::after { content: "（年額で記載）"; }
+.card .stat dd { font-size: 17px; font-weight: 700; line-height: 1.45; }
+.card .s-salary dd { font-size: 22px; letter-spacing: .01em; }
+.card .stat dd .main { display: block; }
+.card .stat dd .lead { display: block; color: var(--sub); font-size: 13.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0; }
+.card .stat dd .aside {
+  display: block; margin-top: 3px; color: var(--ink);
+  font-size: 13px; font-weight: 400; line-height: 1.55; letter-spacing: 0;
+}
+.card .place {
+  display: grid; grid-template-columns: 3.6em 1fr; gap: 8px 10px;
+  margin: 0 0 16px; font-size: 14.5px; line-height: 1.65;
+}
+.card .place dt { color: var(--sub); font-size: 13px; font-weight: 600; padding-top: 1px; }
+.card .detail { margin: 0 0 16px; font-size: 14px; line-height: 1.65; }
+.card .detail:empty { margin: 0; }
+.card .detail .d-row + .d-row { margin-top: 10px; }
+.card .detail dt { color: var(--sub); font-size: 13px; font-weight: 600; letter-spacing: .04em; line-height: 1.4; }
+.card .detail dd + dd { margin-top: 3px; }
+.card .detail .d-head { display: block; color: var(--sub); font-size: 12.5px; line-height: 1.5; }
+.card .detail .d-more { color: var(--sub); font-size: 13px; }
+.card .point {
+  margin: 0 0 12px; padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 1.7;
+  border-left: 2px solid var(--good); color: var(--ink);
+}
+.card .point b { color: var(--good); font-size: 13px; letter-spacing: .04em; }
+.card .links { margin-top: auto; padding-top: 12px; }
+.card .deck-mini {
+  align-self: flex-start; padding: 4px 14px; max-width: 100%; white-space: normal;
+  border: 1px solid var(--accent); border-radius: 999px;
+}
+.card .deck-mini:hover { text-decoration: none; background: var(--accent-soft); }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 861px) {
+    .card { display: grid; grid-template-rows: subgrid; grid-row: span 11; row-gap: 0; align-content: start; }
+    .card > h3 { grid-row: 1 / span 1; }
+    .card > .what { grid-row: 2 / span 1; }
+    .card > .mirai { grid-row: 3 / span 1; }
+    .card > .nums { grid-row: 4 / span 3; }
+    .card > .place { grid-row: 7 / span 1; }
+    .card > .detail { grid-row: 8 / span 1; }
+    .card > .point { grid-row: 9 / span 1; }
+    .card > .verdict { grid-row: 10 / span 1; }
+    .card > .links { grid-row: 11 / span 1; }
+    .card > .nums { display: grid; grid-template-rows: subgrid; }
+    .card .s-salary { grid-row: 1; } .card .s-annual { grid-row: 2; } .card .s-holidays { grid-row: 3; }
+    .card > .place { align-content: start; }
+    .card > .detail { align-self: start; }
+    .card > .point, .card > .verdict { align-self: start; }
+    .card > .links { align-self: start; margin-top: 0; }
+  }
+}
+@media (max-width: 860px) {
+  .cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .card { break-inside: avoid; }
+}
+
+:root {
+  --band-offset: 56px;
+  --cat-0: #0b5cad; --cat-1: #b35c00; --cat-2: #08795a; --cat-3: #a3317a; --cat-4: #b8370b; --cat-5: #2b6f97; --cat-6: #5a6478;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cat-0: #7db4f0; --cat-1: #f0a64d; --cat-2: #49c79f; --cat-3: #e58cc4; --cat-4: #f08a5d; --cat-5: #7cc4ec; --cat-6: #a3adbf;
+  }
+}
+:root[data-theme="dark"] {
+  --cat-0: #7db4f0; --cat-1: #f0a64d; --cat-2: #49c79f; --cat-3: #e58cc4; --cat-4: #f08a5d; --cat-5: #7cc4ec; --cat-6: #a3adbf;
+}
+html { scroll-padding-top: var(--band-offset); }
+.band {
+  position: sticky; top: 0; z-index: 10; background: var(--paper); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.band-in {
+  max-width: 1080px; margin: 0 auto; padding: 0 16px; min-height: 40px;
+  display: flex; align-items: center; gap: 4px 18px; font-size: 14px; line-height: 1.4;
+}
+.band-title {
+  color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+}
+.band-ch ol { list-style: none; display: flex; gap: 14px; margin: 0; padding: 0; }
+.band-ch a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+.band-ch a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.band-now { color: var(--sub); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.band a:focus-visible, .fig a:focus-visible, .cmp a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  :root { --band-offset: 72px; }
+  .band-in { flex-wrap: wrap; padding: 4px 12px; min-height: 0; font-size: 13.5px; }
+  .band-title { flex: 1 1 100%; }
+  .band-now { flex: 1 1 auto; text-align: right; }
+}
+.band ~ .wrap { padding-top: 18px; }
+.band ~ .wrap header .date { margin-bottom: 12px; }
+svg.lg-ic { width: 18px; height: 18px; flex: none; }
+.cmp-side .lead { margin: 0 0 10px; color: var(--ink); }
+@media (min-width: 900px) {
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
+  .intro #flow h2 { margin-top: 0; }
+  .cmp-top { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+}
+.fig { margin: 0 0 12px; }
+.fig svg { display: block; width: 100%; height: auto; max-width: 640px; }
+.fig-narrow svg { max-width: 560px; }
+.fig .grid { stroke: var(--line); stroke-width: 1; }
+.fig .axis { stroke: var(--sub); stroke-width: 1.5; }
+.fig .tick { fill: var(--sub); font-size: 16px; }
+.fig .ax-l { fill: var(--ink); font-size: 16px; }
+.fig .mk { fill: var(--paper); stroke-width: 3; }
+.cat-0 { stroke: var(--cat-0); } .cat-1 { stroke: var(--cat-1); } .cat-2 { stroke: var(--cat-2); }
+.cat-3 { stroke: var(--cat-3); } .cat-4 { stroke: var(--cat-4); } .cat-5 { stroke: var(--cat-5); } .cat-6 { stroke: var(--cat-6); }
+.fig .bar { stroke-width: 10; stroke-linecap: round; }
+.fig .ring, .legend .ring { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fig .pt-n { fill: var(--ink); font-size: 16px; font-weight: 700; text-anchor: middle; }
+.fig .lead { stroke: var(--sub); stroke-width: 1; }
+.fig .open-ar { stroke: var(--sub); stroke-width: 2; }
+.fig .true-pos { fill: var(--sub); }
+.fig .lead, .fig .true-pos, .fig .open-ar { pointer-events: none; }  /* 飾りは押下を受けない＝重なった番号の点（a.pt）を中心で押せる */
+.fig a.pt:hover .mk, .fig a.pt:focus .mk { stroke-width: 5; }
+.legend .mk { fill: var(--paper); stroke-width: 3; }
+.legend { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14.5px; color: var(--ink); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.fig-note { margin: 4px 0 0; font-size: 14.5px; color: var(--ink); }
+.fig .fl-c { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.fig .fl-n { fill: var(--ink); font-size: 16px; font-weight: 700; }
+.fig .fl-t { fill: var(--ink); font-size: 17px; }
+.fig-flow-w svg { max-width: 400px; }
+.fig .fl-l { stroke: var(--sub); stroke-width: 2; }
+.fig .fl-a { fill: var(--sub); }
+.fig .tr-b { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.fig .tr-t { fill: var(--ink); font-size: 15px; font-weight: 700; }
+.fig .tr-c { fill: var(--sub); font-size: 15px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--paper); table-layout: fixed; }
+table.cmp caption { text-align: left; font-size: 14px; color: var(--sub); padding: 0 0 6px; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+table.cmp th { color: var(--sub); font-weight: 600; font-size: 13.5px; background: var(--paper); border-bottom: 1.5px solid var(--sub); }
+table.cmp th:nth-child(1) { width: 26%; } table.cmp th:nth-child(2) { width: 14%; } table.cmp th:nth-child(3) { width: 24%; }
+table.cmp th:nth-child(4) { width: 20%; }
+.cmp .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cmp .main { display: block; }
+.fig-how { margin-top: 6px; font-size: 14.5px; }
+.fig-how summary { cursor: pointer; color: var(--accent); }
+.fig-how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cmp .no { display: inline-block; min-width: 1.6em; font-weight: 700; }
+.cmp .to-card { color: var(--ink); font-weight: 700; }
+.cmp .cmp-chosen { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
+.cmp .links { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; }
+.cmp .links .deck-mini { font-size: 13px; max-width: 100%; white-space: normal; }
+.cmp .empty { color: var(--sub); }
+.cmp-key { margin: 6px 0 0; font-size: 13.5px; color: var(--sub); }
+@media (max-width: 760px) {
+  table.cmp, table.cmp caption, table.cmp tbody, table.cmp tr, table.cmp td { display: block; width: auto !important; }
+  table.cmp thead { display: none; }
+  table.cmp tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  table.cmp td { border: none; padding: 1px 0; }
+  table.cmp td:not(.c-co)::before { content: attr(data-h); display: block; color: var(--sub); font-size: 12.5px; }
+  .fig .tick { font-size: 18px; } .fig .ax-l { font-size: 17px; }
+  .fig .pt-n { font-size: 20px; }
+}
+@media print {
+  .band { position: static; }
+  .cmp .clamp { -webkit-line-clamp: unset; display: block; }
+}
+
+/* ---- 当日の画面共有（shigoto_live_layer）---- */
+.band-pos { color: var(--ink); font-weight: 700; white-space: nowrap; }
+@media (min-width: 861px) { .band-pos { font-size: 18px; } }
+.band-pos:empty { padding: 0; }
+.draft-note { margin: 0 0 16px; padding: 10px 14px; border: 2px dashed var(--note); border-radius: 10px; color: var(--ink); font-weight: 700; }
+.qa { margin: 0; padding: 14px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.qa dt { margin: 10px 0 2px; font-weight: 700; }
+.qa dt:first-child { margin-top: 0; }
+.qa dd { margin: 0 0 6px; }
+.qa .qa-m { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 6px; font-size: 14px; font-weight: 700; background: var(--accent-soft); color: var(--accent); }
+.qa dd .qa-m { background: var(--good-soft); color: var(--good); }
+@media (min-width: 861px) {
+  .cards.live { grid-template-columns: 1fr; gap: 28px; }
+  .cards.live > .card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto auto auto auto auto 1fr; grid-row: auto; column-gap: 28px; row-gap: 0;
+    padding: 16px 24px 18px;
+  }
+  .cards.live > .card > h3 { grid-column: 1 / -1; grid-row: 1; margin: 0 0 2px; font-size: 34px; line-height: 1.3; }
+  .cards.live > .card > .what { grid-column: 1 / -1; grid-row: 2; margin: 0 0 6px; font-size: 18px; line-height: 1.5; }
+  .cards.live > .card > .nums { grid-column: 1; grid-row: 3 / span 2; display: block; margin: 0; padding: 6px 0 4px; align-self: start; }
+  .cards.live > .card > .place { grid-column: 2; grid-row: 3; margin: 0 0 12px; font-size: 20px; line-height: 1.5; align-self: start; }
+  .cards.live > .card > .point { grid-column: 2; grid-row: 4; margin: 0; font-size: 20px; line-height: 1.55; align-self: start; }
+  .cards.live > .card > .verdict { grid-column: 1 / -1; grid-row: 5; margin-top: 12px; font-size: 17px; align-self: start; }
+  .cards.live > .card > .links { grid-column: 1 / -1; grid-row: 6; margin-top: 0; padding-top: 12px; align-self: start; }
+  .cards.live .stat { padding-bottom: 6px; }
+  .cards.live .stat dt { font-size: 16px; }
+  .cards.live .stat dd, .cards.live .s-salary dd { font-size: 32px; line-height: 1.3; }
+  .cards.live .stat dd .lead { font-size: 16px; line-height: 1.45; }
+  .cards.live .stat dd .aside { margin-top: 2px; font-size: 16px; line-height: 1.45; }
+  .cards.live .place { grid-template-columns: 1fr; gap: 0; }
+  .cards.live .place dt { font-size: 16px; padding-top: 0; }
+  .cards.live .place dd { margin-bottom: 8px; }
+  .cards.live .point b { font-size: 16px; }
+  .cards.live .deck-mini { font-size: 16px; }
+}
+@media screen and (min-width: 861px) {
+  /* 1社を話している間、次の社が画面に入らない（読者役 critic: 下に次の社の見出しが見えて目がそちらへ行く） */
+  .cards.live > .card { min-height: calc(100vh - var(--band-offset) - 12px); }
+}
+
+/* ---- 会社カードの畳み（shigoto_fold_layer）---- */
+.cards.folded { grid-template-columns: 1fr; gap: 10px; }
+.cards.folded > article.card { display: block; padding: 0; min-height: 0; }
+details.fold > summary {
+  list-style: none; cursor: pointer; display: grid; gap: 2px; padding: 14px 44px 14px 16px; position: relative;
+  border-radius: 14px;
+}
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after {
+  content: "＋"; position: absolute; right: 16px; top: 14px; color: var(--accent); font-weight: 700;
+}
+details.fold[open] > summary::after { content: "－"; }
+details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.fold > summary:hover .f-name { text-decoration: underline; }
+.f-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.f-name { font-size: 18px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.f-next { font-size: 13.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.f-what { color: var(--ink); font-size: 14.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.f-meta { color: var(--sub); font-size: 13.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.fold-body { padding: 4px 16px 16px; border-top: 1px solid var(--line); }
+.fold-body > h3, .fold-body > .what { display: none; }
+.fold-body > .nums { margin-top: 12px; }
+details.fold.is-dropped > summary { opacity: .55; }
+details.fold.is-dropped[open] > .fold-body { opacity: .7; }
+.cards.folded > article.card > .ans { margin: 0 16px 14px; }
+.st {
+  display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  line-height: 1.6; white-space: nowrap; border: 1px solid var(--line);
+}
+.st-naitei { background: var(--good); color: #fff; border-color: var(--good); }
+.st-mensetsu, .st-shorui, .st-suisen { background: var(--good-soft); color: var(--good); border-color: var(--good); }
+.st-teian { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.st-horyu { background: var(--paper); color: var(--sub); border-color: var(--sub); }
+.st-drop { background: var(--pass-soft); color: var(--sub); }
+.fold-ctl { display: flex; gap: 8px; margin: 0 0 10px; }
+.fold-ctl[hidden] { display: none; }
+.fold-ctl button {
+  font: inherit; font-size: 14px; padding: 6px 14px; min-height: 40px; border: 1px solid var(--accent);
+  border-radius: 999px; background: var(--paper); color: var(--accent); cursor: pointer;
+}
+.fold-ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#dropped h2, #ended h2 { font-size: 17px; color: var(--sub); }
+@media print {
+  details.fold::details-content { content-visibility: visible; display: block; }
+  details.fold > summary::after, .fold-ctl { display: none; }
+  details.fold.is-dropped > summary { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="band" id="band">
+<div class="band-in">
+  <a class="band-title" href="#top">津久井さんにご紹介したいお仕事</a>
+  <nav class="band-ch" aria-label="章"><ol><li><a href="#top" data-ch="intro">はじめに</a></li><li><a href="#compare" data-ch="compare">比べる</a></li><li><a href="#companies" data-ch="detail">詳しく</a></li><li><a href="#industry" data-ch="docs">資料</a></li><li><a href="#flow" data-ch="next">これから</a></li></ol></nav>
+  <span class="band-now" aria-live="polite"></span><span class="band-pos" aria-live="polite"></span>
+</div>
+</div>
+<script>
+(function spy() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", spy);
+    return;
+  }
+  var MAP = [["top", "intro", "ごあいさつ"], ["heard", "intro", "前回伺ったこと"], ["compare", "compare", "ご確認いただきたい会社の比較"], ["companies", "detail", "ご紹介した会社"], ["grp-1", "detail", "ものづくり（機械・電気）エンジニア"], ["grp-2", "detail", "ITインフラエンジニア"], ["industry", "docs", "業界の説明資料"], ["flow", "next", "これからの進め方"]];
+  var band = document.getElementById("band");
+  if (!band || !("IntersectionObserver" in window)) return;
+  var now = band.querySelector(".band-now");
+  var chs = band.querySelectorAll("[data-ch]");
+  var items = MAP.map(function (m) { return [document.getElementById(m[0]), m[1], m[2]]; })
+    .filter(function (m) { return m[0]; });
+  function pick() {
+    var line = window.innerHeight * 0.4, cur = items[0];
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    items.forEach(function (it) {
+      var top = it[0].getBoundingClientRect().top;
+      if (top <= line || (atEnd && top < window.innerHeight)) cur = it;
+    });
+    if (!cur) return;
+    now.textContent = "いま: " + cur[2];
+    chs.forEach(function (a) {
+      if (a.getAttribute("data-ch") === cur[1]) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  var io = new IntersectionObserver(pick, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
+  items.forEach(function (it) { io.observe(it[0]); });
+  var foot = document.querySelector("footer");
+  if (foot) new IntersectionObserver(pick).observe(foot);
+  pick();
+})();
+</script>
+<div class="wrap">
+
+<header id="top">
+  <h1>津久井さんにご紹介したいお仕事</h1>
+  <p class="date">2026年12月15日（火）</p>
+</header>
+
+<nav class="page-nav" aria-label="ページ内リンク"><ul><li><a href="#companies">ご紹介した会社</a></li><li><a href="#grp-1">ものづくり（機械・電気）エンジニア</a></li><li><a href="#grp-2">ITインフラエンジニア</a></li><li><a href="#industry">業界の説明資料</a></li></ul></nav>
+<div class="live-flow" data-layer="live">
+<section class="thanks" data-no-figure="あいさつの数文">
+<p><b>本日はお時間をいただきありがとうございます。</b></p>
+  <p>前回、津久井さんが話してくれた「強いて言えば作る側が合っている」「日中に働きたい」をもとに、研究職での経験（衛星カメラの評価・望遠鏡の設計・測定）と、C や Python を使ってきた経験が活きる会社を選びました。</p>
+</section>
+<section id="heard" data-section="heard" data-no-figure="伺った条件の短い札">
+<div class="axis">
+  <span class="label">前回伺ったこと</span>
+  <span class="chip">日中に働きたい（夜勤は避けたい）</span>
+  <span class="chip">強いて言えば「作る側」が合っていそう</span>
+  <span class="chip">できる限り早く決めたい</span>
+  <span class="chip">資格を取るのは前向き</span>
+  <span class="chip">将来は音楽の仕事も続けながら、収入を安定させたい</span>
+  
+</div>
+</section>
+<section id="compare" data-section="compare" data-chapter="compare">
+<h2>ご確認いただきたい会社の比較</h2>
+<div class="cmp-top"><figure class="fig" data-figure="compare"><svg class="fig-cmp" viewBox="0 0 560 272" role="img" aria-labelledby="fig-cmp-t fig-cmp-d" preserveAspectRatio="xMidYMid meet"><title id="fig-cmp-t">ご確認中の6社の比較（2026年12月15日（火）時点の求人票・会社資料より）</title><desc id="fig-cmp-d">1 リクルートR&amp;Dスタッフィング: 月給のまん中 30.5万円・年間休日 120日／2 スタッフサービス・エンジニアリング: 月給のまん中 25.8万円・年間休日 125日／3 BREXA Technology（機械）: 月給のまん中 27.5万円・年間休日 120日／4 オープンアップネクストエンジニア: 月給のまん中 26万円・年間休日 125日／5 テクノプロ（テクノプロ・エンジニアリング社）: 月給のまん中 23.8万円・年間休日 122日／6 BREXA Technology（IT）: 月給のまん中 20.5万円・年間休日 120日</desc><defs><marker id="cmp-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="fl-a" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="grid" x1="72.0" y1="14" x2="72.0" y2="212"/><text class="tick" x="72.0" y="237" text-anchor="middle">18</text><line class="grid" x1="137.4" y1="14" x2="137.4" y2="212"/><text class="tick" x="137.4" y="237" text-anchor="middle">20</text><line class="grid" x1="202.9" y1="14" x2="202.9" y2="212"/><text class="tick" x="202.9" y="237" text-anchor="middle">22</text><line class="grid" x1="268.3" y1="14" x2="268.3" y2="212"/><text class="tick" x="268.3" y="237" text-anchor="middle">24</text><line class="grid" x1="333.7" y1="14" x2="333.7" y2="212"/><text class="tick" x="333.7" y="237" text-anchor="middle">26</text><line class="grid" x1="399.1" y1="14" x2="399.1" y2="212"/><text class="tick" x="399.1" y="237" text-anchor="middle">28</text><line class="grid" x1="464.6" y1="14" x2="464.6" y2="212"/><text class="tick" x="464.6" y="237" text-anchor="middle">30</text><line class="grid" x1="530.0" y1="14" x2="530.0" y2="212"/><text class="tick" x="530.0" y="237" text-anchor="middle">32</text><line class="grid" x1="72" y1="212.0" x2="530" y2="212.0"/><text class="tick" x="60" y="217.0" text-anchor="end">110</text><line class="grid" x1="72" y1="172.4" x2="530" y2="172.4"/><text class="tick" x="60" y="177.4" text-anchor="end">115</text><line class="grid" x1="72" y1="132.8" x2="530" y2="132.8"/><text class="tick" x="60" y="137.8" text-anchor="end">120</text><line class="grid" x1="72" y1="93.2" x2="530" y2="93.2"/><text class="tick" x="60" y="98.2" text-anchor="end">125</text><line class="grid" x1="72" y1="53.6" x2="530" y2="53.6"/><text class="tick" x="60" y="58.6" text-anchor="end">130</text><line class="grid" x1="72" y1="14.0" x2="530" y2="14.0"/><text class="tick" x="60" y="19.0" text-anchor="end">135</text><line class="axis" x1="72" y1="212" x2="530" y2="212"/><line class="axis" x1="72" y1="14" x2="72" y2="212"/><text class="ax-l" x="301.0" y="264" text-anchor="middle">月給の目安（万円）→</text><text class="ax-l" x="20" y="113.0" text-anchor="middle" transform="rotate(-90 20 113.0)">年間休日（日）→</text><a class="pt" href="#card-recruit_rd" aria-label="1. リクルートR&amp;Dスタッフィング（カードへ）" data-key="recruit_rd"><title>1. リクルートR&amp;Dスタッフィング（カードへ）</title><polygon class="mk cat-5" points="495.9,132.8 488.5,145.8 473.4,145.8 466.0,132.8 473.4,119.8 488.5,119.8"/><text class="pt-n" x="480.9" y="138.3">1</text></a><a class="pt" href="#card-sse_kiden" aria-label="2. スタッフサービス・エンジニアリング（カードへ）" data-key="sse_kiden"><title>2. スタッフサービス・エンジニアリング（カードへ）</title><polygon class="mk cat-5" points="340.5,93.2 333.1,106.2 318.0,106.2 310.6,93.2 318.0,80.2 333.1,80.2"/><text class="pt-n" x="325.5" y="98.7">2</text></a><a class="pt" href="#card-brexa_kiden" aria-label="3. BREXA Technology（機械）（カードへ）" data-key="brexa_kiden"><title>3. BREXA Technology（機械）（カードへ）</title><polygon class="mk cat-5" points="397.7,132.8 390.3,145.8 375.2,145.8 367.8,132.8 375.2,119.8 390.3,119.8"/><text class="pt-n" x="382.8" y="138.3">3</text></a><line class="lead" x1="333.7" y1="93.2" x2="369.7" y2="93.2"/><circle class="true-pos" cx="333.7" cy="93.2" r="3"/><a class="pt" href="#card-openup_next" aria-label="4. オープンアップネクストエンジニア（カードへ）" data-key="openup_next"><title>4. オープンアップネクストエンジニア（カードへ）</title><polygon class="mk cat-5" points="384.7,93.2 377.3,106.2 362.2,106.2 354.8,93.2 362.2,80.2 377.3,80.2"/><text class="pt-n" x="369.7" y="98.7">4</text></a><a class="pt" href="#card-technopro_engineering" aria-label="5. テクノプロ（テクノプロ・エンジニアリング社）（カードへ）" data-key="technopro_engineering"><title>5. テクノプロ（テクノプロ・エンジニアリング社）（カードへ）</title><polygon class="mk cat-2" points="260.1,100.7 275.1,128.0 245.2,128.0"/><text class="pt-n" x="260.1" y="122.5">5</text></a><line class="open-ar" x1="170.8" y1="132.8" x2="197.8" y2="132.8" marker-end="url(#cmp-ar)"/><a class="pt" href="#card-brexa_it" aria-label="6. BREXA Technology（IT）（カードへ）" data-key="brexa_it"><title>6. BREXA Technology（IT）（カードへ）</title><polygon class="mk cat-2" points="153.8,116.6 168.7,143.9 138.8,143.9"/><text class="pt-n" x="153.8" y="138.3">6</text></a></svg></figure><div class="cmp-side"><p class="lead">面談の希望から6社を選びました。右ほど月給が高く、上ほど年間休日が多い会社です。番号や社名を押すと詳しい説明に移ります。<span class="ans-line">気になる会社は番号か社名でLINEへ（例「2が気になります」）。</span></p><ul class="legend" aria-label="図の見方"><li><svg class="lg-ic" viewBox="0 0 30 30" width="18" height="18" aria-hidden="true"><polygon class="mk cat-2" points="15.0,3.8 25.4,22.6 4.7,22.6"/></svg>IT</li><li><svg class="lg-ic" viewBox="0 0 30 30" width="18" height="18" aria-hidden="true"><polygon class="mk cat-5" points="25.4,15.0 20.2,24.0 9.8,24.0 4.7,15.0 9.8,6.0 20.2,6.0"/></svg>機械・電気の技術</li><li><svg class="lg-ic" viewBox="0 0 30 30" width="18" height="18" aria-hidden="true"><path class="fl-a" d="M4,13 H20 V9 L28,15 L20,21 V17 H4 z"/></svg>月給の上限なし</li></ul><details class="fig-how"><summary>図の見方</summary><p class="fig-note">6 は月給の上限が書かれていないため、下限の位置に置いて → を付けました。</p><p class="fig-note">年間休日の差は最大5日です。月給は書かれた幅のまん中に置いています。</p></details></div></div>
+<table class="cmp">
+  <caption>ご確認中の6社の比較（2026年12月15日（火）時点の求人票・会社資料より）</caption>
+  <thead><tr><th>会社</th><th>仕事の種類</th><th>勤務地</th><th>年収（年額）</th><th>月給（月額）</th><th>休日（年間）</th></tr></thead>
+  <tbody>
+    <tr data-key="recruit_rd"><td class="c-co" data-h="会社"><span class="no">1</span><a class="to-card" href="#card-recruit_rd">リクルートR&amp;Dスタッフィング</a><span class="links"><a class="deck-mini" href="https://www.recruit-rds.co.jp/" target="_blank" rel="noopener" aria-label="リクルートR&amp;Dスタッフィングのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1Y9GdMtfWmEu85XjtFuiVZ3AQSBvaz8Rm/view" target="_blank" rel="noopener" aria-label="リクルートR&amp;Dスタッフィングの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">機械・電気の技術</td><td data-h="勤務地"><span class="clamp">神奈川県</span></td><td data-h="年収（年額）"><span class="clamp">350万〜600万円</span></td><td data-h="月給（月額）"><span class="clamp">21万〜40万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日120日</span></td></tr>
+<tr data-key="sse_kiden"><td class="c-co" data-h="会社"><span class="no">2</span><a class="to-card" href="#card-sse_kiden">スタッフサービス・エンジニアリング</a><span class="links"><a class="deck-mini" href="https://www.staffservice-engineering.jp/" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリングのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1Sa95m02htPx5DvxOjNivjD79jmRV5xaf/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリングの資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">機械・電気の技術</td><td data-h="勤務地"><span class="clamp">神奈川県</span></td><td data-h="年収（年額）"><span class="clamp">282万〜400万円</span></td><td data-h="月給（月額）"><span class="clamp">21.5万〜30万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日125日</span></td></tr>
+<tr data-key="brexa_kiden"><td class="c-co" data-h="会社"><span class="no">3</span><a class="to-card" href="#card-brexa_kiden">BREXA Technology（機械）</a><span class="links"><a class="deck-mini" href="https://technology.brexa.com/" target="_blank" rel="noopener" aria-label="BREXA Technology（機械）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1eNURTj-NhbpFpBZnuNfAXM-YxPjABZS7/view" target="_blank" rel="noopener" aria-label="BREXA Technology（機械）の資料（会社の資料）">会社の資料 →</a></span></td><td data-h="仕事の種類">機械・電気の技術</td><td data-h="勤務地"><span class="clamp">全国</span></td><td data-h="年収（年額）"><span class="clamp">300万〜360万円</span></td><td data-h="月給（月額）"><span class="clamp">25万〜30万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日120日</span></td></tr>
+<tr data-key="openup_next"><td class="c-co" data-h="会社"><span class="no">4</span><a class="to-card" href="#card-openup_next">オープンアップネクストエンジニア</a><span class="links"><a class="deck-mini" href="https://openup.nextengineer.com/" target="_blank" rel="noopener" aria-label="オープンアップネクストエンジニアのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1m8B70RUHi1GYg-duzRRNcoI3xZWrlqLk/view" target="_blank" rel="noopener" aria-label="オープンアップネクストエンジニアの資料（会社紹介（旧社名ビーネックステクノロジーズ時点））">会社紹介（旧社名ビーネックステクノロジーズ時点） →</a></span></td><td data-h="仕事の種類">機械・電気の技術</td><td data-h="勤務地"><span class="empty">まだ不明</span></td><td data-h="年収（年額）"><span class="clamp">300万〜450万円</span></td><td data-h="月給（月額）"><span class="clamp">22万〜30万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日125日</span></td></tr>
+<tr data-key="technopro_engineering"><td class="c-co" data-h="会社"><span class="no">5</span><a class="to-card" href="#card-technopro_engineering">テクノプロ（テクノプロ・エンジニアリング社）</a><span class="links"><a class="deck-mini" href="https://www.technopro.com/eng/" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/10pNTo4flfMTOil1gsD4RBAEVUI04BstE/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（採用情報）">採用情報 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/19YLX_zhvdzESszTxLkKKTHFT2FXS2BQN/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="empty">まだ不明</span></td><td data-h="年収（年額）"><span class="clamp">360万〜400万円</span></td><td data-h="月給（月額）"><span class="clamp">22.5万〜25万円</span></td><td data-h="休日（年間）"><span class="clamp">年間休日122日</span></td></tr>
+<tr data-key="brexa_it"><td class="c-co" data-h="会社"><span class="no">6</span><a class="to-card" href="#card-brexa_it">BREXA Technology（IT）</a><span class="links"><a class="deck-mini" href="https://technology.brexa.com/" target="_blank" rel="noopener" aria-label="BREXA Technology（IT）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1O7g80XtqFEXxPdnGqwqXdbBR0sXwe7en/view" target="_blank" rel="noopener" aria-label="BREXA Technology（IT）の資料（会社説明スライド）">会社説明スライド →</a></span></td><td data-h="仕事の種類">IT</td><td data-h="勤務地"><span class="clamp">神奈川県</span></td><td data-h="年収（年額）"><span class="clamp">270万〜400万円</span></td><td data-h="月給（月額）"><span class="clamp">20.5万円〜</span></td><td data-h="休日（年間）"><span class="clamp">年間休日120日</span></td></tr>
+  </tbody>
+</table>
+<p class="cmp-key">まだ不明＝求人票・資料で確かめられていない。続きは各社の説明に。</p>
+</section>
+<section id="companies" data-section="companies" data-no-figure="各社カードと表＝詳しい層（図はトップの比較）">
+<h2>ご紹介した会社</h2>
+<style>
+.grp { margin: 28px 0 8px; }
+.grp > h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.4; padding-left: 10px; border-left: 5px solid var(--accent); }
+.grp > .lead { margin: 0 0 10px; }
+.grp .grp-mat { margin: 0 0 14px; }
+.grp .grp-mat .cap { display: block; color: var(--sub); font-size: 13px; font-weight: 400; margin-bottom: 2px; }
+@media (max-width: 760px) { .grp { scroll-margin-top: 30px; } }
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+<h2>ご紹介する会社</h2>
+<p class="lead">どれも未経験の職種から始められて、神奈川・東京で働けます。上の4社がものづくり（機械・電気）、下の2社がITインフラです。</p>
+<div class="fold-ctl" hidden><button type="button" data-fold-all="open">全部開く</button><button type="button" data-fold-all="close">全部閉じる</button></div>
+<div class="grp" id="grp-1" data-group="ものづくり（機械・電気）エンジニア">
+<h3>ものづくり（機械・電気）エンジニア</h3>
+<ul class="videos grp-mat">
+  <li><span class="cap">まず、この仕事の説明資料</span><a href="https://drive.google.com/file/d/1aaqbrGWGHvvOBhfCRVNETd7fdiUqzovh/view" target="_blank" rel="noopener">機械系エンジニアの仕事</a>
+    <span class="meta">機械系エンジニア（開発設計・組み込み・ものづくり）の仕事内容と将来性をまとめた資料</span></li>
+</ul>
+<div class="cards live folded" data-live="picks">
+  <article class="card" id="card-recruit_rd" data-key="recruit_rd" data-name="リクルートR&amp;Dスタッフィング"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">リクルートR&amp;Dスタッフィング</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">機械の設計・開発など（メーカーの開発現場で働くエンジニア）</span><span class="f-meta">神奈川県ほか32県　年収 350万〜600万円</span></summary><div class="fold-body">
+    <h3>リクルートR&amp;Dスタッフィング</h3>
+    <p class="what">機械の設計・開発など（メーカーの開発現場で働くエンジニア）</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">21万〜40万円</span><span class="aside">（想定年収 350万〜600万円）</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>350万〜600万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日120日・土日祝休み</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>神奈川県ほか32県</dd><dt>条件</dt><dd>東海以外は転居必須（不可なら契約社員での内定の可能性）。</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>資格なくてもOK・⑦～⑫エンジニア（職種: ⑦～⑫エンジニア）</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>HR部</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>リクルートグループの・正社員にもなれる。・メーカー企業に直接雇用も・可能。</dd><dd>ブランドのある会社だから、多種多様、様々なレベルの・案件を獲得できる。</dd><dd>リクルートブランドを称する唯一のアウトソー ング企業機電・化学・バイオおよびITを網羅するアウトソー ング企業で唯一「リクルートブランド」（リクルートの冠）企業。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>1回・給与改定・派遣先の指揮命令者の評価基準に準じて評価・単価が がれば給与アップは必然ですが、単価が がってなくてもエンジニアの成長をきちんと評価し給与に反映します。</dd><dd>賞与：  2回/合計で３.2ヶ月分の実績があります・＋当社の評価基準に準じて評価</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd><span class="d-head">区分: 東1東京都フィールドエンジニア</span>高卒以上</dd><dd><span class="d-head">職種: ⑦～⑫エンジニア</span>資格なくてもOK・⑦～⑫エンジニア</dd><dd><span class="d-head">職種: ⑦～⑫エンジニア</span>①～⑥の実務 験のない・⑦～⑫エンジニア</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd><span class="d-head">区分: 東1東京都フィールドエンジニア</span>工具の取り扱い</dd><dd><span class="d-head">区分: 東1東京都フィールドエンジニア</span>組み立てや分解の経験</dd><dd><span class="d-head">区分: 東1東京都フィールドエンジニア</span>現場作業の経験</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>リクルートブランドの安心感・信頼感、  の実績から、大手派遣先企業の 業員と同様の研修を受けることが可能です。</dd><dd>入社・入社研修 共通・担当業務の・検討・配属決定・Eラーニング／座学受講などの・スキル研修が行えます・プロジェクト・を担当・プロジェクト・の完了</dd><dd>全100コース以 の研修を用意。・キャリアの醸成を全面的にサポートします</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>⇒求人票A・B・Cは継続しつつ、新しい切り口でエリアをテーマに・Web説明会を開催しました（2026年7月23日/24日）</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>10〜50人</dd></div><div class="d-row d-company"><dt>会社</dt><dd>株式会社リクルートR&amp;Dスタッフィング</dd><dd>2006 2月1日</dd><dd>代表取締役社長 福知 郁夫 取締役 田口 貴章取締役 田中 智己</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　リクルートグループ。常時600件ほどのプロジェクトから、希望の技術分野に合わせて配属。賞与は年2回（3.2か月分）、家賃の5割を会社が負担する住宅手当・退職金制度あり。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.recruit-rds.co.jp/" target="_blank" rel="noopener" aria-label="リクルートR&amp;Dスタッフィングのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1Y9GdMtfWmEu85XjtFuiVZ3AQSBvaz8Rm/view" target="_blank" rel="noopener" aria-label="リクルートR&amp;Dスタッフィングの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-sse_kiden" data-key="sse_kiden" data-name="スタッフサービス・エンジニアリング"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">スタッフサービス・エンジニアリング</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">機械の設計・CADなど（機電エンジニア）</span><span class="f-meta">神奈川県ほか45県　年収 282万〜400万円</span></summary><div class="fold-body">
+    <h3>スタッフサービス・エンジニアリング</h3>
+    <p class="what">機械の設計・CADなど（機電エンジニア）</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd>21.5万〜30万円</dd></div><div class="stat s-annual"><dt>年収</dt><dd>282万〜400万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日125日・土日祝休み</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>神奈川県ほか45県</dd><dt>条件</dt><dd>雇用形態 契約社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"></dl>
+    <p class="point"><b>ここが合う</b>　パソコンで図面を描きながら、設計の中で考えて解決する仕事です。文系・前職を問わず、営業や製造の仕事から入った人もいます。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.staffservice-engineering.jp/" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリングのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1Sa95m02htPx5DvxOjNivjD79jmRV5xaf/view" target="_blank" rel="noopener" aria-label="スタッフサービス・エンジニアリングの資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-brexa_kiden" data-key="brexa_kiden" data-name="BREXA Technology（機械）"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">BREXA Technology（機械）</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">機械の設計（最初は設備の保全やオペレーターから）</span><span class="f-meta">全国　年収 300万〜360万円</span></summary><div class="fold-body">
+    <h3>BREXA Technology（機械）</h3>
+    <p class="what">機械の設計（最初は設備の保全やオペレーターから）</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">25万〜30万円ほど</span><span class="aside">（想定年収 300万〜360万円）</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>300万〜360万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日120日・土日祝休み</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>全国</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤あり</dd><dt>条件</dt><dd>電気工事士2種保有者（勤務地: 神奈川県／職種: フィールドエンジニア業務）・自動車整備士2級以上・溶接資格・危険物取扱者 乙種第4類・※いずれかの資格をお持ちの方・一般公道自動車運転・フォークリフトの免許</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>①2045年発売予定の・新車ボディ/エンジン開発・機種開発に関わる自動車の・評価・試験業務</dd><dd>②EV_ECU開発ハード設計・EFI_ECU開発ハード設計・TMC向けBMSハード設計・評価・二電源ハード設計・評価</dd><dd>①半導体製造装置（熱処理成膜装置)・のプロセス開発・熱処理成膜装置の成膜性能開発・分・析・評価</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>■プロジェクトのマネジメント</dd><dd>■技術のスペシャリスト</dd><dd>■大手メーカーへの移籍</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>家族手当・単身赴任手当・（一律5万円/月)・出張手当</dd><dd>時間外手当（1分単位）</dd><dd>通勤交通費 全額支給</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd><span class="d-head">区分: 機械系1</span>賞与年2回（7月・12月）</dd><dd><span class="d-head">区分: 機械系1</span>昇給年1回（4月）</dd><dd><span class="d-head">区分: 車両配線・配管設計エンジニア（神奈川）</span>・賞与年2回（7月・12月）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd><span class="d-head">区分: 水口1113 (4)</span>休日：土日祝、夏季休暇、年末年始休暇</dd><dd><span class="d-head">区分: 澤田1114 (2)</span>夏季休暇・年末年始休暇・GW連続休暇（9～11日）</dd><dd><span class="d-head">区分: 車両配線・配管設計エンジニア（神奈川）</span>その分、夏季・冬季・GWは9〜11連休</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd><span class="d-head">区分: 大久保1205(1)</span>就業時間：8:30～17:30（休憩60分）</dd><dd><span class="d-head">区分: 大久保1205(1)</span>休憩60分）</dd><dd><span class="d-head">区分: 大久保1205(1)</span>実働：7時間45分勤務</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd><span class="d-head">区分: 大久保1113(5)</span>(BTECは8:00hから残業時間）</dd><dd>平均残業時間15 時間・国内企業平均と比較し 10時間 低く、学</dd><dd><span class="d-head">区分: CADオペ・設計補助（源Decc3a7cc）</span>全社月平均では20h程度</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd><span class="d-head">区分: 電気・電子エンジニア職</span>※下記いずれかの経験がある方応募可</dd><dd><span class="d-head">区分: 電気・電子エンジニア職</span>・電気・電子エンジニア職の実務経験(1年以上)</dd><dd><span class="d-head">区分: 電気・電子エンジニア職</span>（電気設計(PLC,ラダー設計など)・各種回路設計・評価解析・電気設備メンテナンスなど）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>豊富な実務経験を活かしつつ、新しい技術にも挑戦したい方</dd><dd>周囲をサポートし、組織全体を底上げしたい方</dd><dd>年齢やブランクを理由に諦めず、“本気で現場に戻りたい”という熱意がある方</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd><span class="d-head">区分: 機械系1</span>有（入社後3日間弊社実施の研修あり。それ以外にもイーランニングやアカデミー制度あり）</dd><dd>教育・技術研修を展開・「技術」 の向上のため・キャリア支援・組織全体での・技術力向上を図っています。</dd><dd>CADの習得・ノイズ解析手法のスキルアップに加え、若手エンジニアへの研修講師も担当</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd><span class="d-head">区分: 機械系1</span>・書類選考→面接（１～２回）→適性検査→内定</dd><dd><span class="d-head">区分: 機械系1</span>・提出書類：履歴書、職務経歴書</dd><dd><span class="d-head">区分: 機械系1</span>・1次面接：人事</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd><span class="d-head">区分: 機械系1</span>業績好調のため人員募集</dd><dd><span class="d-head">区分: 車両配線・配管設計エンジニア（神奈川）</span>業績好調による増員</dd><dd><span class="d-head">区分: 電気・電子エンジニア職</span>10人</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-company"><dt>会社</dt><dd>株式会社BREXA Technology</dd><dd><span class="d-head">区分: 機械系1</span>・R&amp;Dに特化した【機械・電子・電気・ソフトウェア】の
+　技術者特定派遣及び開発請負
+　※次世代自動車・デジタル家電・ロボティクス・医療機器の
+　研究開発、生産、技術開発など
+・職業紹介業務（専門職の職業紹介）</dd><dd>38322</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　配属先は自動車から航空機・宇宙機器まで幅広く、いろいろな現場を経験できます。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://technology.brexa.com/" target="_blank" rel="noopener" aria-label="BREXA Technology（機械）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1eNURTj-NhbpFpBZnuNfAXM-YxPjABZS7/view" target="_blank" rel="noopener" aria-label="BREXA Technology（機械）の資料（会社の資料）">会社の資料 →</a></div>
+  </div></details></article>
+  <article class="card" id="card-openup_next" data-key="openup_next" data-name="オープンアップネクストエンジニア"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">オープンアップネクストエンジニア</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">【機電】株式会社オープンアップネクストエンジニア （旧：ビーネックステクノロジーズ）</span><span class="f-meta">東北　年収 300万〜450万円</span></summary><div class="fold-body">
+    <h3>オープンアップネクストエンジニア</h3>
+    <p class="what">【機電】株式会社オープンアップネクストエンジニア （旧：ビーネックステクノロジーズ）</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給22万〜30万円／月給22万〜25万円</span><span class="aside">（経験: 未経験）／月給25万〜30万円（経験: 経験者）</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>300万〜450万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日125日・土日祝休み</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>東北（青森、岩手、宮城、山形、福島）、関東（東京、神奈川、埼玉、千葉、茨城、栃木、群馬、山梨）、東海（愛知、岐阜、静岡、三重）、関西（大阪、兵庫、京都、滋賀、奈良）、中国・九州（岡山、広島、山口、福岡、佐賀、長崎、大分、宮崎、鹿児島）、プロジェクト終了時や入社タイミングによっては、配属先のプロジェクトが見つからない可能性もございます。・基本的にご本人様の希望勤務エリアでのプロジェクトへの配属となりますが、転居をともなう転勤のご相談をさせていただくこともございます。、勤務地: 岩手、宮城、山形、福島、東京、神奈川、埼玉、千葉、茨城、栃木、群馬、山梨、、岐阜、静岡、愛知、三重、大阪、兵庫、京都、滋賀、奈良、岡山、広島、山口、福岡、佐賀、長崎、熊本、大分、宮崎、鹿児島、派遣先企業内での勤務となります</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤あり</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>「宮城県黒川郡請負求人」「岩手県奥州市請負求人」に配属になった場合・**どちらも半導体の工場**</dd><dd>自動車・自動車部品（自動運転化、HV・EV）・輸送用機器（航空宇宙・船舶・二輪・鉄道車両他）・半導体・精密機器・ロボット・医療用機器・総合電気・電子機器（家電・通信機器・工業機械他）・材料（金属・樹脂・ゴム・ガラス・バイオマス他）・医薬・…</dd><dd>自動走行車、航空機、ロボット、半導体など今話題の製品づくりに挑戦</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>大手メーカーのプロジェクトが多数。《ものづくりの面白さ、楽しさを実感！》</dd><dd>あなたの手掛けた新しい製品が、世の中の役に立つワクワクする仕事です。</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>交通費支給／上限月額5万円</dd><dd>各種手当（残業、役職、出張）</dd><dd>※残業手当は100%支給します</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>賞与回数：2回</dd><dd>賞与：年2回（7・12月）</dd><dd>昇給：年1回（5月）</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>年末年始休暇、夏季休暇、GW休暇、慶弔休暇、介護</dd><dd>年次有給休暇 付与10⽇〜20⽇（年間取得実績 2021年7月〜2022年6月：11.8⽇）</dd><dd>年次有給休暇 付与10⽇〜20⽇（年間取得実績：12.3⽇）</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>09:00~18:00・所定労働時間8時間、休憩1時間・プロジェクト先により時間帯が異なります</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>月間平均残業時間：20時間以下・月平均残業時間：11..8時間（2022年4月〜2023年3月実績）</dd><dd>月平均残業9.8時間程度</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 高卒以上</dd><dd>【未経験OK】高卒以上/文理不問◆手に職を付けて働きたい方歓迎</dd><dd>※業界・職種未経験の方、歓迎です。</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>何かを「つくる」「組み立てる」などがお好きな方歓迎です。・何かを「つくる」「組み立てる」などがお好きな方歓迎です。</dd><dd>★製品問わず、検査・測定、組み立て、製造、メンテナンスなどの経験者は優遇します</dd><dd>※マネージャーやリーダーの経験をお持ちの方は優遇いたします</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>自ら学び、成長したいと考えるエンジニアをサポート・仕事開始後も約2,000種類の通信新教育講座、eラーニング、そして200種以上の資格を対象とした資格取得支援、合格祝い金でサポートいたします。</dd><dd>資格取得受験料補助および合格祝い金あり・半導体製品製造技能士2級・危険物取扱者（甲種・乙種）・品質管理検定2級・3級</dd><dd>借上げ寮・社宅制度完備</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>書類選考（2営業⽇以内）・面接・WEBテスト（1回）30分〜60分程度・面接結果通知（内定・不採用）・内定通知・入社承諾・入社・研修（2ヶ月）・配属先決定</dd><dd>書類選考（2営業⽇以内）</dd><dd>適性テストの有無: あり・面接時にWEB上でテストを実施します・WEBテストはSPIの非言語分野（数的処理、論理思考）です</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd><dd>就業中の方は、入社⽇をご相談ください</dd></div><div class="d-row d-status"><dt>募集状況</dt><dd>投稿時点で①は**求人票が先方作成中**</dd></div><div class="d-row d-company"><dt>会社</dt><dd>機械・電気・情報・化学分野において、・次世代を創るプロジェクトのエンジニア職種の就業機会を創り続けております。</dd><dd>「エンジニアに支持される『会社』No.1を目指す」・豊富な就業機会の提供や成長したいエンジニアを支えるための充実した研修制度など、</dd><dd>株式会社オープンアップグループ（100%）</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　大手メーカーへの移籍の実績があります（2024年度は185名）。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://openup.nextengineer.com/" target="_blank" rel="noopener" aria-label="オープンアップネクストエンジニアのホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1m8B70RUHi1GYg-duzRRNcoI3xZWrlqLk/view" target="_blank" rel="noopener" aria-label="オープンアップネクストエンジニアの資料（会社紹介（旧社名ビーネックステクノロジーズ時点））">会社紹介（旧社名ビーネックステクノロジーズ時点） →</a></div>
+  </div></details></article>
+</div>
+</div>
+<div class="grp" id="grp-2" data-group="ITインフラエンジニア">
+<h3>ITインフラエンジニア</h3>
+<ul class="videos grp-mat">
+  <li><span class="cap">まず、この仕事の説明資料</span><a href="https://drive.google.com/file/d/1rMe1E4_EpphASnW63x9ubO1gtUm55174/view" target="_blank" rel="noopener">インフラエンジニアの仕事</a>
+    <span class="meta">インフラエンジニアの仕事内容と将来性をまとめた資料</span></li>
+</ul>
+<div class="cards live folded" data-live="picks">
+  <article class="card" id="card-technopro_engineering" data-key="technopro_engineering" data-name="テクノプロ（テクノプロ・エンジニアリング社）"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">テクノプロ（テクノプロ・エンジニアリング社）</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">完全未経験から始めるITエンジニア（ヘルプデスク・運用/監視業務からスタートし、経験を積みながらIT分野の仕事へ進む）。株式会社テクノプロの社内カンパニー「テクノプロ・エンジニアリング社」の募集。</span><span class="f-meta">当社各支店＋全国の顧客企業先　年収 求人票の想定は360万〜400万円（賞与込み）。固定給だけなら年270万円（月給22.5万円×12）＋賞与（年2回・実績は4か月分＝月給下限で約90万円）</span></summary><div class="fold-body">
+    <h3>テクノプロ（テクノプロ・エンジニアリング社）</h3>
+    <p class="what">完全未経験から始めるITエンジニア（ヘルプデスク・運用/監視業務からスタートし、経験を積みながらIT分野の仕事へ進む）。株式会社テクノプロの社内カンパニー「テクノプロ・エンジニアリング社」の募集。</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">月給22.5万〜25万円</span><span class="aside">（想定年収360万〜400万円）。賞与は年2回で、実績は4ヶ月（会社の説明）。残業代は全額・1分単位。試用期間は2ヶ月で条件の変更なし。</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd><span class="lead">求人票の想定は</span><span class="main">360万〜400万円</span><span class="aside">（賞与込み）。固定給だけなら年270万円（月給22.5万円×12）＋賞与（年2回・実績は4か月分＝月給下限で約90万円）</span></dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日122日・土曜・日曜の出勤あり</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>当社各支店＋全国の顧客企業先（22拠点。熊谷・さいたまを含む。リモートワークを含む）。完全未経験の入社は政令指定都市の中から選択。</dd><dt>条件</dt><dd>35歳以下・高卒以上。</dd><dt>条件</dt><dd>エンジニア経験がない方が対象。ITパスポートなどの独学は問題にならない（プログラミングスクールや職業訓練校に通った方は、別の枠「学習済み未経験」の案内になる）。</dd><dt>条件</dt><dd>社会人経験1年以上（アルバイトは不可）。</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>転勤なし</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>クライアントにヒアリングを行い、要求に最適な仕様のシステム開発を行っていただきます。開発の現場において、システム設計や・プログラミングなどの業務を担当します。</dd><dd>都市銀行会員制サービス イノベーション設計・大手通信キャリア 通信料課金基盤設計・総合病院向け医療会計プラットフォーム開発・既存ERPパッケージのクラウド化作業・電力会社向け顧客管理システム モダナイゼーション・官公庁向け電子調達システム…</dd><dd>「Java」・「C言語」などの基礎的なプログラミング言語・「IoT・VR・AI」</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>東証プライム上場企業中心に取引社数896社！</dd><dd>全国に10000件以上の案件を保有しており、多種多様な業界との取引がある</dd><dd>全国（47都道府県）にプロジェクトあり、「地元に帰ってきてもエンジニアを続けられた」UIターン転職者多数在籍！</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>給与形態：月給制</dd><dd>インセンティブ：あり</dd><dd>残業代全額支給</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>賞与回数：2回</dd><dd>賞与年2回</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>有給取得率71.9％</dd><dd>休暇制度：年末年始休暇、特別休暇、慶弔休暇、産休・育休、有</dd><dd>有給休暇</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>09:00〜18:00</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>平均残業時間12.2時間</dd><dd>月間平均残業時間：20時間以下</dd><dd>月平均残業時間は12.2時間</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-remote"><dt>在宅</dt><dd>リモート参画可能なものもあります</dd><dd>部の案件にリモートで参加することも可能です！</dd><dd>在宅勤務制度（プロジェクトによる）</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 学歴不問</dd><dd>【学歴・経験不問】</dd><dd>職種経験: 職種未経験OK</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>ITに関する知識や経験がある方は優遇します＜年数不問・独学OK・ブランクOK＞</dd><dd>周囲と強調して業務を進められるコミュニケーション能力をお持ちである。責任感をもって・業務に取り組んでいただける。</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>社会保険完備</dd><dd>退職金制度、資格取得制度、持株会制度、社員・割引制度</dd><dd>住宅手当・社宅・寮</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>履歴書の提出: 必須・職務経歴書の提出: 必須</dd><dd>Web応募書類による書類選考・面接（1〜2回）★ご希望のエリアで、対面もしくはWEBで実・施！・内定！</dd><dd>2回以下</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-company"><dt>会社</dt><dd>800社、1万件以上のプロジェクトに及ぶ企業と信頼関係を構築し、安定した経営環境を誇っています！</dd><dd>業界売上No.1×東証プライム上場と、安定基盤を持つ当社の開発エンジニア。</dd><dd>幅広い領域に携わることが可能なのは⽇本全国に拠点を持ち、業界No.1の売上を誇るテクノプロ・グループだからこそ。</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　ITの経験がゼロでも、ヘルプデスクや運用/監視の仕事から始められる正社員採用です。Winスクールを自己負担ゼロで受講でき、残業代は1分単位で全額支給されます。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://www.technopro.com/eng/" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/10pNTo4flfMTOil1gsD4RBAEVUI04BstE/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（採用情報）">採用情報 →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/19YLX_zhvdzESszTxLkKKTHFT2FXS2BQN/view" target="_blank" rel="noopener" aria-label="テクノプロ（テクノプロ・エンジニアリング社）の資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+  <article class="card" id="card-brexa_it" data-key="brexa_it" data-name="BREXA Technology（IT）"><details class="fold" data-status="提案"><summary><span class="f-head"><span class="f-name">BREXA Technology（IT）</span><span class="st st-teian" data-status="提案">ご確認ください</span></span><span class="f-what">サーバー運用・インフラから始めて、開発へ</span><span class="f-meta">神奈川県ほか12県　年収 270万〜400万円</span></summary><div class="fold-body">
+    <h3>BREXA Technology（IT）</h3>
+    <p class="what">サーバー運用・インフラから始めて、開発へ</p>
+    
+    <dl class="nums"><div class="stat s-salary"><dt>月給</dt><dd><span class="main">20.5万円〜</span><span class="aside">（想定年収 270万〜400万円）</span></dd></div><div class="stat s-annual"><dt>年収</dt><dd>270万〜400万円</dd></div><div class="stat s-holidays"><dt>休日</dt><dd>年間休日120日</dd></div></dl>
+    <dl class="place">
+      <dt>勤務地</dt><dd>神奈川県ほか12県</dd><dt>条件</dt><dd>雇用形態 正社員</dd><dt>条件</dt><dd>未経験から可</dd><dt>条件</dt><dd>働く場所: 未読</dd>
+    </dl>
+    <dl class="detail"><div class="d-row d-description"><dt>仕事内容</dt><dd>Java、AWS、Linux、NW、Python、C#、PHP、AI基礎など、幅広い技術を学べる</dd><dd>本人がどのようなキャリアを描きたいか、次に何を学びたいかを考慮して案件を検討します。</dd><dd>あなたの希望やスキルをもとに複数の職場をご提案いたします</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-appeal"><dt>仕事の魅力</dt><dd>要件定義〜設計〜開発/構築まで幅広いフェーズがあり、経験に応じて上流工程に挑戦できます。・拡大フェーズにつき、若手からリーダーポジションへのチャンスもあります。</dd><dd>自ら学び、資格取得やスキルアップに取り組む方ほど、次の工程・次の案件へ挑戦しやすい環境です。</dd><dd>要件定義〜基本設計など上流工程への挑戦</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-salary_breakdown"><dt>給与の内訳</dt><dd>月給制</dd><dd>残業代1分単位支給</dd><dd>交通費全額支給</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-bonus"><dt>賞与・昇給</dt><dd>賞与回数:2回</dd><dd>賞与回数：2回</dd><dd>昨年度賞与実績:2ヶ月分</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-leave"><dt>休暇</dt><dd>年末年始休暇、夏季休暇、有給休暇、産休・育休、慶</dd><dd>年末年始休暇、夏季休暇、有給休暇、産休</dd></div><div class="d-row d-work_hours"><dt>勤務時間</dt><dd>09:00〜18:00</dd><dd>勤務時間は9:00〜18:00を基本としますが、・プロジェクトによって異なるケースがあります。</dd></div><div class="d-row d-overtime"><dt>残業</dt><dd>月間平均残業時間:20時間以下</dd><dd>月間平均残業時間：20時間以下</dd><dd>月平均残業は15時間程度となっており</dd></div><div class="d-row d-remote"><dt>在宅</dt><dd>案件によりリモートワークの可能性があります。</dd></div><div class="d-row d-requirement"><dt>必須</dt><dd>最終学歴: 学歴不問・最終学歴: 学歴不問</dd><dd>職種経験: 職種未経験NG・職種経験: 職種未経験NG</dd><dd>業種経験: 業種未経験OK・業種経験: 業種未経験OK</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-welcome"><dt>歓迎</dt><dd>チームや顧客との報連相をしながら業務を推進できる方</dd><dd>新しい技術や未経験領域にも前向きにキャッチアップできる方</dd><dd>資格取得、自己学習、個人開発など、技術を磨く行動がある方、またはこれから取り組む意思が明確な方</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-benefits"><dt>福利厚生</dt><dd>教育事業にも力を入れており</dd><dd>eラーニング、講師付き研修、エンジニアによる定期研修、3ヶ月集中型のリスキリング研修</dd><dd>研修・資格取得支援が充実</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-selection"><dt>選考</dt><dd>履歴書の提出: 必須・職務経歴書の提出: 必須</dd><dd>カジュアル面談の有無 : 状況に応じてある・会社説明会の有無: 状況に応じてある</dd><dd>適性テストの有無: なし・適性テストの有無: なし</dd><dd class="d-more">続きは求人票で</dd></div><div class="d-row d-hiring"><dt>募集の概要</dt><dd>増員募集</dd></div><div class="d-row d-company"><dt>会社</dt><dd>「モノ(機械電気)」×「IT」の両方の分野において、高い技術力を持つエンジニアを擁するプロフェショナル集団です。</dd><dd>エンジニアが成長出来るプラットフォームを整えています。</dd><dd>所属エンジニア20000名(2024年12月時点)4年間で1.5倍に増加</dd><dd class="d-more">続きは求人票で</dd></div></dl>
+    <p class="point"><b>ここが合う</b>　研修中も給与を保証。賞与は年2回あります。</p>
+    
+    <div class="links"><a class="deck-mini" href="https://technology.brexa.com/" target="_blank" rel="noopener" aria-label="BREXA Technology（IT）のホームページ">会社のHP →</a>
+    <a class="deck-mini" href="https://drive.google.com/file/d/1O7g80XtqFEXxPdnGqwqXdbBR0sXwe7en/view" target="_blank" rel="noopener" aria-label="BREXA Technology（IT）の資料（会社説明スライド）">会社説明スライド →</a></div>
+  </div></details></article>
+</div>
+</div>
+
+<h2>参考動画</h2>
+<ul class="videos">
+  <li><a href="https://youtu.be/nqgHeXYCTro" target="_blank" rel="noopener">動画で知る技術サービス</a>
+    <span class="meta">テクノプロ（テクノプロ・エンジニアリング社）の会社の動画</span>
+    <span class="why"></span></li>
+</ul>
+
+</section>
+<section id="industry" data-section="industry" data-no-figure="資料へのリンクの一覧">
+<h2>業界の説明資料</h2>
+<ul class="videos">
+  <li><a href="https://drive.google.com/file/d/1hH4k9m57BCrY0_OQTSqg1CsMrRuFJVHK/view" target="_blank" rel="noopener">営業の仕事</a>
+    <span class="meta">営業の仕事内容と将来性をまとめた資料</span></li>
+  <li><a href="https://drive.google.com/file/d/1whojVtTJj7rSc1xo7nX8bB-F1UgBpKVf/view" target="_blank" rel="noopener">施工管理の仕事</a>
+    <span class="meta">施工管理（建設現場の司令塔）の仕事内容と将来性をまとめた資料</span></li>
+</ul>
+</section>
+<section id="flow" data-section="flow" data-chapter="next">
+<h2>これからの進め方</h2>
+<figure class="fig fig-flow-w" data-figure="flow"><svg class="fig-flow" viewBox="0 0 400 212" role="img" aria-labelledby="fig-flow-t fig-flow-d" preserveAspectRatio="xMidYMid meet"><title id="fig-flow-t">これからの進め方</title><desc id="fig-flow-d">1. このページの会社を見て、気になった会社をLINEで教えてください／2. 書類はこちらで仕上げます（足りないところだけLINEで伺います）／3. 2週間ほどで、何社か並行して受けて内定を取りにいきます</desc><defs><marker id="fl-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="fl-a" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="fl-l" x1="20" y1="38" x2="20" y2="76" marker-end="url(#fl-ar)"/><line class="fl-l" x1="20" y1="114" x2="20" y2="152" marker-end="url(#fl-ar)"/><circle class="fl-c" cx="20" cy="20" r="16"/><text class="fl-n" x="20" y="26" text-anchor="middle">1</text><text class="fl-t" x="46" y="26">このページの会社を見て、気になった会社</text><text class="fl-t" x="46" y="50">をLINEで教えてください</text><circle class="fl-c" cx="20" cy="96" r="16"/><text class="fl-n" x="20" y="102" text-anchor="middle">2</text><text class="fl-t" x="46" y="102">書類はこちらで仕上げます（足りないとこ</text><text class="fl-t" x="46" y="126">ろだけLINEで伺います）</text><circle class="fl-c" cx="20" cy="172" r="16"/><text class="fl-n" x="20" y="178" text-anchor="middle">3</text><text class="fl-t" x="46" y="178">2週間ほどで、何社か並行して受けて内定</text><text class="fl-t" x="46" y="202">を取りにいきます</text></svg></figure>
+</section>
+</div>
+<footer>※条件は各社の求人票・会社資料（2026年12月15日（火）時点）に書かれている内容です。月給の幅は、これまでの経験と選考での評価で決まります。<br>※「会社のHP →」は各社の公式ホームページに、「会社の資料 →」は会社説明の資料（PDF・画像）につながります。</footer>
+
+</div>
+<script>
+(function live() {
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", live); return; }
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".cards.live > .card"));
+  if (!cards.length) return;
+  var pos = document.querySelector(".band-pos");
+  var NAMES = ["リクルートR&Dスタッフィング", "スタッフサービス・エンジニアリング", "BREXA Technology（機械）", "オープンアップネクストエンジニア", "テクノプロ（テクノプロ・エンジニアリング社）", "BREXA Technology（IT）"];
+  function off() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--band-offset"));
+    return isNaN(v) ? 56 : v;
+  }
+  function at(line) {  // 上端が line より上にある最後の社
+    var idx = -1;
+    cards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) idx = i; });
+    return idx;
+  }
+  function inZone() {
+    var f = cards[0].getBoundingClientRect(), l = cards[cards.length - 1].getBoundingClientRect();
+    return f.top <= window.innerHeight * 0.6 && l.bottom > off() + 8;
+  }
+  function show() {
+    if (!pos) return;
+    var i = at(off() + window.innerHeight * 0.3);
+    pos.textContent = (inZone() && i >= 0) ? (i + 1) + "/" + cards.length + " 社目 " + NAMES[i] : "";
+  }
+  function goTop(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    window.scrollTo(0, window.scrollY + cards[i].getBoundingClientRect().top - off());
+  }
+  function next() {  // 長い社は残り（判断・資料）を見せてから次の社へ
+    var i = at(off() + 4);
+    if (i < 0) { goTop(0); return; }
+    var r = cards[i].getBoundingClientRect(), page = window.innerHeight - off() - 60;
+    if (r.bottom > window.innerHeight + 4) { window.scrollBy(0, Math.min(r.bottom - window.innerHeight + 24, page)); return; }
+    if (i < cards.length - 1) goTop(i + 1);  // 最後の社は下端まで見せたら止まる
+  }
+  function prev() {
+    var i = at(off() + 4);
+    if (i < 0) { goTop(0); return; }
+    if (cards[i].getBoundingClientRect().top < off() - 4) { goTop(i); return; }
+    goTop(i - 1);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var k = e.key, step = 0;
+    if (k === "ArrowDown" || k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) step = 1;
+    else if (k === "ArrowUp" || k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) step = -1;
+    if (!step || !inZone()) return;
+    e.preventDefault();
+    if (step > 0) next(); else prev();
+    show();
+  });
+  window.addEventListener("scroll", show, { passive: true });
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+<script data-fold="js">
+(function fold() {
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fold); return; }
+  var all = function () { return Array.prototype.slice.call(document.querySelectorAll("details.fold")); };
+  if (!all().length) return;
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return;
+    var id; try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return; }
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.matches("details.fold") ? el : el.querySelector("details.fold");
+    if (d && !d.open) d.open = true;
+  }
+  window.addEventListener("hashchange", function () { openFor(location.hash); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#card-"]');
+    if (a) openFor(a.getAttribute("href"));
+  }, true);
+  openFor(location.hash);
+  // 当日の送り（shigoto_live_layer の Space＝次の社）が summary・ボタンの上の Space を奪わないよう、そこで止める
+  // （既定の動き＝開閉・押下は残る。押し試験で Space が開閉しなかった）
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName;
+    if (e.key === " " && (tag === "SUMMARY" || tag === "BUTTON")) e.stopPropagation();
+  }, true);
+  Array.prototype.slice.call(document.querySelectorAll(".fold-ctl")).forEach(function (ctl) {
+    ctl.hidden = false;
+    ctl.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-fold-all]");
+      if (!b) return;
+      var open = b.getAttribute("data-fold-all") === "open";
+      all().forEach(function (d) { d.open = open; });
+    });
+  });
+  var saved = null;
+  window.addEventListener("beforeprint", function () {
+    saved = all().map(function (d) { return d.open; });
+    all().forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    if (!saved) return;
+    all().forEach(function (d, i) { d.open = saved[i]; });
+    saved = null;
+  });
+})();
+</script>
+</body>
+</html>
