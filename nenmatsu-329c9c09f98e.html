@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>年末までの家事・掃除カレンダー</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#222;--sub:#666;--line:#e3e0d8;--acc:#2f7d6d;--acc2:#e6f2ef;--warn:#fff4c2;--warnInk:#7a5b00;--done:#9a9a9a}
+@media(prefers-color-scheme:dark){:root{--bg:#16181a;--card:#212427;--ink:#eee;--sub:#aaa;--line:#34383c;--acc:#5fc2ab;--acc2:#1f3530;--warn:#3d3510;--warnInk:#f3d36b;--done:#777}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:1.25rem;margin:4px 0 2px}
+.note{font-size:.78rem;color:var(--sub);margin:0 0 12px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.count{font-size:1.05rem}.count b{font-size:1.6rem;color:var(--acc)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:.95rem;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.daynav{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.daynav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:1rem;cursor:pointer}
+.daynav .d{font-weight:700;font-size:1.05rem;text-align:center}
+.sec{font-size:.85rem;color:var(--sub);margin:14px 0 6px;font-weight:700}
+.task{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px;margin-bottom:6px}
+.task input[type=checkbox]{width:22px;height:22px;margin-top:3px;accent-color:var(--acc);flex:none}
+.task .t{flex:1}
+.task.done .t{color:var(--done);text-decoration:line-through}
+.task .tag{display:inline-block;font-size:.7rem;padding:0 6px;border-radius:6px;background:var(--acc2);color:var(--acc);margin-left:4px;vertical-align:middle}
+.task .chk{display:block;font-size:.75rem;background:var(--warn);color:var(--warnInk);border-radius:6px;padding:1px 6px;margin-top:3px}
+.task .ops{display:flex;gap:4px;flex:none}
+.task .ops button{border:none;background:transparent;color:var(--sub);font-size:.8rem;padding:4px 6px;cursor:pointer;border-radius:6px}
+.task .ops button:hover{background:var(--acc2)}
+.late{border-color:#d9822b}
+.add{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.add input,.add select{flex:1 1 160px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:1rem}
+.add button{padding:10px 16px;border:none;border-radius:10px;background:var(--acc);color:#fff;font-size:1rem;cursor:pointer}
+.week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.week h2{font-size:1rem;margin:0 0 4px;display:flex;justify-content:space-between}
+.week h2 span{font-size:.85rem;color:var(--sub);font-weight:400}
+.wd{display:flex;gap:10px;padding:8px 4px;border-top:1px solid var(--line);cursor:pointer}
+.wd:hover{background:var(--acc2)}
+.wd .dt{width:70px;flex:none;font-weight:700}
+.wd .dt.today{color:var(--acc)}
+.wd ul{margin:0;padding:0;list-style:none;flex:1;font-size:.9rem}
+.wd li.done{color:var(--done);text-decoration:line-through}
+.empty{color:var(--sub);font-size:.85rem}
+.sun{color:#d04a4a}.sat{color:#3a76c9}
+footer{font-size:.75rem;color:var(--sub);margin-top:20px}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>年末までの家事・掃除カレンダー</h1>
+  <p class="note">見本で動く体験版です。チェックした内容はこの端末の中に保存されます。</p>
+
+  <div class="hero">
+    <div class="count">大晦日まで あと <b id="left">-</b> 日</div>
+    <div id="prog" style="font-size:.9rem;color:var(--sub)"></div>
+    <div class="bar"><i id="barI" style="width:0"></i></div>
+  </div>
+
+  <div class="hero">
+    <div style="font-weight:700;margin-bottom:4px">＋ やることを追加</div>
+    <div class="add" style="margin-top:0">
+      <input id="newT" placeholder="例：本棚の整理、年賀状を書く">
+      <select id="newD"></select>
+      <button id="addB">追加</button>
+    </div>
+    <div id="addMsg" style="font-size:.85rem;color:var(--acc);min-height:1.2em"></div>
+  </div>
+
+  <div class="tabs">
+    <button id="tDay" class="on">1日ごと</button>
+    <button id="tWeek">1週間ごと</button>
+  </div>
+
+  <section id="vDay">
+    <div class="daynav">
+      <button id="prev" aria-label="前の日">◀</button>
+      <div class="d" id="dLabel"></div>
+      <button id="next" aria-label="次の日">▶</button>
+    </div>
+    <div class="sec">毎日のこと</div>
+    <div id="routine"></div>
+    <div class="sec">この日の大掃除・年末準備</div>
+    <div id="tasks"></div>
+    <div id="lateBox"></div>
+  </section>
+
+  <section id="vWeek" hidden></section>
+
+  <footer>コツ：掃除は「上から下へ」「奥から手前へ」。高い所 → 家電 → 水回り → 床・玄関の順に並べています。日をタップするとその日の画面に移ります。</footer>
+</div>
+
+<script>
+const Y=new Date().getFullYear();
+const KEY='nenmatsu-kaji-v1';
+const WD=['日','月','火','水','木','金','土'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const label=s=>{const d=parse(s);return (d.getMonth()+1)+'月'+d.getDate()+'日（'+WD[d.getDay()]+'）'};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+
+const ROUTINE0=['食器洗い・キッチンを拭く','洗濯','ゴミをまとめる','5分だけ片付け'];
+const PRESET=[
+ [15,'いらない物の仕分け（服・書類・紙袋）','片付け'],
+ [16,'冷蔵庫の中を整理・期限切れを処分','キッチン'],
+ [17,'照明・カーテンレールのほこり取り','高い所'],
+ [18,'エアコンのフィルター掃除','家電'],
+ [19,'窓ガラス・網戸を拭く','窓'],
+ [20,'カーテンを洗う','窓'],
+ [21,'換気扇・コンロの油汚れ','キッチン'],
+ [22,'電子レンジ・トースターの中を拭く','家電'],
+ [23,'お風呂のカビ取り・排水口','水回り'],
+ [24,'洗面台・鏡を磨く','水回り'],
+ [25,'トイレを丸ごと掃除','水回り'],
+ [26,'粗大ごみ・資源ごみを出す','ゴミ','収集日をお住まいの地域で要確認'],
+ [27,'玄関・靴箱の掃除','玄関'],
+ [28,'床の拭き掃除','床'],
+ [29,'年末年始の買い出し','準備','お店の年末営業時間は要確認'],
+ [30,'お正月飾りを飾る','準備','31日に飾るのは「一夜飾り」と言われ避ける人が多い'],
+ [31,'最後の見回り・ゆっくり休む','準備'],
+];
+
+let S=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!S||S.year!==Y){
+  S={year:Y,tasks:PRESET.map((p,i)=>({id:'p'+i,date:Y+'-12-'+pad(p[0]),text:p[1],tag:p[2],chk:p[3]||'',done:false})),routine:{}};
+}
+if(!S.rlist)S.rlist=ROUTINE0.map((t,i)=>({id:'r'+i,text:t}));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+const todayS=ymd(new Date());
+const first=Y+'-12-'+pad(PRESET[0][0]), last=Y+'-12-31';
+let cur=todayS<first?first:(todayS>last?last:todayS);
+
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function taskHTML(t,showDate){
+  return `<div class="task ${t.done?'done':''} ${(!t.done&&t.date<todayS)?'late':''}" data-id="${t.id}">
+   <input type="checkbox" ${t.done?'checked':''} aria-label="完了">
+   <div class="t">${esc(t.text)}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${showDate?` <small style="color:var(--sub)">${label(t.date)}の予定</small>`:''}${t.chk?`<span class="chk">要確認：${esc(t.chk)}</span>`:''}</div>
+   <div class="ops"><button data-act="move">明日へ</button><button data-act="del">削除</button></div></div>`;
+}
+
+function renderTop(){
+  const end=parse(last), t0=parse(todayS);
+  $('left').textContent=Math.max(0,Math.round((end-t0)/864e5));
+  const n=S.tasks.length,d=S.tasks.filter(t=>t.done).length;
+  $('prog').textContent=`大掃除・年末準備 ${d} / ${n} 完了`;
+  $('barI').style.width=(n?d/n*100:0)+'%';
+}
+
+function renderDay(){
+  $('dLabel').innerHTML=label(cur)+(cur===todayS?' <span style="color:var(--acc)">今日</span>':'');
+  const r=S.routine[cur]||{};
+  $('routine').innerHTML=S.rlist.map(x=>`<div class="task ${r[x.id]?'done':''}" data-rid="${x.id}"><input type="checkbox" data-r="${x.id}" ${r[x.id]?'checked':''} aria-label="完了"><div class="t">${esc(x.text)}</div><div class="ops"><button data-act="rdel">削除</button></div></div>`).join('')||'<p class="empty">毎日のことはまだありません。</p>';
+  const ts=S.tasks.filter(t=>t.date===cur);
+  $('tasks').innerHTML=ts.length?ts.map(t=>taskHTML(t)).join(''):'<p class="empty">この日の予定はありません。下から追加できます。</p>';
+  const late=cur===todayS?S.tasks.filter(t=>!t.done&&t.date<todayS):[];
+  $('lateBox').innerHTML=late.length?'<div class="sec" style="color:#d9822b">やり残し（前の日の分）</div>'+late.map(t=>taskHTML(t,true)).join(''):'';
+  $('prev').disabled=cur<=first; $('next').disabled=cur>=last;
+}
+
+function weeks(){
+  const out=[];let d=first;
+  while(d<=last){
+    const dd=parse(d);const toSun=(7-dd.getDay())%7; // 日曜で区切る
+    let e=addDays(d,toSun); if(e>last)e=last;
+    out.push([d,e]); d=addDays(e,1);
+  }
+  return out;
+}
+function renderWeek(){
+  $('vWeek').innerHTML=weeks().map(([a,b],wi)=>{
+    const days=[];for(let d=a;d<=b;d=addDays(d,1))days.push(d);
+    const ts=S.tasks.filter(t=>t.date>=a&&t.date<=b);const dn=ts.filter(t=>t.done).length;
+    return `<div class="week"><h2>第${wi+1}週　${label(a).replace(/（.）/,'')}〜${label(b).replace(/（.）/,'')}<span>${dn}/${ts.length} 完了</span></h2>
+    <div class="bar" style="margin:4px 0 8px"><i style="width:${ts.length?dn/ts.length*100:0}%"></i></div>
+    ${days.map(d=>{const w=parse(d).getDay();const dt=S.tasks.filter(t=>t.date===d);
+      return `<div class="wd" data-d="${d}"><div class="dt ${d===todayS?'today':''} ${w===0?'sun':w===6?'sat':''}">${label(d).replace(/^\d+月/,'')}</div>
+      <ul>${dt.length?dt.map(t=>`<li class="${t.done?'done':''}">${esc(t.text)}</li>`).join(''):'<li class="empty">—</li>'}</ul></div>`}).join('')}</div>`;
+  }).join('');
+}
+
+function render(){renderTop();renderDay();if(!$('vWeek').hidden)renderWeek();}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(b&&b.dataset.act==='rdel'){const id=b.closest('.task').dataset.rid;S.rlist=S.rlist.filter(x=>x.id!==id);save();render();return}
+  if(b){const id=b.closest('.task').dataset.id;const t=S.tasks.find(x=>x.id===id);
+    if(b.dataset.act==='del'){S.tasks=S.tasks.filter(x=>x.id!==id)}
+    else{const base=t.date<todayS?todayS:t.date;t.date=addDays(base,1);if(t.date>last)t.date=last}
+    save();render();return}
+  const wd=e.target.closest('.wd');
+  if(wd){cur=wd.dataset.d;$('newD').value=cur;show('day');render();window.scrollTo(0,0)}
+});
+document.addEventListener('change',e=>{
+  const c=e.target;
+  if(c.dataset.r!==undefined){(S.routine[cur]=S.routine[cur]||{})[c.dataset.r]=c.checked}
+  else{const el=c.closest('.task[data-id]');if(!el)return;S.tasks.find(x=>x.id===el.dataset.id).done=c.checked}
+  save();render();
+});
+$('prev').onclick=()=>{cur=addDays(cur,-1);renderDay();$('newD').value=cur};
+$('next').onclick=()=>{cur=addDays(cur,1);renderDay();$('newD').value=cur};
+function fillDates(){const sel=$('newD');let h='<option value="daily">毎日やること</option>';for(let d=first;d<=last;d=addDays(d,1))h+=`<option value="${d}">${label(d)}${d===todayS?' 今日':''}</option>`;sel.innerHTML=h;sel.value=cur}
+function addTask(){const v=$('newT').value.trim();if(!v)return;const d=$('newD').value;
+  if(d==='daily'){S.rlist.push({id:'r'+Date.now(),text:v})}
+  else{S.tasks.push({id:'u'+Date.now(),date:d,text:v,tag:'自分で追加',chk:'',done:false})}
+  $('newT').value='';save();render();const m=$('addMsg');m.textContent=(d==='daily'?'毎日やること':label(d))+'に追加しました';setTimeout(()=>m.textContent='',2500)}
+$('addB').onclick=addTask;
+$('newT').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)addTask()});
+function show(v){$('vDay').hidden=v!=='day';$('vWeek').hidden=v!=='week';$('tDay').classList.toggle('on',v==='day');$('tWeek').classList.toggle('on',v==='week');if(v==='week')renderWeek()}
+$('tDay').onclick=()=>show('day');$('tWeek').onclick=()=>show('week');
+fillDates();render();
+</script>
+</body>
+</html>
