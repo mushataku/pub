@@ -45,6 +45,13 @@ h1,h2,h3{word-break:auto-phrase}
 </div>
 
 <div class="card">
+  <b>数え方</b>
+  <div class="row"><label><input type="radio" name="mode" value="local" checked> 端末の中で数える（無料・一瞬。背景が無地の容器向き）</label></div>
+  <div class="row"><label><input type="radio" name="mode" value="ai"> AIに数えてもらう（水草・砂利があってもOK。1回あたり数円）</label></div>
+  <div class="row" id="keyrow" style="display:none">APIキー <input id="key" type="password" placeholder="sk-ant-…（この端末にだけ保存）"></div>
+</div>
+
+<div class="card">
   <div class="count"><span id="n">–</span> <small>匹</small></div>
   <div class="hint" id="info">写真を入れると数えます。</div>
   <canvas id="cv"></canvas>
@@ -84,8 +91,38 @@ function countFish(gray,w,h,sens,minA){
 }
 if(typeof module!=='undefined')module.exports={countFish};
 
+// ---- 数え方の切り替え ----
+const mode=()=>document.querySelector('input[name=mode]:checked').value;
+$('key').value=localStorage.getItem('medakaKey')||'';
+$('key').oninput=()=>localStorage.setItem('medakaKey',$('key').value.trim());
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{
+  $('keyrow').style.display=mode()==='ai'?'flex':'none';
+  document.querySelectorAll('#sens,#minA').forEach(e=>e.closest('.row').style.display=mode()==='ai'?'none':'flex');
+  if(src){manual=[];removed=new Set();run();}});
+
+// ---- AIに数えてもらう（キーは画面に入れた人のもの・この端末から直接AIへ送る）----
+async function aiCount(urls,isVideo){
+  const key=$('key').value.trim();
+  if(!key){$('info').textContent='AIで数えるにはAPIキーを入れてください';return;}
+  $('info').textContent='AIが見ています…';const t0=performance.now();
+  const content=urls.map(u=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:u.split(',')[1]}}));
+  content.push({type:'text',text:(isVideo?`これは同じ水槽を撮った動画の${urls.length}コマです。泳いで重なったり隠れたりするので、全コマを見比べて水槽にいるめだかの数を推定してください。位置は最後のコマについて答えてください。`:'この写真に写っているめだか（小さな魚）を1匹ずつ数えてください。砂利・水草・泡・反射は数えません。奥でぼやけている魚も数えます。')+
+    '\n答えはJSONだけで返してください: {"count":整数,"fish":[[x,y],...],"note":"一言"}。x,yは画像の左上を0、右下を1000とした中心位置。'});
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2000,messages:[{role:'user',content}]})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
+    const txt=j.content.map(c=>c.text||'').join(''),o=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+    blobs=(o.fish||[]).map(([x,y])=>({x:x/1000*cv.width,y:y/1000*cv.height,a:150,k:1}));
+    const extra=Math.max(0,(o.count|0)-blobs.length);if(extra&&blobs.length)blobs[blobs.length-1].k+=extra;
+    draw();$('info').textContent=`AIが${((performance.now()-t0)/1000).toFixed(1)}秒で数えました：${o.note||''}`;
+  }catch(e){$('info').textContent='AIに届きませんでした（'+e.message+'）';}
+}
+function fitSrc(){const s=Math.min(1,1000/src.width);cv.width=Math.round(src.width*s);cv.height=Math.round(src.height*s);ctx.drawImage(src,0,0,cv.width,cv.height);}
+
 function run(){
   if(!src)return;
+  if(mode()==='ai'){fitSrc();blobs=[];return aiCount([cv.toDataURL('image/jpeg',.85)]);}
   const maxW=800,s=Math.min(1,maxW/src.width);
   cv.width=Math.round(src.width*s);cv.height=Math.round(src.height*s);
   ctx.drawImage(src,0,0,cv.width,cv.height);
@@ -124,6 +161,12 @@ async function countVideo(url){
   await new Promise(r=>v.onloadeddata=r);
   const dur=v.duration||1,K=Math.min(40,Math.max(8,Math.round(dur*4))),res=[];
   const tmp=document.createElement('canvas');
+  if(mode()==='ai'){ // AIには等間隔の4コマだけ見せる（費用を抑える）
+    const urls=[];$('chart').style.display='none';
+    for(let k=0;k<4;k++){v.currentTime=dur*(k+.5)/4;await new Promise(r=>v.onseeked=r);
+      tmp.width=v.videoWidth;tmp.height=v.videoHeight;tmp.getContext('2d').drawImage(v,0,0);src=tmp;fitSrc();urls.push(cv.toDataURL('image/jpeg',.8));}
+    manual=[];removed=new Set();const img=new Image();img.onload=()=>{src=img;fitSrc();aiCount(urls,true);};img.src=urls[3];return;
+  }
   for(let k=0;k<K;k++){
     v.currentTime=dur*(k+.5)/K;await new Promise(r=>v.onseeked=r);
     tmp.width=v.videoWidth;tmp.height=v.videoHeight;tmp.getContext('2d').drawImage(v,0,0);
@@ -153,6 +196,8 @@ $('cam').onclick=async()=>{
   if(stream)return stopCam();
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});}catch(e){$('info').textContent='カメラを使えませんでした（写真を選ぶ方でお試しください）';return;}
   const v=$('video');v.srcObject=stream;await v.play();$('cam').textContent='⏹ カメラを止める';
+  if(mode()==='ai'){ // AIは1枚だけ撮って送る（連続で送ると費用がかさむ）
+    setTimeout(()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);stopCam();src=c;manual=[];removed=new Set();run();},1200);return;}
   camTimer=setInterval(()=>{if(v.videoWidth){src=v;manual=[];removed=new Set();run();}},400);
 };
 
