@@ -48,8 +48,8 @@ h1,h2,h3{word-break:auto-phrase}
   <b>数え方</b>
   <div class="row"><label><input type="radio" name="mode" value="top" checked> 上から撮った写真（白い容器・無料・一瞬）</label></div>
   <div class="row"><label><input type="radio" name="mode" value="local"> 横から撮った小さいめだか（無料・一瞬）</label></div>
-  <div class="row"><label><input type="radio" name="mode" value="ai"> AIに数えてもらう（水草・砂利があってもOK。1回あたり数円）</label></div>
-  <div class="row" id="keyrow" style="display:none">APIキー <input id="key" type="password" placeholder="sk-ant-…（この端末にだけ保存）"></div>
+  <div class="row"><label><input type="radio" name="mode" value="ai"> AIに数えてもらう（水草・砂利・重なりがあってもOK。数秒）</label></div>
+  <div class="row hint" id="keyrow" style="display:none">AIへの問い合わせは受付のサーバーが代わりに行います（1日100回まで）。</div>
 </div>
 
 <div class="card">
@@ -94,26 +94,22 @@ if(typeof module!=='undefined')module.exports={countFish};
 
 // ---- 数え方の切り替え ----
 const mode=()=>document.querySelector('input[name=mode]:checked').value;
-$('key').value=localStorage.getItem('medakaKey')||'';
-$('key').oninput=()=>localStorage.setItem('medakaKey',$('key').value.trim());
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{
   $('keyrow').style.display=mode()==='ai'?'flex':'none';
   document.querySelectorAll('#sens,#minA').forEach(e=>e.closest('.row').style.display=mode()==='local'?'flex':'none');
   if(src){manual=[];removed=new Set();run();}});
 
-// ---- AIに数えてもらう（キーは画面に入れた人のもの・この端末から直接AIへ送る）----
+// ---- AIに数えてもらう（受付のサーバー経由・キーはサーバー側だけ）----
+const AI_URL='https://medaka-counter-demo-596845085053.asia-northeast1.run.app/count';
 async function aiCount(urls,isVideo){
-  const key=$('key').value.trim();
-  if(!key){$('info').textContent='AIで数えるにはAPIキーを入れてください';return;}
   $('info').textContent='AIが見ています…';const t0=performance.now();
-  const content=urls.map(u=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:u.split(',')[1]}}));
-  content.push({type:'text',text:(isVideo?`これは同じ水槽を撮った動画の${urls.length}コマです。泳いで重なったり隠れたりするので、全コマを見比べて水槽にいるめだかの数を推定してください。位置は最後のコマについて答えてください。`:'この写真に写っているめだか（小さな魚）を1匹ずつ数えてください。砂利・水草・泡・反射は数えません。奥でぼやけている魚も数えます。')+
-    '\n答えはJSONだけで返してください: {"count":整数,"fish":[[x,y],...],"note":"一言"}。x,yは画像の左上を0、右下を1000とした中心位置。'});
+  const images=urls.map(u=>u.split(',')[1]);
+  const prompt=((isVideo?`これは同じ水槽を撮った動画の${urls.length}コマです。泳いで重なったり隠れたりするので、全コマを見比べて水槽にいるめだかの数を推定してください。位置は最後のコマについて答えてください。`:'この写真に写っているめだか（小さな魚）を1匹ずつ数えてください。上から撮った写真のこともあります。砂利・水草・泡・反射・ゴミは数えません。重なっている魚も別々に数えます。')+
+    '\n答えはJSONだけで返してください: {"count":整数,"fish":[[x,y],...],"note":"一言"}。x,yは画像の左上を0、右下を1000とした中心位置。');
   try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2000,messages:[{role:'user',content}]})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);
-    const txt=j.content.map(c=>c.text||'').join(''),o=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+    const r=await fetch(AI_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({images,prompt})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+    const txt=j.text,o=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
     blobs=(o.fish||[]).map(([x,y])=>({x:x/1000*cv.width,y:y/1000*cv.height,a:150,k:1}));
     const extra=Math.max(0,(o.count|0)-blobs.length);if(extra&&blobs.length)blobs[blobs.length-1].k+=extra;
     draw();$('info').textContent=`AIが${((performance.now()-t0)/1000).toFixed(1)}秒で数えました：${o.note||''}`;
