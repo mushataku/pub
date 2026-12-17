@@ -46,7 +46,8 @@ h1,h2,h3{word-break:auto-phrase}
 
 <div class="card">
   <b>数え方</b>
-  <div class="row"><label><input type="radio" name="mode" value="local" checked> 端末の中で数える（無料・一瞬。背景が無地の容器向き）</label></div>
+  <div class="row"><label><input type="radio" name="mode" value="top" checked> 上から撮った写真（白い容器・無料・一瞬）</label></div>
+  <div class="row"><label><input type="radio" name="mode" value="local"> 横から撮った小さいめだか（無料・一瞬）</label></div>
   <div class="row"><label><input type="radio" name="mode" value="ai"> AIに数えてもらう（水草・砂利があってもOK。1回あたり数円）</label></div>
   <div class="row" id="keyrow" style="display:none">APIキー <input id="key" type="password" placeholder="sk-ant-…（この端末にだけ保存）"></div>
 </div>
@@ -97,7 +98,7 @@ $('key').value=localStorage.getItem('medakaKey')||'';
 $('key').oninput=()=>localStorage.setItem('medakaKey',$('key').value.trim());
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>{
   $('keyrow').style.display=mode()==='ai'?'flex':'none';
-  document.querySelectorAll('#sens,#minA').forEach(e=>e.closest('.row').style.display=mode()==='ai'?'none':'flex');
+  document.querySelectorAll('#sens,#minA').forEach(e=>e.closest('.row').style.display=mode()==='local'?'flex':'none');
   if(src){manual=[];removed=new Set();run();}});
 
 // ---- AIに数えてもらう（キーは画面に入れた人のもの・この端末から直接AIへ送る）----
@@ -120,9 +121,33 @@ async function aiCount(urls,isVideo){
 }
 function fitSrc(){const s=Math.min(1,1000/src.width);cv.width=Math.round(src.width*s);cv.height=Math.round(src.height*s);ctx.drawImage(src,0,0,cv.width,cv.height);}
 
+// ---- 上見：白い容器に黒っぽい魚。明るさの山を2つに分ける線で魚を切り出す ----
+function countTop(g,w,h){
+  const hist=new Array(256).fill(0);g.forEach(v=>hist[Math.min(255,v|0)]++);
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let wB=0,sB=0,best=0,t=0;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=g.length-wB;if(!wF)break;sB+=i*hist[i];
+    const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)**2;if(v>best){best=v;t=i;}}
+  let m=new Uint8Array(w*h);for(let i=0;i<m.length;i++)m[i]=g[i]<t?1:0;
+  const morph=(a,keep)=>{const o=new Uint8Array(w*h);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;
+    const all=a[i]&a[i-1]&a[i+1]&a[i-w]&a[i+w],any=a[i]|a[i-1]|a[i+1]|a[i-w]|a[i+w];o[i]=keep?all:any;}return o;};
+  m=morph(morph(m,1),1);m=morph(morph(m,0),0); // 細い糸くず・ゴミを消す
+  const seen=new Uint8Array(w*h),out=[],st=[];
+  for(let i=0;i<w*h;i++){if(!m[i]||seen[i])continue;let a=0,sx=0,sy=0,edge=false;st.push(i);seen[i]=1;
+    while(st.length){const p=st.pop(),x=p%w,y=(p-x)/w;a++;sx+=x;sy+=y;if(x<2||y<2||x>w-3||y>h-3)edge=true;
+      for(const q of [p-1,p+1,p-w,p+w])if(m[q]&&!seen[q]){seen[q]=1;st.push(q);}}
+    if(a>=.002*w*h&&!edge)out.push({x:sx/a,y:sy/a,a});} // 写真の縁に付く塊は容器の外の影
+  const as=out.map(b=>b.a).sort((p,q)=>p-q),med=as.length?as[as.length>>1]:1;
+  out.forEach(b=>b.k=b.a>1.4*med?Math.max(2,Math.round(b.a/med)):1);
+  return out;
+}
+
 function run(){
   if(!src)return;
   if(mode()==='ai'){fitSrc();blobs=[];return aiCount([cv.toDataURL('image/jpeg',.85)]);}
+  if(mode()==='top'){const s=Math.min(1,600/src.width);cv.width=Math.round(src.width*s);cv.height=Math.round(src.height*s);
+    ctx.drawImage(src,0,0,cv.width,cv.height);const d=ctx.getImageData(0,0,cv.width,cv.height).data,g=new Float32Array(cv.width*cv.height);
+    for(let i=0;i<g.length;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];const t0=performance.now();
+    blobs=countTop(g,cv.width,cv.height);$('info').textContent=`${((performance.now()-t0)/1000).toFixed(2)}秒で数えました（重なっている所は大きさから2匹と判断）`;return draw();}
   const maxW=800,s=Math.min(1,maxW/src.width);
   cv.width=Math.round(src.width*s);cv.height=Math.round(src.height*s);
   ctx.drawImage(src,0,0,cv.width,cv.height);
