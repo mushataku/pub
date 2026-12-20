@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>人材事業部で作った、仕事を楽にする仕組み</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f6;--surface:#fff;--sunk:#e9eeef;--text:#1c2224;--sub:#465054;--border:#c9d2d5;--edge:#78858a;
+  --accent:#0a5647;--on-accent:#fff;--tint:#dff0eb;--on-tint:#0b4034;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:88px;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#14181a;--surface:#1e2427;--sunk:#2a3236;--text:#e6e9ea;--sub:#bac4c8;--border:#3d484d;--edge:#87959b;
+  --accent:#86d9c3;--on-accent:#0c2a23;--tint:#1d3f37;--on-tint:#d3f3ea;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
+@supports (word-break:auto-phrase){main > :is(h1,h2,h3),main section > h2{word-break:auto-phrase;text-wrap:balance}}
+h1{font-size:clamp(1.75rem,5.6vw,2.75rem)}
+h2{font-size:clamp(1.5rem,4vw,2rem)}
+h3{font-size:1.125rem}
+p{max-width:38em;text-wrap:pretty}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main,.bar div{width:min(1040px,100%);margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border);line-height:1.5}
+.bar div{display:flex;gap:var(--s2);padding-block:10px;align-items:baseline}
+.bar b{white-space:nowrap}
+.bar span{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main{padding-block:var(--s4) var(--s5)}
+.lead{margin-top:var(--s2);font-size:1.125rem}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);margin-top:var(--s4);border:1px solid var(--border);background:var(--surface)}
+.flow li{min-width:0;border-left:1px solid var(--border)}
+.flow li:first-child{border-left:0}
+.flow a{display:block;height:100%;padding:var(--s2);color:var(--text);text-decoration:none;line-height:1.5}
+.flow a:hover{background:var(--tint);color:var(--on-tint)}
+.flow b{display:block;color:var(--accent)}
+.flow a:hover b{color:inherit}
+section{margin-top:var(--s5)}
+section > p{margin-top:var(--s1)}
+.stage{margin-top:var(--s3);background:var(--sunk);padding:clamp(16px,4vw,40px);min-width:0}
+.stage figcaption{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:.875rem;line-height:1.5;color:var(--sub)}
+button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 16px;background:var(--surface);color:var(--text);border:1px solid var(--edge);border-radius:6px;cursor:pointer;flex:none}
+.no-js button{display:none}
+.two{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:var(--s4);align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:var(--s2);align-items:center}
+.arrow{width:32px;height:32px;color:var(--accent)}
+.phone{border:8px solid #2b3337;border-radius:28px;background:var(--bg);overflow:hidden;width:100%;max-width:320px;margin-inline:auto}
+.phone .top,.win .top{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;font-weight:700;line-height:1.5}
+.talk{padding:16px;display:grid;gap:12px;line-height:1.6}
+.time{justify-self:center;font-size:.875rem;color:var(--sub)}
+.msg{background:var(--surface);border:1px solid var(--border);border-radius:4px 14px 14px;padding:10px 14px;justify-self:start;max-width:94%}
+.msg.me{background:var(--tint);color:var(--on-tint);border-color:transparent;border-radius:14px 4px 14px 14px;justify-self:end}
+.win{background:var(--surface);border:1px solid var(--edge);border-radius:8px;overflow:hidden;min-width:0}
+.body{padding:16px;line-height:1.6}
+.nums{display:grid;gap:var(--s3)}
+.nums dt{font-weight:700;line-height:1.5}
+.nums dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.nums .was{color:var(--sub);white-space:nowrap}
+.nums .now{font-size:2rem;font-weight:700;line-height:1.4;color:var(--accent);white-space:nowrap}
+.people{list-style:none}
+.people li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);line-height:1.5}
+.people li:last-child{border:0}
+.people .now{background:var(--tint);color:var(--on-tint)}
+.call{background:var(--accent);color:var(--on-accent);border-radius:4px;padding:4px 10px;font-weight:700;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.slots span{border:1px solid var(--edge);border-radius:4px;text-align:center;padding:6px 0;line-height:1.5}
+.slots .no{border-color:var(--border);color:var(--sub);background:var(--sunk)}
+.slots .pick{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.done{list-style:none;margin-top:16px;display:grid;gap:8px}
+.done li{padding-left:28px;position:relative;line-height:1.6}
+.done li::before{content:"";position:absolute;left:4px;top:.35em;width:8px;height:14px;border:solid var(--accent);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.wave{display:flex;align-items:center;gap:4px;height:56px;margin-bottom:12px}
+.wave i{flex:1;max-width:8px;background:var(--accent);height:30%}
+.wave i:nth-child(3n){height:80%}.wave i:nth-child(4n+1){height:55%}.wave i:nth-child(5n){height:100%}
+.say p+p{margin-top:8px}
+.doc h3{border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:12px}
+.doc dt{font-weight:700;color:var(--accent);line-height:1.5}
+.doc dd{margin-bottom:12px;line-height:1.6}
+.doc dd:last-child{margin-bottom:0}
+.sheet{display:grid;gap:8px}
+.jobs{list-style:none;display:grid;gap:8px;margin-top:8px}
+.jobs li{border-top:1px solid var(--border);padding-top:8px}
+.chat{max-width:640px;margin-inline:auto}
+.ask{list-style:none;margin-top:var(--s3);background:var(--surface);border:1px solid var(--border)}
+.ask li+li{border-top:1px solid var(--border)}
+.ask a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px var(--s3);padding:var(--s2);color:var(--text);text-decoration:none;line-height:1.6}
+.ask a span:last-child{color:var(--accent);text-decoration:underline}
+.ask a:hover{background:var(--tint);color:var(--on-tint)}
+.ask a:hover span:last-child{color:inherit}
+.three{margin:var(--s3) 0 0 1.5em}
+.three li{padding-left:4px;margin-bottom:8px}
+.note{margin-top:var(--s5);padding-top:var(--s2);border-top:1px solid var(--border);color:var(--sub)}
+.note p+p{margin-top:8px}
+.js .s{opacity:0;transform:translateY(10px)}
+.js .s.on{opacity:1;transform:none;transition:opacity .45s,transform .45s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .s{opacity:1;transform:none;transition:none!important}.stage button{display:none}}
+@media (max-width:760px){
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .flow li{border-left:0;border-top:1px solid var(--border)}
+  .flow li:nth-child(-n+2){border-top:0}
+  .flow li:nth-child(even){border-left:1px solid var(--border)}
+  .two,.pair{grid-template-columns:minmax(0,1fr)}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .ask a{grid-template-columns:minmax(0,1fr)}
+}
+
+.us{margin-top:var(--s3)}
+.fit{margin-top:var(--s3)}
+.cases{list-style:none;margin-top:var(--s1);border-top:1px solid var(--border)}
+.cases li{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,1fr);gap:4px var(--s3);padding:12px 0;border-bottom:1px solid var(--border);line-height:1.6}
+.pain{color:var(--sub)}
+.gain{color:var(--accent);font-weight:700}
+@media (max-width:760px){.cases li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="no-js">
+<div class="bar" data-chrome><div><b>作ったもの</b><span id="where">はじめに</span></div></div>
+<main>
+<h1>人が追いかけていた<wbr>仕事を、<wbr>勝手に進む<wbr>仕組みにした</h1>
+<p class="lead">Goonerの人材事業部で、実際に作って使っているものです。応募が来てから数字がまとまるまで、6つの場面を動く見本で並べました。</p>
+<ol class="flow">
+<li><a href="#s1"><b>応募</b>すぐ連絡が届く</a></li>
+<li><a href="#s2"><b>電話</b>その場で予約まで</a></li>
+<li><a href="#s3"><b>会議</b>議事録ができる</a></li>
+<li><a href="#s4"><b>書類</b>下書きができる</a></li>
+<li><a href="#s5"><b>数字</b>毎晩届く</a></li>
+<li><a href="#s6"><b>調べもの</b>AIが答える</a></li>
+</ol>
+
+<section id="s1" data-name="応募：すぐ連絡が届く">
+<h2>応募が来たら、<wbr>数分で<wbr>連絡が届く</h2>
+<p>前は、手が空いた人が順番に電話していました。今は応募が入ると、お礼と次の案内が自動で届きます。</p>
+<figure class="stage"><div class="two">
+<div class="phone"><div class="top">応募した人のスマホ</div><div class="talk">
+<span class="time s">14:02 応募</span>
+<div class="msg s">ご応募ありがとうございます。このあと担当からお電話します。</div>
+<div class="msg s">LINEでもやりとりできます。こちらから登録をお願いします。</div>
+<span class="time s">14:09 LINE登録</span>
+<div class="msg me s">登録しました！よろしくお願いします</div>
+</div></div>
+<dl class="nums">
+<div><dt>最初の連絡までの時間</dt><dd><span class="was">約9時間 →</span><span class="now">7分</span></dd></div>
+<div><dt>一度も連絡できなかった人</dt><dd><span class="was">約23% →</span><span class="now">約7%</span></dd></div>
+<div><dt>LINEに登録してくれた人</dt><dd><span class="was">約26% →</span><span class="now">約56%</span></dd></div>
+</dl></div>
+<figcaption><span>見本の画面です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>応募が入ると自動でSMSが届き、最初の連絡までが約9時間から7分になりました。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>不動産</b><span class="pain">反響は来るのに、返事をする前に他社で決まる</span><span class="gain">問い合わせの数分後に、内見の案内が届く</span></li><li><b>スクール・教室</b><span class="pain">資料請求のあと、体験に来てもらえない</span><span class="gain">すぐに体験の日程を選べる案内が届く</span></li><li><b>修理・リフォーム</b><span class="pain">現場に出ていて、見積もりの返事が夜になる</span><span class="gain">先に写真のお願いが届き、夜には見積もれる</span></li></ul>
+</section>
+
+<section id="s2" data-name="電話：その場で予約まで">
+<h2>電話しながら、<wbr>予約まで<wbr>終わる</h2>
+<p>誰に電話するか、いつ空いているか、何を話したか。バラバラだったものを1つの画面にまとめました。</p>
+<figure class="stage"><div class="pair">
+<div class="win"><div class="top">今日電話する人</div><ul class="people">
+<li class="now"><span>見本 太郎さん<br>さっき応募</span><span class="call">電話する</span></li>
+<li><span>見本 花子さん<br>16:30に約束</span><span>未対応</span></li>
+<li><span>見本 次郎さん<br>昨日は不在</span><span>2回目</span></li></ul></div>
+<svg class="arrow s" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<div class="win s"><div class="top">担当者の空き時間</div><div class="body">
+<div class="slots"><span class="no">13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span class="pick s">17:00</span><span class="no">18:00</span></div>
+<ul class="done"><li class="s">カレンダーに登録</li><li class="s">担当者に通知</li><li class="s">お客さんへの案内文を用意</li></ul></div></div>
+</div><figcaption><span>見本の画面です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>電話の一覧、空き時間、話した内容のメモを1つの画面にまとめ、電話を切る前に予約まで決めています。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">誰がどこに電話したか分からず、二重に掛ける</span><span class="gain">掛ける相手と前回の結果が1画面で分かる</span></li><li><b>サロン・クリニック</b><span class="pain">電話を受けながら予約表を探して待たせる</span><span class="gain">空き時間がすぐ出て、その場で決まる</span></li><li><b>設備の点検</b><span class="pain">訪問日の調整で何度も電話する</span><span class="gain">担当者全員の空きから、1回で決められる</span></li></ul>
+</section>
+
+<section id="s3" data-name="会議：議事録ができる">
+<h2>会議が終わると、<wbr>議事録が<wbr>できている</h2>
+<p>Zoomで話した内容が文字になり、決まったことと次にやることに整理されます。</p>
+<figure class="stage"><div class="pair">
+<div class="win"><div class="top">Zoomの会議</div><div class="body say">
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="s">「来月から受付を2人にしませんか」</p><p class="s">「いいですね。シフトは私が作ります」</p><p class="s">「じゃあ金曜までにお願いします」</p></div></div>
+<svg class="arrow s" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<div class="win doc s"><div class="body"><h3>議事録</h3><dl><dt>決まったこと</dt><dd>来月から受付を2人にする</dd><dt>次にやること</dt><dd>シフト表を作る</dd><dt>いつまで</dt><dd>金曜</dd></dl></div></div>
+</div><figcaption><span>見本の画面です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>録画が終わると文字になった記録が届くので、聞き直してメモを起こす作業がいりません。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">商談の中身が、担当者の頭の中にしかない</span><span class="gain">話した内容と次の約束をチームで見られる</span></li><li><b>多店舗の経営</b><span class="pain">店長会議で決めたことが実行されない</span><span class="gain">誰が何をいつまでにやるかが残る</span></li><li><b>制作・建設</b><span class="pain">「言った、言わない」でもめる</span><span class="gain">打ち合わせの記録をすぐ確かめられる</span></li></ul>
+</section>
+
+<section id="s4" data-name="書類：下書きができる">
+<h2>話した内容から、<wbr>書類の下書きが<wbr>できる</h2>
+<p>面談の記録をもとに、企業へ出す推薦書類の下書きをAIが作ります。最後は人が確認して仕上げます。</p>
+<figure class="stage"><div class="pair">
+<div class="win"><div class="top">面談で聞いたこと</div><div class="body say">
+<p class="s">「飲食店で5年働いて、最後は店長でした」</p><p class="s">「アルバイト12人のシフトを組んでました」</p><p class="s">「次は手に職をつけたいです」</p></div></div>
+<svg class="arrow s" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<div class="win doc s"><div class="body"><h3>推薦書</h3><dl><dt>経歴</dt><dd class="s">飲食店に5年勤務。店長を経験</dd><dt>強み</dt><dd class="s">12人のシフトを組み、現場をまとめた経験</dd><dt>志望の理由</dt><dd class="s">長く使える専門技術を身につけたい</dd></dl></div></div>
+</div><figcaption><span>見本の画面です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>面談の記録から推薦書類の下書きを作り、担当者は確認と仕上げに時間を使えます。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>保険・士業</b><span class="pain">聞き取りのあと、書類に書き写すのが大変</span><span class="gain">聞いた内容が入った下書きから始められる</span></li><li><b>建設・設備</b><span class="pain">現場から戻って、夜に報告書を書いている</span><span class="gain">話した内容から報告書の下書きができる</span></li><li><b>制作・広告</b><span class="pain">提案書を毎回ゼロから作っている</span><span class="gain">打ち合わせの内容から、たたき台ができる</span></li></ul>
+</section>
+
+<section id="s5" data-name="数字：毎晩届く">
+<h2>その日の数字が、<wbr>夜LINEに届く</h2>
+<p>誰かが集計して送る代わりに、平日の夜9時に自動でまとまって届きます。</p>
+<figure class="stage"><div class="two">
+<div class="phone"><div class="top">チームのLINE</div><div class="talk"><span class="time s">21:00</span>
+<div class="msg s"><b>今日の日報</b><br>応募　12件<br>面談　4件<br>内定　1件</div>
+<div class="msg s"><b>今月の売上</b><br>目標まであと2件です</div>
+<div class="msg me s">あと少し！</div></div></div>
+<div class="sheet"><h3>集計のために<wbr>していたこと</h3><ul class="done"><li>表を開いて数える</li><li>担当者に聞いて回る</li><li>文章にしてLINEで送る</li></ul><p>この3つを、仕組みが代わりにやります。</p></div>
+</div><figcaption><span>見本の画面です。数字は架空です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>2026年6月から、チームのLINEに日報を自動で送っています。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>飲食・小売</b><span class="pain">各店の売上を、毎日電話やLINEで集めている</span><span class="gain">全店の数字が、閉店後に1通で届く</span></li><li><b>運送・建設</b><span class="pain">現場の進み具合が、聞かないと分からない</span><span class="gain">その日の件数と遅れが、まとめて届く</span></li><li><b>営業会社</b><span class="pain">月末に集計して、初めて未達に気づく</span><span class="gain">目標までの残りが毎日分かる</span></li></ul>
+</section>
+
+<section id="s6" data-name="調べもの：AIが答える">
+<h2>AIに聞くと、<wbr>社内の情報から<wbr>答えてくれる</h2>
+<p>求人や会社の資料をAIにつなぎました。詳しい人に聞かなくても、条件を言えば候補が出ます。</p>
+<figure class="stage"><div class="win chat"><div class="top">社内のAI</div><div class="talk">
+<div class="msg me s">未経験OKで、転勤なしの求人ある？</div>
+<div class="msg s">条件に合う求人が2件ありました。<ul class="jobs"><li><b>見本ネットワーク</b><br>研修3か月・東京勤務</li><li><b>見本サポート</b><br>土日休み・神奈川勤務</li></ul></div>
+<div class="msg me s">1つ目の研修、詳しく教えて</div>
+<div class="msg s">最初の1か月は座学、残りは先輩と現場です。<br>元の資料：会社案内 8ページ</div>
+</div></div><figcaption><span>見本の画面です。会社名は架空です</span><button type="button">もう一度見る</button></figcaption></figure>
+<div class="us"><h3>うちでは</h3><p>担当者が求人や会社の情報をAIに聞き、元の資料も一緒に確かめられます。</p></div>
+<h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>人の入れ替わりが多い店</b><span class="pain">同じ質問に、店長が何度も答えている</span><span class="gain">新人がスマホで手順を聞ける</span></li><li><b>製造・商社</b><span class="pain">過去の見積もりを知る人が1人しかいない</span><span class="gain">似た案件と当時の金額を探せる</span></li><li><b>介護・医療の事務</b><span class="pain">決まりが多く、調べるのに時間がかかる</span><span class="gain">資料のどこに書いてあるかまで出る</span></li></ul>
+</section>
+
+<section id="s7" data-name="こんな話を聞いたら">
+<h2>こんな話を<wbr>聞いたら、<wbr>力になれそうです</h2>
+<ul class="ask">
+<li><a href="#s1"><span>「問い合わせは来るのに、返信が追いつかない」</span><span>すぐ連絡が届く仕組み</span></a></li>
+<li><a href="#s2"><span>「誰がどのお客さんに対応したか分からない」</span><span>電話と予約の画面</span></a></li>
+<li><a href="#s3"><span>「会議で決めたことが、そのまま流れてしまう」</span><span>自動の議事録</span></a></li>
+<li><a href="#s4"><span>「書類作りで夜が終わる」</span><span>書類の下書き</span></a></li>
+<li><a href="#s5"><span>「月末にならないと数字が見えない」</span><span>毎晩届く数字</span></a></li>
+<li><a href="#s6"><span>「あの人が辞めたら、誰も分からなくなる」</span><span>社内のことに答えるAI</span></a></li>
+</ul>
+</section>
+
+<section id="s8" data-name="最初に聞きたいこと">
+<h2>最初に<wbr>聞きたいのは、<wbr>この3つです</h2>
+<ol class="three"><li>何に一番困っているか</li><li>今は誰が、どうやっているか</li><li>月に何件くらいあるか</li></ol>
+<p>同じ形のものがなくても大丈夫です。今の仕事のやり方に合わせて考えます。</p>
+</section>
+
+<div class="note">
+<p>画面はすべて見本で、人名・会社名・会話は架空です。実際の画面とは見た目が違います。</p>
+<p>「応募が来たら」の数字だけは実測です。面談の対象になる応募について、導入前（2026年6月1日〜8月26日）と導入後（8月26日〜12月20日）を比べました。連絡までの時間は、連絡できた人の真ん中の値です。同じ時期に電話の画面なども変えたので、自動の連絡だけの効果ではありません。</p>
+<p>作った人：武者野（Gooner 人材事業部）</p>
+</div>
+</main>
+<script>
+(function(){
+  var b=document.body;b.className='js';
+  function play(f){
+    var s=f.querySelectorAll('.s');(f._t||[]).forEach(clearTimeout);
+    s.forEach(function(e){e.classList.remove('on')});void f.offsetWidth;
+    f._t=[].map.call(s,function(e,i){return setTimeout(function(){e.classList.add('on')},300+i*650)});
+  }
+  var figs=document.querySelectorAll('.stage');
+  figs.forEach(function(f){f.querySelector('button').addEventListener('click',function(){play(f)})});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);play(e.target)}})},{rootMargin:'0px 0px -25% 0px'});
+    figs.forEach(function(f){io.observe(f)});
+  }else figs.forEach(play);
+  var secs=document.querySelectorAll('section'),w=document.getElementById('where');
+  function here(){var n='はじめに';secs.forEach(function(s){if(s.getBoundingClientRect().top<140)n=s.dataset.name});if(w.textContent!==n)w.textContent=n}
+  addEventListener('scroll',here,{passive:true});here();
+})();
+</script>
+</body>
+</html>
