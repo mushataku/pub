@@ -1,0 +1,165 @@
+/* 経営者向けデッキ（docs/aiworks_deck.md が正本）。1枚＝1画面。390px では縦に流し、はみ出す分は枚の中で縦に送る */
+:root{
+  --bg:#f4f2ee;--card:#ffffff;--ink:#1c1b19;--sub:#4a4740;--line:#d9d4ca;
+  --ac:#0b5d57;--ac-ink:#ffffff;--ac-soft:#e2f0ee;
+  --warn:#a33a1a;--warn-soft:#fbe9e2;--ok:#1f6b33;--ok-soft:#e3f2e6;
+  --pad:clamp(16px,4vw,56px);--gap:clamp(12px,2vw,24px);
+  --f:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151513;--card:#201f1c;--ink:#f1eee8;--sub:#c9c4ba;--line:#3d3a34;
+  --ac:#5cc2b6;--ac-ink:#0d1f1d;--ac-soft:#173532;--img:.86;
+  --warn:#ff9a7a;--warn-soft:#3a201a;--ok:#8fd9a0;--ok-soft:#173222;
+}}
+:root[data-theme="dark"]{
+  --bg:#151513;--card:#201f1c;--ink:#f1eee8;--sub:#c9c4ba;--line:#3d3a34;
+  --ac:#5cc2b6;--ac-ink:#0d1f1d;--ac-soft:#173532;--img:.86;
+  --warn:#ff9a7a;--warn-soft:#3a201a;--ok:#8fd9a0;--ok-soft:#173222;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.6;letter-spacing:0}
+a{color:var(--ac)}
+a.src{color:inherit;text-decoration-color:var(--sub);text-underline-offset:3px}
+img{filter:brightness(var(--img,1))}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;margin:0;line-height:1.35}
+@supports (word-break:auto-phrase){h1,h2,h3,.slide p,.slide li,.slide td,.slide th{word-break:auto-phrase}}
+.slide{word-break:auto-phrase;text-wrap:pretty}
+.slide h1,.slide h2{text-wrap:balance}
+.num{white-space:nowrap}
+
+/* 1枚 */
+main{display:block}
+.slide{min-height:100vh;min-height:100dvh;padding:var(--pad);padding-top:calc(var(--pad) + 28px);padding-bottom:calc(var(--pad) + 52px);display:flex;flex-direction:column;gap:var(--gap);position:relative;background:var(--bg)}
+.js .slide{display:none}
+.js .slide.on{display:flex}
+.hdr{position:absolute;top:12px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sub)}
+.slide h2{font-size:clamp(26px,min(3.4vw,6vh),44px);font-weight:700}
+.slide .body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(8px,4vh,40px);gap:var(--gap);min-height:0}
+.lede{margin:0;font-size:18px;font-weight:700;max-width:40em}
+
+/* 表紙 */
+.cover{justify-content:center}
+.cover h1{font-size:clamp(36px,6.4vw,84px);font-weight:800;color:var(--ac)}
+.cover .lead{font-size:clamp(18px,2.2vw,28px);margin:0;max-width:30em}
+.cover .by{font-size:16px;color:var(--sub);margin:0}
+
+/* 数字 */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--gap)}
+.nums>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;container-type:inline-size;min-width:0}
+.nums dt{font-size:16px;color:var(--sub)}
+.nums dd{margin:4px 0 0;font-size:min(40px,13cqi);font-weight:800;white-space:nowrap}
+.nums dd b{color:var(--ac)}
+.note{font-size:14px;color:var(--sub);margin:0}
+
+/* 索引 */
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap)}
+.toc li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:10px;padding:14px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.toc b{font-size:clamp(20px,2.4vw,30px)}
+.toc span{grid-column:2;color:var(--sub);font-size:16px}
+.toc i{font-style:normal;color:var(--ac);font-weight:700;font-size:clamp(20px,2.4vw,30px)}
+
+/* 表 */
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:14px;color:var(--sub);font-weight:600}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td small,th small{display:block;font-size:14px;color:var(--sub);font-weight:400}
+
+/* 比べる2列 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+.vs>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.vs h3{font-size:20px;margin-bottom:10px}
+.vs .them h3{color:var(--sub)}
+.vs .us{border:2px solid var(--ac)}
+.vs .us h3{color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:16px;background:var(--bg)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow li{background:var(--ac-soft);border-radius:8px;padding:6px 10px;font-size:16px}
+.flow li+li::before{content:"→";margin-right:6px;color:var(--ac);font-weight:700}
+.vs .say{margin:12px 0 0;font-size:16px;font-weight:700}
+
+/* 見せ場（実画面＋1行） */
+.slide .body.show{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap);align-items:center;align-content:start}
+.show figure{margin:0}
+.show img{width:auto;max-width:100%;max-height:min(62vh,calc(100dvh - 330px));height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+/* 2-1 の静止画は右の空き時間の表だけを見せる（左の札と下の字幕を映さない・元の静止画は紹介ページと共有） */
+.show .clip{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;width:min(100%,calc((100dvh - 340px)*4/3));border-radius:12px;border:1px solid var(--line)}
+.show .clip img{position:absolute;top:0;left:-72%;width:185%;max-width:none;max-height:none;border:0;border-radius:0}
+.show figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+.show .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.show .pts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:18px}
+.show .pts li b{color:var(--ac)}
+.play{display:inline-block;margin-top:4px;font-size:16px;font-weight:700}
+
+/* 理由3つ */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);list-style:none;margin:0;padding:0}
+.three li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.three b{display:block;font-size:20px;margin-bottom:6px;color:var(--ac)}
+.three span{font-size:16px}
+
+.case{background:var(--ac-soft);border-radius:14px;padding:14px 18px;display:grid;gap:6px;max-width:52em}
+.case p{margin:0}
+.case-h{font-weight:700;color:var(--ac)}
+.case b{color:var(--ac)}
+.three b .num{font-size:inherit}
+/* 結論 */
+.next{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:n}
+.next li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:20px;counter-increment:n;display:flex;gap:14px;align-items:baseline}
+.next li::before{content:counter(n);font-weight:800;color:var(--ac-ink);background:var(--ac);border-radius:50%;min-width:1.6em;height:1.6em;display:inline-grid;place-items:center;font-size:16px}
+.ask{font-size:clamp(22px,2.8vw,34px);font-weight:800;color:var(--ac);margin:0}
+
+/* 補足（文字が多くてよい） */
+.bk p,.bk li{font-size:16px}
+.bk p,.bk ul{max-width:38em}
+.bk th,.bk td{padding:6px 14px}
+.bk ul{margin:0;padding-left:1.2em}
+.bk .qs{list-style:none;padding:0;display:grid;gap:8px}
+.bk .qs li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+
+/* 送り（画面だけ） */
+.nav{display:none}
+@media screen{.js .nav{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:center;align-items:center;gap:12px;padding:8px;background:var(--bg);border-top:1px solid var(--line);z-index:5}}
+.nav button{font:inherit;font-size:16px;min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.nav output{font-size:14px;color:var(--sub);min-width:5em;text-align:center}
+.nav .bar{position:absolute;top:0;left:0;height:3px;background:var(--ac);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.nav .bar{transition:none}}
+
+/* 広い画面は字の段を3つに寄せる（本文22・小見出し28・注16） */
+@media (min-width:1100px){
+  .slide:not(.bk) table,.chips li,.flow li,.vs .say,.show .pts li,.three span,.next li,.lede,.case p{font-size:22px}
+  .chips li,.flow li{padding:8px 12px}
+  .vs h3,.three b,.toc b,.toc i{font-size:28px}
+  .note,td small,th small,.nums dt,.toc span,.show figcaption{font-size:16px}
+  .nums dd{font-size:min(56px,13cqi)}
+  [data-role=summary] h2{font-size:clamp(22px,2.2vw,30px)}
+}
+/* 低い横長の画面（表示倍率を上げたノートPC など） */
+@media (min-width:761px) and (max-height:720px){
+  .slide{padding-top:calc(var(--pad) + 16px);padding-bottom:calc(var(--pad) + 44px)}
+  .slide .body{padding-top:0}
+  .toc li{padding:8px 18px}
+  th,td{padding:6px 12px}
+  .three li{padding:10px 14px}.three b{font-size:22px}
+  .three span{font-size:18px}
+}
+/* スマホ */
+@media (max-width:760px){
+  html,body{font-size:16px}
+  .vs,.three,.slide .body.show{grid-template-columns:1fr}
+  .slide .body{justify-content:flex-start;padding-top:0}
+  .nums{gap:8px}.nums>div{padding:10px 14px}.nums dd{font-size:min(34px,13cqi)}
+  [data-role=summary] h2{font-size:22px}
+  .show img{width:100%}
+  .slide h2{font-size:24px}
+  .hdr{font-size:14px}
+  .next li{font-size:18px}
+  table{font-size:15px}
+}
+
+@media print{
+  .slide,.js .slide{display:flex !important;page-break-after:always;min-height:auto}
+  .nav{display:none !important}
+}
