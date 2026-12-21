@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>自動の輪（案内 → 申込 → 予約番号）</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1c1c;--sub:#4a4a4a;--line:#c9c9c9;--card:#fff;--soft:#eef3fa;--acc:#0b57a4;
+--warn:#8a4b00;--warn-soft:#fdf1e2;--v:#0b57a4;--c:#7a3f99;--m:#1d6b35;--p:#a14a00;--l:#5b5b5b;--r:#00707a;--t:#9c1f3a;--y:#b0007a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.band{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;color:var(--sub)}
+.band a{color:var(--acc)}.band b{color:var(--fg)}
+main{max-width:42em;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.4;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.4;margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--line);scroll-margin-top:48px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 1em}ul,ol{padding-left:1.4em;margin:0 0 1em}li{margin:0 0 .4em}
+a{color:var(--acc)}
+.lead{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note{background:var(--soft);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--card)}
+.a-v{color:var(--v)}.a-c{color:var(--c)}.a-m{color:var(--m)}.a-p{color:var(--p)}.a-l{color:var(--l)}.a-r{color:var(--r)}.a-t{color:var(--t)}.a-y{color:var(--y)}
+.flow{list-style:none;padding:0;margin:0 0 20px;counter-reset:st}
+.flow>li{position:relative;margin:0 0 22px;padding:10px 12px 10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,var(--line));border-radius:8px;counter-increment:st}
+.flow>li::before{content:counter(st);position:absolute;left:-1px;top:-11px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);padding:0 4px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-21px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--sub)}
+.flow .who{margin-right:6px}.flow .what{display:block;margin-top:4px}
+.flow .br{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--warn-soft);font-size:14px;line-height:1.6}
+.flow .br::before{content:"分かれ道: ";font-weight:700;color:var(--warn)}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.src{font-size:14px;color:var(--sub)}.src code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px}
+.pages{list-style:none;padding:0}.pages li{margin:0 0 10px}
+.pages a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);min-height:44px}
+.pages a b{color:var(--acc)}.pages small{display:block;color:var(--sub);font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:8px;margin-top:32px;font-size:15px}
+nav.pn a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;line-height:1.7}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:inherit}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+svg .ph{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .ar{stroke:var(--sub);stroke-width:2;fill:none}
+svg .ah{fill:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub)}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+</style>
+<script type="application/json" id="spec-sources">
+{
+ "sources": [
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-1.md",
+   "heading": "#### タイプB の出来事起点の地図",
+   "hash": "fc467d064e13"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-1.md",
+   "heading": "#### 段2 受付→本人確認案内",
+   "hash": "f28f78aab28b"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-1.md",
+   "heading": "#### 申込完了 → 予約番号発行済みの間",
+   "hash": "8261954d9834"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-1.md",
+   "heading": "#### 放置された依頼（`sites/linksmate/vendorconsole/fresh_abandon.py`・夜間の出し直し・取り消し・HME の返却・放置の印）",
+   "hash": "52b56c44e525"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-2.md",
+   "heading": "#### 段3 本人確認済み→申込",
+   "hash": "dc00400f48f6"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-2.md",
+   "heading": "#### 段4 予約番号",
+   "hash": "a73c803ca284"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-3.md",
+   "heading": "#### 段4 の業務の見張り",
+   "hash": "6651ffd18711"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-3.md",
+   "heading": "#### クラウドで止まった apply・lp を人が戻す口",
+   "hash": "a77f5bcd22fe"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="band"><a href="nageban-spec-5e9d5cb24eae-v20261222-00-map.html">ナゲバンの仕組み（図）</a> ／ <b>自動の輪</b></div>
+<main>
+<h1>自動の輪（案内 → 申込 → 予約番号）</h1>
+<p>依頼が出てから予約番号が業者さんに届くまでを、クラウドの機械が「出来事が起きたら次の段を起こす」形で回します。決まった時刻に全部を見回る形ではありません。</p><div class="legend" aria-label="色の見方"><span class="chip a-v">業者さん</span><span class="chip a-c">契約者さん</span><span class="chip a-m">クラウドの機械</span><span class="chip a-p">青の Pixel</span><span class="chip a-l">LinksMate</span><span class="chip a-r">修理役の Claude</span><span class="chip a-t">拓也</span><span class="chip a-y">ゆうと</span></div><ol class="flow">
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what"><b>段2 案内</b>: 受付の依頼を1件ずつ、LinksMate で口座を作り、本人確認の案内を出す（業者さんごとに24時間で5件まで）。</span><span class="br">案内メールが約120分拾えなければ、機械が自動で出し直す。本人確認待ちが7日を超えると「放置」の印が立つ。</span></li>
+<li style="--lc:var(--c)"><span class="who"><span class="chip a-c">契約者さん</span></span><span class="what">本人確認を済ませる（前のページ）。LinksMate は済んだと知らせてこないので、機械が押した直後から読みに行く。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what"><b>段3 申込</b>: 本人確認済みを読んだら、その依頼の申込を送る。確認画面の3つの条件（回線代の払い方・決まった金額・業者さんの依頼どおり）が揃うときだけ押す。</span><span class="br">1つでも外れたら押さずに止まる。押した印が残るので、二重には申し込まない。</span></li>
+<li style="--lc:var(--p)"><span class="who"><span class="chip a-p">青の Pixel</span></span><span class="what"><b>回線代（LP・段3 の続き）</b>: 前払い残高で足りれば、Google Pay で回線代を払う。</span><span class="br">残高が足りなければ「入金待ち」で待つ（異常ではない）。入金が入れば続きから進む。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">EID（契約者さんのスマホの eSIM の番号）を LinksMate に入れる。入れてから電話番号が付くまで数分（1時間を超えた例もある）。（段3 の続き。<b>「電話番号まだ付かない」はここ</b>）</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what"><b>段4 予約番号</b>: 稼働日の3日前の朝9時から取る。ただし「電話番号が付いた日の翌日の朝9時」より前には取らない。</span><span class="br">業者さんが画面の回線ごとの予約番号の欄で「今すぐ発行」を押すと前倒しになる。稼働日が入っていなければ取らずに待つ。</span></li>
+<li style="--lc:var(--l)"><span class="who"><span class="chip a-l">LinksMate</span></span><span class="what">押した直後は「発行中」。番号は少しあと（10分ごとのまとめ）で出て、発行完了のメールが来る。</span><span class="br">LinksMate があとから「発行のキャンセル」を送ることがある → 機械が60分あけて押し直す。3回取り消されたら自動では押さず止まる。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">全回線の番号が揃ったら、業者さんへ「番号が出ました」の一言（メール＋SMS）を送る（連絡のページ）。回線が何本かあると、揃うまで一言は出ない（業者さんの画面には出た回線から番号が出る）。</span></li>
+<li style="--lc:var(--r)"><span class="who"><span class="chip a-r">修理役の Claude</span></span><span class="what">どこかの段が止まると、見張り（止まりを探す機械）が拾って修理役の Claude へ。まず自分で直す（止まった段をやり直させる）。</span><span class="br">30分続けば受け口（止まりの受付箱）へ、2時間続けば拓也の Discord へ🛑。6時間だれも閉じなければゆうとの Discord へ🙋。ただし予約番号の期限・業者さんからの返信メール・本人確認の催促の写しなど「人の手の段」は、最初から拓也とゆうと両方の Discord に届く。</span></li>
+</ol><h2 id="late">「予約番号が来ない」ときに起きていること</h2>
+<p>多くは<b>壊れていない普通の待ち</b>です。上から順に当てはまるかを見ます。</p>
+<figure><svg viewBox="0 0 400 470" role="img" aria-label="予約番号が来ないときの切り分けの図">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="ah"/></marker></defs>
+<rect x="10" y="6" width="380" height="40" rx="8" class="box"/><text x="200" y="31" text-anchor="middle" font-size="14" font-weight="700">業者さん「予約番号がまだ来ない」</text>
+<path d="M200 46 V62" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="64" width="250" height="52" rx="8" class="box"/><text x="135" y="86" text-anchor="middle" font-size="13">まだ取る時刻の前？</text><text x="135" y="104" text-anchor="middle" font-size="12">稼働日3日前の朝9時／電話番号が付いた翌朝9時</text>
+<path d="M260 90 H284" class="ar" marker-end="url(#m2)"/><rect x="286" y="68" width="104" height="44" rx="8" class="hi"/><text x="338" y="88" text-anchor="middle" font-size="12">はい＝普通の待ち</text><text x="338" y="104" text-anchor="middle" font-size="11">「今すぐ発行」も可</text>
+<path d="M135 116 V132" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="134" width="250" height="52" rx="8" class="box"/><text x="135" y="156" text-anchor="middle" font-size="13">稼働日が入っていない？</text><text x="135" y="174" text-anchor="middle" font-size="12">入っていなければ機械は取らない</text>
+<path d="M260 160 H284" class="ar" marker-end="url(#m2)"/><rect x="286" y="138" width="104" height="44" rx="8" class="hi"/><text x="338" y="158" text-anchor="middle" font-size="12">はい＝業者さんに</text><text x="338" y="174" text-anchor="middle" font-size="11">稼働日を決めてもらう</text>
+<path d="M135 186 V202" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="204" width="250" height="52" rx="8" class="box"/><text x="135" y="226" text-anchor="middle" font-size="13">前の段で止まっている？</text><text x="135" y="244" text-anchor="middle" font-size="12">本人確認まだ・入金待ち・電話番号まだ付かない</text>
+<path d="M260 230 H284" class="ar" marker-end="url(#m2)"/><rect x="286" y="208" width="104" height="44" rx="8" class="hi"/><text x="338" y="228" text-anchor="middle" font-size="12">はい＝その段の</text><text x="338" y="244" text-anchor="middle" font-size="11">ページを見る</text>
+<path d="M135 256 V272" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="274" width="250" height="52" rx="8" class="box"/><text x="135" y="296" text-anchor="middle" font-size="13">LinksMate が取り消した？</text><text x="135" y="314" text-anchor="middle" font-size="12">60分あけて機械が押し直す（3回まで）</text>
+<path d="M260 300 H284" class="ar" marker-end="url(#m2)"/><rect x="286" y="278" width="104" height="44" rx="8" class="hi"/><text x="338" y="298" text-anchor="middle" font-size="12">はい＝待つ</text><text x="338" y="314" text-anchor="middle" font-size="11">3回なら🛑が出る</text>
+<path d="M135 326 V342" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="344" width="380" height="56" rx="8" class="ph"/><text x="200" y="367" text-anchor="middle" font-size="13">どれでもない＝止まり。見張りが拾って</text><text x="200" y="387" text-anchor="middle" font-size="13">修理役の Claude へ（30分で受け口・2時間で拓也）</text>
+<path d="M200 400 V416" class="ar" marker-end="url(#m2)"/>
+<rect x="10" y="418" width="380" height="46" rx="8" class="box"/><text x="200" y="438" text-anchor="middle" font-size="13">ゆうとの手: Claude に依頼の今の段と止まった理由を</text><text x="200" y="456" text-anchor="middle" font-size="13">読ませ、業者さんへの答えを決める</text>
+</svg><figcaption>白い枠＝問い（右へ＝はい、下へ＝いいえ）。青い枠＝壊れていない待ち。オレンジの枠＝止まり（修理役の Claude がまず直す）。本人確認や入金の待ちが何日も続くときは、それぞれのページの「ゆうとに来る場面」を見てください。</figcaption></figure>
+<p class="card warn">番号が「出たのにメールが来ない」なら、この図ではなく<a href="nageban-spec-5e9d5cb24eae-v20261221-09-contact.html">連絡のページ</a>です。業者さんの画面には、取っている間「予約番号を取っています。番号が出たらここに出します」と出ています。</p>
+<h2 id="yuto">ゆうとに来る場面と、そのときの手</h2><div class="tbl"><table><thead><tr><th>場面</th><th>ゆうとの手</th></tr></thead><tbody><tr><td>🙋「稼働日 M/D に間に合わない見込み」（前日20時）</td><td>稼働日をずらすか取り消すかを業者さんと決める（ゆうとの持ち場）。機械は業者さんへ遅れの一言を送っている。</td></tr><tr><td>🙋 拓也へ上げた止まりが6時間閉じていない</td><td>通知の本文（「直す1行」＝Claude 向けの直し方が書いてある）をそのまま Claude に貼って「これを直して」と頼む。お金が動くなら Claude が金額と対象を見せるので、OK か決める。</td></tr><tr><td>本人確認待ちが7日を超えた（放置の印）</td><td>業者さんと「取り消すか、もう一度案内するか」を決める。</td></tr><tr><td>予約番号の期限の鳴らし（最初から拓也とゆうとの両方に届く）</td><td>期限が切れる回線を、Claude に「取り直して」と頼む。拓也が先に動いていることもあるので、Discord のスレッドで見えている返事を確かめてから頼む。</td></tr><tr><td>予約番号が3回取り消されて止まった</td><td>その回線をどうするか（待つ・稼働日をずらす）を業者さんと決め、Claude に「数え直して押し直して」と頼む。</td></tr></tbody></table></div><p class="card note"><b>困ったら</b>: mushik750 の Claude（claude.ai/code で bot-lab）に「この依頼がいまどの段で、何を待っているか見て」と頼めば、Claude がこの節の正本を読んで調べます。</p>
+<h2 id="src">この節の正本</h2><p class="src">この図は下の仕様の節を写したものです。食い違ったら仕様が正しく、図が古いです（図を描いた版を下に刻んであり、仕様が進むと機械が知らせます）。Claude に頼むときは、この見出しをそのまま渡すと早く当たります。</p><ul class="src"><li><code>docs/spec/vendorconsole/06-auto-wheel-1.md</code> の「タイプB の出来事起点の地図」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-1.md</code> の「段2 受付→本人確認案内」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-1.md</code> の「申込完了 → 予約番号発行済みの間」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-1.md</code> の「放置された依頼（`sites/linksmate/vendorconsole/fresh_abandon.py`・夜間の出し直し・取り消し・HME の返却・放置の印）」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-2.md</code> の「段3 本人確認済み→申込」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-2.md</code> の「段4 予約番号」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-3.md</code> の「段4 の業務の見張り」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-3.md</code> の「クラウドで止まった apply・lp を人が戻す口」</li></ul>
+<nav class="pn"><a href="nageban-spec-5e9d5cb24eae-v20261221-03-contractor.html">← 契約者さんのリンク</a><a href="nageban-spec-5e9d5cb24eae-v20261221-04-vendor-screen.html">業者さんの画面 →</a></nav>
+<footer>版 v20261222（2026年12月22日の仕様から描いた）。人に見せた版は上書きせず、描き直すと別名の新しい版になります。</footer>
+</main>
+</body>
+</html>
