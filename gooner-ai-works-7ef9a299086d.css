@@ -2,11 +2,13 @@
   color-scheme:light;
   --bg:#f3f5f6;--surface:#fff;--sunk:#e6ebec;--text:#1c2224;--sub:#3e474b;--border:#c9d2d5;--edge:#6e7b80;
   --accent:#0a5647;--on-accent:#fff;--tint:#dff0eb;--on-tint:#0b4034;
+  --movie:#4a2fa3;--on-movie:#fff;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;
 }
 @media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
   --bg:#14181a;--surface:#1e2427;--sunk:#252c30;--text:#e6e9ea;--sub:#c3ccd0;--border:#3d484d;--edge:#87959b;
+  --movie:#b8a6ff;--on-movie:#1a1240;
   --accent:#86d9c3;--on-accent:#0c2a23;--tint:#1d3f37;--on-tint:#d3f3ea;
 }}
 *{box-sizing:border-box}
@@ -78,8 +80,10 @@ h2.sub{margin-top:var(--s5)}
 .ba .now{background:var(--tint);color:var(--on-tint);border-color:transparent}
 .ba dt{font-weight:700;margin-bottom:4px}
 .movie{margin-top:var(--s4)}
-.movie video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--edge)}
-.movie figcaption{margin-top:var(--s1);color:var(--sub);font-size:.875rem;line-height:1.5}
+.movie{position:relative;border:4px solid var(--movie);border-radius:8px;padding:0 0 var(--s1);background:var(--sunk)}
+.movie::before,.shot::before{content:"▶ 動画";display:block;background:var(--movie);color:var(--on-movie);font-weight:700;font-size:.875rem;line-height:1.5;padding:2px 10px}
+.movie video{display:block;width:100%;height:auto;background:#000;border:0}
+.movie figcaption{margin:var(--s1) var(--s1) 0;color:var(--sub);font-size:.875rem;line-height:1.5}
 .feat{list-style:none;margin-top:var(--s2);display:grid;gap:var(--s2)}
 .feat li{border-left:4px solid var(--accent);padding-left:var(--s2);line-height:1.6}
 .feat b{display:block}
@@ -111,24 +115,25 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
 .vs .h{font-weight:700;font-size:1.125rem;text-align:center;padding:4px;border-radius:6px}
 .vs .h.o{background:var(--old);color:var(--sub)}
 .vs .h.n{background:var(--accent);color:var(--on-accent)}
-.vs .lh{font-size:.8125rem;font-weight:700;text-align:center;padding:2px;border-radius:4px;line-height:1.4}
+.vs .lh{font-size:.875rem;font-weight:700;text-align:center;padding:2px;border-radius:4px;line-height:1.4}
 .lc{--b:var(--lc);--f:var(--on-lc)}.ls{--b:var(--ls);--f:var(--on-ls)}.lp{--b:var(--lp);--f:var(--on-lp)}
 .vs .lh{background:var(--b);color:var(--f)}
 .vs .band{grid-row:3/var(--re);z-index:0;background:var(--b);opacity:.35;border-radius:6px}
 .k{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--f);border-radius:6px;padding:8px;line-height:1.45;font-size:.9375rem;display:flex;flex-direction:column;gap:4px}
 .k.o{background:var(--surface);color:var(--sub);align-self:start}
-.k small{display:block;font-size:.75rem;color:var(--sub);font-weight:700}
+.k small{display:block;font-size:.875rem;color:var(--sub);font-weight:700}
 .k b{font-weight:700}
 .k.lc{--lane:"お客さん"}.k.ls{--lane:"仕組み（AI）"}.k.lp{--lane:"担当者"}
 .k.wow{border:3px solid var(--wow);background:var(--surface);box-shadow:0 0 0 3px var(--star);font-size:1.0625rem}
 .k.wow b{font-size:1.125rem;color:var(--text)}
-.star{font-style:normal;align-self:flex-start;background:var(--star);color:#3a2a00;font-weight:700;font-size:.8125rem;padding:1px 8px;border-radius:99px}
+.star{font-style:normal;align-self:flex-start;background:var(--star);color:#3a2a00;font-weight:700;font-size:.875rem;padding:1px 8px;border-radius:99px}
 .k.gone{background:transparent;border:2px dashed var(--gone);border-left-width:2px;align-items:center;justify-content:center;text-align:center;color:var(--sub)}
-.k.gone s{font-size:.8125rem}
+.k.gone s{font-size:.875rem}
 .stamp{color:var(--gone);font-size:1.25rem;letter-spacing:.2em;border:2px solid var(--gone);border-radius:4px;padding:0 6px;transform:rotate(-6deg)}
-.shot{display:block;position:relative;margin-top:4px;border:1px solid var(--edge);border-radius:4px;overflow:hidden;line-height:0;background:#000}
+.shot{display:block;position:relative;margin-top:4px;border:3px solid var(--movie);border-radius:6px;overflow:hidden;line-height:0;background:#000}
+.shot::before{line-height:1.5;padding:1px 8px}
 .shot img{width:100%;height:auto;display:block}
-.shot span{position:absolute;right:4px;bottom:4px;line-height:1.4;font-size:.75rem;font-weight:700;background:rgba(0,0,0,.72);color:#fff;padding:1px 6px;border-radius:4px}
+.shot span{position:absolute;right:4px;bottom:4px;line-height:1.4;font-size:.875rem;font-weight:700;background:rgba(0,0,0,.72);color:#fff;padding:1px 6px;border-radius:4px}
 .shot:hover,.shot:focus-visible{outline:3px solid var(--accent)}
 .sum{border-radius:6px;padding:8px 10px;line-height:1.5;display:flex;flex-direction:column;gap:2px}
 .sum.o{background:var(--old);color:var(--sub)}
@@ -140,7 +145,7 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
 .ins{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:8px;margin-top:var(--s1)}
 .ins li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 8px;align-items:start;border:1px solid var(--border);border-radius:6px;padding:8px;line-height:1.4;font-size:.9375rem}
 .ins svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;grid-row:span 2}
-.ins em{font-style:normal;font-size:.75rem;font-weight:700;justify-self:start;padding:0 6px;border-radius:99px}
+.ins em{font-style:normal;font-size:.875rem;font-weight:700;justify-self:start;padding:0 6px;border-radius:99px}
 .ins em.ok{background:var(--accent);color:var(--on-accent)}
 .ins em.can{border:1px solid var(--edge);color:var(--sub)}
 .entry .arrow{text-align:center;font-size:2rem;line-height:1.2;color:var(--accent)}
@@ -183,7 +188,7 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
   .vs{display:flex;flex-direction:column;gap:8px}
   .vs .lh,.vs .band,.vs .h{display:none}
   .vs>*{order:var(--r)}
-  .k::before{content:var(--lane);display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;padding:0 8px;border-radius:99px;background:var(--b);color:var(--f)}
+  .k::before{content:var(--lane);display:inline-block;align-self:flex-start;font-size:.875rem;font-weight:700;padding:0 8px;border-radius:99px;background:var(--b);color:var(--f)}
   .js .vs[data-show=b] .k.o::before,.no-js .k.o::before{content:"従来・" var(--lane)}
   .js .vs[data-show=b] .k.n::before,.no-js .k.n::before{content:"これなら・" var(--lane)}
   .k{flex-direction:column}
@@ -211,7 +216,7 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
 .k.wow,.k.wow b,.sum b,.loop b,.loop strong{font-size:1rem}
 .exn strong{font-size:1.5rem}
 .k.gone{border-color:var(--edge)}
-.stamp{color:var(--sub);border-color:var(--edge);font-size:.8125rem;letter-spacing:.1em;transform:none}
+.stamp{color:var(--sub);border-color:var(--edge);font-size:.875rem;letter-spacing:.1em;transform:none}
 .lead2{font-size:1rem}
 .loop li{border:1px solid var(--border)}
 .loop b{color:var(--text)}
@@ -224,4 +229,13 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
 .pick em{color:var(--accent);font-weight:700}
 a.dur{text-decoration:none}
 .k.gone s{font-size:.875rem;color:var(--text);text-decoration-thickness:1px}
-.star{font-size:.75rem}
+.star{font-size:.875rem}
+
+/* #memo のときだけ出る質問メモ欄（JS が作る） */
+.memo{margin-top:var(--s4);padding:var(--s2);border:2px dashed var(--edge);border-radius:8px;background:var(--surface)}
+.memo h3{font-size:1.125rem}
+.memo p{font-size:1rem;margin-top:4px}
+.memo textarea{display:block;width:100%;min-height:7em;margin-top:var(--s1);padding:10px;font:inherit;font-size:1rem;line-height:1.6;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:6px}
+.memo .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s1)}
+.memo button,.memo a.send{min-height:44px;padding:8px 16px;font:inherit;font-size:.875rem;font-weight:700;border:1px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.memo a.send{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
