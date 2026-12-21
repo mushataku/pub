@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>依頼の入口（業者さんの登録から本人確認のリンクまで）</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1c1c;--sub:#4a4a4a;--line:#c9c9c9;--card:#fff;--soft:#eef3fa;--acc:#0b57a4;
+--warn:#8a4b00;--warn-soft:#fdf1e2;--v:#0b57a4;--c:#7a3f99;--m:#1d6b35;--p:#a14a00;--l:#5b5b5b;--r:#00707a;--t:#9c1f3a;--y:#b0007a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.band{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;color:var(--sub)}
+.band a{color:var(--acc)}.band b{color:var(--fg)}
+main{max-width:42em;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.4;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.4;margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--line);scroll-margin-top:48px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 1em}ul,ol{padding-left:1.4em;margin:0 0 1em}li{margin:0 0 .4em}
+a{color:var(--acc)}
+.lead{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note{background:var(--soft);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--card)}
+.a-v{color:var(--v)}.a-c{color:var(--c)}.a-m{color:var(--m)}.a-p{color:var(--p)}.a-l{color:var(--l)}.a-r{color:var(--r)}.a-t{color:var(--t)}.a-y{color:var(--y)}
+.flow{list-style:none;padding:0;margin:0 0 20px;counter-reset:st}
+.flow>li{position:relative;margin:0 0 22px;padding:10px 12px 10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,var(--line));border-radius:8px;counter-increment:st}
+.flow>li::before{content:counter(st);position:absolute;left:-1px;top:-11px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);padding:0 4px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-21px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--sub)}
+.flow .who{margin-right:6px}.flow .what{display:block;margin-top:4px}
+.flow .br{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--warn-soft);font-size:14px;line-height:1.6}
+.flow .br::before{content:"分かれ道: ";font-weight:700;color:var(--warn)}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.src{font-size:14px;color:var(--sub)}.src code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px}
+.pages{list-style:none;padding:0}.pages li{margin:0 0 10px}
+.pages a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);min-height:44px}
+.pages a b{color:var(--acc)}.pages small{display:block;color:var(--sub);font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:8px;margin-top:32px;font-size:15px}
+nav.pn a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;line-height:1.7}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:inherit}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+svg .ph{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .ar{stroke:var(--sub);stroke-width:2;fill:none}
+svg .ah{fill:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub)}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+</style>
+<script type="application/json" id="spec-sources">
+{
+ "sources": [
+  {
+   "path": "docs/spec/vendorconsole/02-intake.md",
+   "heading": "#### 業者の自己登録",
+   "hash": "537d9118dab5"
+  },
+  {
+   "path": "docs/spec/vendorconsole/02-intake.md",
+   "heading": "#### 既存の LinksMate 口座は入口で聞き、出口で名指しして止める",
+   "hash": "274fbfbfc195"
+  },
+  {
+   "path": "docs/spec/vendorconsole/02-intake.md",
+   "heading": "#### EID は受付では任意",
+   "hash": "72f7c9541794"
+  },
+  {
+   "path": "docs/spec/vendorconsole/02-intake.md",
+   "heading": "#### 本人確認の書類を複数受ける・控え・ロックされたときの切り替え",
+   "hash": "bbb3727dcf6f"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="band"><a href="nageban-spec-5e9d5cb24eae-v20261221-00-map.html">ナゲバンの仕組み（図）</a> ／ <b>依頼の入口</b></div>
+<main>
+<h1>依頼の入口（業者さんの登録から本人確認のリンクまで）</h1>
+<div class="legend" aria-label="色の見方"><span class="chip a-v">業者さん</span><span class="chip a-c">契約者さん</span><span class="chip a-m">クラウドの機械</span></div><ol class="flow">
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">登録の画面で、業者名・Gmail・連絡のつく電話番号を入れて登録する（招待は要らない）。</span><span class="br">同じ電話番号の業者がもう居れば「登録済み → 確認コード」の画面へ。重複の疑いは拓也の Discord に1行出る。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">その Gmail を「ログインしてよい人」に足す。これで業者コンソールに入れる。</span><span class="br">片方だけ足されると「アクセスがありません」「登録されていません」と出て入れない → Claude に直させる。</span></li>
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">業者コンソールに Google でログインし、「新しい契約者の依頼」を出す（名前・生年月日・回線数・稼働日など）。契約者さんが LINE で送った文面を貼り付けても読める。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">入力を検査する。1日5回線・月20回線・稼働日は明日〜1年後、を超える依頼は断る。</span><span class="br">「過去に LinksMate の口座を作ったことがある」と答えた依頼は止める（同じ人の口座は作れない）。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">依頼の控えを作り、契約者さんの本人確認のリンクを出す。EID は空でも受ける（申込のあとで在庫から機械が入れる）。</span></li>
+<li style="--lc:var(--c)"><span class="who"><span class="chip a-c">契約者さん</span></span><span class="what">リンクを開いて本人確認をする（次のページ）。</span><span class="br">書類がロックされたら、控えの書類に切り替えて出し直せる。業者さんが書類を変えると、前のリンクは使えず新しいリンクが出る。</span></li>
+</ol><h2 id='yuto'>ゆうとに来る場面と、そのときの手</h2><div class="tbl"><table><thead><tr><th>場面</th><th>ゆうとの手</th></tr></thead><tbody><tr><td>業者さん「登録したのにログインできない」</td><td>どの Google アカウントで入ろうとしているか聞く（登録した Gmail と違うことが多い）。合っていれば Claude に「この業者さんがログインできない。直して」と頼む。</td></tr><tr><td>業者さん「依頼が断られた」「先に進まない」</td><td>1日5回線・月20回線・稼働日の範囲・過去の LinksMate 口座、のどれかに当たっている。Claude に「この依頼がなぜ断られたか見て」と頼む。</td></tr><tr><td>業者さん「EID を入れてないけど大丈夫？」</td><td>大丈夫。空なら機械が在庫から入れる。入れるなら1名義に1つ（同じ EID を別の名義に使うと両方止まる）。</td></tr></tbody></table></div><p class="card note"><b>困ったら</b>: mushik750 の Claude（claude.ai/code で bot-lab）に「この業者さんの依頼が入口のどこで止まっているか見て」と頼めば、Claude がこの節の正本を読んで調べます。</p>
+<h2 id="src">この節の正本</h2><p class="src">この図は下の仕様の節を写したものです。食い違ったら仕様が正しく、図が古いです（図を描いた版を下に刻んであり、仕様が進むと機械が知らせます）。Claude に頼むときは、この見出しをそのまま渡すと早く当たります。</p><ul class="src"><li><code>docs/spec/vendorconsole/02-intake.md</code> の「業者の自己登録」</li><li><code>docs/spec/vendorconsole/02-intake.md</code> の「既存の LinksMate 口座は入口で聞き、出口で名指しして止める」</li><li><code>docs/spec/vendorconsole/02-intake.md</code> の「EID は受付では任意」</li><li><code>docs/spec/vendorconsole/02-intake.md</code> の「本人確認の書類を複数受ける・控え・ロックされたときの切り替え」</li></ul>
+<nav class="pn"><a href="nageban-spec-5e9d5cb24eae-v20261221-00-map.html">← 全体図</a><a href="nageban-spec-5e9d5cb24eae-v20261221-03-contractor.html">契約者さんのリンク →</a></nav>
+<footer>版 v20261221（2026年12月21日の仕様から描いた）。人に見せた版は上書きせず、描き直すと別名の新しい版になります。</footer>
+</main>
+</body>
+</html>
