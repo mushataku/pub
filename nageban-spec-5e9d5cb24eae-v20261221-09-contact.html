@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>連絡（業者さんへの一言・契約者さんへの SMS）</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1c1c;--sub:#4a4a4a;--line:#c9c9c9;--card:#fff;--soft:#eef3fa;--acc:#0b57a4;
+--warn:#8a4b00;--warn-soft:#fdf1e2;--v:#0b57a4;--c:#7a3f99;--m:#1d6b35;--p:#a14a00;--l:#5b5b5b;--r:#00707a;--t:#9c1f3a;--y:#b0007a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.band{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;color:var(--sub)}
+.band a{color:var(--acc)}.band b{color:var(--fg)}
+main{max-width:42em;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.4;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.4;margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--line);scroll-margin-top:48px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 1em}ul,ol{padding-left:1.4em;margin:0 0 1em}li{margin:0 0 .4em}
+a{color:var(--acc)}
+.lead{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note{background:var(--soft);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--card)}
+.a-v{color:var(--v)}.a-c{color:var(--c)}.a-m{color:var(--m)}.a-p{color:var(--p)}.a-l{color:var(--l)}.a-r{color:var(--r)}.a-t{color:var(--t)}.a-y{color:var(--y)}
+.flow{list-style:none;padding:0;margin:0 0 20px;counter-reset:st}
+.flow>li{position:relative;margin:0 0 22px;padding:10px 12px 10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,var(--line));border-radius:8px;counter-increment:st}
+.flow>li::before{content:counter(st);position:absolute;left:-1px;top:-11px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);padding:0 4px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-21px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--sub)}
+.flow .who{margin-right:6px}.flow .what{display:block;margin-top:4px}
+.flow .br{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--warn-soft);font-size:14px;line-height:1.6}
+.flow .br::before{content:"分かれ道: ";font-weight:700;color:var(--warn)}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.src{font-size:14px;color:var(--sub)}.src code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px}
+.pages{list-style:none;padding:0}.pages li{margin:0 0 10px}
+.pages a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);min-height:44px}
+.pages a b{color:var(--acc)}.pages small{display:block;color:var(--sub);font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:8px;margin-top:32px;font-size:15px}
+nav.pn a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;line-height:1.7}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:inherit}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+svg .ph{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .ar{stroke:var(--sub);stroke-width:2;fill:none}
+svg .ah{fill:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub)}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+</style>
+<script type="application/json" id="spec-sources">
+{
+ "sources": [
+  {
+   "path": "docs/spec/vendorconsole/09-contact.md",
+   "heading": "#### 業者への通知は一言",
+   "hash": "14ef737f7975"
+  },
+  {
+   "path": "docs/spec/vendorconsole/09-contact.md",
+   "heading": "#### 業者への知らせのチャネル（メール＋SMS）",
+   "hash": "99b83dfecde4"
+  },
+  {
+   "path": "docs/spec/vendorconsole/09-contact.md",
+   "heading": "#### 予約番号の失効の予告",
+   "hash": "260051d0477e"
+  },
+  {
+   "path": "docs/spec/vendorconsole/09-contact.md",
+   "heading": "#### 契約者さんと SMS でやりとりする口",
+   "hash": "910763395ca7"
+  },
+  {
+   "path": "docs/spec/vendorconsole/09-contact.md",
+   "heading": "#### 前払いの入金待ちの催促（`sites/linksmate/vendorconsole/prepay_remind.py`）",
+   "hash": "782200b9018b"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="band"><a href="nageban-spec-5e9d5cb24eae-v20261221-00-map.html">ナゲバンの仕組み（図）</a> ／ <b>連絡</b></div>
+<main>
+<h1>連絡（業者さんへの一言・契約者さんへの SMS）</h1>
+<div class="legend" aria-label="色の見方"><span class="chip a-v">業者さん</span><span class="chip a-c">契約者さん</span><span class="chip a-m">クラウドの機械</span><span class="chip a-p">青の Pixel</span><span class="chip a-t">拓也</span></div><h2 id='vendor'>業者さんへの知らせ</h2><ol class="flow">
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">節目ごとに業者さんへ一言のメールを送る（本人確認待ち・本人確認済み・申込完了・予約番号）。1つの節目に1通。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">予約番号が出たら、メールと SMS で「発行されました」。番号・氏名・電話は SMS に載せない（メールか業者さんの画面で見る）。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">予約番号の期限が近づくと、発行から12日目の朝・期限の4日前・前日に、回線ごとに1通ずつ知らせる。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">残高が足りず入金待ちのときは、3時間・24時間・72時間後に、メールと SMS で入金を頼む（PayPay のリンクつき）。入金されたら残りは送らない。</span></li>
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">届け先のメールは、業者さんが画面の「お知らせの届け先」から自分で変えられる（確認メールを経る2段階）。</span></li>
+</ol><h2 id='contractor'>契約者さんへの SMS</h2><ol class="flow">
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">本人確認のボタンが出た直後に SMS を1通。まだ押されていなければ15分後・1時間後・3時間後、締切の日の朝・3時間前・1時間前にも。</span><span class="br">夜21時〜朝8時は送らない。45分以内に1通出していれば畳む。契約者さんが押した・済んだら止める。</span></li>
+<li style="--lc:var(--p)"><span class="who"><span class="chip a-p">青の Pixel</span></span><span class="what">SMS を送る（送り元は青の Pixel）。</span></li>
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">業者さんが画面から契約者さんへ SMS を送ることもできる（宛先の下4桁と全文を確かめてから送る）。返事は同じ画面に並ぶ。</span></li>
+<li style="--lc:var(--t)"><span class="who"><span class="chip a-t">拓也</span></span><span class="what">本人確認が済まないまま稼働日が近いときは、拓也にもメールと Discord で決まった時刻に知らせが来る。</span></li>
+</ol><h2 id='yuto'>ゆうとに来る場面と、そのときの手</h2><div class="tbl"><table><thead><tr><th>場面</th><th>ゆうとの手</th></tr></thead><tbody><tr><td>業者さん「番号は出たのにメールが来ない」</td><td>まず業者さんの画面で番号を見てもらう。Claude に「この依頼の一言が送られたか見て」と頼む（迷惑メール・届け先の誤りが多い）。</td></tr><tr><td>業者さん「契約者さんに SMS が来ない」</td><td>夜の時間・45分以内の重複・もう押した、のどれかで畳まれていることが多い。違えば Claude に送信の様子を見させる。青の Pixel が届かないなら拓也に LINE。</td></tr><tr><td>業者さん「同じ内容が何回も来る」</td><td>稼働日が近いと段階的に催促する決まり。入金の催促は3回まで。</td></tr><tr><td>業者さん「届け先を変えたい」</td><td>画面の「お知らせの届け先」から自分で変えられる、と案内する。</td></tr></tbody></table></div><p class="card note"><b>困ったら</b>: mushik750 の Claude（claude.ai/code で bot-lab）に「この依頼で業者さん・契約者さんに何がいつ届いたか見て」と頼めば、Claude がこの節の正本を読んで調べます。</p>
+<h2 id="src">この節の正本</h2><p class="src">この図は下の仕様の節を写したものです。食い違ったら仕様が正しく、図が古いです（図を描いた版を下に刻んであり、仕様が進むと機械が知らせます）。Claude に頼むときは、この見出しをそのまま渡すと早く当たります。</p><ul class="src"><li><code>docs/spec/vendorconsole/09-contact.md</code> の「業者への通知は一言」</li><li><code>docs/spec/vendorconsole/09-contact.md</code> の「業者への知らせのチャネル（メール＋SMS）」</li><li><code>docs/spec/vendorconsole/09-contact.md</code> の「予約番号の失効の予告」</li><li><code>docs/spec/vendorconsole/09-contact.md</code> の「契約者さんと SMS でやりとりする口」</li><li><code>docs/spec/vendorconsole/09-contact.md</code> の「前払いの入金待ちの催促（`sites/linksmate/vendorconsole/prepay_remind.py`）」</li></ul>
+<nav class="pn"><a href="nageban-spec-5e9d5cb24eae-v20261221-05-money.html">← お金</a><span></span></nav>
+<footer>版 v20261221（2026年12月21日の仕様から描いた）。人に見せた版は上書きせず、描き直すと別名の新しい版になります。</footer>
+</main>
+</body>
+</html>
