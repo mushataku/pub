@@ -90,6 +90,7 @@
   };
   var CMP=3; // 比べる線（給料の目安・1日あたり万円）の初期値＝MARKET.out の下の端
   function man(v){var r=Math.round(v*10)/10;return (r%1?r.toFixed(1):String(r))+'万円'}
+  function num(v){var r=Math.round(v*10)/10;return r%1?r.toFixed(1):String(r)}
   function day(v){var r=Math.round(v*10)/10;return (r%1?r.toFixed(1):String(r))+'日'}
   function calc(c){var g=c.n*(c.init+12*(c.mon-c.cost)),d=c.n*(c.build+12*c.care);return {sales:c.n*(c.init+12*c.mon),gross:g,days:d,perday:d?g/d:0}}
   function mkLink(k){var m=MARKET[k];return A(m.src,m.text)}
@@ -113,25 +114,34 @@
     });
     var m=document.querySelector('[data-cost=market-sys]');if(m)m.innerHTML=mkLink('sys');
   }
-  var FIELDS=[['n','件数','件'],['build','作る日数','日'],['init','最初の売値','万円'],['mon','毎月の売値','万円'],['cost','毎月の実費','万円'],['care','毎月の手間','日']];
+  var FIELDS=[['n','件数（件）'],['build','作る日数（日）'],['init','最初の売値（万円）'],['mon','毎月の売値（万円）'],['cost','毎月の実費（万円）'],['care','毎月の手間（日）']];
+  var INIT={};Object.keys(COST).forEach(function(k){INIT[k]=JSON.parse(JSON.stringify(COST[k]))});
+  function listBox(k,th){var e=document.querySelector('[data-list='+k+']');if(!e)return;e.previousElementSibling.id=k+'-h';e.className='box';e.setAttribute('role','region');e.tabIndex=0;e.setAttribute('aria-labelledby',k+'-h');e.innerHTML='<table class="list"><thead><tr>'+th.map(function(t){return '<th scope="col">'+t+'</th>'}).join('')+'</tr></thead><tbody id="'+k+'"></tbody></table>'}
   function buildPrice(){
-    var box=document.getElementById('price');if(!box)return;
+    listBox('rec',['仕組み','うちの記録','売るときの仮の日数']);listBox('run',['仕組み','使う量の仮定と内訳','毎月の実費（仮）']);
+    var box=document.getElementById('price');if(!box)return;box.previousElementSibling.id='pt-h';
     var ks=Object.keys(COST).filter(function(k){return COST[k].price});
-    box.innerHTML=ks.map(function(k){var c=COST[k];return '<fieldset data-k="'+k+'"><legend>'+c.name+'</legend><div class="in">'+FIELDS.map(function(f){return '<label><span>'+f[1]+'</span><input type="number" inputmode="decimal" min="0" step="any" data-f="'+f[0]+'" value="'+c[f[0]]+'"><i>'+f[2]+'</i></label>'}).join('')+'</div><p class="res"></p></fieldset>'}).join('')+
+    var heads=['仕組み','件数<small>（件）</small>','作る日数<small>（日）</small>','最初の売値<small>（万円）</small>','毎月の売値<small>（万円）</small>','毎月の実費<small>（万円）</small>','毎月の手間<small>（日）</small>','毎月の粗利<small>（1件・万円）</small>','1年の粗利<small>（全件・万円）</small>','1日あたりの粗利<small>（万円）</small>'];
+    box.innerHTML='<p class="tools"><button type="button" id="reset">最初の値に戻す</button></p><div class="box" role="region" tabindex="0" aria-labelledby="pt-h"><table class="pt"><thead><tr>'+heads.map(function(h){return '<th scope="col">'+h+'</th>'}).join('')+'</tr></thead><tbody>'+
+      ks.map(function(k){var c=COST[k];return '<tr data-k="'+k+'"><th scope="row">'+c.name+'</th>'+FIELDS.map(function(f){return '<td><input type="number" inputmode="decimal" min="0" step="any" data-f="'+f[0]+'" aria-label="'+c.name+'の'+f[1]+'" value="'+c[f[0]]+'"></td>'}).join('')+'<td class="out" data-o="mgross"></td><td class="out" data-o="gross"></td><td class="out" data-o="perday"></td></tr>'}).join('')+'</tbody></table></div>'+
       '<label class="cmp"><span>比べる線：拓也の給料の目安（1日あたり・書き換えてください）</span><input type="number" inputmode="decimal" min="0" step="any" id="cmp" value="'+CMP+'"><i>万円</i></label><p class="basis">比べる線の初期値は仮に、開発会社が外注に払う単価の下の端にしています（'+mkLink('out')+'）。</p>';
-    document.getElementById('rec').innerHTML=Object.keys(COST).map(function(k){var c=COST[k];return '<li><b>'+c.name+'</b><span>'+c.record+' → 記録 '+day(c.first)+'・売るとき <em data-k="'+k+'" data-v="build"></em>'+(c.price?'':'（料金の表には入れていない）')+'</span></li>'}).join('');
-    document.getElementById('run').innerHTML=Object.keys(COST).map(function(k){var c=COST[k];return '<li><b>'+c.name+'</b><span>'+c.run+' → 初期値 約<em data-k="'+k+'" data-v="cost"></em>／月</span></li>'}).join('');
+    document.getElementById('rec').innerHTML=Object.keys(COST).map(function(k){var c=COST[k];return '<tr><th scope="row">'+c.name+'</th><td>'+c.record+(c.price?'':'（料金の表には入れていない）')+'</td><td class="n">記録 '+day(c.first)+'・売るとき <em data-k="'+k+'" data-v="build"></em></td></tr>'}).join('');
+    document.getElementById('run').innerHTML=Object.keys(COST).map(function(k){var c=COST[k];return '<tr><th scope="row">'+c.name+'</th><td>'+c.run+'</td><td class="n">約<em data-k="'+k+'" data-v="cost"></em>／月</td></tr>'}).join('');
     document.getElementById('mkt').innerHTML=Object.keys(MARKET).map(function(k){var m=MARKET[k];return '<li><b>'+m.what+'</b><span>'+mkLink(k)+'</span></li>'}).join('');
     box.addEventListener('input',function(e){
-      var i=e.target;if(i.id==='cmp'){CMP=Math.max(0,parseFloat(i.value)||0)}else{var c=COST[i.closest('fieldset').getAttribute('data-k')],v=parseFloat(i.value),ok=isFinite(v)&&v>=0;c[i.getAttribute('data-f')]=ok?v:0;if(!ok&&i.value!=='')i.value=0}
+      var i=e.target;if(i.id==='cmp'){CMP=Math.max(0,parseFloat(i.value)||0)}else{var c=COST[i.closest('tr').getAttribute('data-k')],v=parseFloat(i.value),ok=isFinite(v)&&v>=0;c[i.getAttribute('data-f')]=ok?v:0;if(!ok&&i.value!=='')i.value=0}
       recalc();
+    });
+    document.getElementById('reset').addEventListener('click',function(){
+      Object.keys(INIT).forEach(function(k){Object.keys(INIT[k]).forEach(function(f){COST[k][f]=INIT[k][f]})});CMP=3;
+      box.querySelectorAll('tr[data-k] input').forEach(function(i){i.value=COST[i.closest('tr').getAttribute('data-k')][i.getAttribute('data-f')]});document.getElementById('cmp').value=CMP;recalc();
     });
   }
   function recalc(){
     var t={sales:0,gross:0,days:0};
-    document.querySelectorAll('#price fieldset').forEach(function(f){
-      var r=calc(COST[f.getAttribute('data-k')]);t.sales+=r.sales;t.gross+=r.gross;t.days+=r.days;
-      f.querySelector('.res').textContent='1年の粗利 '+man(r.gross)+'・日数 '+day(r.days)+'・1日あたり '+(r.days?man(r.perday):'—');
+    document.querySelectorAll('#price tr[data-k]').forEach(function(f){
+      var c=COST[f.getAttribute('data-k')],r=calc(c),m=c.mon-c.cost;t.sales+=r.sales;t.gross+=r.gross;t.days+=r.days;
+      [['mgross',m],['gross',r.gross],['perday',r.days?r.perday:null]].forEach(function(x){var e=f.querySelector('[data-o='+x[0]+']');e.textContent=x[1]===null?'—':num(x[1]);e.classList.toggle('minus',x[1]!==null&&x[1]<0)});
     });
     var pd=t.days?t.gross/t.days:0,set=function(k,v){var e=document.querySelector('[data-tot='+k+']');if(e)e.textContent=v};
     set('sales',man(t.sales));set('gross',man(t.gross));set('days',day(t.days));set('perday',t.days?man(pd):'—');
