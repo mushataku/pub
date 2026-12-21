@@ -237,8 +237,7 @@ a.dur{text-decoration:none}
 .memo p{font-size:1rem;margin-top:4px}
 .memo textarea{display:block;width:100%;min-height:7em;margin-top:var(--s1);padding:10px;font:inherit;font-size:1rem;line-height:1.6;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:6px}
 .memo .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s1)}
-.memo button,.memo a.send{min-height:44px;padding:8px 16px;font:inherit;font-size:.875rem;font-weight:700;border:1px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.memo a.send{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.memo button{min-height:44px;padding:8px 16px;font:inherit;font-size:.875rem;font-weight:700;border:1px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 
 /* 宇宙さん用だけに出る物（?for=keiei では JS が .uchu を外す） */
 html:not(.uchu-on) .uchu{display:none!important}
@@ -299,3 +298,83 @@ html:not(.uchu-on) .uchu{display:none!important}
 .rows em{font-style:normal;font-weight:700}
 .risk span{color:var(--sub)}
 @media (max-width:760px){.rows li,.risk li,.spd{grid-template-columns:minmax(0,1fr)}}
+
+/* 一番上: 何のサービスか（h1）→ 主張（.claim）→ 1段落 */
+.claim{margin-top:var(--s1);font-size:clamp(1.125rem,3.6vw,1.375rem);font-weight:700;line-height:1.5;color:var(--accent)}
+.pick .pair>div{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);line-height:1.5}
+.pick .pair p{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.pick .pair p a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--accent);border-radius:99px;height:auto;flex-direction:row;font-weight:700;font-size:.875rem;color:var(--accent)}
+.pick .pair p a::after{content:" →"}
+
+/* 世の中の呼び名・代表的なツール・うちの強み（SVC の表から JS が作る） */
+#map .box{overflow-x:auto;margin-top:var(--s2);background:var(--surface);border:1px solid var(--border);border-radius:8px}
+#map table{border-collapse:collapse;width:100%;min-width:720px;line-height:1.5}
+#map th,#map td{padding:10px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--border);font-size:.9375rem}
+#map thead th{border-top:0;font-size:.875rem;color:var(--sub);background:var(--sunk)}
+#map tbody th{font-weight:700}
+#map tbody tr:first-child{background:var(--tint);color:var(--on-tint)}
+#map td small,.svc small{display:block;font-size:.875rem;color:var(--sub)}
+.mapsum{margin-top:var(--s3);font-size:1.125rem}
+.mapsum strong{color:var(--accent)}
+.say{margin-top:var(--s2);padding:var(--s2);border-left:4px solid var(--accent);background:var(--tint);color:var(--on-tint);border-radius:0 8px 8px 0}
+.say p{margin:0}
+.say .sk{font-size:.875rem;font-weight:700}
+.say .sv{font-size:1.125rem;font-weight:700;margin-top:4px}
+.say .sn{font-size:.875rem;margin-top:4px}
+.svc{margin-top:var(--s2);padding:var(--s2);background:var(--surface);border:1px solid var(--border);border-radius:8px}
+.svc dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:var(--s2)}
+.svc div{line-height:1.5}
+.svc dt{font-size:.875rem;font-weight:700;color:var(--sub)}
+.svc dd{margin:2px 0 0;font-weight:700}
+.svc .ed ul{list-style:none;padding:0;margin:0}
+.svc .ed li{font-weight:400;padding-left:1.1em;text-indent:-1.1em}
+.svc .ed li::before{content:"✓ ";color:var(--accent);font-weight:700}
+@media (max-width:760px){.svc dl{grid-template-columns:minmax(0,1fr)}}
+
+/* メモの送信: 受け口が ready のときだけ .on を出す */
+.memo .on{display:none}
+.relay-on .memo .on{display:block}
+.relay-on .memo .send.on{display:inline-flex}
+.relay-on .memo .mh:not(.on){display:none}
+.memo .st{margin-top:var(--s1);font-weight:700;color:var(--accent)}
+.memo .st:empty{display:none}
+.memo .send{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.memo .send:disabled{opacity:.6;cursor:wait}
+
+/* critic（UI）1巡目の直し */
+.tabs{width:100%;max-width:1440px}
+@media (min-width:700px) and (max-width:1439px){.tabs a{font-size:.875rem;padding-inline:8px}.tabs a>span{display:none}}
+@media (max-width:760px){
+  #map table{min-width:0}
+  #map thead{display:none}
+  #map tr{display:grid;padding:8px 0;border-top:1px solid var(--border)}
+  #map tr:first-child{border-top:0}
+  #map th,#map td{border:0;padding:2px 12px}
+}
+#map h2.sub{font-size:clamp(1.25rem,3.6vw,1.5rem);margin-top:var(--s4)}
+.cost dt small{display:block;margin:0;padding:0;border:0}
+.cost{border-left-width:1px;border-radius:8px 8px 0 0}
+.cost+.svc{margin-top:0;border-top:1px dashed var(--border);border-radius:0 0 8px 8px}
+@media (min-width:761px){.cost dl,.svc dl{grid-template-columns:repeat(4,minmax(0,1fr))}.svc .ed{grid-column:span 2}}
+.say{background:var(--surface);color:var(--text)}
+.say,.ex{max-width:44rem}
+#s10 .box{background:var(--surface);border:1px solid var(--border);border-radius:8px}
+#s10 tbody th{min-width:9em}
+.pick em{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--accent);border-radius:99px;margin-top:auto}
+.loop .to a{min-height:44px;display:inline-flex;align-items:center}
+#map td small{display:inline}
+.tl+.tl::before{content:"・"}
+
+/* critic（UI）2巡目の直し */
+@media (max-width:760px){#map td:nth-child(2){color:var(--sub);font-size:.875rem}#map td:last-child{font-weight:700}}
+.cost{border-left-color:var(--border);border-bottom:0}
+.cost dt small{display:inline;margin-left:6px;font-weight:400}
+.cost dl{gap:var(--s2)}
+@media (min-width:761px){.cost dl,.svc dl{grid-template-columns:1fr 1fr 1fr 1.5fr}}
+.dur{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px}
+.pick .pair>div{border-width:2px}
+.loop .to{margin-top:8px}
+.tabs>a{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.tot>div{display:flex;flex-direction:column;justify-content:space-between}
+@media (max-width:760px){#s10 thead th{white-space:nowrap}}
+@media (max-width:760px){#s10 table.list{min-width:0}#s10 .list thead{display:none}#s10 .list tr{display:grid;padding:8px 0;border-top:1px solid var(--border)}#s10 .list th,#s10 .list td{position:static;min-width:0;border:0;padding:2px 12px}#s10 .list td.n{text-align:left;font-weight:700}}
