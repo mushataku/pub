@@ -140,6 +140,12 @@ section:focus{outline:none}
 .feat li::before{content:counter(f);grid-row:span 2;width:1.75em;height:1.75em;border-radius:50%;background:var(--accent);color:var(--on-accent);text-align:center;font-weight:700;line-height:1.75em}
 .feat span{color:var(--sub)}
 .movie+.fit,.feat+.movie{margin-top:var(--s4)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.ba div{background:var(--surface);border:1px solid var(--border);padding:var(--s2);line-height:1.6}
+.ba .now{background:var(--tint);color:var(--on-tint);border-color:transparent}
+.ba dt{font-weight:700;margin-bottom:4px}
+.made{margin-top:var(--s1);color:var(--sub);font-size:.875rem}
+@media (max-width:760px){.ba{grid-template-columns:minmax(0,1fr)}}
 .next{display:flex;justify-content:flex-end;margin-top:var(--s4)}
 </style>
 </head>
@@ -152,6 +158,7 @@ section:focus{outline:none}
 <section id="s1" role="tabpanel" aria-labelledby="t-s1" tabindex="-1" data-name="応募：すぐ連絡が届く">
 <h2>応募が来たら、<wbr>数分で<wbr>連絡が届く</h2>
 <p>前は、手が空いた人が順番に電話していました。今は応募が入ると、お礼と次の案内が自動で届きます。</p>
+<dl class="ba"><div><dt>前は</dt><dd>応募に気づいた担当者が、手が空いた時に電話していた。最初の連絡まで、真ん中の値で約9時間。</dd></div><div class="now"><dt>今は</dt><dd>応募から数分で、本人のスマホにSMSが届く。最初の連絡まで、真ん中の値で7分。</dd></div></dl><p class="made">最初の版ができるまで：その日のうちに本番で開始（2026年8月26日）</p>
 <figure class="stage"><div class="two">
 <div class="phone"><div class="top">応募した人のスマホ</div><div class="talk">
 <span class="time s">14:02 応募</span>
@@ -173,6 +180,7 @@ section:focus{outline:none}
 <section id="s2" role="tabpanel" aria-labelledby="t-s2" tabindex="-1" data-name="電話：その場で予約まで">
 <h2>電話しながら、<wbr>予約まで<wbr>終わる</h2>
 <p>誰に電話するか、いつ空いているか、何を話したか。バラバラだったものを1つの画面にまとめました。</p>
+<dl class="ba"><div><dt>前は</dt><dd>電話する人の一覧、担当者の予定、話したメモが、別々の表とカレンダーにあった。</dd></div><div class="now"><dt>今は</dt><dd>1つの画面で、電話・聞き取り・予約・案内文まで終わる。</dd></div></dl><p class="made">最初の版ができるまで：最初の版を全員に配るまで数日（8月23日）。その後も使いながら毎週直している</p>
 <figure class="movie"><video controls preload="metadata" playsinline src="console-walkthrough-call-a60595563c77.mp4#t=1" width="1280" height="860"></video>
 <figcaption>本物の画面に、見本の人を入れて撮りました（56秒・音声あり）</figcaption></figure>
 <h3 class="fit">この画面で<wbr>やっていること</h3>
@@ -193,6 +201,7 @@ section:focus{outline:none}
 <section id="s3" role="tabpanel" aria-labelledby="t-s3" tabindex="-1" data-name="会議：議事録ができる">
 <h2>会議が終わると、<wbr>議事録が<wbr>できている</h2>
 <p>Zoomで話した内容が文字になり、決まったことと次にやることに整理されます。</p>
+<dl class="ba"><div><dt>前は</dt><dd>録画を聞き直して、メモを起こしていた。</dd></div><div class="now"><dt>今は</dt><dd>会議が終わると、要約と決まったことの一覧が届く。</dd></div></dl><p class="made">最初の版ができるまで：土台から議事録までが1日（7月30日）</p>
 <figure class="stage"><div class="pair">
 <div class="win"><div class="top">Zoomの会議</div><div class="body say">
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -207,6 +216,7 @@ section:focus{outline:none}
 <section id="s4" role="tabpanel" aria-labelledby="t-s4" tabindex="-1" data-name="書類：下書きができる">
 <h2>話した内容から、<wbr>書類の下書きが<wbr>できる</h2>
 <p>面談の記録をもとに、企業へ出す推薦書類の下書きをAIが作ります。最後は人が確認して仕上げます。</p>
+<dl class="ba"><div><dt>前は</dt><dd>面談のメモを見ながら、書類に1から書き写していた。</dd></div><div class="now"><dt>今は</dt><dd>話した内容が入った下書きから始めて、確認と仕上げだけをする。</dd></div></dl><p class="made">最初の版ができるまで：最初の版から入力画面まで4日（6月14日〜17日）</p>
 <figure class="stage"><div class="pair">
 <div class="win"><div class="top">面談で聞いたこと</div><div class="body say">
 <p class="s">「飲食店で5年働いて、最後は店長でした」</p><p class="s">「アルバイト12人のシフトを組んでました」</p><p class="s">「次は手に職をつけたいです」</p></div></div>
@@ -220,6 +230,7 @@ section:focus{outline:none}
 <section id="s5" role="tabpanel" aria-labelledby="t-s5" tabindex="-1" data-name="数字：毎晩届く">
 <h2>その日の数字が、<wbr>夜LINEに届く</h2>
 <p>誰かが集計して送る代わりに、平日の夜9時に自動でまとまって届きます。</p>
+<dl class="ba"><div><dt>前は</dt><dd>数字を知りたい時に、表を開いて自分で数えていた。</dd></div><div class="now"><dt>今は</dt><dd>毎晩、その日の数字がチームのLINEに1通で届く。</dd></div></dl><p class="made">最初の版ができるまで：最初の版と手直しが1日の夕方（6月12日）</p>
 <figure class="stage"><div class="two">
 <div class="phone"><div class="top">チームのLINE</div><div class="talk"><span class="time s">21:00</span>
 <div class="msg s"><b>今日の日報</b><br>応募　12件<br>面談　4件<br>内定　1件</div>
@@ -234,6 +245,7 @@ section:focus{outline:none}
 <section id="s6" role="tabpanel" aria-labelledby="t-s6" tabindex="-1" data-name="調べもの：AIが答える">
 <h2>AIに聞くと、<wbr>社内の情報から<wbr>答えてくれる</h2>
 <p>求人や会社の資料をAIにつなぎました。詳しい人に聞かなくても、条件を言えば候補が出ます。</p>
+<dl class="ba"><div><dt>前は</dt><dd>会社や求人のことは、詳しい人に聞くか、資料を探していた。</dd></div><div class="now"><dt>今は</dt><dd>AIに聞くと、答えと一緒に元の資料の場所が出る。</dd></div></dl><p class="made">最初の版ができるまで：最初の版が1晩、翌日に安全面の手直し（8月30日〜31日）</p>
 <figure class="stage"><div class="win chat"><div class="top">社内のAI</div><div class="talk">
 <div class="msg me s">未経験OKで、転勤なしの求人ある？</div>
 <div class="msg s">条件に合う求人が2件ありました。<ul class="jobs"><li><b>見本ネットワーク</b><br>研修3か月・東京勤務</li><li><b>見本サポート</b><br>土日休み・神奈川勤務</li></ul></div>
