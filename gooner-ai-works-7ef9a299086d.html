@@ -119,23 +119,37 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 .pain{color:var(--sub)}
 .gain{color:var(--accent);font-weight:700}
 @media (max-width:760px){.cases li{grid-template-columns:minmax(0,1fr)}}
+
+.bar{overflow:hidden}
+.tabs{display:flex;width:min(1040px,100%);margin:auto;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:1 0 auto;min-width:5.5em;display:block;padding:8px 12px 6px;color:var(--sub);text-decoration:none;line-height:1.4;border-bottom:4px solid transparent;text-align:center}
+.tabs b{display:block;color:var(--text)}
+.tabs span{font-size:.875rem}
+.tabs a:hover{background:var(--tint)}
+.tabs a[aria-selected=true]{border-bottom-color:var(--accent)}
+.tabs a[aria-selected=true]{background:var(--tint)}
+.tabs a[aria-selected=true] b,.tabs a[aria-selected=true] span{color:var(--on-tint)}
+.js section[role=tabpanel]{margin-top:var(--s4)}
+.js section[role=tabpanel][hidden]{display:none}
+section:focus{outline:none}
+.movie{margin-top:var(--s3)}
+.movie video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--edge)}
+.movie figcaption{margin-top:var(--s1);color:var(--sub);font-size:.875rem;line-height:1.5}
+.feat{list-style:none;counter-reset:f;margin-top:var(--s1);display:grid;gap:var(--s2)}
+.feat li{counter-increment:f;display:grid;grid-template-columns:2em minmax(0,1fr);gap:0 8px;line-height:1.6}
+.feat li::before{content:counter(f);grid-row:span 2;width:1.75em;height:1.75em;border-radius:50%;background:var(--accent);color:var(--on-accent);text-align:center;font-weight:700;line-height:1.75em}
+.feat span{color:var(--sub)}
+.movie+.fit,.feat+.movie{margin-top:var(--s4)}
+.next{display:flex;justify-content:flex-end;margin-top:var(--s4)}
 </style>
 </head>
 <body class="no-js">
-<div class="bar" data-chrome><div><b>作ったもの</b><span id="where">はじめに</span></div></div>
+<div class="bar" data-chrome><nav class="tabs" role="tablist" aria-label="作ったもの"><a role="tab" id="t-s1" href="#s1" aria-controls="s1"><b>応募</b><span>すぐ連絡</span></a><a role="tab" id="t-s2" href="#s2" aria-controls="s2"><b>電話</b><span>予約まで</span></a><a role="tab" id="t-s3" href="#s3" aria-controls="s3"><b>会議</b><span>議事録</span></a><a role="tab" id="t-s4" href="#s4" aria-controls="s4"><b>書類</b><span>下書き</span></a><a role="tab" id="t-s5" href="#s5" aria-controls="s5"><b>数字</b><span>毎晩届く</span></a><a role="tab" id="t-s6" href="#s6" aria-controls="s6"><b>調べもの</b><span>AIが答える</span></a><a role="tab" id="t-s7" href="#s7" aria-controls="s7"><b>相談</b><span>こんな話なら</span></a></nav></div>
 <main>
 <h1>人が追いかけていた<wbr>仕事を、<wbr>勝手に進む<wbr>仕組みにした</h1>
-<p class="lead">Goonerの人材事業部で、実際に作って使っているものです。応募が来てから数字がまとまるまで、6つの場面を動く見本で並べました。</p>
-<ol class="flow">
-<li><a href="#s1"><b>応募</b>すぐ連絡が届く</a></li>
-<li><a href="#s2"><b>電話</b>その場で予約まで</a></li>
-<li><a href="#s3"><b>会議</b>議事録ができる</a></li>
-<li><a href="#s4"><b>書類</b>下書きができる</a></li>
-<li><a href="#s5"><b>数字</b>毎晩届く</a></li>
-<li><a href="#s6"><b>調べもの</b>AIが答える</a></li>
-</ol>
+<p class="lead">Goonerの人材事業部で、実際に作って毎日使っているものです。上のタブで1つずつ見られます。電話のタブは、本物の画面を動かした動画です。</p>
 
-<section id="s1" data-name="応募：すぐ連絡が届く">
+<section id="s1" role="tabpanel" aria-labelledby="t-s1" tabindex="-1" data-name="応募：すぐ連絡が届く">
 <h2>応募が来たら、<wbr>数分で<wbr>連絡が届く</h2>
 <p>前は、手が空いた人が順番に電話していました。今は応募が入ると、お礼と次の案内が自動で届きます。</p>
 <figure class="stage"><div class="two">
@@ -156,24 +170,27 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>不動産</b><span class="pain">反響は来るのに、返事をする前に他社で決まる</span><span class="gain">問い合わせの数分後に、内見の案内が届く</span></li><li><b>スクール・教室</b><span class="pain">資料請求のあと、体験に来てもらえない</span><span class="gain">すぐに体験の日程を選べる案内が届く</span></li><li><b>修理・リフォーム</b><span class="pain">現場に出ていて、見積もりの返事が夜になる</span><span class="gain">先に写真のお願いが届き、夜には見積もれる</span></li></ul>
 </section>
 
-<section id="s2" data-name="電話：その場で予約まで">
+<section id="s2" role="tabpanel" aria-labelledby="t-s2" tabindex="-1" data-name="電話：その場で予約まで">
 <h2>電話しながら、<wbr>予約まで<wbr>終わる</h2>
 <p>誰に電話するか、いつ空いているか、何を話したか。バラバラだったものを1つの画面にまとめました。</p>
-<figure class="stage"><div class="pair">
-<div class="win"><div class="top">今日電話する人</div><ul class="people">
-<li class="now"><span>見本 太郎さん<br>さっき応募</span><span class="call">電話する</span></li>
-<li><span>見本 花子さん<br>16:30に約束</span><span>未対応</span></li>
-<li><span>見本 次郎さん<br>昨日は不在</span><span>2回目</span></li></ul></div>
-<svg class="arrow s" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16h22M18 8l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-<div class="win s"><div class="top">担当者の空き時間</div><div class="body">
-<div class="slots"><span class="no">13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span class="pick s">17:00</span><span class="no">18:00</span></div>
-<ul class="done"><li class="s">カレンダーに登録</li><li class="s">担当者に通知</li><li class="s">お客さんへの案内文を用意</li></ul></div></div>
-</div><figcaption><span>見本の画面です</span><button type="button">もう一度見る</button></figcaption></figure>
+<figure class="movie"><video controls preload="metadata" playsinline src="console-walkthrough-call-a60595563c77.mp4#t=1" width="1280" height="860"></video>
+<figcaption>本物の画面に、見本の人を入れて撮りました（56秒・音声あり）</figcaption></figure>
+<h3 class="fit">この画面で<wbr>やっていること</h3>
+<ol class="feat">
+<li><b>応募が入ると、電話する人の一覧に並ぶ</b><span>どこから応募したか、前回の電話の結果、掛け直しの約束が1行に出ます。</span></li>
+<li><b>ボタン1つで電話がつながる</b><span>話しながら、同じ画面の欄に聞いたことを書いていけます。</span></li>
+<li><b>担当者全員の空き時間が出て、その場で予約</b><span>カレンダーへの登録と、本人に送る案内の文面までは自動です。</span></li>
+<li><b>LINEを登録していない人にはSMS</b><span>電話中に予約した人にも、案内が確実に届きます。</span></li>
+<li><b>掛け直しの約束が、その時間に一覧へ戻る</b><span>「また夕方に」と言われた人を忘れません。</span></li>
+<li><b>応募から最初の電話までの速さを、担当者ごとに見られる</b><span>誰が速く、どこで止まっているかが数字で分かります。</span></li>
+</ol>
+<figure class="movie"><video controls preload="metadata" playsinline src="console-walkthrough-after-943b33f53489.mp4#t=1" width="1280" height="860"></video>
+<figcaption>電話のあと：結果を残すと、次にやることまで自動で進む（72秒・音声あり）</figcaption></figure>
 <div class="us"><h3>うちでは</h3><p>電話の一覧、空き時間、話した内容のメモを1つの画面にまとめ、電話を切る前に予約まで決めています。</p></div>
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">誰がどこに電話したか分からず、二重に掛ける</span><span class="gain">掛ける相手と前回の結果が1画面で分かる</span></li><li><b>サロン・クリニック</b><span class="pain">電話を受けながら予約表を探して待たせる</span><span class="gain">空き時間がすぐ出て、その場で決まる</span></li><li><b>設備の点検</b><span class="pain">訪問日の調整で何度も電話する</span><span class="gain">担当者全員の空きから、1回で決められる</span></li></ul>
 </section>
 
-<section id="s3" data-name="会議：議事録ができる">
+<section id="s3" role="tabpanel" aria-labelledby="t-s3" tabindex="-1" data-name="会議：議事録ができる">
 <h2>会議が終わると、<wbr>議事録が<wbr>できている</h2>
 <p>Zoomで話した内容が文字になり、決まったことと次にやることに整理されます。</p>
 <figure class="stage"><div class="pair">
@@ -187,7 +204,7 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">商談の中身が、担当者の頭の中にしかない</span><span class="gain">話した内容と次の約束をチームで見られる</span></li><li><b>多店舗の経営</b><span class="pain">店長会議で決めたことが実行されない</span><span class="gain">誰が何をいつまでにやるかが残る</span></li><li><b>制作・建設</b><span class="pain">「言った、言わない」でもめる</span><span class="gain">打ち合わせの記録をすぐ確かめられる</span></li></ul>
 </section>
 
-<section id="s4" data-name="書類：下書きができる">
+<section id="s4" role="tabpanel" aria-labelledby="t-s4" tabindex="-1" data-name="書類：下書きができる">
 <h2>話した内容から、<wbr>書類の下書きが<wbr>できる</h2>
 <p>面談の記録をもとに、企業へ出す推薦書類の下書きをAIが作ります。最後は人が確認して仕上げます。</p>
 <figure class="stage"><div class="pair">
@@ -200,7 +217,7 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>保険・士業</b><span class="pain">聞き取りのあと、書類に書き写すのが大変</span><span class="gain">聞いた内容が入った下書きから始められる</span></li><li><b>建設・設備</b><span class="pain">現場から戻って、夜に報告書を書いている</span><span class="gain">話した内容から報告書の下書きができる</span></li><li><b>制作・広告</b><span class="pain">提案書を毎回ゼロから作っている</span><span class="gain">打ち合わせの内容から、たたき台ができる</span></li></ul>
 </section>
 
-<section id="s5" data-name="数字：毎晩届く">
+<section id="s5" role="tabpanel" aria-labelledby="t-s5" tabindex="-1" data-name="数字：毎晩届く">
 <h2>その日の数字が、<wbr>夜LINEに届く</h2>
 <p>誰かが集計して送る代わりに、平日の夜9時に自動でまとまって届きます。</p>
 <figure class="stage"><div class="two">
@@ -214,7 +231,7 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>飲食・小売</b><span class="pain">各店の売上を、毎日電話やLINEで集めている</span><span class="gain">全店の数字が、閉店後に1通で届く</span></li><li><b>運送・建設</b><span class="pain">現場の進み具合が、聞かないと分からない</span><span class="gain">その日の件数と遅れが、まとめて届く</span></li><li><b>営業会社</b><span class="pain">月末に集計して、初めて未達に気づく</span><span class="gain">目標までの残りが毎日分かる</span></li></ul>
 </section>
 
-<section id="s6" data-name="調べもの：AIが答える">
+<section id="s6" role="tabpanel" aria-labelledby="t-s6" tabindex="-1" data-name="調べもの：AIが答える">
 <h2>AIに聞くと、<wbr>社内の情報から<wbr>答えてくれる</h2>
 <p>求人や会社の資料をAIにつなぎました。詳しい人に聞かなくても、条件を言えば候補が出ます。</p>
 <figure class="stage"><div class="win chat"><div class="top">社内のAI</div><div class="talk">
@@ -227,7 +244,7 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <h3 class="fit">こんな会社の<wbr>役に立てます</h3><ul class="cases"><li><b>人の入れ替わりが多い店</b><span class="pain">同じ質問に、店長が何度も答えている</span><span class="gain">新人がスマホで手順を聞ける</span></li><li><b>製造・商社</b><span class="pain">過去の見積もりを知る人が1人しかいない</span><span class="gain">似た案件と当時の金額を探せる</span></li><li><b>介護・医療の事務</b><span class="pain">決まりが多く、調べるのに時間がかかる</span><span class="gain">資料のどこに書いてあるかまで出る</span></li></ul>
 </section>
 
-<section id="s7" data-name="こんな話を聞いたら">
+<section id="s7" role="tabpanel" aria-labelledby="t-s7" tabindex="-1" data-name="こんな話を聞いたら">
 <h2>こんな話を<wbr>聞いたら、<wbr>力になれそうです</h2>
 <ul class="ask">
 <li><a href="#s1"><span>「問い合わせは来るのに、返信が追いつかない」</span><span>すぐ連絡が届く仕組み</span></a></li>
@@ -237,16 +254,14 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
 <li><a href="#s5"><span>「月末にならないと数字が見えない」</span><span>毎晩届く数字</span></a></li>
 <li><a href="#s6"><span>「あの人が辞めたら、誰も分からなくなる」</span><span>社内のことに答えるAI</span></a></li>
 </ul>
-</section>
 
-<section id="s8" data-name="最初に聞きたいこと">
 <h2>最初に<wbr>聞きたいのは、<wbr>この3つです</h2>
 <ol class="three"><li>何に一番困っているか</li><li>今は誰が、どうやっているか</li><li>月に何件くらいあるか</li></ol>
 <p>同じ形のものがなくても大丈夫です。今の仕事のやり方に合わせて考えます。</p>
 </section>
 
 <div class="note">
-<p>画面はすべて見本で、人名・会社名・会話は架空です。実際の画面とは見た目が違います。</p>
+<p>電話のタブの動画は、本物の画面に見本の人を入れて撮りました。ほかのタブの画面は説明用の見本で、実物とは見た目が違います。人名・会社名・会話はすべて架空です。</p>
 <p>「応募が来たら」の数字だけは実測です。面談の対象になる応募について、導入前（2026年6月1日〜8月26日）と導入後（8月26日〜12月20日）を比べました。連絡までの時間は、連絡できた人の真ん中の値です。同じ時期に電話の画面なども変えたので、自動の連絡だけの効果ではありません。</p>
 <p>作った人：武者野（Gooner 人材事業部）</p>
 </div>
@@ -265,9 +280,20 @@ button{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;padding:8px 
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);play(e.target)}})},{rootMargin:'0px 0px -25% 0px'});
     figs.forEach(function(f){io.observe(f)});
   }else figs.forEach(play);
-  var secs=document.querySelectorAll('section'),w=document.getElementById('where');
-  function here(){var n='はじめに';secs.forEach(function(s){if(s.getBoundingClientRect().top<140)n=s.dataset.name});if(w.textContent!==n)w.textContent=n}
-  addEventListener('scroll',here,{passive:true});here();
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]')),panels=tabs.map(function(a){return document.getElementById(a.getAttribute('aria-controls'))});
+  panels.forEach(function(p,i){if(i<panels.length-1){var d=document.createElement('p');d.className='next';var n=document.createElement('a');n.href='#'+panels[i+1].id;n.textContent='次のタブ：'+tabs[i+1].querySelector('b').textContent+' →';d.appendChild(n);p.appendChild(d)}});
+  function show(id,focus){
+    var k=Math.max(0,panels.findIndex(function(p){return p.id===id}));
+    tabs.forEach(function(a,i){a.setAttribute('aria-selected',i===k?'true':'false');a.tabIndex=i===k?0:-1});
+    panels.forEach(function(p,i){p.hidden=i!==k;if(i!==k)p.querySelectorAll('video').forEach(function(v){v.pause()})});
+    tabs[k].scrollIntoView({block:'nearest',inline:'nearest'});
+    var f=panels[k].querySelector('.stage');if(f)play(f);
+    if(focus){scrollTo(0,0);panels[k].focus({preventScroll:true})}
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#s"]');if(!a)return;e.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);show(id,true)});
+  document.querySelector('.tabs').addEventListener('keydown',function(e){var k=tabs.indexOf(document.activeElement);if(k<0)return;var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=tabs[(k+d+tabs.length)%tabs.length];n.focus();n.click()});
+  addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
+  show(location.hash.slice(1),false);
 })();
 </script>
 </body>
