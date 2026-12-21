@@ -5,129 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>仕事が人を待たずに進む仕組み｜Gooner</title>
-<style>
-:root{
-  color-scheme:light;
-  --bg:#f3f5f6;--surface:#fff;--sunk:#e6ebec;--text:#1c2224;--sub:#3e474b;--border:#c9d2d5;--edge:#6e7b80;
-  --accent:#0a5647;--on-accent:#fff;--tint:#dff0eb;--on-tint:#0b4034;
-  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:72px;
-}
-@media (prefers-color-scheme:dark){:root{
-  color-scheme:dark;
-  --bg:#14181a;--surface:#1e2427;--sunk:#252c30;--text:#e6e9ea;--sub:#c3ccd0;--border:#3d484d;--edge:#87959b;
-  --accent:#86d9c3;--on-accent:#0c2a23;--tint:#1d3f37;--on-tint:#d3f3ea;
-}}
-*{box-sizing:border-box}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
-h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
-@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
-h1{font-size:clamp(1.75rem,6vw,2.75rem)}
-h2{font-size:clamp(1.5rem,4.4vw,2rem)}
-h3{font-size:1.125rem}
-p{max-width:38em;text-wrap:pretty}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-main{width:min(1040px,100%);margin:auto;padding:var(--s4) max(16px,env(safe-area-inset-left)) var(--s5)}
-
-.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
-.tabs{display:flex;width:min(1040px,100%);margin:auto;overflow-x:auto}
-.tabs a{flex:1 1 auto;display:block;padding:10px 6px 8px;color:var(--text);text-decoration:none;line-height:1.4;border-bottom:4px solid transparent;text-align:center;white-space:nowrap;font-size:.9375rem;font-weight:700}
-.tabs span{display:none;font-weight:400;font-size:.875rem;color:var(--sub)}
-.tabs a:hover{background:var(--tint)}
-.tabs a[aria-selected=true]{border-bottom-color:var(--accent);background:var(--tint);color:var(--on-tint)}
-.tabs a[aria-selected=true] span{color:var(--on-tint)}
-@media (min-width:700px){.tabs a{font-size:1rem;padding-inline:12px}.tabs span{display:block}}
-
-.js section[role=tabpanel][hidden]{display:none}
-section:focus{outline:none}
-section+section{margin-top:var(--s5)}
-.js section+section{margin-top:0}
-section > p{margin-top:var(--s1)}
-.who{color:var(--sub);font-size:1rem}
-.lead{margin-top:var(--s2);font-size:1.125rem}
-h2.sub{margin-top:var(--s5)}
-.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:var(--s2);margin-top:var(--s3)}
-.big div{background:var(--surface);border:1px solid var(--border);padding:var(--s2);line-height:1.5}
-.big .top{background:var(--tint);color:var(--on-tint);border-color:transparent}
-.big dt{font-weight:700}
-.big dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:4px}
-.big .was{white-space:nowrap}
-.big .now{font-size:2.25rem;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--accent)}
-.big .top .now{color:inherit}
-.big .how{display:block;width:100%;margin-top:4px;font-size:.875rem}
-.basis{margin-top:var(--s1);font-size:.875rem;line-height:1.6;color:var(--sub)}
-
-.ask{list-style:none;margin-top:var(--s3);background:var(--surface);border:1px solid var(--border)}
-.ask li+li{border-top:1px solid var(--border)}
-.ask a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px var(--s3);padding:var(--s2);color:var(--text);text-decoration:none;line-height:1.6}
-.ask a span:last-child{color:var(--accent);text-decoration:underline}
-@supports (word-break:auto-phrase){.ask a span,.who,.steps b,.steps span,.pain,.gain,.facts dd{word-break:auto-phrase}}
-.ask a:hover{background:var(--tint);color:var(--on-tint)}
-.ask a:hover span:last-child{color:inherit}
-.steps{list-style:none;counter-reset:f;margin-top:var(--s3);display:grid;gap:var(--s2)}
-.steps li{counter-increment:f;display:grid;grid-template-columns:2.25em minmax(0,1fr);gap:0 8px;line-height:1.6}
-.steps li::before{content:counter(f);grid-row:span 2;width:1.75em;height:1.75em;border-radius:50%;background:var(--accent);color:var(--on-accent);text-align:center;font-weight:700;line-height:1.75em}
-.steps span{color:var(--sub)}
-.facts{margin-top:var(--s3);display:grid;gap:var(--s2);border-top:1px solid var(--border);padding-top:var(--s2)}
-.facts div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:var(--s2);line-height:1.6}
-.facts dt{font-weight:700}
-.three{margin:var(--s2) 0 0 1.5em}
-.three li{padding-left:4px;margin-bottom:4px}
-.contact{margin-top:var(--s4);background:var(--accent);color:var(--on-accent);padding:var(--s3);border-radius:8px}
-.contact h2{font-size:clamp(1.25rem,4vw,1.5rem)}
-.contact p{margin-top:var(--s1);font-size:1.125rem}
-.note{margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--border);color:var(--sub)}
-.note p+p{margin-top:8px}
-
-.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
-.ba div{background:var(--surface);border:1px solid var(--border);padding:var(--s2);line-height:1.6}
-.ba .now{background:var(--tint);color:var(--on-tint);border-color:transparent}
-.ba dt{font-weight:700;margin-bottom:4px}
-.movie{margin-top:var(--s4)}
-.movie video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--edge)}
-.movie figcaption{margin-top:var(--s1);color:var(--sub);font-size:.875rem;line-height:1.5}
-.feat{list-style:none;margin-top:var(--s2);display:grid;gap:var(--s2)}
-.feat li{border-left:4px solid var(--accent);padding-left:var(--s2);line-height:1.6}
-.feat b{display:block}
-.feat span{color:var(--sub)}
-.fit{margin-top:var(--s4)}
-.cases{list-style:none;margin-top:var(--s1);border-top:1px solid var(--border)}
-.cases li{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,1fr);gap:4px var(--s3);padding:12px 0;border-bottom:1px solid var(--border);line-height:1.6}
-.pain{color:var(--sub)}
-.gain{color:var(--accent);font-weight:700}
-.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--border)}
-.next a{display:inline-block;min-height:44px;padding:10px 16px;border:1px solid var(--edge);border-radius:6px;background:var(--surface);text-decoration:none;font-weight:700;line-height:1.5}
-.next a.go{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-area-inset-left)) var(--s4);border-top:1px solid var(--border);color:var(--sub)}
-@media (max-width:760px){
-  .ba,.cases li{grid-template-columns:minmax(0,1fr)}
-  .ask a{grid-template-columns:minmax(0,1fr)}
-  .facts div{grid-template-columns:minmax(0,1fr);gap:0}
-}
-</style>
+<link rel="stylesheet" href="gooner-ai-works-7ef9a299086d.css">
+<style>h1,h2,h3{word-break:auto-phrase}</style>
 </head>
 <body class="no-js">
-<div class="bar" data-chrome><nav class="tabs" role="tablist" aria-label="ページの中身"><a role="tab" id="t-s0" href="#s0" aria-controls="s0">はじめに<span>相談の流れ</span></a><a role="tab" id="t-s1" href="#s1" aria-controls="s1">問い合わせ<span>すぐ連絡</span></a><a role="tab" id="t-s7" href="#s7" aria-controls="s7">LINE<span>もう一度聞かない</span></a><a role="tab" id="t-s2" href="#s2" aria-controls="s2">電話<span>その場で予約</span></a><a role="tab" id="t-s3" href="#s3" aria-controls="s3">会議<span>議事録</span></a><a role="tab" id="t-s5" href="#s5" aria-controls="s5">書類<span>下書きまで</span></a><a role="tab" id="t-s6" href="#s6" aria-controls="s6">数字<span>毎晩届く</span></a><a role="tab" id="t-s4" href="#s4" aria-controls="s4">調べもの<span>AIが答える</span></a></nav></div>
+<div class="bar" data-chrome><nav class="tabs" role="tablist" aria-label="ページの中身"><a role="tab" id="t-s0" href="#s0" aria-controls="s0">はじめに<span>全体の流れ</span></a><div class="grp" role="presentation"><span class="ch" aria-hidden="true">1 お客さんを逃さない</span><div class="gt" role="presentation"><a role="tab" id="t-s1" href="#s1" aria-controls="s1">問い合わせ<span>すぐ連絡</span></a><a role="tab" id="t-s7" href="#s7" aria-controls="s7"><i class="rec" title="おすすめ">★</i>LINE<span>もう一度聞かない</span></a><a role="tab" id="t-s2" href="#s2" aria-controls="s2"><i class="rec" title="おすすめ">★</i>電話<span>その場で予約</span></a></div></div><div class="grp" role="presentation"><span class="ch" aria-hidden="true">2 担当者の手間を消す</span><div class="gt" role="presentation"><a role="tab" id="t-s3" href="#s3" aria-controls="s3">会議<span>議事録</span></a><a role="tab" id="t-s5" href="#s5" aria-controls="s5">書類<span>下書きまで</span></a><a role="tab" id="t-s4" href="#s4" aria-controls="s4">調べもの<span>AIが答える</span></a></div></div><div class="grp" role="presentation"><span class="ch" aria-hidden="true">3 数字で直す</span><div class="gt" role="presentation"><a role="tab" id="t-s6" href="#s6" aria-controls="s6"><i class="rec" title="おすすめ">★</i>数字<span>毎晩届く</span></a></div></div></nav></div>
 <main>
-
 <section id="s0" role="tabpanel" aria-labelledby="t-s0" tabindex="-1">
 <p class="who">人材紹介の会社 Gooner が、自社で毎日使っている仕組みです</p>
-<h1>問い合わせへの<wbr>最初の連絡を<wbr>自動にして、<wbr>9時間から<wbr>7分に</h1>
-<p class="lead">人の手が空くのを待っていた仕事を、待たずに進む形に作り変えました。同じ形のものを、あなたの会社の仕事に合わせて作れます。</p>
-<dl class="big">
-<div class="top"><dt>連絡できないまま終わる人</dt><dd><span class="was">22.6%</span><span aria-hidden="true">→</span><span class="now">6.5%</span></dd></div>
-<div><dt>最初の連絡までの時間</dt><dd><span class="was">約9時間</span><span aria-hidden="true">→</span><span class="now">7分</span><span class="how">半分の人には7分以内に届く</span></dd></div>
-<div><dt>LINEに登録してくれた人</dt><dd><span class="was">25.6%</span><span aria-hidden="true">→</span><span class="now">55.5%</span><span class="how">このあともLINEでやり取りを続けられる人</span></dd></div>
-</dl>
-<p class="basis">実測。自社の求人への応募で、導入前と導入後を比べました（条件はこのタブのいちばん下）。</p>
+<h1>操作が<wbr>全部残るから、<wbr>数字で<wbr>直せる</h1>
+<div class="pick"><p class="pickh">まず、この3つを見てください</p><ol><li><a href="#s7"><b>LINE</b><span>フォームに書いたことを、LINE でもう一度聞かない</span><em>動画54秒・見る →</em></a></li><li><a href="#s2"><b>電話</b><span>電話しながら、その場で予約まで終わる</span><em>動画56秒・見る →</em></a></li><li><a href="#s6"><b>数字</b><span>毎晩、その日の数字が LINE に届く</span><em>動画34秒・見る →</em></a></li></ol></div>
+<figure class="loop" id="loop"><figcaption>1周の流れ</figcaption><ol><li class="st1"><b><span>1</span>記録</b><strong>お客さんの操作が全部残る</strong><small>問い合わせた・URL を押した・LINE に登録した・予約した・電話の結果</small><p class="to"><a href="#s1">問い合わせ</a><a href="#s7">LINE</a><a href="#s2">電話</a></p></li><li class="st2"><b><span>2</span>見える</b><strong>前と後を数字で比べる</strong><small>残った記録から集めて比べる。毎晩届くのは応募と面談の数まで（どの段で落ちたかの表は準備中）</small><p class="to"><a href="#ex">実例</a><a href="#s6">数字</a><span class="slot" data-slot="funnel" hidden></span><span class="slot" data-slot="roas" hidden></span></p></li><li class="st3"><b><span>3</span>直す</b><strong>落ちた所を直す</strong><small>例: 最初の連絡を、人の電話から自動の SMS に変えた</small><p class="to"><a href="#s1">問い合わせ</a></p></li><li class="st4"><b><span>4</span>測る</b><strong>直した後をまた測る</strong><small>直した後の数字が、前より動いたかを見る</small><p class="to"><a href="#ex">実例</a></p></li></ol><p class="back" aria-hidden="true">↻ 4から1へ戻って、もう1周</p></figure>
+<div class="ex" id="ex"><p class="exh">実例（実測）</p><p>SMS で LINE の入口を自動で案内する流れ（<a href="#s1">問い合わせ</a>・<a href="#s7">LINE</a> のタブ）に変えた前と後で、LINE に登録してくれた人が</p><p class="exn"><span>25.6%</span><span aria-hidden="true">→</span><strong>55.5%</strong></p><p class="basis">導入前446人と導入後676人の比較。同じ時期に電話の画面なども変えています。数字は残った記録から集めました（条件はこのタブのいちばん下）。</p></div>
+<p class="side">会議・書類・調べもののタブは、この1周とは別の「社内の手間を減らす」側です。</p>
 
 <h2 class="sub">こんなこと、<wbr>ありませんか</h2>
 <ul class="ask">
 <li><a href="#s1"><span>「問い合わせは来るのに、返事が追いつかない」</span><span>すぐ連絡が届く仕組み</span></a></li>
 <li><a href="#s7"><span>「フォームに書いてもらったのに、LINEでまた名前と用件を聞いている」</span><span>フォームとLINEをつなぐ仕組み</span></a></li>
-<li><a href="#s2"><span>「誰がどのお客さんに対応したか分からない」</span><span>電話と予約の画面</span></a></li>
+<li><a href="#s2"><span>「電話のたびに、表とカレンダーを行き来している」</span><span>電話と予約の画面</span></a></li>
 <li><a href="#s3"><span>「会議で決めたことが、そのまま流れてしまう」</span><span>会議の記録</span></a></li>
 <li><a href="#s5"><span>「聞き取りのあと、同じ内容を書類に打ち直している」</span><span>書類の下書き</span></a></li>
 <li><a href="#s6"><span>「数字を集めて、報告を書くだけで時間が過ぎる」</span><span>毎晩届く数字</span></a></li>
@@ -156,126 +52,87 @@ footer{width:min(1040px,100%);margin:auto;padding:var(--s3) max(16px,env(safe-ar
 </div>
 
 <div class="note">
-<p>動画は、実際に使っている仕組みを動かして撮りました。お客様の情報が映らないよう、人・会社・数字はすべて架空の見本に差し替えています。</p>
-<p>上の3つの数字はすべて実測です。最初の連絡には、自動で届くSMSも含みます。自社の求人への応募のうち面談の対象になる応募で、導入前（2026年6月1日〜8月26日の446人）と導入後（8月26日〜12月20日の676人）を比べました。連絡までの時間は、連絡できた人の真ん中の値です。同じ時期に電話の画面なども変えており、季節も違うので、自動の連絡だけの効果ではありません。</p>
+<p>動画は、実際に使っている仕組みを動かして撮りました。お客様の情報が映らないよう、人・会社は架空の見本に差し替えています（スマホの画面だけは作図です）。％と時間の数字は実測で、「担当者がやること ○つ」は図の担当者の箱を数えたものです。</p>
+<p>上の数字は実測です。自社の求人への応募のうち面談の対象になる応募で、導入前（2026年6月1日から、自動の連絡を始めた8月26日11時53分の直前までの446人）と導入後（その時刻から12月20日までの676人）を比べました。最初の連絡には自動で届く SMS も含み、連絡までの時間は連絡できた人の真ん中の値です。同じ時期に電話の画面なども変えており、季節も違うので、自動の連絡だけの効果ではありません。</p>
 </div>
 </section>
-
 <section id="s1" role="tabpanel" aria-labelledby="t-s1" tabindex="-1">
-<h2>問い合わせが来たら、<wbr>すぐ<wbr>連絡が届く</h2>
-<p>うちでは、求人への応募がこの「問い合わせ」です。応募が入ると、お礼と次の案内が本人のスマホに自動で届きます。</p>
-<dl class="big">
-<div class="top"><dt>連絡できないまま終わる人</dt><dd><span class="was">22.6%</span><span aria-hidden="true">→</span><span class="now">6.5%</span></dd></div>
-<div><dt>最初の連絡までの時間</dt><dd><span class="was">約9時間</span><span aria-hidden="true">→</span><span class="now">7分</span><span class="how">半分の人には7分以内に届く</span></dd></div>
-<div><dt>LINEに登録してくれた人</dt><dd><span class="was">25.6%</span><span aria-hidden="true">→</span><span class="now">55.5%</span><span class="how">このあともLINEでやり取りを続けられる人</span></dd></div>
-</dl>
-<p class="basis">実測。導入前446人と導入後676人の比較です（条件は「はじめに」のいちばん下）。</p>
-<dl class="ba"><div><dt>前は</dt><dd>応募に気づいた担当者が、手が空いた時に電話していた。半分の人は、最初の連絡まで約9時間かそれ以上待っていた。</dd></div><div class="now"><dt>今は</dt><dd>応募のすぐ後に、お礼と次の案内のSMSが本人のスマホに届く。応募した記録も自動で残る。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-apply-c7313c1f547d.mp4#t=1" width="1280" height="860"></video><figcaption>応募が入ってから、本人にSMSが届き、記録が残るまで（<span data-dur>41秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>不動産</b><span class="pain">反響は来るのに、返事をする前に他社で決まる</span><span class="gain">問い合わせのすぐ後に、内見の案内が届く</span></li><li><b>スクール・教室</b><span class="pain">資料請求のあと、体験に来てもらえない</span><span class="gain">すぐに体験の日程を選べる案内が届く</span></li><li><b>修理・リフォーム</b><span class="pain">現場に出ていて、見積もりの返事が夜になる</span><span class="gain">先に写真のお願いが届き、夜には見積もれる</span></li></ul>
+<div class="hd"><h2>問い合わせから<wbr>数分で、<wbr>自動で<wbr>連絡が届く</h2><a class="dur" href="#v-apply">▶ 動画31秒</a></div>
+<p class="lead2">うちでは、求人への応募がこの「問い合わせ」です。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:8"></div><div class="band ls" style="--c:2;--re:8"></div><div class="band lp" style="--c:3;--re:8"></div><div class="band lc" style="--c:5;--re:8"></div><div class="band ls" style="--c:6;--re:8"></div><div class="band lp" style="--c:7;--re:8"></div><div class="k o lc" style="--r:3;--c:1"><small>問い合わせた直後</small><b>フォームから問い合わせる</b></div><div class="k o lp" style="--r:4;--c:3"><small>手が空いたとき</small><b>問い合わせに気づく</b></div><div class="k o lp" style="--r:5;--c:3"><small>そのあと</small><b>一覧に手で書き写す</b></div><div class="k o lp" style="--r:6;--c:3"><small>手が空いたとき</small><b>電話で最初の連絡をする</b></div><div class="k o lc" style="--r:7;--c:1"><small>真ん中の人で約9時間後</small><b>やっと最初の連絡が届く</b></div><div class="k n lc" style="--r:3;--c:5"><small>問い合わせた直後</small><b>フォームから問い合わせる</b></div><div class="k n ls wow" style="--r:4;--c:6"><em class="star">ここがすごい</em><small>数分後（真ん中の人で7分）</small><b>お礼と次の案内が、SMS で自動で届く</b><a class="shot" href="aiworks-apply-c7313c1f547d.mp4#t=8.57" data-t="8.57" aria-label="動画のこの場面（9秒）から再生"><img src="aiworks-still-apply1-897ee0dcf537.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 8秒から</span></a></div><div class="k n lp gone" style="--r:4;--c:7"><s>気づくのを待つ</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:5;--c:6"><small>同時に</small><b>担当者の画面（コンソール）に1行で並ぶ</b><a class="shot" href="aiworks-apply-c7313c1f547d.mp4#t=13.42" data-t="13.42" aria-label="動画のこの場面（13秒）から再生"><img src="aiworks-still-apply2-468d5da141f7.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 13秒から</span></a></div><div class="k n lp gone" style="--r:5;--c:7"><s>手で書き写す</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:6;--c:6"><small>そのあと</small><b>送った記録と本人の返信が、同じ画面に残る</b><a class="shot" href="aiworks-apply-c7313c1f547d.mp4#t=21.57" data-t="21.57" aria-label="動画のこの場面（22秒）から再生"><img src="aiworks-still-apply3-61dc65f4f414.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 21秒から</span></a></div><div class="k n lp" style="--r:7;--c:7"><small>そのあと</small><b>電話で話す（先に SMS が届いている）</b></div><div class="sum o" style="--r:8;--c:1/4"><b>最初の連絡: 人が電話できるまで待つ</b><span>1件あたり 担当者がやること 3つ</span></div><div class="sum n" style="--r:8;--c:5/8"><b>最初の連絡: 自動の SMS が数分で届く</b><span>1件あたり 担当者がやること 3つ → 1つ（上の図の箱）</span></div></div></div>
+<p class="basis">時間は実測（条件は「はじめに」のいちばん下）。</p>
+<figure class="movie"><video id="v-apply" controls preload="metadata" playsinline src="aiworks-apply-c7313c1f547d.mp4#t=8.57" width="1280" height="860"></video><figcaption>応募が入ってから、本人に SMS が届き、記録が残るまで（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+<figure class="entry"><figcaption>どこから来ても、同じ1件に</figcaption><ul class="ins"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>自社のホームページ・LP のフォーム</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 10h8"/></svg><span>LINE公式アカウントのメニュー</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>電話（担当者がコンソールで話して、その場で予約）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>求人サイト・ポータルサイト（届く通知メールを読み取る）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>予約サイト（届く通知メールを読み取る）</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="7.5" r=".8"/></svg><span>Instagram のプロフィールのリンク</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Googleマップ（ビジネスプロフィール）のリンク</span><em class="can">つなげる形</em></li></ul><div class="arrow" aria-hidden="true">↓</div><ul class="sinks"><li>担当者の画面（コンソール）に1件として並ぶ</li><li>Googleカレンダーに入る</li><li>LINE公式アカウント（未登録なら SMS）から本人に届く</li></ul><p>通知メールかフォームで届くものなら、ほぼつながります（うちでは求人サイト4つの通知メールで実際に動いています）。</p><p class="legend">「つなげる形」は、同じ作りでつなげられるもの（うちではまだ動かしていません）。</p></figure>
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>不動産</b><span>問い合わせのすぐ後に、内見の案内が届く</span></li><li><b>スクール・教室</b><span>すぐに体験の日程を選べる案内が届く</span></li><li><b>修理・リフォーム</b><span>先に写真のお願いが届き、夜には見積もれる</span></li></ul>
+<div class="keep"><h3>このタブで残るデータ</h3><ul><li><a href="#loop">問い合わせの時刻</a></li><li><a href="#loop">最初の連絡を送った時刻</a></li><li><a href="#loop">本人の返信</a></li></ul></div>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s7">次：LINE →</a></p>
 </section>
-
 <section id="s7" role="tabpanel" aria-labelledby="t-s7" tabindex="-1">
-<h2>フォームに<wbr>書いたことを、<wbr>LINEで<wbr>もう一度<wbr>聞かない</h2>
-<p>ホームページのフォームに書いてからLINEを登録すると、また名前と用件を聞かれる。お客さんの側で、よくある体験です。裏で人が手で突き合わせているからです。うちでは、問い合わせ（うちの場合は求人への応募）の直後に、その人専用のLINEの入口を送り、登録した時点で自動で結んでいます。動画は、それをスクールの問い合わせに置き換えた見本です。</p>
-<dl class="big">
-<div class="top"><dt>LINEに登録してくれた人</dt><dd><span class="was">25.6%</span><span aria-hidden="true">→</span><span class="now">55.5%</span><span class="how">このあともLINEでやり取りを続けられる人</span></dd></div>
-</dl>
-<p class="basis">実測。導入前446人と導入後676人の比較です。同じ時期に最初の連絡の自動化なども入れており、この仕組みだけの効果ではありません（条件は「はじめに」のいちばん下）。</p>
-<dl class="ba"><div><dt>前は</dt><dd>全員に同じLINEの入口を案内していた。登録した人が誰なのかは、名前を聞き直して、担当者が手で結んでいた。</dd></div><div class="now"><dt>今は</dt><dd>送ったすぐ後に、その人専用のLINEの案内が届く。専用の入口から登録した瞬間に結ばれ、最初の1通から名前と用件が入っている。予約・確定・前日のお知らせまでLINEで進み、担当の一覧にも自動で載る。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-line-c78eb4b9a0e7.mp4#t=1" width="1280" height="860"></video><figcaption>フォームを送ってから、LINEで予約し、担当の一覧に載るまで（<span data-dur>54秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>病院・クリニック</b><span class="pain">ネット予約とLINEで、同じ患者さんが別人として並ぶ</span><span class="gain">予約した人に、来院の案内を名前入りでLINEで送れる</span></li><li><b>サロン</b><span class="pain">予約フォームとLINEで、同じ人が別人として並ぶ</span><span class="gain">1人のお客さんとして、予約とやり取りがまとまる</span></li><li><b>不動産</b><span class="pain">反響のフォームとLINEの問い合わせを、担当者が手で照らし合わせる</span><span class="gain">登録した瞬間に結ばれ、照らし合わせが要らない</span></li><li><b>スクール・教室</b><span class="pain">資料請求の人がLINEに来ても、誰だか分からない</span><span class="gain">名前と用件が分かった状態で、体験の日程を案内できる</span></li></ul>
-<p>対象は、自社のフォームや予約ページから来るお問い合わせです。要るのは、LINE公式アカウントと、今お使いのフォームや予約のページです（無ければ一緒に考えます）。</p>
+<div class="hd"><h2>フォームに<wbr>書いたことを、<wbr>LINEで<wbr>もう一度<wbr>聞かない</h2><a class="dur" href="#v-line">▶ 動画54秒</a></div>
+<p class="lead2">うちでは求人の応募で動いています（動画はスクールに置き換えた見本）。要るのは LINE公式アカウントと、今のフォームか予約ページです。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:9"></div><div class="band ls" style="--c:2;--re:9"></div><div class="band lp" style="--c:3;--re:9"></div><div class="band lc" style="--c:5;--re:9"></div><div class="band ls" style="--c:6;--re:9"></div><div class="band lp" style="--c:7;--re:9"></div><div class="k o lc" style="--r:3;--c:1"><small>問い合わせ</small><b>フォームに名前と用件を書く</b></div><div class="k o lc" style="--r:4;--c:1"><small>そのあと</small><b>みんなと同じ入口から LINE を友だち追加</b></div><div class="k o lc" style="--r:5;--c:1"><small>友だち追加の直後</small><b>また名前と用件を聞かれる</b></div><div class="k o lp" style="--r:6;--c:3"><small>返事が来たら</small><b>名前で探して、手で照らし合わせる</b></div><div class="k o lp" style="--r:7;--c:3"><small>予約</small><b>別の画面（電話・予約表）で予約を取る</b></div><div class="k n lc" style="--r:3;--c:5"><small>問い合わせ</small><b>フォームに名前と用件を書く</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=10.36" data-t="10.36" aria-label="動画のこの場面（10秒）から再生"><img src="aiworks-still-line2-c36b3151969a.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 10秒から</span></a></div><div class="k n ls" style="--r:4;--c:6"><small>送った直後</small><b>その人専用の LINE の入口を出す</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=16.96" data-t="16.96" aria-label="動画のこの場面（17秒）から再生"><img src="aiworks-still-line3-63a6661f7b70.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 16秒から</span></a></div><div class="k n ls wow" style="--r:5;--c:6"><em class="star">ここがすごい</em><small>友だち追加の直後</small><b>最初の1通が、名前と用件をもう知っている</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=22.3" data-t="22.3" aria-label="動画のこの場面（22秒）から再生"><img src="aiworks-still-line4-0b85586db93c.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 22秒から</span></a></div><div class="k n lc gone" style="--r:5;--c:5"><s>もう一度書く</s><b class="stamp">不要</b></div><div class="k n lc" style="--r:6;--c:5"><small>そのまま</small><b>LINE から空きを選んで予約</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=28.17" data-t="28.17" aria-label="動画のこの場面（28秒）から再生"><img src="aiworks-still-line5-315816407996.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 28秒から</span></a></div><div class="k n lp gone" style="--r:6;--c:7"><s>予約の取り次ぎ</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:7;--c:6"><small>確定・前の日</small><b>確定と前日のお知らせが LINE に届く</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=32.51" data-t="32.51" aria-label="動画のこの場面（33秒）から再生"><img src="aiworks-still-line6-da0da350f084.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 32秒から</span></a></div><div class="k n ls" style="--r:8;--c:6"><small>登録した時点で</small><b>自動で結ばれ、担当者の画面に「LINE登録済み」が付く</b><a class="shot" href="aiworks-line-c78eb4b9a0e7.mp4#t=42.71" data-t="42.71" aria-label="動画のこの場面（43秒）から再生"><img src="aiworks-still-line7-adb5a6b76f87.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 42秒から</span></a></div><div class="k n lp gone" style="--r:8;--c:7"><s>手で照らし合わせる</s><b class="stamp">不要</b></div><div class="sum o" style="--r:9;--c:1/4"><b>1件あたり 担当者がやること 2つ</b><span>お客さんが名前と用件を書くのは2回</span></div><div class="sum n" style="--r:9;--c:5/8"><b>1件あたり 担当者がやること 2つ → 0つ（上の図の箱）</b><span>お客さんが書くのは1回</span></div></div></div>
+
+<figure class="movie"><video id="v-line" controls preload="metadata" playsinline src="aiworks-line-c78eb4b9a0e7.mp4#t=22.3" width="1280" height="860"></video><figcaption>フォームを送ってから、LINE で予約し、担当の一覧に載るまで（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+<figure class="entry"><figcaption>どこから来ても、同じ1件に</figcaption><ul class="ins"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>自社のホームページ・LP のフォーム</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 10h8"/></svg><span>LINE公式アカウントのメニュー</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>電話（担当者がコンソールで話して、その場で予約）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>求人サイト・ポータルサイト（届く通知メールを読み取る）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>予約サイト（届く通知メールを読み取る）</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="7.5" r=".8"/></svg><span>Instagram のプロフィールのリンク</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Googleマップ（ビジネスプロフィール）のリンク</span><em class="can">つなげる形</em></li></ul><div class="arrow" aria-hidden="true">↓</div><ul class="sinks"><li>担当者の画面（コンソール）に1件として並ぶ</li><li>Googleカレンダーに入る</li><li>LINE公式アカウント（未登録なら SMS）から本人に届く</li></ul><p>通知メールかフォームで届くものなら、ほぼつながります（うちでは求人サイト4つの通知メールで実際に動いています）。</p><p class="legend">「つなげる形」は、同じ作りでつなげられるもの（うちではまだ動かしていません）。</p></figure>
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>病院・クリニック</b><span>予約した人に、来院の案内を名前入りで送れる</span></li><li><b>サロン</b><span>予約とやり取りが、1人のお客さんにまとまる</span></li><li><b>不動産</b><span>登録した瞬間に結ばれ、照らし合わせが要らない</span></li><li><b>スクール・教室</b><span>名前と用件が分かった状態で、体験を案内できる</span></li></ul>
+<div class="keep"><h3>このタブで残るデータ</h3><ul><li><a href="#loop">案内の URL を押した時刻</a></li><li><a href="#loop">LINE に登録した時刻</a></li><li><a href="#loop">予約の有無</a></li></ul></div>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s2">次：電話 →</a></p>
 </section>
-
 <section id="s2" role="tabpanel" aria-labelledby="t-s2" tabindex="-1">
-<h2>電話しながら、<wbr>予約まで<wbr>終わる</h2>
-<p>誰に電話するか、いつ空いているか、何を話したか。バラバラだったものを1つの画面にまとめました。</p>
-<dl class="ba"><div><dt>前は</dt><dd>電話する人の一覧、担当者の予定、話したメモが、別々の表とカレンダーにあった。</dd></div><div class="now"><dt>今は</dt><dd>1つの画面で、電話をしながら予約まで決められる。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=1" width="1280" height="860"></video><figcaption>応募が入ってから面談の予約まで（<span data-dur>83秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">この画面で<wbr>できること</h3>
-<ul class="feat">
-<li><b>電話しながら、その場で予約</b><span>担当者全員の空き時間が出ます。カレンダーへの登録と、本人への案内の文面は自動です。</span></li>
-<li><b>掛け直しの約束を忘れない</b><span>「また夕方に」と言われた人が、その時間に一覧へ戻ってきます。</span></li>
-<li><b>誰が速いか、数字で見える</b><span>応募から最初の電話までの速さを、担当者ごとに見られます。</span></li>
-</ul>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">誰がどこに電話したか分からず、二重に掛ける</span><span class="gain">掛ける相手と前回の結果が1画面で分かる</span></li><li><b>サロン・クリニック</b><span class="pain">予約の確認や変更の電話で、予約表を何度も開く</span><span class="gain">空き時間を見ながら、その場で取り直せる</span></li><li><b>設備の点検</b><span class="pain">訪問日の調整で何度も電話する</span><span class="gain">担当者全員の空きから、1回で決められる</span></li></ul>
+<div class="hd"><h2>電話しながら、<wbr>その場で<wbr>予約まで<wbr>終わる</h2><a class="dur" href="#v-exec">▶ 動画56秒</a></div>
+<p class="lead2">電話する人・担当者の空き・話したメモを、1つの画面にまとめました。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:9"></div><div class="band ls" style="--c:2;--re:9"></div><div class="band lp" style="--c:3;--re:9"></div><div class="band lc" style="--c:5;--re:9"></div><div class="band ls" style="--c:6;--re:9"></div><div class="band lp" style="--c:7;--re:9"></div><div class="k o lp" style="--r:3;--c:3"><small>電話の前</small><b>表を見て、次に電話する人を探す</b></div><div class="k o lc" style="--r:4;--c:1"><small>電話で</small><b>担当者と話す</b></div><div class="k o lp" style="--r:4;--c:3"><small>電話しながら</small><b>メモを別の表に書く</b></div><div class="k o lp" style="--r:5;--c:3"><small>空きを探すとき</small><b>別のカレンダーで担当者の予定を見る</b></div><div class="k o lp" style="--r:6;--c:3"><small>決まったら</small><b>カレンダーに手で予定を入れる</b></div><div class="k o lp" style="--r:7;--c:3"><small>そのあと</small><b>案内の文面を手で打つ</b></div><div class="k n ls" style="--r:3;--c:6"><small>問い合わせが来たら</small><b>担当者の画面の一覧に自動で並ぶ</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=13.13" data-t="13.13" aria-label="動画のこの場面（13秒）から再生"><img src="aiworks-still-exec2-4ca55b796b4f.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 13秒から</span></a></div><div class="k n lp gone" style="--r:3;--c:7"><s>人を探す</s><b class="stamp">不要</b></div><div class="k n lc" style="--r:4;--c:5"><small>電話で</small><b>担当者と話す</b></div><div class="k n lp" style="--r:4;--c:7"><small>電話しながら</small><b>同じ画面に聞き取りを残す</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=18.93" data-t="18.93" aria-label="動画のこの場面（19秒）から再生"><img src="aiworks-still-exec3-92efffcebdfc.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 18秒から</span></a></div><div class="k n ls wow" style="--r:5;--c:6"><em class="star">ここがすごい</em><small>その場で</small><b>担当者全員の空きが Googleカレンダーから出る</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=23.58" data-t="23.58" aria-label="動画のこの場面（24秒）から再生"><img src="aiworks-still-exec4-e5bde5895d91.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 23秒から</span></a></div><div class="k n lp" style="--r:5;--c:7"><small>電話のまま</small><b>空きを押して確定</b></div><div class="k n ls" style="--r:6;--c:6"><small>押したら</small><b>Googleカレンダーへの登録まで自動</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=29.44" data-t="29.44" aria-label="動画のこの場面（29秒）から再生"><img src="aiworks-still-exec5-62ac98178806.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 29秒から</span></a></div><div class="k n lp gone" style="--r:6;--c:7"><s>予定の手入力</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:7;--c:6"><small>確定のあと</small><b>本人への案内の文面ができる（LINE 未登録なら SMS）</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=39.31" data-t="39.31" aria-label="動画のこの場面（39秒）から再生"><img src="aiworks-still-exec7-3258e9f0efe6.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 39秒から</span></a></div><div class="k n lp" style="--r:7;--c:7"><small>そのまま</small><b>文面は打たずに、確かめて送る</b></div><div class="k n ls" style="--r:8;--c:6"><small>「また夕方に」</small><b>掛け直しの約束が、その時間に一覧へ戻る</b><a class="shot" href="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=46.56" data-t="46.56" aria-label="動画のこの場面（47秒）から再生"><img src="aiworks-still-exec8-2176febbbdc6.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 46秒から</span></a></div><div class="sum o" style="--r:9;--c:1/4"><b>1件あたり 担当者がやること 5つ</b><span>使う画面 3つ（電話の表・メモの表・カレンダー）</span></div><div class="sum n" style="--r:9;--c:5/8"><b>1件あたり 担当者がやること 5つ → 3つ（上の図の箱）</b><span>使う画面 1つ</span></div></div></div>
+
+<figure class="movie"><video id="v-exec" controls preload="metadata" playsinline src="console-walkthrough-exec-5d3a91c7e0b4.mp4#t=23.58" width="1280" height="860"></video><figcaption>応募が入ってから面談の予約まで（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+<figure class="entry"><figcaption>どこから来ても、同じ1件に</figcaption><ul class="ins"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>自社のホームページ・LP のフォーム</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 3v-3H4z"/><path d="M8 10h8"/></svg><span>LINE公式アカウントのメニュー</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span>電話（担当者がコンソールで話して、その場で予約）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>求人サイト・ポータルサイト（届く通知メールを読み取る）</span><em class="ok">動いている</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg><span>予約サイト（届く通知メールを読み取る）</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.5" cy="7.5" r=".8"/></svg><span>Instagram のプロフィールのリンク</span><em class="can">つなげる形</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Googleマップ（ビジネスプロフィール）のリンク</span><em class="can">つなげる形</em></li></ul><div class="arrow" aria-hidden="true">↓</div><ul class="sinks"><li>担当者の画面（コンソール）に1件として並ぶ</li><li>Googleカレンダーに入る</li><li>LINE公式アカウント（未登録なら SMS）から本人に届く</li></ul><p>通知メールかフォームで届くものなら、ほぼつながります（うちでは求人サイト4つの通知メールで実際に動いています）。</p><p class="legend">「つなげる形」は、同じ作りでつなげられるもの（うちではまだ動かしていません）。</p></figure>
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>営業会社</b><span>掛ける相手と前回の結果が1画面で分かる</span></li><li><b>サロン・クリニック</b><span>空き時間を見ながら、その場で取り直せる</span></li><li><b>設備の点検</b><span>担当者全員の空きから、1回で訪問日を決める</span></li></ul>
+<div class="keep"><h3>このタブで残るデータ</h3><ul><li><a href="#loop">電話した時刻と結果</a></li><li><a href="#loop">聞き取りの中身</a></li><li><a href="#loop">予約した日時</a></li><li><a href="#loop">掛け直しの約束</a></li></ul></div>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s3">次：会議 →</a></p>
 </section>
-
 <section id="s3" role="tabpanel" aria-labelledby="t-s3" tabindex="-1">
-<h2>会議のあと、<wbr>決まったことが<wbr>残る</h2>
-<p>会議のあと一言頼むと、録画の文字起こしから要約と図解ができ、その会議のフォルダに当日の資料と一緒に入ります（今はZoomの会議で使っています）。要約には、決まったこと・まだ決まっていないこと・次にやることが分けて書かれます。</p>
-<dl class="ba"><div><dt>前は</dt><dd>録画を聞き直して、メモを起こしていた。</dd></div><div class="now"><dt>今は</dt><dd>録画を聞き直さずに、決まったことと次にやることを確かめられる。</dd></div></dl>
-<p>Zoomについてくる要約との違いは、まだ決まっていないことと次にやることが分けて残り、いつも使うフォルダに資料と一緒に入ることです。</p>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-minutes-42162b699346.mp4#t=1" width="1280" height="860"></video><figcaption>会議の文字起こしから、議事録と図解ができるまで（<span data-dur>27秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>営業会社</b><span class="pain">商談の中身が、担当者の頭の中にしかない</span><span class="gain">話した内容と次の約束をチームで見られる</span></li><li><b>多店舗の経営</b><span class="pain">店長会議で決めたことが実行されない</span><span class="gain">決まったことと次にやることが残る</span></li><li><b>制作・建設</b><span class="pain">「言った、言わない」でもめる</span><span class="gain">打ち合わせの記録をすぐ確かめられる</span></li></ul>
+<div class="hd"><h2>会議のあと、<wbr>決まったことが<wbr>3行で<wbr>先に出る</h2><a class="dur" href="#v-minutes">▶ 動画20秒</a></div>
+<p class="lead2">今は Zoom の会議で使っています。Zoom の要約と違い、まだ決まっていないことと次にやることが分かれ、いつものフォルダに資料と一緒に入ります。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs noc" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:7"></div><div class="band ls" style="--c:2;--re:7"></div><div class="band lp" style="--c:3;--re:7"></div><div class="band lc" style="--c:5;--re:7"></div><div class="band ls" style="--c:6;--re:7"></div><div class="band lp" style="--c:7;--re:7"></div><div class="k o lp" style="--r:3;--c:3"><small>会議のあと</small><b>録画を聞き直す</b></div><div class="k o lp" style="--r:4;--c:3"><small>聞きながら</small><b>メモを起こす</b></div><div class="k n lp" style="--r:3;--c:7"><small>会議のあと</small><b>AI に「議事録にして」と頼む</b></div><div class="k n ls wow" style="--r:4;--c:6"><em class="star">ここがすごい</em><small>すぐ</small><b>決まったこと・まだ決まっていないこと・次にやること（担当と期限）に分けて要約</b><a class="shot" href="aiworks-minutes-42162b699346.mp4#t=6.18" data-t="6.18" aria-label="動画のこの場面（6秒）から再生"><img src="aiworks-still-minutes1-b663a87f0092.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 6秒から</span></a></div><div class="k n lp gone" style="--r:4;--c:7"><s>聞き直してメモを起こす</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:5;--c:6"><small>同時に</small><b>話した人ごとの文字起こしと図解1枚が、当日の資料と一緒にその会議のフォルダへ</b><a class="shot" href="aiworks-minutes-42162b699346.mp4#t=15.66" data-t="15.66" aria-label="動画のこの場面（16秒）から再生"><img src="aiworks-still-minutes3-0effbec4e240.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 15秒から</span></a></div><div class="k n ls" style="--r:6;--c:6"><small>あとで</small><b>要約の行から、元の発言にいつでも戻れる</b><a class="shot" href="aiworks-minutes-42162b699346.mp4#t=19.49" data-t="19.49" aria-label="動画のこの場面（19秒）から再生"><img src="aiworks-still-minutes4-1ab761b9f577.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 19秒から</span></a></div><div class="sum o" style="--r:7;--c:1/4"><b>会議1回あたり 担当者がやること 2つ</b><span>録画を聞き直して、人が書く</span></div><div class="sum n" style="--r:7;--c:5/8"><b>会議1回あたり 担当者がやること 2つ → 1つ（上の図の箱）</b><span>人がするのは頼むことだけ</span></div></div></div>
+
+<figure class="movie"><video id="v-minutes" controls preload="metadata" playsinline src="aiworks-minutes-42162b699346.mp4#t=6.18" width="1280" height="860"></video><figcaption>会議の文字起こしから、議事録と図解ができるまで（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>営業会社</b><span>話した内容と次の約束をチームで見られる</span></li><li><b>多店舗の経営</b><span>店長会議の決まったことと次にやることが残る</span></li><li><b>制作・建設</b><span>打ち合わせの記録をすぐ確かめられる</span></li></ul>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s5">次：書類 →</a></p>
 </section>
-
 <section id="s5" role="tabpanel" aria-labelledby="t-s5" tabindex="-1">
-<h2>面談の記録から、<wbr>応募書類の<wbr>下書きがそろう</h2>
-<p>うちでは、面談の記録と本人の履歴書の情報が、この「元の話」です。そこから、履歴書と職務経歴書の下書きができます。志望動機は、本人が面談で話した内容をもとに、応募先ごとに強調する点を変えた下書きを出します。下書きは、担当者が確かめて直し、本人にも確かめてから使います。</p>
-<dl class="ba"><div><dt>前は</dt><dd>面談のあと、聞いた内容を見ながら、書類を一から手で書いていた。</dd></div><div class="now"><dt>今は</dt><dd>面談の記録と履歴書の情報から、学歴・職歴・資格が決まった書き方で並んだ下書きができる。人は確かめて直す。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-docs-5d0e8b72c91f.mp4#t=1" width="1280" height="860"></video><figcaption>面談の記録から、履歴書・職務経歴書・応募先ごとの志望動機の下書きができるまで（<span data-dur>49秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>工務店・リフォーム</b><span class="pain">打ち合わせのメモから、見積書を一から作り直している</span><span class="gain">メモと単価表から、見積書の下書きが出る</span></li><li><b>士業の事務所</b><span class="pain">聞き取った内容を、書類の形に毎回打ち直している</span><span class="gain">聞き取りのメモから、書類の下書きがそろう</span></li><li><b>学校・教室</b><span class="pain">面談の内容を、報告書にまとめるのに時間がかかる</span><span class="gain">メモを残すと、報告書の下書きができる</span></li></ul>
-<p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s6">次：数字 →</a></p>
-</section>
+<div class="hd"><h2>聞いた内容から、<wbr>書類の<wbr>下書きがそろう</h2><a class="dur" href="#v-docs">▶ 動画49秒</a></div>
+<p class="lead2">うちでは面談のメモから、履歴書・職務経歴書・志望動機の下書きを作っています。見積書や報告書も同じ形です。下書きは人が確かめてから使います。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs noc" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:8"></div><div class="band ls" style="--c:2;--re:8"></div><div class="band lp" style="--c:3;--re:8"></div><div class="band lc" style="--c:5;--re:8"></div><div class="band ls" style="--c:6;--re:8"></div><div class="band lp" style="--c:7;--re:8"></div><div class="k o lp" style="--r:3;--c:3"><small>面談で</small><b>話を聞く</b></div><div class="k o lp" style="--r:4;--c:3"><small>面談のあと</small><b>履歴書を一から手で書く</b></div><div class="k o lp" style="--r:5;--c:3"><small>そのあと</small><b>職務経歴書を一から手で書く</b></div><div class="k o lp" style="--r:6;--c:3"><small>そのあと</small><b>応募先ごとに志望動機を書く</b></div><div class="k n lp" style="--r:3;--c:7"><small>面談で</small><b>話を聞いて、メモに残す</b><a class="shot" href="aiworks-docs-5d0e8b72c91f.mp4#t=9.89" data-t="9.89" aria-label="動画のこの場面（10秒）から再生"><img src="aiworks-still-docs2-673755cb9757.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 9秒から</span></a></div><div class="k n ls wow" style="--r:4;--c:6"><em class="star">ここがすごい</em><small>メモから</small><b>履歴書の学歴・職歴・資格が、決まった書き方で並ぶ</b><a class="shot" href="aiworks-docs-5d0e8b72c91f.mp4#t=16.33" data-t="16.33" aria-label="動画のこの場面（16秒）から再生"><img src="aiworks-still-docs3-b2eedb48bb7f.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 16秒から</span></a></div><div class="k n lp gone" style="--r:4;--c:7"><s>履歴書を一から書く</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:5;--c:6"><small>同じメモから</small><b>職務経歴書の要約と、期間ごとの経歴</b><a class="shot" href="aiworks-docs-5d0e8b72c91f.mp4#t=28.04" data-t="28.04" aria-label="動画のこの場面（28秒）から再生"><img src="aiworks-still-docs5-dbee63958c21.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 28秒から</span></a></div><div class="k n lp gone" style="--r:5;--c:7"><s>職務経歴書を一から書く</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:6;--c:6"><small>同じメモから</small><b>応募先ごとに書き分けた志望動機の下書き</b><a class="shot" href="aiworks-docs-5d0e8b72c91f.mp4#t=40.89" data-t="40.89" aria-label="動画のこの場面（41秒）から再生"><img src="aiworks-still-docs7-0de625d012e9.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 40秒から</span></a></div><div class="k n lp gone" style="--r:6;--c:7"><s>志望動機を一から書く</s><b class="stamp">不要</b></div><div class="k n lp" style="--r:7;--c:7"><small>最後に</small><b>確かめて直し、本人にも確かめる</b></div><div class="sum o" style="--r:8;--c:1/4"><b>1件あたり 担当者がやること 4つ</b><span>一から書く書類 3つ</span></div><div class="sum n" style="--r:8;--c:5/8"><b>1件あたり 担当者がやること 4つ → 2つ（上の図の箱）</b><span>一から書く書類 0・確かめて直す</span></div></div></div>
 
-<section id="s6" role="tabpanel" aria-labelledby="t-s6" tabindex="-1">
-<h2>毎晩、<wbr>その日の数字が<wbr>チームに届く</h2>
-<p>うちでは、その日の応募の数、担当ごとの面談と企業への推薦の数、今月の目標までの進み具合を、毎晩チームのLINEに1通届けています。集めて、まとめて、送るところは自動です（元の件数は人が入力しています）。</p>
-<dl class="ba"><div><dt>前は</dt><dd>毎晩、担当者が数字を集めて、報告を書いて送っていた。</dd></div><div class="now"><dt>今は</dt><dd>集めて、まとめて、送るところが自動になり、毎晩1通が届く。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-numbers-b946dd393ee1.mp4#t=1" width="1280" height="860"></video><figcaption>毎晩届く1通の中身（応募の数・担当ごとの数・目標までの進み具合）（<span data-dur>43秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>多店舗の経営</b><span class="pain">店ごとの数字を集めて回るだけで、報告が遅れる</span><span class="gain">毎晩、店ごとの数字が1通で届く</span></li><li><b>営業会社</b><span class="pain">週の数字が、会議の直前にならないと出ない</span><span class="gain">進み具合を、毎晩チームで見られる</span></li><li><b>スクール・教室</b><span class="pain">申し込みの数を、あとから数え直している</span><span class="gain">その日の申し込みが、夜に1通で届く</span></li></ul>
+<figure class="movie"><video id="v-docs" controls preload="metadata" playsinline src="aiworks-docs-5d0e8b72c91f.mp4#t=16.33" width="1280" height="860"></video><figcaption>面談の記録から、履歴書・職務経歴書・応募先ごとの志望動機の下書きができるまで（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>工務店・リフォーム</b><span>打ち合わせのメモと単価表から、見積書の下書きが出る</span></li><li><b>士業の事務所</b><span>聞き取りのメモから、書類の下書きがそろう</span></li><li><b>学校・教室</b><span>メモを残すと、報告書の下書きができる</span></li></ul>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s4">次：調べもの →</a></p>
 </section>
-
 <section id="s4" role="tabpanel" aria-labelledby="t-s4" tabindex="-1">
-<h2>AIに聞くと、<wbr>社内の資料から<wbr>答えてくれる</h2>
-<p>求人や取引先の会社の資料をAIにつなぎました。詳しい人に聞かなくても、聞くと、答えと、どの資料のどこに書いてあるかが出ます。</p>
-<dl class="ba"><div><dt>前は</dt><dd>会社や求人のことは、詳しい人に聞くか、資料を探していた。</dd></div><div class="now"><dt>今は</dt><dd>AIに聞くと、答えと一緒に元の資料の場所が出るので、その場で確かめられる。</dd></div></dl>
-<figure class="movie"><video controls preload="metadata" playsinline src="aiworks-ask-a446f572ab37.mp4#t=1" width="1280" height="860"></video><figcaption>担当者が1社の勤務地と研修をAIに聞くと、元の資料つきで答えが返る（<span data-dur>20秒</span>・音声あり・横向きの全画面で文字が読めます）</figcaption></figure>
-<h3 class="fit">たとえば、<wbr>こう置き換えられます</h3><ul class="cases"><li><b>人の入れ替わりが多い店</b><span class="pain">同じ質問に、店長が何度も答えている</span><span class="gain">新人がスマホで手順を聞ける</span></li><li><b>製造・商社</b><span class="pain">過去の見積もりが、共有フォルダに散らばっている</span><span class="gain">似た案件と当時の金額を探せる</span></li><li><b>介護・医療の事務</b><span class="pain">決まりが多く、調べるのに時間がかかる</span><span class="gain">答えと、元の決まりのページが並んで出る</span></li></ul>
+<div class="hd"><h2>社内の資料に、<wbr>すぐ<wbr>答えが返る</h2><a class="dur" href="#v-ask">▶ 動画14秒</a></div>
+<p class="lead2">うちでは求人や取引先の会社の資料を AI につなぎました。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs noc" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:6"></div><div class="band ls" style="--c:2;--re:6"></div><div class="band lp" style="--c:3;--re:6"></div><div class="band lc" style="--c:5;--re:6"></div><div class="band ls" style="--c:6;--re:6"></div><div class="band lp" style="--c:7;--re:6"></div><div class="k o lp" style="--r:3;--c:3"><small>分からないとき</small><b>詳しい人に聞くか、資料を探す</b></div><div class="k o lp" style="--r:4;--c:3"><small>相手の手が空くまで</small><b>答えを待つ</b></div><div class="k n lp" style="--r:3;--c:7"><small>分からないとき</small><b>AI に聞く</b></div><div class="k n ls wow" style="--r:4;--c:6"><em class="star">ここがすごい</em><small>その場で</small><b>答えと、元の資料のどこに書いてあるかが出る</b><a class="shot" href="aiworks-ask-a446f572ab37.mp4#t=8.05" data-t="8.05" aria-label="動画のこの場面（8秒）から再生"><img src="aiworks-still-ask1-edcd14f2835c.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 8秒から</span></a></div><div class="k n lp gone" style="--r:4;--c:7"><s>人を待つ・資料を探す</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:5;--c:6"><small>そのまま</small><b>元の資料を、答えと並べて出す</b><a class="shot" href="aiworks-ask-a446f572ab37.mp4#t=13.72" data-t="13.72" aria-label="動画のこの場面（14秒）から再生"><img src="aiworks-still-ask2-5016df99cf41.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 13秒から</span></a></div><div class="sum o" style="--r:6;--c:1/4"><b>答えが出るまで：人の手が空くのを待つ</b><span>分かる人に聞くか、自分で探す</span></div><div class="sum n" style="--r:6;--c:5/8"><b>答えが出るまで：その場</b><span>元の資料と並べて確かめられる</span></div></div></div>
+
+<figure class="movie"><video id="v-ask" controls preload="metadata" playsinline src="aiworks-ask-a446f572ab37.mp4#t=8.05" width="1280" height="860"></video><figcaption>担当者が1社の勤務地と研修を AI に聞くと、元の資料つきで答えが返る（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>人の入れ替わりが多い店</b><span>新人がスマホで手順を聞ける</span></li><li><b>製造・商社</b><span>似た案件と当時の金額を探せる</span></li><li><b>介護・医療の事務</b><span>答えと元の決まりのページが並んで出る</span></li></ul>
+<p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s6">次：数字 →</a></p>
+</section>
+<section id="s6" role="tabpanel" aria-labelledby="t-s6" tabindex="-1">
+<div class="hd"><h2>毎晩、<wbr>その日の数字が<wbr>LINEに届く</h2><a class="dur" href="#v-numbers">▶ 動画34秒</a></div>
+<p class="lead2">応募の数は自動で集め、面談・推薦の数だけ人が入力します。いまは毎晩の数を届けるところまでで、どの段で落ちたかの表は準備中です。</p>
+<div class="flowwrap"><div class="tog" role="group" aria-label="見る流れ"><button type="button" data-show="n" aria-pressed="true">これなら</button><button type="button" data-show="o" aria-pressed="false">従来</button><button type="button" data-show="b" aria-pressed="false">両方</button></div><div class="vs noc" data-show="n"><div class="h o" style="--r:1;--c:1/4">従来</div><div class="h n" style="--r:1;--c:5/8">これなら</div><div class="lh lc" style="--r:2;--c:1">お客さん</div><div class="lh ls" style="--r:2;--c:2">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:3">担当者</div><div class="lh lc" style="--r:2;--c:5">お客さん</div><div class="lh ls" style="--r:2;--c:6">仕組み（AI）</div><div class="lh lp" style="--r:2;--c:7">担当者</div><div class="band lc" style="--c:1;--re:7"></div><div class="band ls" style="--c:2;--re:7"></div><div class="band lp" style="--c:3;--re:7"></div><div class="band lc" style="--c:5;--re:7"></div><div class="band ls" style="--c:6;--re:7"></div><div class="band lp" style="--c:7;--re:7"></div><div class="k o lp" style="--r:3;--c:3"><small>毎日</small><b>面談・推薦の数を入力する</b></div><div class="k o lp" style="--r:4;--c:3"><small>毎晩</small><b>数字を集める</b></div><div class="k o lp" style="--r:5;--c:3"><small>そのあと</small><b>報告を書く</b></div><div class="k o lp" style="--r:6;--c:3"><small>そのあと</small><b>チームの LINE に送る</b></div><div class="k n lp" style="--r:3;--c:7"><small>毎日</small><b>面談・推薦の数を入力する</b></div><div class="k n ls" style="--r:4;--c:6"><small>毎晩</small><b>応募の数を求人サイトごとに集める</b><a class="shot" href="aiworks-numbers-b946dd393ee1.mp4#t=12.93" data-t="12.93" aria-label="動画のこの場面（13秒）から再生"><img src="aiworks-still-numbers2-3771e0507050.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 12秒から</span></a></div><div class="k n lp gone" style="--r:4;--c:7"><s>数字を集める</s><b class="stamp">不要</b></div><div class="k n ls" style="--r:5;--c:6"><small>同時に</small><b>担当ごとの面談・推薦の数と、今月の目標までをまとめる</b><a class="shot" href="aiworks-numbers-b946dd393ee1.mp4#t=19.73" data-t="19.73" aria-label="動画のこの場面（20秒）から再生"><img src="aiworks-still-numbers3-c244216e2bdf.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 19秒から</span></a></div><div class="k n lp gone" style="--r:5;--c:7"><s>報告を書く</s><b class="stamp">不要</b></div><div class="k n ls wow" style="--r:6;--c:6"><em class="star">ここがすごい</em><small>毎晩</small><b>チームの LINE に1通届く</b><a class="shot" href="aiworks-numbers-b946dd393ee1.mp4#t=26.87" data-t="26.87" aria-label="動画のこの場面（27秒）から再生"><img src="aiworks-still-numbers4-13b25f0c7828.jpg" alt="" width="640" height="430" loading="lazy" decoding="async"><span>▶ 26秒から</span></a></div><div class="k n lp gone" style="--r:6;--c:7"><s>送る</s><b class="stamp">不要</b></div><div class="sum o" style="--r:7;--c:1/4"><b>毎晩 担当者がやること 4つ</b><span>毎晩の人の作業 4つ</span></div><div class="sum n" style="--r:7;--c:5/8"><b>毎晩 担当者がやること 4つ → 1つ（上の図の箱）</b><span>毎晩の人の作業は入力だけ</span></div></div></div>
+
+<figure class="movie"><video id="v-numbers" controls preload="metadata" playsinline src="aiworks-numbers-b946dd393ee1.mp4#t=26.87" width="1280" height="860"></video><figcaption>毎晩届く1通の中身（<span data-dur>—</span>・音声あり・上のコマを押すとその場面から）</figcaption></figure>
+
+<h3 class="fit">たとえば</h3><ul class="cases"><li><b>多店舗の経営</b><span>毎晩、店ごとの数字が1通で届く</span></li><li><b>営業会社</b><span>進み具合を、毎晩チームで見られる</span></li><li><b>スクール・教室</b><span>その日の申し込みが、夜に1通で届く</span></li></ul>
+<div class="keep"><h3>このタブで残るデータ</h3><ul><li><a href="#loop">日ごとの応募の数（求人サイトごと）</a></li><li><a href="#loop">担当ごとの面談・推薦の数</a></li><li><a href="#loop">今月の目標までの進み</a></li></ul></div>
 <p class="next"><a class="go" href="#contact">うちでもできるか聞く →</a><a href="#s0">はじめにへ戻る →</a></p>
 </section>
 
 </main>
 <footer data-chrome><p>作った人：武者野（Gooner）。自社の現場で使いながら作りました。</p></footer>
-<script>
-(function(){
-  document.body.className='js';
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  var panels=tabs.map(function(a){return document.getElementById(a.getAttribute('aria-controls'))});
-  function show(id,scroll){
-    var el=id&&document.getElementById(id);
-    var panel=el&&el.closest('[role=tabpanel]');
-    var k=Math.max(0,panels.indexOf(panel));
-    tabs.forEach(function(a,i){a.setAttribute('aria-selected',i===k?'true':'false');a.tabIndex=i===k?0:-1});
-    panels.forEach(function(p,i){p.hidden=i!==k;if(i!==k)p.querySelectorAll('video').forEach(function(v){v.pause()})});
-    if(!scroll)return;
-    if(el&&el!==panel){el.scrollIntoView({block:'start'})}else{scrollTo(0,0)}
-    panels[k].focus({preventScroll:true});
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href^="#"]');if(!a)return;
-    var id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;
-    e.preventDefault();history.replaceState(null,'','#'+id);show(id,true);
-  });
-  document.querySelector('.tabs').addEventListener('keydown',function(e){
-    var k=tabs.indexOf(document.activeElement);if(k<0)return;
-    var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
-    e.preventDefault();var n=tabs[(k+d+tabs.length)%tabs.length];n.focus();n.click();
-  });
-  addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
-  document.querySelectorAll('video').forEach(function(v){
-    var s=v.parentNode.querySelector('[data-dur]');if(!s)return;
-    v.addEventListener('loadedmetadata',function(){if(isFinite(v.duration)&&v.duration>0)s.textContent=Math.floor(v.duration)+'秒'});
-  });
-  show(location.hash.slice(1),!!location.hash);
-})();
-</script>
+<script src="gooner-ai-works-7ef9a299086d.js"></script>
 </body>
 </html>
