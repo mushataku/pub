@@ -84,9 +84,14 @@ td small,th small{display:block;font-size:14px;color:var(--sub);font-weight:400}
 .slide .body.show{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--gap);align-items:center;align-content:start}
 .show figure{margin:0}
 .show img{width:auto;max-width:100%;max-height:min(62vh,calc(100dvh - 330px));height:auto;border-radius:12px;border:1px solid var(--line);display:block}
-/* 2-1 の静止画は右の空き時間の表だけを見せる（左の札と下の字幕を映さない・元の静止画は紹介ページと共有） */
-.show .clip{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;width:min(100%,calc((100dvh - 340px)*4/3));border-radius:12px;border:1px solid var(--line)}
-.show .clip img{position:absolute;top:0;left:-72%;width:185%;max-width:none;max-height:none;border:0;border-radius:0}
+/* 紹介ページと共有の静止画から、命題に要る所だけを切り出す（下の字幕帯を映さない）。切り方は要素の style の --ar・--x・--y・--w */
+.crop{display:block;position:relative;overflow:hidden;aspect-ratio:var(--ar);border-radius:12px;border:1px solid var(--line)}
+.crop img,.show .crop img{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:auto;max-width:none;max-height:none;border:0;border-radius:0}
+.show .clip{width:min(100%,calc((100dvh - 340px)*4/3))}
+.pic{margin:0}
+.pic figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+.cover .pic{width:min(100%,calc(28vh*2.76))}
+.body.end>div{display:grid;gap:var(--gap)}
 .show figcaption{font-size:14px;color:var(--sub);margin-top:6px}
 .show .pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .show .pts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:18px}
@@ -157,6 +162,90 @@ td small,th small{display:block;font-size:14px;color:var(--sub);font-weight:400}
   .hdr{font-size:14px}
   .next li{font-size:18px}
   table{font-size:15px}
+  .cover .pic,.end .pic,.vs~.pic{display:none}
+}
+
+/* 横長の画面（会議室の画面・プロジェクター）: 字と絵を画面の高さに合わせて大きくし、中身で画面の下まで埋める */
+@media (min-width:761px) and (min-height:560px) and (min-aspect-ratio:4/3){
+  :root{--t:clamp(18px,3.2vh,36px);--t2:clamp(16px,2.4vh,26px);--h3:clamp(22px,4.6vh,50px);--gap:clamp(12px,2.4vh,30px)}
+  .slide{padding-top:calc(44px + 1.5vh);padding-bottom:calc(64px + 1.5vh)}
+  .js .slide.on{height:100dvh}
+  .hdr{font-size:var(--t2);top:clamp(10px,1.6vh,20px)}
+  .slide h2{font-size:clamp(28px,min(6vh,3.6vw),64px)}
+  [data-role=summary] h2{font-size:clamp(26px,min(5.2vh,3.2vw),56px)}
+  .slide .body{padding-top:clamp(8px,2vh,28px)}
+  .note,.show figcaption,.pic figcaption,.nums dt,.toc span,td small,th small{font-size:var(--t2)}
+  .lede,.show .pts li,.three span,.next li,.case p,.chips li,.flow li,.vs .say,.slide:not(.bk) table{font-size:var(--t)}
+  .vs h3,.three b{font-size:var(--h3)}
+
+  .cover{gap:1.8vh}
+  .cover h1{font-size:clamp(44px,min(10vh,6.6vw),140px)}
+  .cover .pic{width:min(100%,calc(25vh*2.34))}
+  .cover .pic figcaption{width:max-content;max-width:calc(100vw - 2*var(--pad))}
+  .cover .lead{font-size:clamp(20px,3.8vh,44px)}
+  .cover .by{font-size:var(--t)}
+
+  .nums{grid-template-columns:1fr;flex:1;grid-auto-rows:1fr}
+  .nums>div{display:flex;justify-content:space-between;align-items:center;gap:2vw;padding:.6vh 2.4vw}
+  .nums dt{font-size:var(--t)}
+  .nums dd{margin:0;font-size:clamp(26px,5.4vh,64px)}
+  .nums dd b{font-size:1.35em}
+
+  .toc{flex:1;grid-auto-rows:1fr}
+  .toc li{align-content:center;padding:1vh 2.4vw;gap:.4vh 2vw}
+  .toc b,.toc i{font-size:clamp(24px,5.2vh,58px)}
+  .toc span{font-size:var(--t)}
+
+  .tw{flex:1;min-height:0;display:flex;flex-direction:column}
+  .tw table{flex:1}
+  th,td{padding:.9vh 1.2vw;vertical-align:middle}
+  thead th{font-size:var(--t2)}
+  [data-sec="1-1"] tbody th{width:42%}
+  .nav output,.nav button{font-size:var(--t2)}
+
+  .vs>div{display:flex;flex-direction:column;gap:1.8vh;padding:2vh 2vw}
+  .vs .chips li,.vs .flow li,.vs .say{font-size:clamp(18px,3.2vh,36px)}
+  .vs~.pic,.end .pic{flex:1;min-height:0;container-type:size}
+  .vs~.pic .crop,.end .pic .crop{width:min(100cqw,calc((100cqh - 2.2em)*var(--ar)))}
+  .vs h3{margin:0}
+  .slide .vs{align-items:stretch}
+  .vs~.pic{display:flex;flex-direction:column;align-items:center}
+  .chips li,.flow li{padding:.8vh 1vw}
+
+  .slide .body.show{align-items:start}
+  .show{--fh:calc(100dvh - 11vh - 212px)}
+  .show img{width:min(100%,calc(var(--fh)*1.488));max-height:none}
+  .show .clip{width:min(100%,calc(var(--fh)*4/3))}
+  .show .pts{gap:1.6vh}
+  .show .pts li{padding:1.6vh 1.2vw;font-size:clamp(18px,3.6vh,40px)}
+  .play{font-size:var(--t2)}
+
+  .three{flex:1;align-items:stretch}
+  .three li{display:flex;flex-direction:column;justify-content:flex-start;gap:1.6vh;padding:3vh 1.8vw}
+  .three b{font-size:clamp(22px,5vh,56px)}
+  .three span{font-size:clamp(18px,3.8vh,42px)}
+  .three b{margin:0}
+
+  .ask{font-size:clamp(28px,min(6.4vh,3.4vw),76px)}
+  .end .lede{font-size:clamp(20px,3.8vh,44px)}
+  .slide .body.end{display:flex;flex-direction:column;justify-content:flex-start}
+
+  .bk p,.bk li{font-size:var(--t)}
+  .bk p,.bk ul{max-width:none}
+  .bk .qs{flex:1;grid-auto-rows:1fr;gap:1.4vh}
+  .bk .qs li{display:flex;align-items:center;padding:1vh 1.6vw}
+  .bk ul:not(.qs){display:grid;gap:1.4vh}
+  [data-sec=B2-1] p,[data-sec=B2-1] li{font-size:clamp(18px,min(3.7vh,2.4vw),42px)}
+  .bk th,.bk td{padding:.6vh 1.2vw}
+  .bk table{font-size:var(--t)}
+  [data-sec=B1-1] table{font-size:var(--t2)}
+  .next{flex:1;grid-auto-rows:1fr;gap:1.6vh}
+  .next li{align-items:center;padding:1vh 1.6vw;font-size:clamp(18px,3.5vh,40px)}
+  .next li::before{font-size:var(--t2)}
+  .case{max-width:none;padding:2.6vh 2vw;gap:1.4vh}
+  .case-h{font-size:var(--h3)}
+  .case p,.bk .case~p{font-size:clamp(20px,min(3.9vh,2.6vw),46px)}
+  .bk .tw~p{font-size:var(--t2)}
 }
 
 @media print{
