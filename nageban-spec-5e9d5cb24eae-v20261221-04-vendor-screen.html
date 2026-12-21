@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>業者さんの画面（申し込み・再発行・解約・質問）</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1c1c;--sub:#4a4a4a;--line:#c9c9c9;--card:#fff;--soft:#eef3fa;--acc:#0b57a4;
+--warn:#8a4b00;--warn-soft:#fdf1e2;--v:#0b57a4;--c:#7a3f99;--m:#1d6b35;--p:#a14a00;--l:#5b5b5b;--r:#00707a;--t:#9c1f3a;--y:#b0007a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.band{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;color:var(--sub)}
+.band a{color:var(--acc)}.band b{color:var(--fg)}
+main{max-width:42em;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.4;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.4;margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--line);scroll-margin-top:48px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 1em}ul,ol{padding-left:1.4em;margin:0 0 1em}li{margin:0 0 .4em}
+a{color:var(--acc)}
+.lead{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note{background:var(--soft);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--card)}
+.a-v{color:var(--v)}.a-c{color:var(--c)}.a-m{color:var(--m)}.a-p{color:var(--p)}.a-l{color:var(--l)}.a-r{color:var(--r)}.a-t{color:var(--t)}.a-y{color:var(--y)}
+.flow{list-style:none;padding:0;margin:0 0 20px;counter-reset:st}
+.flow>li{position:relative;margin:0 0 22px;padding:10px 12px 10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,var(--line));border-radius:8px;counter-increment:st}
+.flow>li::before{content:counter(st);position:absolute;left:-1px;top:-11px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);padding:0 4px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-21px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--sub)}
+.flow .who{margin-right:6px}.flow .what{display:block;margin-top:4px}
+.flow .br{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--warn-soft);font-size:14px;line-height:1.6}
+.flow .br::before{content:"分かれ道: ";font-weight:700;color:var(--warn)}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.src{font-size:14px;color:var(--sub)}.src code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px}
+.pages{list-style:none;padding:0}.pages li{margin:0 0 10px}
+.pages a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);min-height:44px}
+.pages a b{color:var(--acc)}.pages small{display:block;color:var(--sub);font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:8px;margin-top:32px;font-size:15px}
+nav.pn a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;line-height:1.7}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:inherit}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+svg .ph{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .ar{stroke:var(--sub);stroke-width:2;fill:none}
+svg .ah{fill:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub)}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+</style>
+<script type="application/json" id="spec-sources">
+{
+ "sources": [
+  {
+   "path": "docs/spec/vendorconsole/04-vendor-screen-1.md",
+   "heading": "#### 回線の申し込みの入口はカレンダーだけ（契約者カード・新しい契約者・一覧の全員のカレンダー）",
+   "hash": "7630d1510ba8"
+  },
+  {
+   "path": "docs/spec/vendorconsole/04-vendor-screen-1.md",
+   "heading": "#### 予約番号の様子（業者の画面のプル表示）",
+   "hash": "ea7bf354f689"
+  },
+  {
+   "path": "docs/spec/vendorconsole/04-vendor-screen-2.md",
+   "heading": "#### 予約番号を再発行",
+   "hash": "0c9735e8c6dd"
+  },
+  {
+   "path": "docs/spec/vendorconsole/04-vendor-screen-2.md",
+   "heading": "#### 回線の解約の依頼（業者の画面・全回線・管理の入口と、Job の段）",
+   "hash": "661485fde50d"
+  },
+  {
+   "path": "docs/spec/vendorconsole/04-vendor-screen-2.md",
+   "heading": "#### 💬 質問・困ったとき（AI の一次回答と担当者への引き継ぎを1つの入口で）",
+   "hash": "ced695562d4d"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="band"><a href="nageban-spec-5e9d5cb24eae-v20261221-00-map.html">ナゲバンの仕組み（図）</a> ／ <b>業者さんの画面</b></div>
+<main>
+<h1>業者さんの画面（申し込み・再発行・解約・質問）</h1>
+<p>業者さんの画面の階層そのものは<a href='https://mushataku.github.io/pub/mnp-console-structure-a5600b27991c.html'>MNP 依頼コンソールの構造</a>に本物の画面の写真があります。ここでは、業者さんとの話に直結する4つの流れだけを図にします。</p><div class="legend" aria-label="色の見方"><span class="chip a-v">業者さん</span><span class="chip a-m">クラウドの機械</span><span class="chip a-l">LinksMate</span><span class="chip a-t">拓也</span><span class="chip a-y">ゆうと</span></div><h2 id='add'>回線の申し込み（カレンダーだけが入口）</h2><ol class="flow">
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">「📅 回線の申し込み」のカレンダーで日を押し、その日に足す本数を入れる（1日5回線・月20回線まで）。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">前の日の回線が全部解約されてから、次の日の分を足す。</span><span class="br">稼働日が来月以降の2本目からは、その月に入る日の朝9時まで足さない（月をまたぐ料金を避けるため）。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">1回線ずつ申し込む。前払い残高が足りなければ「入金待ち」で止まる。</span></li>
+</ol><h2 id='reissue'>予約番号の再発行</h2><ol class="flow">
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">期限の4日前から（札が黄色「もうすぐ期限」）、回線の「再発行」を押す。確認は「前の番号は使えなくなります」。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">LinksMate で取り直して、新しい番号を画面に書く。</span><span class="br">自動で取れなければ「手配中」になり担当者（Claude）が対応する。解約の依頼がある回線には再発行のボタンが出ない。</span></li>
+</ol><h2 id='cancel'>回線の解約の依頼</h2><ol class="flow">
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">「この回線を解約する」か「すべて解約する」を押す（稼働日の当日以降で、予約番号が出ている回線だけ）。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">古い順に解約を押す。</span><span class="br">予約番号を出してから転出が終わるまでは LinksMate が解約を受け付けない → 画面に「M/D 以降に解約します」と出し、明けた日の9時に押す。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">月末日に、それより前に出した依頼は翌月1日に押す（月末日の解約も翌月末まで料金がかかるため）。済めば「解約済み（M/D）」。</span></li>
+</ol><h2 id='ask'>💬 質問・困ったとき</h2><ol class="flow">
+<li style="--lc:var(--v)"><span class="who"><span class="chip a-v">業者さん</span></span><span class="what">画面上の「💬 質問・困ったとき」に書く。</span></li>
+<li style="--lc:var(--m)"><span class="who"><span class="chip a-m">クラウドの機械</span></span><span class="what">AI がその場で答える。手順の質問はここで終わる。</span><span class="br">お金・本人確認の失敗・個別の事情・AI が答えられないものは、Discord に1質問1スレッドで立ち、拓也とゆうとが呼ばれる。</span></li>
+<li style="--lc:var(--y)"><span class="who"><span class="chip a-y">ゆうと</span></span><span class="what">スレッドの「💬 業者さんへ返事を書く」ボタンで返す（Claude に下書きを頼んでもよい）。</span><span class="br">スレッドに直接書いた発言は業者さんに届かない（社内の話し合いの場）。</span></li>
+</ol><h2 id='yuto'>ゆうとに来る場面と、そのときの手</h2><div class="tbl"><table><thead><tr><th>場面</th><th>ゆうとの手</th></tr></thead><tbody><tr><td>💬 のスレッドで呼ばれた</td><td>中身を読み、「業者さんへ返事を書く」ボタンで返す。返金・稼働日・取り消しの約束はゆうとが決める。</td></tr><tr><td>業者さん「月末なのに解約されない」</td><td>月末日に前もって出した依頼は翌月1日に押す決まり、と答える。</td></tr><tr><td>業者さん「再発行のボタンが無い」</td><td>期限の4日前より前か、解約の依頼が出ている回線。取り下げれば出る。</td></tr><tr><td>画面に「担当者が対応します」と出た回線</td><td>Claude に「この回線の予約番号の状況を調べて」と頼む。</td></tr></tbody></table></div><p class="card note"><b>困ったら</b>: mushik750 の Claude（claude.ai/code で bot-lab）に「この業者さんの回線の申し込み・解約の様子を見て」と頼めば、Claude がこの節の正本を読んで調べます。</p>
+<h2 id="src">この節の正本</h2><p class="src">この図は下の仕様の節を写したものです。食い違ったら仕様が正しく、図が古いです（図を描いた版を下に刻んであり、仕様が進むと機械が知らせます）。Claude に頼むときは、この見出しをそのまま渡すと早く当たります。</p><ul class="src"><li><code>docs/spec/vendorconsole/04-vendor-screen-1.md</code> の「回線の申し込みの入口はカレンダーだけ（契約者カード・新しい契約者・一覧の全員のカレンダー）」</li><li><code>docs/spec/vendorconsole/04-vendor-screen-1.md</code> の「予約番号の様子（業者の画面のプル表示）」</li><li><code>docs/spec/vendorconsole/04-vendor-screen-2.md</code> の「予約番号を再発行」</li><li><code>docs/spec/vendorconsole/04-vendor-screen-2.md</code> の「回線の解約の依頼（業者の画面・全回線・管理の入口と、Job の段）」</li><li><code>docs/spec/vendorconsole/04-vendor-screen-2.md</code> の「💬 質問・困ったとき（AI の一次回答と担当者への引き継ぎを1つの入口で）」</li></ul>
+<nav class="pn"><a href="nageban-spec-5e9d5cb24eae-v20261221-06-auto-wheel.html">← 自動の輪</a><a href="nageban-spec-5e9d5cb24eae-v20261221-05-money.html">お金 →</a></nav>
+<footer>版 v20261221（2026年12月21日の仕様から描いた）。人に見せた版は上書きせず、描き直すと別名の新しい版になります。</footer>
+</main>
+</body>
+</html>
