@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>星霊カードバトル（体験版）</title>
+<style>
+:root{--bg:#0f1220;--pn:#1b2038;--tx:#eef;--sub:#9aa3c7;--ac:#ffcc4d;--hp:#ff6b6b;--atk:#4dabff;--en:#3a1f2e;--me:#1f2e3a}
+@media (prefers-color-scheme:light){:root{--bg:#eef1fa;--pn:#fff;--tx:#1a1d2e;--sub:#5a6285;--en:#f7e3ea;--me:#e1eef7}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;user-select:none}
+.wrap{max-width:520px;margin:0 auto;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:100vh}
+.tag{font-size:11px;color:var(--sub);text-align:center}
+.side{border-radius:12px;padding:8px}
+.en{background:var(--en)}.me{background:var(--me)}
+.leader{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;background:var(--pn);font-weight:700;cursor:pointer;border:2px solid transparent}
+.leader.target{border-color:var(--hp);animation:pulse .8s infinite}
+.hp{color:var(--hp)}.pp{color:var(--ac)}
+.row{display:flex;gap:6px;min-height:92px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.card{width:68px;height:88px;border-radius:9px;background:var(--pn);border:2px solid #444a6a;position:relative;padding:4px;font-size:11px;cursor:pointer;transition:transform .15s}
+.card .n{font-weight:700;line-height:1.2}
+.card .e{font-size:24px;text-align:center;margin-top:2px}
+.card .c{position:absolute;top:-6px;left:-6px;background:var(--ac);color:#222;border-radius:50%;width:20px;height:20px;text-align:center;font-weight:800;line-height:20px}
+.card .a{position:absolute;bottom:2px;left:4px;color:var(--atk);font-weight:800;font-size:14px}
+.card .d{position:absolute;bottom:2px;right:4px;color:var(--hp);font-weight:800;font-size:14px}
+.card.ok{border-color:var(--ac)}
+.card.sel{transform:translateY(-8px);border-color:#fff;box-shadow:0 0 12px var(--ac)}
+.card.sleep{opacity:.6}
+.card.target{border-color:var(--hp);animation:pulse .8s infinite}
+.card.awk{background:linear-gradient(160deg,var(--pn),#6b4dff55)}
+.card .kw{font-size:9px;color:var(--sub)}
+.hand .card{width:62px;height:82px}
+@keyframes pulse{50%{box-shadow:0 0 12px var(--hp)}}
+.bar{display:flex;gap:6px}
+button{flex:1;padding:12px;border:0;border-radius:10px;font-size:15px;font-weight:700;background:var(--ac);color:#222;cursor:pointer}
+button.sub{background:#6b4dff;color:#fff}
+button:disabled{opacity:.4}
+.log{font-size:12px;color:var(--sub);text-align:center;min-height:18px}
+.over{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;font-size:28px;font-weight:800}
+</style></head><body>
+<div class="wrap">
+<div class="tag">見本で動く体験版 ／ 手札タップで召喚 → 自分のカード → 相手をタップで攻撃</div>
+<div class="side en">
+ <div class="leader" id="eL">👾 ライバル <span><span class="pp" id="ePP"></span>　❤ <span class="hp" id="eHP"></span>　🂠<span id="eHand"></span></span></div>
+ <div class="row" id="eBoard"></div>
+</div>
+<div class="log" id="log">あなたのターン</div>
+<div class="side me">
+ <div class="row" id="mBoard"></div>
+ <div class="leader" id="mL">🧑 あなた <span><span class="pp" id="mPP"></span>　❤ <span class="hp" id="mHP"></span>　覚醒 <span id="mAw"></span></span></div>
+ <div class="row hand" id="mHand"></div>
+</div>
+<div class="bar"><button class="sub" id="awBtn">覚醒させる</button><button id="endBtn">ターン終了</button></div>
+</div>
+<div class="over" id="over"><div id="overT"></div><button style="flex:0;padding:12px 30px" onclick="start()">もう一度</button></div>
+<script>
+const POOL=[
+ {n:"火トカゲ",e:"🦎",c:1,a:1,d:2},{n:"見習い剣士",e:"🗡️",c:1,a:2,d:1},
+ {n:"森の狼",e:"🐺",c:2,a:2,d:2,kw:"疾走"},{n:"盾の兵",e:"🛡️",c:2,a:1,d:4,kw:"守護"},
+ {n:"雷の鳥",e:"⚡",c:3,a:3,d:2,kw:"疾走"},{n:"岩ゴーレム",e:"🪨",c:3,a:2,d:5,kw:"守護"},
+ {n:"氷の魔女",e:"🧊",c:4,a:4,d:4,kw:"登場:2ダメ"},{n:"黒騎士",e:"🐴",c:5,a:5,d:5},
+ {n:"古の竜",e:"🐉",c:6,a:7,d:6},{n:"癒しの精",e:"🧚",c:2,a:1,d:2,kw:"登場:回復3"}
+];
+let S;const $=id=>document.getElementById(id);
+const deck=()=>{let d=[];for(let i=0;i<3;i++)POOL.forEach(p=>d.push({...p}));return d.sort(()=>Math.random()-.5)};
+function mk(){return{hp:20,max:0,pp:0,deck:deck(),hand:[],board:[],aw:2}}
+function start(){S={me:mk(),en:mk(),turn:"me",sel:null,over:false,t:0};$("over").style.display="none";
+ for(let i=0;i<3;i++){draw(S.me);draw(S.en)}begin("me")}
+function draw(p){if(p.deck.length&&p.hand.length<8)p.hand.push(p.deck.pop())}
+function begin(w){S.turn=w;const p=S[w];p.max=Math.min(10,p.max+1);p.pp=p.max;draw(p);p.awUsed=false;
+ p.board.forEach(c=>{c.can=true});log(w=="me"?"あなたのターン":"ライバルのターン…");render();if(w=="en")setTimeout(ai,700)}
+function log(t){$("log").textContent=t}
+function guards(p){return p.board.filter(c=>c.kw=="守護")}
+function play(w,i){const p=S[w],o=S[w=="me"?"en":"me"],c=p.hand[i];if(c.c>p.pp||p.board.length>=5)return false;
+ p.pp-=c.c;p.hand.splice(i,1);const u={...c,can:c.kw=="疾走"};p.board.push(u);
+ if(c.kw=="登場:2ダメ"){if(o.board.length){const t=o.board.reduce((a,b)=>b.a>a.a?b:a);t.d-=2}else o.hp-=2}
+ if(c.kw=="登場:回復3")p.hp=Math.min(20,p.hp+3);
+ clean();log((w=="me"?"":"ライバル: ")+c.n+" を召喚");return true}
+function attack(w,ai,ti){const p=S[w],o=S[w=="me"?"en":"me"],a=p.board[ai];if(!a||!a.can)return;
+ if(ti==="L"){if(guards(o).length)return;o.hp-=a.a;log(a.n+" がリーダーに "+a.a+" ダメージ！")}
+ else{const t=o.board[ti];if(guards(o).length&&t.kw!="守護")return;t.d-=a.a;a.d-=t.a;log(a.n+" ⚔ "+t.n)}
+ a.can=false;clean()}
+function clean(){["me","en"].forEach(k=>S[k].board=S[k].board.filter(c=>c.d>0));
+ if(S.en.hp<=0)end("勝利！🎉");else if(S.me.hp<=0)end("敗北…")}
+function end(t){S.over=true;$("overT").textContent=t;$("over").style.display="flex"}
+function awaken(w,i){const p=S[w];const c=p.board[i];if(!c||c.awk||p.aw<=0||p.awUsed||p.max<4)return false;
+ c.awk=true;c.a+=2;c.d+=2;c.can=true;p.aw--;p.awUsed=true;log(c.n+" が覚醒！ +2/+2");return true}
+let awMode=false;
+function render(){const m=S.me,e=S.en;
+ $("eHP").textContent=e.hp;$("mHP").textContent=m.hp;$("ePP").textContent="PP "+e.pp+"/"+e.max;$("mPP").textContent="PP "+m.pp+"/"+m.max;
+ $("eHand").textContent=e.hand.length;$("mAw").textContent="◆".repeat(m.aw)+(m.max<4?"(4T〜)":"");
+ const my=S.turn=="me"&&!S.over;const selU=S.sel&&S.sel.t=="b"?m.board[S.sel.i]:null;const gs=guards(e).length;
+ $("eBoard").innerHTML=e.board.map((c,i)=>cardH(c,(selU&&(!gs||c.kw=="守護"))?"target":"")).join("");
+ $("mBoard").innerHTML=m.board.map((c,i)=>cardH(c,(S.sel&&S.sel.t=="b"&&S.sel.i==i?"sel ":"")+(my&&c.can?"ok":"sleep")+(awMode&&!c.awk?" target":""))).join("");
+ $("mHand").innerHTML=m.hand.map((c,i)=>cardH(c,my&&c.c<=m.pp?"ok":"")).join("");
+ $("eL").classList.toggle("target",!!selU&&!gs);
+ $("endBtn").disabled=!my;$("awBtn").disabled=!my||m.aw<=0||m.awUsed||m.max<4;$("awBtn").textContent=awMode?"覚醒先を選ぶ…":"覚醒させる";
+ [...$("eBoard").children].forEach((el,i)=>el.onclick=()=>{if(selU){attack("me",S.sel.i,i);S.sel=null;render()}});
+ [...$("mBoard").children].forEach((el,i)=>el.onclick=()=>{if(!my)return;if(awMode){awaken("me",i);awMode=false;render();return}
+   S.sel=(m.board[i].can)?{t:"b",i}:null;render()});
+ [...$("mHand").children].forEach((el,i)=>el.onclick=()=>{if(my&&play("me",i)){S.sel=null;render()}});
+}
+$("eL").onclick=()=>{if(S.sel&&S.sel.t=="b"){attack("me",S.sel.i,"L");S.sel=null;render()}};
+$("awBtn").onclick=()=>{awMode=!awMode;render()};
+$("endBtn").onclick=()=>{S.sel=null;awMode=false;begin("en")};
+function cardH(c,cls){return`<div class="card ${cls} ${c.awk?"awk":""}"><div class="c">${c.c}</div><div class="n">${c.n}</div><div class="e">${c.e}</div>${c.kw?`<div class="kw">${c.kw}</div>`:""}<div class="a">${c.a}</div><div class="d">${c.d}</div></div>`}
+function ai(){if(S.over)return;const p=S.en,o=S.me;
+ let played=true;while(played){played=false;const idx=p.hand.map((c,i)=>[c,i]).filter(([c])=>c.c<=p.pp).sort((a,b)=>b[0].c-a[0].c);
+  if(idx.length&&p.board.length<5){play("en",idx[0][1]);played=true}}
+ if(p.max>=4&&p.aw>0&&p.board.length){awaken("en",p.board.reduce((a,b,i,arr)=>b.a>arr[a].a?i:a,0))}
+ render();
+ const steps=[];p.board.forEach((_,i)=>steps.push(i));
+ (function next(){if(S.over)return;if(!steps.length){setTimeout(()=>begin("me"),500);return}
+  const i=steps.shift();const a=S.en.board[i];if(!a||!a.can){next();return}
+  const g=guards(o);let t="L";
+  if(g.length)t=o.board.indexOf(g[0]);else{const k=o.board.findIndex(c=>c.d<=a.a&&c.a<a.d);if(k>=0&&o.hp>a.a*2)t=k}
+  attack("en",i,t);render();setTimeout(next,600)})();
+}
+start();
+</script></body></html>
