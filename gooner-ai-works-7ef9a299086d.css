@@ -266,22 +266,34 @@ html:not(.uchu-on) .uchu{display:none!important}
 .why li{counter-increment:w;display:grid;grid-template-columns:1.75em minmax(0,1fr);gap:0 8px;line-height:1.6}
 .why li::before{content:counter(w);grid-row:span 2;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent);color:var(--on-accent);text-align:center;font-weight:700;line-height:1.6em}
 .why span{color:var(--sub)}
-.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:var(--s2);margin-top:var(--s3)}
-.tot div{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:var(--s2);line-height:1.5}
-.tot .top{background:var(--tint);color:var(--on-tint);border-color:transparent}
-.tot dt{font-weight:700}
-.tot dd{margin:4px 0 0;font-size:1.75rem;font-weight:700;line-height:1.3}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:var(--s4);padding:var(--s3);background:var(--sunk)}
+.tot dt{line-height:1.5}
+.tot dd{margin:0;font-size:1.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.tot .key dd{color:var(--accent)}
+@media (max-width:700px){.tot{grid-template-columns:repeat(2,minmax(0,1fr));padding:var(--s2)}.tot dd{font-size:1.375rem}}
 .vsline{margin-top:var(--s1);font-weight:700}
-.price{display:grid;gap:var(--s2);margin-top:var(--s1)}
-.price fieldset{margin:0;padding:var(--s2);border:1px solid var(--border);border-radius:8px;background:var(--surface);min-width:0}
-.price legend{font-weight:700;padding:0 4px}
-.price .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:8px}
-.price label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;align-items:center;font-size:1rem;line-height:1.4}
-.price label span{grid-column:1/-1;font-size:.875rem;color:var(--sub);font-weight:700}
-.price input{width:100%;min-width:0;min-height:44px;padding:6px 8px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:6px}
-.price i{font-style:normal;font-size:.875rem;color:var(--sub)}
-.price .res{margin-top:var(--s1);font-weight:700;color:var(--accent)}
-.price .cmp{max-width:22em}
+.price{margin-top:var(--s1)}
+.price .tools{margin-bottom:var(--s1)}
+.price .tools button{font:inherit;min-height:44px;padding:4px 16px;color:var(--text);background:var(--surface);border:1px solid var(--edge);border-radius:6px;cursor:pointer}
+#s10 .box{overflow-x:auto;margin-top:var(--s2)}
+#s10 .box:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#s10 table{border-collapse:collapse;width:100%;min-width:860px;line-height:1.5}
+#s10 th,#s10 td{padding:12px 8px;border-bottom:1px solid var(--border);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+#s10 th:first-child,#s10 td:first-child{text-align:left}
+#s10 thead th{font-size:.875rem;color:var(--sub);vertical-align:bottom}
+#s10 thead small{display:block;font-size:.875rem;font-weight:400}
+#s10 tbody th{font-weight:700}
+#s10 .out{font-weight:700;color:var(--accent);white-space:nowrap}
+#s10 .minus{color:var(--gone)}
+#s10 table input{font:inherit;width:4.8em;min-height:44px;padding:4px 8px;text-align:right;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:4px}
+#s10 table.list{min-width:680px}
+#s10 .list td,#s10 .list th{text-align:left;vertical-align:top}
+#s10 .list td.n{text-align:right;white-space:nowrap}
+#s10 tbody th,#s10 thead th:first-child{position:sticky;left:0;background:var(--bg)}
+.price .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;align-items:center;max-width:22em;margin-top:var(--s2);line-height:1.4}
+.price .cmp span{grid-column:1/-1;font-size:.875rem;color:var(--sub);font-weight:700}
+.price .cmp input{width:100%;min-width:0;min-height:44px;padding:6px 8px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--edge);border-radius:6px}
+.price .cmp i{font-style:normal;font-size:.875rem;color:var(--sub)}
 .rows,.risk{list-style:none;margin-top:var(--s1);border-top:1px solid var(--border)}
 .rows li,.risk li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px var(--s3);padding:12px 0;border-bottom:1px solid var(--border);line-height:1.6}
 .rows em{font-style:normal;font-weight:700}
