@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ナゲバンの仕組み（図）</title>
+<style>
+:root{--bg:#fafafa;--fg:#1c1c1c;--sub:#4a4a4a;--line:#c9c9c9;--card:#fff;--soft:#eef3fa;--acc:#0b57a4;
+--warn:#8a4b00;--warn-soft:#fdf1e2;--v:#0b57a4;--c:#7a3f99;--m:#1d6b35;--p:#a14a00;--l:#5b5b5b;--r:#00707a;--t:#9c1f3a;--y:#b0007a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}}
+:root[data-theme="dark"]{--bg:#151515;--fg:#e6e6e6;--sub:#c2c2c2;--line:#555;--card:#1e1e1e;--soft:#1d2a3a;--acc:#8cbcf2;
+--warn:#f3c68a;--warn-soft:#33281a;--v:#8cbcf2;--c:#d7a6f0;--m:#8fd6a4;--p:#f3b27a;--l:#bdbdbd;--r:#7fd8e0;--t:#f29bb0;--y:#f59bd8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.band{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;color:var(--sub)}
+.band a{color:var(--acc)}.band b{color:var(--fg)}
+main{max-width:42em;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:24px;line-height:1.4;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+h2{font-size:20px;line-height:1.4;margin:40px 0 12px;padding-top:8px;border-top:2px solid var(--line);scroll-margin-top:48px}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 1em}ul,ol{padding-left:1.4em;margin:0 0 1em}li{margin:0 0 .4em}
+a{color:var(--acc)}
+.lead{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 16px}
+.warn{background:var(--warn-soft);border-color:var(--warn)}
+.note{background:var(--soft);border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:13px}
+.chip{display:inline-block;border:2px solid currentColor;border-radius:999px;padding:0 8px;font-size:13px;font-weight:700;line-height:1.6;white-space:nowrap;background:var(--card)}
+.a-v{color:var(--v)}.a-c{color:var(--c)}.a-m{color:var(--m)}.a-p{color:var(--p)}.a-l{color:var(--l)}.a-r{color:var(--r)}.a-t{color:var(--t)}.a-y{color:var(--y)}
+.flow{list-style:none;padding:0;margin:0 0 20px;counter-reset:st}
+.flow>li{position:relative;margin:0 0 22px;padding:10px 12px 10px 14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lc,var(--line));border-radius:8px;counter-increment:st}
+.flow>li::before{content:counter(st);position:absolute;left:-1px;top:-11px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);padding:0 4px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-21px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--sub)}
+.flow .who{margin-right:6px}.flow .what{display:block;margin-top:4px}
+.flow .br{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;background:var(--warn-soft);font-size:14px;line-height:1.6}
+.flow .br::before{content:"分かれ道: ";font-weight:700;color:var(--warn)}
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.src{font-size:14px;color:var(--sub)}.src code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:4px}
+.pages{list-style:none;padding:0}.pages li{margin:0 0 10px}
+.pages a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;color:var(--fg);min-height:44px}
+.pages a b{color:var(--acc)}.pages small{display:block;color:var(--sub);font-size:14px}
+nav.pn{display:flex;justify-content:space-between;gap:8px;margin-top:32px;font-size:15px}
+nav.pn a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px;line-height:1.7}
+figure{margin:0 0 20px}figcaption{font-size:14px;color:var(--sub);margin-top:6px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:inherit}
+svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .hi{fill:var(--soft);stroke:var(--acc);stroke-width:1.5}
+svg .ph{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+svg .ar{stroke:var(--sub);stroke-width:2;fill:none}
+svg .ah{fill:var(--sub)}
+footer{margin-top:40px;font-size:13px;color:var(--sub)}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance}
+</style>
+<script type="application/json" id="spec-sources">
+{
+ "sources": [
+  {
+   "path": "docs/spec/vendorconsole/01-overview.md",
+   "heading": "#### MNP業者コンソール（何の画面か・置き場・認証）",
+   "hash": "315584973a0a"
+  },
+  {
+   "path": "docs/spec/vendorconsole/06-auto-wheel-1.md",
+   "heading": "#### タイプB の出来事起点の地図",
+   "hash": "fc467d064e13"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="band"><a href="nageban-spec-5e9d5cb24eae-v20261222t1302-00-map.html">ナゲバンの仕組み（図）</a> ／ <b>全体図</b></div>
+<main>
+<h1>ナゲバンの仕組み（図）</h1>
+<p class="lead">ナゲバンの仕様書（約93万字）を、ゆうとが読める図にした束です。<b>まず<a href="https://mushataku.github.io/pub/nageban-yuto-guide-fe6b10d74994.html">ゆうと向けの手引き（表紙）</a></b>を読み、仕組みの形を知りたくなったらこの図から各ページへ降りてください。</p>
+<p class="card note">この束は「仕組みがどう動くか」の図です。操作はしなくて大丈夫です。操作は全部 Claude がします。ゆうとは「何が起きているか」が分かれば、Claude への頼み方と業者さんへの答え方が決まります。</p>
+<h2 id="map">全体の流れ</h2>
+<figure><svg viewBox="0 0 400 560" role="img" aria-label="ナゲバンの全体図: 業者さんの依頼から予約番号の知らせまでの4段と、止まったときの知らせの道">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="ah"/></marker></defs>
+<rect x="10" y="8" width="380" height="54" rx="8" class="box"/><text x="200" y="31" text-anchor="middle" font-size="15" font-weight="700">① 業者さんが依頼する</text><text x="200" y="51" text-anchor="middle" font-size="13">業者コンソール（Google でログイン）→ 依頼の入口</text>
+<path d="M200 62 V84" class="ar" marker-end="url(#m)"/>
+<rect x="10" y="86" width="380" height="54" rx="8" class="box"/><text x="200" y="109" text-anchor="middle" font-size="15" font-weight="700">② 契約者さんが本人確認する</text><text x="200" y="129" text-anchor="middle" font-size="13">リンク1本（/f/…）から。案内と SMS は機械が出す</text>
+<path d="M200 140 V162" class="ar" marker-end="url(#m)"/>
+<rect x="10" y="164" width="380" height="54" rx="8" class="hi"/><text x="200" y="187" text-anchor="middle" font-size="15" font-weight="700">③ 申込 → 回線代（LP）を払う（自動）</text><text x="200" y="207" text-anchor="middle" font-size="13">前払い残高から。足りなければ「入金待ち」で待つ</text>
+<path d="M200 218 V240" class="ar" marker-end="url(#m)"/>
+<rect x="10" y="242" width="380" height="54" rx="8" class="hi"/><text x="200" y="265" text-anchor="middle" font-size="15" font-weight="700">④ 予約番号を出す（自動）</text><text x="200" y="285" text-anchor="middle" font-size="13">稼働日の3日前の朝9時から。出たら業者さんへ一言</text>
+<rect x="10" y="322" width="380" height="44" rx="8" class="ph"/><text x="200" y="340" text-anchor="middle" font-size="14" font-weight="700">青の Pixel（拓也の家）</text><text x="200" y="358" text-anchor="middle" font-size="12">SMS・PayPay・Google Pay。止まったら拓也に LINE</text>
+<text x="200" y="400" text-anchor="middle" font-size="15" font-weight="700">どこかで止まったら</text>
+<rect x="10" y="412" width="118" height="54" rx="8" class="box"/><text x="69" y="435" text-anchor="middle" font-size="13">修理役の Claude</text><text x="69" y="454" text-anchor="middle" font-size="12">まず自分で直す</text>
+<path d="M128 439 H148" class="ar" marker-end="url(#m)"/>
+<rect x="150" y="412" width="100" height="54" rx="8" class="box"/><text x="200" y="435" text-anchor="middle" font-size="13">拓也へ 🛑</text><text x="200" y="454" text-anchor="middle" font-size="12">Discord</text>
+<path d="M250 439 H270" class="ar" marker-end="url(#m)"/>
+<rect x="272" y="412" width="118" height="54" rx="8" class="ph"/><text x="331" y="435" text-anchor="middle" font-size="13">ゆうとへ 🙋</text><text x="331" y="454" text-anchor="middle" font-size="12">Discord・6時間後</text>
+<rect x="10" y="484" width="380" height="60" rx="8" class="ph"/><text x="200" y="507" text-anchor="middle" font-size="13">稼働日に間に合わない見込みのときは、</text><text x="200" y="527" text-anchor="middle" font-size="13">前日の20時にゆうとへ 🙋（業者さんとの約束を決めるため）</text>
+</svg><figcaption>青い枠＝クラウドが自動で回す段。オレンジの枠＝人に届く所（拓也の家の端末・ゆうとへの知らせ）。ゆうとへの🙋は「拓也の🛑から6時間後」が基本。例外: 青の Pixel の止まりはすぐゆうとにも届き、業者さんの返信・登録・予約番号の期限・本人確認の催促の写しは最初から拓也とゆうと両方に届く。</figcaption></figure>
+<h2 id="words">この束の言葉</h2>
+<div class="tbl"><table><tbody>
+<tr><th>稼働日</th><td>業者さんが回線を使い始めたい日（この日までに予約番号が要る）。回線ごとに「未定」にもでき、未定の間は予約番号を取らない</td></tr>
+<tr><th>段1〜段4</th><td>依頼1件の進み方。段1＝受付（依頼の入口）、段2＝本人確認の案内、段3＝申込、段4＝予約番号</td></tr>
+<tr><th>EID</th><td>契約者さんのスマホの eSIM の番号。申込のあとで LinksMate に入れると電話番号が付く</td></tr>
+<tr><th>LP（回線代）</th><td>LinksMate の回線の代金。業者さんの前払い残高から払う</td></tr>
+<tr><th>見張り</th><td>止まった依頼を探す機械</td></tr>
+<tr><th>受け口</th><td>止まりを積む受付箱。修理役の Claude がここから拾う</td></tr>
+<tr><th>修理役の Claude</th><td>止まりを自動で直しに来る Claude。ゆうとが頼む「mushik750 の Claude」とは別だが、同じ仕様を読む</td></tr>
+<tr><th>🛑・🙋</th><td>Discord の知らせ。🛑＝拓也宛て、🙋＝人の手が要る（ゆうと宛てもある）</td></tr>
+<tr><th>mushik750 の Claude</th><td>claude.ai/code を mushik750 の Google アカウントで開き、bot-lab を選ぶ。開き方の詳細は手引き</td></tr>
+</tbody></table></div>
+<h2 id="pages">各ページ</h2>
+<ul class="pages"><li><a href="nageban-spec-5e9d5cb24eae-v20261222-02-intake.html"><b>依頼の入口</b><small>業者さんの登録 → 依頼 → 本人確認の URL が出るまで</small></a></li><li><a href="nageban-spec-5e9d5cb24eae-v20261221-03-contractor.html"><b>契約者さんのリンク</b><small>リンク1本で入力 → 本人確認のボタン → 済み</small></a></li><li><a href="nageban-spec-5e9d5cb24eae-v20261222t1302-06-auto-wheel.html"><b>自動の輪</b><small>段2 案内 → 段3 申込 → 段4 予約番号。止まり方と見張り</small></a></li><li><a href="nageban-spec-5e9d5cb24eae-v20261221-04-vendor-screen.html"><b>業者さんの画面</b><small>回線の申し込み・予約番号の再発行・解約・💬質問</small></a></li><li><a href="nageban-spec-5e9d5cb24eae-v20261222-05-money.html"><b>お金</b><small>入金 → 残高、回線代（LP）、返金</small></a></li><li><a href="nageban-spec-5e9d5cb24eae-v20261221-09-contact.html"><b>連絡</b><small>業者さんへの一言・契約者さんへの SMS・催促</small></a></li></ul>
+<h2 id="symptom">こう言われたら、このページ</h2>
+<div class="tbl"><table><thead><tr><th>業者さん・契約者さんの言い方</th><th>まず読むページ</th></tr></thead><tbody><tr><td>「予約番号が来ない」「番号まだ？」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261222t1302-06-auto-wheel.html#late">自動の輪 ＞ 予約番号が来ないとき</a></td></tr><tr><td>「番号は出たのにメールが来ない」「SMS が来ない」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261221-09-contact.html">連絡</a></td></tr><tr><td>「入金したのに反映されない」「残高が足りない」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261222-05-money.html">お金</a></td></tr><tr><td>「返金して」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261222-05-money.html#refund">お金 ＞ 返金</a></td></tr><tr><td>「解約したい」「再発行したい」「回線を増やしたい」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261221-04-vendor-screen.html">業者さんの画面</a></td></tr><tr><td>「本人確認のボタンが出ない」「リンクが切れた」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261221-03-contractor.html">契約者さんのリンク</a></td></tr><tr><td>「登録できない」「ログインできない」「依頼が断られた」</td><td><a href="nageban-spec-5e9d5cb24eae-v20261222-02-intake.html">依頼の入口</a></td></tr></tbody></table></div>
+<h2 id="need">どの節を図にしたか</h2>
+<p>仕様は10の節に分かれています。ゆうとが知っておくと判断を誤らない節だけを図にしました。残りは Claude に任せて大丈夫です。</p>
+<div class="tbl"><table><thead><tr><th>仕様の節</th><th>ゆうとが知る？</th><th>理由</th></tr></thead><tbody><tr><td>01 全体（置き場・ログイン）</td><td>Claude 任せ</td><td>箱・鍵・見張りは機械と Claude の持ち場。ログインの決まりだけ下と「依頼の入口」に書いた</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261222-02-intake.html">02 依頼の入口</a></td><td><b>要る</b></td><td>「登録できない」「依頼が断られた」「EID は？」に答えるのに入口の形が要る</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261221-03-contractor.html">03 契約者さんのリンク</a></td><td><b>要る</b></td><td>契約者さんの「ボタンが出ない」「期限切れ」はこのページの段の話</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261221-04-vendor-screen.html">04 業者さんの画面</a></td><td><b>要る</b></td><td>回線の申し込み・再発行・解約の決まり（月末・待ち）は業者さんとの話に直結する</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261222-05-money.html">05 お金</a></td><td><b>要る</b></td><td>入金・回線代・返金の形を知らないと「入金したのに」「返金して」で誤る</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261222t1302-06-auto-wheel.html">06 自動の輪</a></td><td><b>要る</b></td><td>「予約番号が来ない」が普通の待ちか止まりかを分けるのに要る</td></tr><tr><td>07 端末</td><td>Claude 任せ</td><td>端末を保つのは機械と拓也の手。ゆうとが知るのは「青の Pixel が止まったら拓也に LINE」だけ（上の図）</td></tr><tr><td>08 ナゲバン公式LINE</td><td>Claude 任せ</td><td>グループの発言を保存して読むだけ。返事は人がする。「LINE 読んで」と Claude に頼めば足りる</td></tr><tr><td><a href="nageban-spec-5e9d5cb24eae-v20261221-09-contact.html">09 連絡</a></td><td><b>要る</b></td><td>業者さん・契約者さんに「いつ・何が届くか」は問い合わせの答えそのもの</td></tr><tr><td>10 依頼1件の部品</td><td>Claude 任せ</td><td>画面の裏の計算の部品。答えは「業者さんの画面」と「自動の輪」に出る</td></tr></tbody></table></div>
+<h2 id="more">前からある図</h2>
+<ul><li><a href="https://mushataku.github.io/pub/mnp-console-structure-a5600b27991c.html">MNP 依頼コンソールの構造</a>（業者さんの画面の階層を本物の画面の写真で）</li>
+<li><a href="https://mushataku.github.io/pub/deposit-flow-b71df6417f4e.html">業者の入金が残高に入るまで</a>（入金の段と時刻の物差し）</li></ul>
+
+<h2 id="src">この節の正本</h2><p class="src">この図は下の仕様の節を写したものです。食い違ったら仕様が正しく、図が古いです（図を描いた版を下に刻んであり、仕様が進むと機械が知らせます）。Claude に頼むときは、この見出しをそのまま渡すと早く当たります。</p><ul class="src"><li><code>docs/spec/vendorconsole/01-overview.md</code> の「MNP業者コンソール（何の画面か・置き場・認証）」</li><li><code>docs/spec/vendorconsole/06-auto-wheel-1.md</code> の「タイプB の出来事起点の地図」</li></ul>
+<nav class="pn"><span></span><a href="nageban-spec-5e9d5cb24eae-v20261222-02-intake.html">依頼の入口 →</a></nav>
+<footer>版 v20261222（2026年12月22日の仕様から描いた）。人に見せた版は上書きせず、描き直すと別名の新しい版になります。</footer>
+</main>
+</body>
+</html>
