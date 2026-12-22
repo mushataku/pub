@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>求職者として他社のエージェントに会ってみた</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f8;--surface:#ffffff;--text:#1f2226;--sub:#4a5058;--border:#c9ced4;
+  --accent:#0b5a6b;--accent-bg:#e3f0f3;--warn:#8a3412;--warn-bg:#fbeee6;
+  --s1:8px;--s2:16px;--s3:24px;--s4:48px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#15171a;--surface:#1e2125;--text:#e6e7e9;--sub:#bcc2c9;--border:#4a5159;
+  --accent:#8fd3e3;--accent-bg:#17343b;--warn:#f3b795;--warn-bg:#3a241a;
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif;font-size:1rem;line-height:1.8}
+.band{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--border);padding:var(--s1) max(16px,env(safe-area-inset-left));font-size:.875rem;line-height:1.4}
+.band div{max-width:44rem;margin:0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band .now{font-weight:700;color:var(--accent)}
+main{max-width:44rem;margin:0 auto;padding:var(--s3) max(16px,env(safe-area-inset-left)) var(--s4)}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;font-weight:700}
+h1{font-size:1.75rem;margin:var(--s2) 0}
+h2{font-size:1.375rem;margin:var(--s4) 0 var(--s2);padding-top:var(--s2);border-top:1px solid var(--border)}
+h3{font-size:1.125rem;margin:var(--s3) 0 var(--s1)}
+@supports (word-break:auto-phrase){main > :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
+p,li{text-wrap:pretty;overflow-wrap:anywhere}
+p{max-width:40em;margin:0 0 1em}
+ul,ol{padding-left:1.5em;margin:0 0 1em}
+li{margin-bottom:var(--s1)}
+a{color:var(--accent)}
+.sum{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:var(--s2) var(--s3)}
+.sum h2{font-size:1.125rem;border:0;padding:0;margin:var(--s2) 0 var(--s1)}
+.good{color:var(--accent)}.bad{color:var(--warn)}
+figure{margin:var(--s2) 0 var(--s3)}
+figcaption{margin-bottom:var(--s1);color:var(--sub);font-size:1rem;line-height:1.6}
+.flow{list-style:none;padding:0;margin:0}
+.flow li{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:var(--s1) var(--s2);margin:0 0 28px;position:relative;line-height:1.6}
+.flow li:not(:last-child)::after{content:"▼";position:absolute;left:0;right:0;bottom:-28px;height:28px;line-height:28px;text-align:center;color:var(--sub);font-size:.875rem}
+.flow li:last-child{margin-bottom:0}
+.flow b{display:block}
+.flow .bad-step{background:var(--warn-bg);border-color:var(--warn)}
+.flow .good-step{background:var(--accent-bg);border-color:var(--accent)}
+.tag{font-weight:700}
+.mark{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:4px;padding:0 6px;margin-right:6px;font-size:.875rem;line-height:1.5}
+.phrase{border-top:1px solid var(--border);padding-top:var(--s2);margin-top:var(--s3)}
+blockquote{margin:0 0 var(--s2);padding:var(--s1) var(--s2);background:var(--accent-bg);border-radius:8px;font-weight:700}
+.ours{background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:var(--s1) var(--s2);margin:0 0 var(--s2)}
+.ours p{margin:0}
+.check{list-style:none;padding:0}
+.check label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:var(--s1) 0;cursor:pointer}
+.check input{width:20px;height:20px;margin:5px 0 0;flex:none;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="band" data-chrome><div>他社エージェント体験記　<span class="now" id="now">まとめ</span></div></div>
+<main>
+<h1>求職者として、<wbr>他社の<wbr>エージェントに<wbr>会ってみた</h1>
+<p>求職者として他社の電話と面談を受けて、「される側」で感じたことの記録です（今は電話1本と面談1件）。1人の感じ方なので、自分の面談を見直す材料にしてください。</p>
+
+<div class="sum">
+<h2 id="matome">次の面談で変える3つ</h2>
+<ol>
+<li><b>経歴と転職したい理由を聞いてから、合う理由を一言つけて会社を出す</b><br>「さっき『手を動かす仕事がいい』とおっしゃっていたので、その点で選びました」</li>
+<li><b>自分たちが何をする会社かを、最初に話す</b><br>「私たちは、企業に人を紹介する会社です。今日はお話を聞いて、合いそうな会社があればご紹介します。応募するかどうかは、そのあと決めてもらって大丈夫です」</li>
+<li><b>応募するかどうかを、その場で聞く</b><br>「この会社に応募してみませんか。迷う所があれば、今教えてください」</li>
+</ol>
+</div>
+
+<h2 id="denwa">電話：<wbr>あっという間に<wbr>面談が3件<wbr>決まった</h2>
+<p>数か月前に登録したきりの就活サービスから、突然かかってきた電話です。断る間もなく、その場で3社の面談が決まりました。</p>
+<figure>
+<figcaption>電話の流れ（「うまい」は、特に見習いたいと感じた所）</figcaption>
+<ol class="flow">
+<li><b>「担当者をお呼びします。お待ちください」</b>機械が自動でかけ、つながった電話にだけ人が出る仕組みのようです</li>
+<li><b>「今の就職状況はどうですか？」</b>最初は売り込まず、今の状況を聞く</li>
+<li class="good-step"><b><span class="mark">うまい</span>「内定辞退で空いた枠があります」</b>「急いで」と言わなくても、早く動いたほうがいいと伝わる</li>
+<li class="good-step"><b><span class="mark">うまい</span>「合う会社が12社。その中から厳選した3社を」</b>希望を聞いたあとに、数を絞って出す</li>
+<li class="good-step"><b><span class="mark">うまい</span>「では、今から面談を組みましょう」</b>はきはきした敬語で、その場で日時まで決める。うちでやるなら、断れる間も残したい</li>
+</ol>
+</figure>
+<p>一方で、最後まで<strong>「この会社は何をする会社で、このあと誰につながるのか」</strong>がよく分かりませんでした。話はうまいのに少し不安が残ったのは、ここです。</p>
+
+<h2 id="mendan">面談：<wbr>20分あまりで<wbr>感じたこと</h2>
+<p>電話と同じ日に、Zoom で受けた面談です。短い面談を数多く回すやり方のようでした。それも仕事の形としてはありだと思います。ただ、受ける側には「自分のことを見てもらえた」という感じが残りにくいと分かりました。</p>
+<h3 class="good">見習いたい所</h3>
+<ul>
+<li>応募していいかどうかを、あいまいにせず聞いてくる</li>
+<li>「転職のエージェントは一社に絞ったほうがいい」という話を、面談の中で何度か伝えている</li>
+</ul>
+<h3 class="bad">自分も気をつけたいと思った所</h3>
+<ul>
+<li><b>最初の数十秒の印象。</b>話し方がくだけすぎたり、落ち着きがなく見えたりすると、話の中身が入ってこない。目を見て、どっしり構えて話すだけで安心感が違う</li>
+<li><b>聞く前に会社を出さない。</b>経歴や転職したい理由を聞かれないまま会社の話になると、「誰にでも同じ話をしているのかな」と感じる</li>
+<li><b>終わったあとの一言。</b>お礼の連絡が無いと、面談で上がった気持ちがそこで止まる</li>
+</ul>
+
+<h2 id="kotoba">学びたい<wbr>言い方</h2>
+<p>相手の言葉（記憶で書いています）と、うちで使うならこう、という案です。案はたたき台なので、自分の言葉に直してください。</p>
+
+<h3>ほかのエージェントとの併用を話す</h3>
+<blockquote>「しっかり転職成功される方は、エージェントを一社に絞ってますので〜」</blockquote>
+<p>責める感じがなく、すっと入ってきます。ただ「本当ですか？」と聞かれると答えに困ります。うちでは、本人が楽になる理由で伝えるのがよさそうです。</p>
+<div class="ours"><p><span class="tag">案：</span>「何社も並行すると、日程や条件の管理が大変になりがちです。書類も面接対策も最後まで一緒にやるので、まずは私に任せてもらえませんか。ほかで進んでいるものがあれば、先に教えてください」</p></div>
+
+<h3>厳選して出す</h3>
+<blockquote>「合う会社が12社ほどあります。その中から厳選した3社をご紹介します」</blockquote>
+<p>「選んでもらえた」という気持ちになります。社数は、本当に数えたときだけ言ってください。数えていないなら、数より「合う理由」を言うほうが伝わります。</p>
+
+<h3>今動く理由を伝える</h3>
+<blockquote>「12月になると、4月入社の枠が内定辞退で空いている会社がたくさんあるんです」</blockquote>
+<p>急がせる言葉を使わずに、今動く理由が伝わります。うちでは、本当に空きがある求人のときだけ、その会社の話として伝えます。</p>
+<div class="ours"><p><span class="tag">案：</span>「この会社は、4月入社の枠に空きが出ています。気になるなら、早めに話を聞いてみませんか」</p></div>
+
+<h2 id="check">面談の前と後に、<wbr>自分に<wbr>聞いてみる</h2>
+<ul class="check">
+<li><label><input type="checkbox"><span>カメラを見て、落ち着いて話せているか</span></label></li>
+<li><label><input type="checkbox"><span>自分たちが何をする会社で、このあと何が起きるかを話したか</span></label></li>
+<li><label><input type="checkbox"><span>会社を出す前に、経歴と転職したい理由を聞いたか</span></label></li>
+<li><label><input type="checkbox"><span>その会社が合う理由を、本人の言葉を使って言えたか</span></label></li>
+<li><label><input type="checkbox"><span>応募するかどうかを、その場で聞いたか</span></label></li>
+<li><label><input type="checkbox"><span>その日のうちに、お礼を送ったか</span></label></li>
+</ul>
+<p>新しい体験があれば、このページに書き足します。リンクは同じままです。</p>
+</main>
+<script>
+(function(){
+  var now=document.getElementById('now');
+  var hs=[['matome','まとめ'],['denwa','電話'],['mendan','面談'],['kotoba','学びたい言い方'],['check','面談の前と後に']]
+    .map(function(x){return [document.getElementById(x[0]),x[1]];});
+  function upd(){
+    var cur=hs[0][1];
+    hs.forEach(function(h){if(h[0].getBoundingClientRect().top<110)cur=h[1];});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=hs[hs.length-1][1];
+    now.textContent=cur;
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
+</body>
+</html>
