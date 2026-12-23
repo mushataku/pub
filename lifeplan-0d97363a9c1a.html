@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ライフプランシミュレーター</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1c2b27;--sub:#5b6b66;--line:#dbe3e0;--cash:#2f8f7b;--inv:#e0a13a;--bad:#c8453b;--soft:#e6f2ee;--cmp:#6a5acd}
+@media(prefers-color-scheme:dark){:root{--bg:#121a18;--card:#1b2623;--ink:#e8efec;--sub:#a0b0aa;--line:#31403b;--cash:#4db59d;--inv:#e9b75c;--bad:#f0776c;--soft:#22372f;--cmp:#a99cf5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+.wrap{max-width:1160px;margin:auto;padding:24px 16px 64px}
+h1{font-size:26px;line-height:1.4;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+.lead,.note{color:var(--sub);font-size:14px;margin:4px 0 20px}
+.grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.f{margin-bottom:14px}
+.f label{display:flex;justify-content:space-between;font-size:14px}
+.f b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--cash)}
+.tg{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:var(--cash)}
+.sub{padding-left:14px;border-left:3px solid var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+button{font:inherit;font-size:14px;min-height:44px;padding:6px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--cash)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--soft);border-radius:10px;padding:12px}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi strong{font-size:20px;line-height:1.5;font-variant-numeric:tabular-nums}
+.bad{color:var(--bad)}
+#msg{font-weight:600;margin:0 0 12px}
+svg{display:block;width:100%;touch-action:pan-y}
+svg text{fill:var(--sub);font-size:12px}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--sub)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+#tip{min-height:54px;font-size:14px;margin:10px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px}
+.ev{list-style:none;padding:0;margin:0}
+.ev li{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ev b{flex:0 0 52px}
+.tbl{overflow:auto;max-height:380px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--card)}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.out{order:-1}.kpi{padding:10px 8px}.kpi strong{font-size:16px}.card{padding:16px}}
+[hidden]{display:none!important}
+.login{max-width:400px;margin:8vh auto 0}
+.fld{display:block;font-size:14px;margin-bottom:14px}
+.fld input,.fld select,.fld textarea,#q{display:block;width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pri{background:#23705f;color:#fff;border-color:#23705f}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .who{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.row .who b{display:block;font-size:17px}
+.row small{color:var(--sub);font-size:13px}
+.pill{font-size:13px;padding:2px 12px;border-radius:12px;background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<section class="wrap" id="login">
+<form class="card login" id="lf"><h1>ライフプラン管理</h1><p class="lead">見本で動く体験版です。このままログインできます。</p>
+<label class="fld">ログインID<input id="uid" value="demo" autocomplete="off"></label>
+<label class="fld">パスワード<input id="pw" type="password" value="demo" autocomplete="off"></label>
+<p class="bad" id="le" role="alert" hidden>IDかパスワードが違います。どちらも demo で入れます。</p>
+<button class="pri" style="width:100%">ログイン</button></form></section>
+
+<section class="wrap" id="list" hidden>
+<div class="top"><h1>お客さま一覧</h1><button id="out">ログアウト</button></div>
+<div class="kpis" id="ck"></div>
+<div class="card"><div class="top"><input id="q" type="search" placeholder="名前・メモで探す" aria-label="名前・メモで探す" style="flex:1 1 200px;width:auto"><button class="pri" id="add">お客さまを追加</button></div><div id="rows"></div></div>
+<p class="note">入力した内容は、この端末のブラウザの中だけに保存されます。体験版なので、実在の方の情報は入れないでください。</p>
+</section>
+
+<section class="wrap" id="edit" hidden>
+<form class="card" id="ef" style="max-width:640px;margin:auto"><h1 id="et"></h1><br>
+<label class="fld">お名前<input id="c_name" required maxlength="40"></label>
+<div class="two"><label class="fld">状況<select id="c_st"><option>相談中</option><option>提案済み</option><option>契約中</option></select></label>
+<label class="fld">次回の予定日<input id="c_next" type="date"></label></div>
+<label class="fld">メモ<textarea id="c_memo" rows="4" maxlength="500"></textarea></label>
+<div class="btns"><button class="pri">保存する</button><button type="button" id="ec">やめる</button><button type="button" id="del" class="bad">削除</button></div></form></section>
+
+<div class="wrap" id="plan" hidden>
+<div class="top"><button id="back">← お客さま一覧</button><span class="note" style="margin:0">変更は自動で保存されます</span></div>
+<h1 id="pt"></h1>
+<p class="lead">つまみを動かすと、95歳までのお金の推移がすぐに変わります。見本の数字で動く体験版です。</p>
+<div class="btns" id="presets">
+<button data-p="solo">ひとりで気ままに</button><button data-p="family">結婚して子ども2人</button><button data-p="home">家族でマイホーム</button><button id="save">今のプランを比較用に残す</button>
+</div>
+<div class="grid">
+<div class="in" id="form"></div>
+<div class="out">
+<div class="card">
+<p id="msg"></p>
+<div class="kpis" id="kpis"></div>
+<div id="chart"></div>
+<div class="lg"><span><i style="background:var(--cash)"></i>預貯金</span><span><i style="background:var(--inv)"></i>運用資産</span><span id="cmpLg" hidden><i style="background:var(--cmp)"></i>比較用のプラン</span></div>
+<p id="tip"></p>
+</div>
+<div class="card"><h2>これからの出来事</h2><ul class="ev" id="ev"></ul></div>
+<div class="card"><details><summary>1年ごとの表を見る</summary><div class="tbl"><table id="tb"></table></div></details></div>
+<p class="note">手取りは額面の78%、年金は加入期間と収入からのざっくりした推定です。子どもの費用は年60〜170万円、住宅ローンは35年・頭金1割、車は8年ごとの買い替えで計算しています。税制や控除、運用益への課税は入れていません。実際の判断には、最新の制度と専門家の確認が必要です。</p>
+</div>
+</div>
+</div>
+<script>
+/*LOGIC*/
+const DEF={age:28,retire:65,income:380,raise:1.5,save:100,living:13,rent:7,invest:2,ret:3,infl:1,
+ marry:false,marryAge:32,spouse:300,kids:0,kidAge:34,home:false,homeAge:38,price:3500,rate:1.5,car:false,carAge:30,trip:20};
+const kidCost=k=>k<0||k>21?0:k<6?60:k<12?70:k<15?90:k<18?100:170;
+function simulate(p){
+ let cash=p.save,inv=0,sum=0,sumS=0,yrs=0,yrsS=0;const rows=[];
+ const loan=p.price*.9,r=p.rate/100,pay=r?loan*r/(1-Math.pow(1+r,-35)):loan/35;
+ for(let a=p.age;a<=95;a++){
+  const n=a-p.age,f=Math.pow(1+p.infl/100,n),g=Math.pow(1+p.raise/100,Math.min(n,Math.max(0,55-p.age)));
+  const married=p.marry&&a>=p.marryAge,work=a<p.retire;let inc=0;const ev=[];
+  if(work){inc+=p.income*g*.78;sum+=p.income*g;yrs++;if(married){inc+=p.spouse*g*.78;sumS+=p.spouse*g;yrsS++}}
+  if(a>=65){
+   // 就業済みの年数は22歳から今の年収で働いてきたとみなす
+   const past=Math.max(0,p.age-22);
+   inc+=(80+(sum/f+past*p.income)*.0055)*f*.92;
+   if(married)inc+=(80+sumS/f*.0055)*f*.92;
+  }
+  let exp=p.living*12*(married?1.5:1)*(work?1:.85)*f+p.trip*f;
+  const owned=p.home&&a>=p.homeAge;
+  if(owned){exp+=30*f;if(a<p.homeAge+35)exp+=pay;if(a===p.homeAge){exp+=p.price*.1;ev.push('マイホームを購入')}}
+  else exp+=p.rent*12*(married?1.3:1)*f;
+  if(p.marry&&a===p.marryAge){exp+=200*f;ev.push('結婚')}
+  for(let k=0;k<p.kids;k++){const ka=a-(p.kidAge+k*3);exp+=kidCost(ka)*f;
+   if(ka===0)ev.push((k+1)+'人目の子どもが誕生');if(ka===18)ev.push((k+1)+'人目が進学');if(ka===22)ev.push((k+1)+'人目が独立')}
+  if(p.car&&a>=p.carAge&&a<=75){exp+=35*f;if((a-p.carAge)%8===0){exp+=200*f;ev.push(a===p.carAge?'車を購入':'車を買い替え')}}
+  if(a===p.retire)ev.push('仕事を引退');if(a===65)ev.push('年金の受け取り開始');
+  if(owned&&a===p.homeAge+35)ev.push('住宅ローン完済');
+  inv*=1+p.ret/100;cash+=inc-exp;
+  if(work){const m=Math.max(0,Math.min(p.invest*12,cash));cash-=m;inv+=m}
+  if(cash<0&&inv>0){const s=Math.min(inv,-cash);inv-=s;cash+=s}
+  rows.push({a,inc,exp,cash,inv,total:cash+inv,ev});
+ }
+ return rows;
+}
+/*END*/
+const F=[['いまの自分',[['age','いまの年齢',18,60,1,'歳'],['income','年収（額面）',150,1500,10,'万円'],['raise','毎年の昇給',0,6,.1,'%'],['save','いまの貯金',0,3000,10,'万円'],['retire','引退する年齢',50,75,1,'歳']]],
+['毎月のお金',[['living','生活費（家賃以外）',5,50,.5,'万円'],['rent','家賃',0,30,.5,'万円'],['invest','積立投資',0,20,.5,'万円'],['ret','運用の利回り',0,8,.1,'%'],['infl','物価の上昇',0,4,.1,'%'],['trip','旅行・趣味（年）',0,200,5,'万円']]],
+['ライフイベント',[['marry','結婚する',[['marryAge','結婚する年齢',18,60,1,'歳'],['spouse','パートナーの年収',0,1200,10,'万円']]],['kids','子どもの人数',0,3,1,'人'],['kidAge','1人目が生まれる年齢',18,50,1,'歳'],['home','家を買う',[['homeAge','買う年齢',20,65,1,'歳'],['price','物件の価格',1000,10000,100,'万円'],['rate','ローン金利',0,5,.1,'%']]],['car','車を持つ',[['carAge','買う年齢',18,70,1,'歳']]]]]];
+let S={...DEF},cmp=null,rows=[],sel=null;
+const $=i=>document.getElementById(i),yen=v=>{const n=Math.round(v),x=Math.abs(n),s=n<0?'−':'';return s+(x>=10000?Math.floor(x/10000)+'億'+(x%10000?(x%10000).toLocaleString():''):x.toLocaleString())+'万円'};
+const range=([k,l,a,b,s,u])=>`<div class="f" data-f="${k}"><label for="${k}"><span>${l}</span><b id="v_${k}"></b></label><input type="range" id="${k}" min="${a}" max="${b}" step="${s}" data-u="${u}"></div>`;
+$('form').innerHTML=F.map(([t,fs])=>`<div class="card"><h2>${t}</h2>${fs.map(f=>Array.isArray(f[2])?`<label class="tg"><input type="checkbox" id="${f[0]}">${f[1]}</label><div class="sub" id="s_${f[0]}">${f[2].map(range).join('')}</div>`:range(f)).join('')}</div>`).join('');
+const inputs=[...document.querySelectorAll('#form input')];
+inputs.forEach(e=>e.addEventListener('input',()=>{S[e.id]=e.type==='checkbox'?e.checked:+e.value;draw()}));
+function draw(){
+ inputs.forEach(e=>{if(e.type==='checkbox'){e.checked=S[e.id];$('s_'+e.id).hidden=!S[e.id]}else{e.value=S[e.id];$('v_'+e.id).textContent=S[e.id].toLocaleString()+e.dataset.u}});
+ document.querySelector('[data-f=kidAge]').hidden=!S.kids;
+ rows=simulate(S);
+ const at=rows.find(r=>r.a===Math.max(65,S.age)),last=rows[rows.length-1],neg=rows.find(r=>r.total<0),min=rows.reduce((m,r)=>r.total<m.total?r:m);
+ $('msg').className=neg?'bad':'';
+ $('msg').textContent=neg?`${neg.a}歳でお金が足りなくなる見込みです。支出・収入・引退年齢を動かしてみましょう。`:`95歳までお金が続く見込みです。いちばん少ない時期は${min.a}歳の${yen(min.total)}です。`;
+ $('kpis').innerHTML=[['65歳の資産',at.total],['95歳の資産',last.total],['最も少ない時の資産',min.total]].map(([l,v])=>`<div class="kpi"><span>${l}</span><strong class="${v<0?'bad':''}">${yen(v)}</strong></div>`).join('');
+ $('ev').innerHTML=rows.filter(r=>r.ev.length).map(r=>`<li><b>${r.a}歳</b><span>${r.ev.join('、')}</span></li>`).join('');
+ $('tb').innerHTML='<tr><th>年齢</th><th>収入</th><th>支出</th><th>収支</th><th>資産</th></tr>'+rows.map(r=>`<tr><td>${r.a}歳</td><td>${yen(r.inc)}</td><td>${yen(r.exp)}</td><td class="${r.inc<r.exp?'bad':''}">${yen(r.inc-r.exp)}</td><td class="${r.total<0?'bad':''}">${yen(r.total)}</td></tr>`).join('');
+ $('cmpLg').hidden=!cmp;chart();
+}
+function chart(){
+ const W=Math.max(300,$('chart').clientWidth),H=320,L=62,R=12,T=16,B=30,c=cmp?simulate(cmp).filter(r=>r.a>=S.age):[];
+ const all=[...rows,...c].map(r=>r.total);let hi=Math.max(500,...all),lo=Math.min(0,...all);
+ const raw=(hi-lo)/5,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(x=>x*m).find(x=>x>=raw);hi=Math.ceil(hi/st)*st;lo=Math.floor(lo/st)*st;
+ const X=a=>L+(a-S.age)/(95-S.age)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const line=(rs,g)=>rs.map((r,i)=>(i?'L':'M')+X(r.a).toFixed(1)+' '+Y(g(r)).toFixed(1)).join('');
+ const area=(g,b)=>line(rows,g)+[...rows].reverse().map(r=>'L'+X(r.a).toFixed(1)+' '+Y(b(r)).toFixed(1)).join('')+'Z';
+ let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="年齢ごとの資産の推移">`;
+ for(let v=lo;v<=hi+1e-6;v+=st)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${Math.abs(v)<1e-6?'sub':'line'})"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v?Math.abs(v)>=10000?(v/10000)+'億':v.toLocaleString()+'万':0}</text>`;
+ for(let a=Math.ceil(S.age/10)*10;a<=90;a+=10)s+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle">${a}歳</text>`;
+ const cp=r=>Math.max(0,r.cash);
+ s+=`<path d="${area(cp,()=>0)}" fill="var(--cash)" opacity=".8"/><path d="${area(r=>cp(r)+r.inv,cp)}" fill="var(--inv)" opacity=".85"/><path d="${area(r=>Math.min(0,r.total),()=>0)}" fill="var(--bad)" opacity=".7"/>`;
+ if(c.length)s+=`<path d="${line(c,r=>r.total)}" fill="none" stroke="var(--cmp)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+ rows.filter(r=>r.ev.length).forEach(r=>s+=`<circle cx="${X(r.a)}" cy="${Y(r.total)}" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`);
+ const q=rows.find(r=>r.a===sel);if(q)s+=`<line x1="${X(q.a)}" x2="${X(q.a)}" y1="${T}" y2="${H-B}" stroke="var(--ink)"/>`;
+ $('chart').innerHTML=s+'</svg>';
+ $('tip').textContent=q?`${q.a}歳：資産 ${yen(q.total)}（収入 ${yen(q.inc)}／支出 ${yen(q.exp)}）${q.ev.length?' '+q.ev.join('、'):''}`:'グラフに触れると、その年齢の内訳が出ます。';
+ $('chart').onpointermove=$('chart').onpointerdown=e=>{const b=$('chart').getBoundingClientRect();sel=Math.max(S.age,Math.min(95,Math.round(S.age+(e.clientX-b.left-L)/(W-L-R)*(95-S.age))));chart()};
+}
+const P={solo:{marry:false,kids:0,home:false,car:false},family:{marry:true,kids:2,home:false,car:false},home:{marry:true,kids:2,home:true,car:true}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.assign(S,P[b.dataset.p]);draw()});
+$('save').onclick=()=>{cmp=cmp?null:{...S};$('save').textContent=cmp?'比較用のプランを消す':'今のプランを比較用に残す';draw()};
+addEventListener('resize',()=>{if(!$('plan').hidden)chart()});
+const KEY='lifeplan-demo-v1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SAMPLE=[{id:1,name:'見本 はるか',st:'相談中',next:'2027-01-12',memo:'結婚と出産のタイミングを相談したい',plan:{...DEF,...P.family}},
+{id:2,name:'見本 けんじ',st:'提案済み',next:'2027-01-20',memo:'家を買うか、賃貸を続けるか迷っている',plan:{...DEF,...P.home,age:35,income:620,save:500,homeAge:38,kidAge:36,marryAge:33,carAge:37}},
+{id:3,name:'見本 ゆい',st:'契約中',next:'',memo:'早めに引退したい',plan:{...DEF,age:42,income:550,save:900,retire:60,invest:5}}];
+let C=SAMPLE,cur=null,armed=false;
+try{C=JSON.parse(localStorage.getItem(KEY))||SAMPLE}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
+const show=v=>{['login','list','edit','plan'].forEach(i=>$(i).hidden=i!==v);scrollTo(0,0)};
+function list(){
+ const q=$('q').value.trim().toLowerCase(),hit=C.filter(c=>(c.name+c.memo).toLowerCase().includes(q));
+ $('ck').innerHTML=['相談中','提案済み','契約中'].map(s=>`<div class="kpi"><span>${s}</span><strong>${C.filter(c=>c.st===s).length}人</strong></div>`).join('');
+ $('rows').innerHTML=hit.map(c=>{const n=simulate(c.plan).find(r=>r.total<0);return `<div class="row"><div class="who"><b>${esc(c.name)}</b><small>${esc(c.memo)||'メモなし'}</small></div><span class="pill">${esc(c.st)}</span><small>次回 ${c.next?esc(c.next.replace(/-/g,'/')):'未定'}<br><span class="${n?'bad':''}">${n?n.a+'歳で資金不足':'95歳まで資金あり'}</span></small><span><button data-o="${c.id}">プランを見る</button> <button data-e="${c.id}">編集</button></span></div>`}).join('')||'<p>当てはまるお客さまがいません。</p>';
+}
+const home=()=>{cur=null;list();show('list')};
+function form(c){cur=c;armed=false;$('et').textContent=c?'お客さまの編集':'お客さまを追加';$('c_name').value=c?c.name:'';$('c_st').value=c?c.st:'相談中';$('c_next').value=c?c.next:'';$('c_memo').value=c?c.memo:'';$('del').hidden=!c;$('del').textContent='削除';show('edit')}
+function open(c){cur=c;S=c.plan;cmp=null;sel=null;$('save').textContent='今のプランを比較用に残す';$('pt').textContent=c.name+' さんのライフプラン';show('plan');draw()}
+$('lf').onsubmit=e=>{e.preventDefault();const ok=$('uid').value==='demo'&&$('pw').value==='demo';$('le').hidden=ok;if(ok)home()};
+$('out').onclick=()=>{$('q').value='';show('login')};$('q').oninput=list;$('add').onclick=()=>form(null);$('back').onclick=$('ec').onclick=home;
+$('rows').onclick=e=>{const d=e.target.dataset,c=C.find(c=>c.id==(d.o||d.e));if(c)(d.o?open:form)(c)};
+$('ef').onsubmit=e=>{e.preventDefault();const name=$('c_name').value.trim();if(!name){$('c_name').value='';$('c_name').reportValidity();return}
+ const v={name,st:$('c_st').value,next:$('c_next').value,memo:$('c_memo').value.trim()};
+ if(cur)Object.assign(cur,v);else C.push({id:Date.now(),plan:{...DEF},...v});store();home()};
+$('del').onclick=()=>{if(!armed){armed=true;$('del').textContent='もう一度押すと削除します';return}C=C.filter(c=>c!==cur);store();home()};
+draw=(d=>()=>{d();store()})(draw);
+</script>
+</body>
+</html>
