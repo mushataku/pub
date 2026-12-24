@@ -10,17 +10,18 @@
   color-scheme:light;
   --bg:#eef2f3; --surface:#fff; --ink:#1b2428; --sub:#4a585f; --line:#cbd5d9; --edge:#7d8c93;
   --go:#0a655f; --on-go:#fff; --stop:#a83410; --on-stop:#fff; --stop-bg:#fdeee7;
+  --me:#2a78d6; --auto:#0d8f83; --ext:#c3ced3;
   --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
   --bg:#12181b; --surface:#1a2226; --ink:#e4e9ea; --sub:#b0bcc1; --line:#38454b; --edge:#80919a;
-  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a;
+  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a; --me:#5b9df0; --auto:#1fa394; --ext:#55656d;
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#12181b; --surface:#1a2226; --ink:#e4e9ea; --sub:#b0bcc1; --line:#38454b; --edge:#80919a;
-  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a;
+  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a; --me:#5b9df0; --auto:#1fa394; --ext:#55656d;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -148,6 +149,41 @@ button{font:inherit;color:inherit}
 .kids li{display:flex;gap:var(--s3);align-items:center;border-top:1px solid var(--line);padding:var(--s1) var(--s4) var(--s1) var(--s3);min-height:56px}
 .kids li b{flex:1;min-width:0;overflow-wrap:anywhere}
 .kids li b small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
+main p.lead2{font-size:clamp(1.375rem,3.4vw,1.875rem);font-weight:700;margin:var(--s3) 0 var(--s1)}
+.lead2{font-size:clamp(1.375rem,3.4vw,1.875rem);font-weight:700;margin:var(--s3) 0 var(--s2)}
+.lead2 b{color:var(--stop)}
+.lg{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:0 0 var(--s2);font-size:.875rem;color:var(--sub)}
+.lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}
+.wf,.sp{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:var(--s3);overflow:clip}
+.wf summary,.sp summary{display:grid;grid-template-columns:128px minmax(0,1fr) 190px;gap:0 var(--s3);align-items:center;min-height:56px;padding:var(--s1) var(--s3);cursor:pointer;list-style:none}
+.wf summary::-webkit-details-marker,.sp summary::-webkit-details-marker{display:none}
+.wf summary:hover,.sp summary:hover{background:color-mix(in srgb,var(--go) 6%,transparent)}
+.wf summary:focus-visible,.sp summary:focus-visible{outline-offset:-4px}
+.wf details,.sp details{border-top:1px solid var(--line)}
+.wf details.hot{box-shadow:inset 4px 0 0 var(--stop)}
+.wn small,.wd b{display:block}.wn small{font-size:.875rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.wt{position:relative;height:36px;display:block}
+.wt i{position:absolute;top:10px;height:16px;border-radius:4px}
+.wt u{position:absolute;top:-8px;bottom:-8px;width:1px;background:var(--line)}
+.wt u.one{width:2px;background:var(--edge)}
+.wt em{position:absolute;top:6px;margin-left:-12px;width:24px;height:24px;line-height:20px;text-align:center;font-style:normal;font-weight:700;font-size:.875rem;color:var(--on-stop);background:var(--stop);border:2px solid var(--surface);border-radius:50%}
+.wt s{position:absolute;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--surface);opacity:.9}
+.wt s.sl{outline:3px solid var(--stop);outline-offset:2px}
+.wx{position:relative;height:28px;margin:0 calc(190px + 2*var(--s3)) 0 calc(128px + 2*var(--s3));font-size:.8125rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.wx span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.fl{display:block;font-size:.875rem;font-weight:700}.fl.ng,.fl.sl{color:var(--stop)}
+.wf .ev{padding:0 var(--s3) var(--s2) var(--s4)}
+.wf .ev li{grid-template-columns:52px minmax(0,1fr)}
+.who2{list-style:none;margin:0;padding:0 var(--s3) var(--s3)}
+.who2 li{display:flex;gap:var(--s3);align-items:center;padding:var(--s1) 0}
+.who2 .fl{display:inline}
+.sp .mnote{padding:0 var(--s3) var(--s2)}
+.mnote{margin:0 0 var(--s2);font-size:.875rem;color:var(--sub)}
+.mwrap{overflow-x:auto;margin:0 0 var(--s3);border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.mtab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9375rem}
+.mtab th,.mtab td{padding:8px 12px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
+.mtab thead th{border-top:0;font-size:.875rem;color:var(--sub);font-weight:400}
+.mtab b{color:var(--go)}
 .other{padding:var(--s5) 0;color:var(--sub)}
 
 .clock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -166,12 +202,13 @@ button{font:inherit;color:inherit}
   .ev .who{display:none}
   .clock .now{display:none}
 }
-@media (max-width:760px){.bar>div{flex-wrap:nowrap;padding:0 8px;gap:4px}.tabs button{padding:0 10px}.bar .btn{padding:0 10px;font-size:.875rem}.enter{margin-right:var(--s3)}.vhead .la{display:none}.quiet li,.quiet>button{padding-left:var(--s3);padding-right:var(--s3)}.ev.between li{grid-template-columns:52px 52px minmax(0,1fr)}.ev.between .who{display:block}}
+@media (max-width:760px){.wf summary,.sp summary{grid-template-columns:minmax(0,1fr) auto}.wf .wt,.sp .wt{grid-column:1/-1;grid-row:2;margin:0 12px}.wd{text-align:right}.wx{margin:0 28px}.who2 li{align-items:flex-start;flex-wrap:wrap;gap:var(--s1) var(--s2)}.bar>div{flex-wrap:nowrap;padding:0 8px;gap:4px}.tabs button{padding:0 10px}.bar .btn{padding:0 10px;font-size:.875rem}.enter{margin-right:var(--s3)}.vhead .la{display:none}.quiet li,.quiet>button{padding-left:var(--s3);padding-right:var(--s3)}.ev.between li{grid-template-columns:52px 52px minmax(0,1fr)}.ev.between .who{display:block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="管理者の画面"><div><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="いまの状況">いまの状況<i id="badge"></i></button><button type="button" role="tab" aria-selected="false" data-tab="収支">収支</button><button type="button" role="tab" aria-selected="false" data-tab="入金の遅れ">入金の遅れ</button></div><button type="button" class="btn" id="invite">＋ 業者を招待</button></div></nav>
+<nav class="bar" aria-label="管理者の画面"><div><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="いまの状況">いまの状況<i id="badge"></i></button><button type="button" role="tab" aria-selected="false" data-tab="段の速さ">段の速さ</button><button type="button" role="tab" aria-selected="false" data-tab="収支">収支</button><button type="button" role="tab" aria-selected="false" data-tab="入金の遅れ">入金の遅れ</button></div><button type="button" class="btn" id="invite">＋ 業者を招待</button></div></nav>
+<section id="speed" hidden style="max-width:1180px;margin:0 auto;padding:24px 16px 120px"></section>
 <p class="other" id="other" hidden style="max-width:1180px;margin:0 auto;padding:40px 16px"></p>
 <main>
   <div class="top"><h1>いまの状況</h1><small id="stamp"></small></div>
@@ -248,7 +285,8 @@ function actionLog(p, t) {
     const z = mine[mine.length - 1].v, kinds = new Set(mine.map(x => envKey(x.v))).size;
     h += `<p class="sub">最後に使った環境（${z[0]}）</p><div class="now-env">${envChips(z)}${kinds > 1 ? `<span>今日は${kinds}通りの環境で開いています</span>` : ''}</div>`;
   }
-  const others = p.ev.filter(e => e[1] !== '本人' && M(e[0]) <= t);
+  const auto = steps(p, t).filter(r => r.who === '自動').flatMap(r => r.subs.map(q => [HM(q[0]), '自動', r.name + '：' + q[1], q[2]]));
+  const others = [...p.ev.filter(e => e[1] !== '本人' && !/1回線目を申し込んだ|回線とも電話番号/.test(e[2])), ...auto].filter(e => M(e[0]) <= t);
   const n = {'本人': vs.reduce((a, x) => a + x.acts.length, 0), '業者': others.filter(e => e[1] === '業者').length, '自動': others.filter(e => e[1] === '自動').length, '管理者': others.filter(e => e[1] === '人').length};
   const all = n['本人'] + n['業者'] + n['自動'] + n['管理者'];
   h += `<p class="sub">行動ログ（全${all}件・新しい順）</p><div class="filter" role="group" aria-label="誰の行動を見るか">${Object.entries({'すべて': all, ...n}).filter(x => x[1]).map(x => `<button type="button" class="btn" data-who="${x[0]}" aria-pressed="${who === x[0]}">${x[0]} ${x[1]}</button>`).join('')}</div>`;
@@ -291,10 +329,42 @@ $('board').innerHTML = VENDORS.map((v, vi) => `<section class="vendor" id="s${vi
 <div class="grid st" aria-hidden="true"><span></span><div class="rail" style="height:20px">${ST.map((s, i) => `<span style="left:${i / 6 * 100}%">${s}</span>`).join('')}</div><span></span></div>
 ${v.people.map(p => { const i = people.indexOf(p); return `<button type="button" class="lane grid" id="l${i}" data-i="${i}" aria-expanded="false" aria-controls="m${i}"><span class="nm">${p.name}<small></small></span><span class="rail" aria-hidden="true"><span class="done"></span>${ST.map((_, k) => `<span class="dot" style="left:${k / 6 * 100}%"></span>`).join('')}${Array.from({length: p.n - 1}, (_, k) => `<span class="tick" style="left:${(3 + (k + 1) / p.n) / 6 * 100}%"></span>`).join('')}<span class="car"></span></span><span class="nx"></span></button><div class="more" id="m${i}" hidden></div>` }).join('')}${v.kids ? `<div class="kids" id="kids"><button type="button" aria-expanded="false" aria-controls="kl"></button><ul id="kl" hidden></ul></div>` : ''}</div></section>`).join('');
 document.querySelectorAll('.st .rail').forEach(r => r.style.cssText = 'height:20px;background:none');
+// 段の記録。普段＝これまでの中央値（分）。遅い＝普段の2倍以上かつ5分以上長い
+const USUAL = {'入力': 9, '本人確認': 9, '回線の申し込み': 10};
+const FAILS = {'田中さん': {3: [2.5, 'LinksMateの画面が開かなかった']}, '佐藤さん': {2: [3, '支払いの画面が時間切れ']}};
+const dur = m => m < 1 ? '1分未満' : m < 60 ? Math.round(m) + '分' : Math.floor(m / 60) + '時間' + (Math.round(m % 60) ? Math.round(m % 60) + '分' : '');
+function steps(p, t) {
+  const out = [], add = (name, who, a, b, kind, subs, fail) => { if (!a || a > t) return; const e = b && b <= t ? b : null, n = (e || t) - a, u = USUAL[kind]; out.push({name, who, a, e, n, u, kind, subs: (subs || []).filter(x => x[0] <= t), fail: fail && fail[0] <= t ? fail : null, slow: n >= u * 2 && n - u >= 5}) };
+  if (!p.at[0]) return out;
+  add('入力', '本人', p.at[0], p.at[1], '入力', [[p.at[0], 'リンクを発行した'], ...(p.at[1] ? [[p.at[1], '入力を送信した']] : [])]);
+  add('本人確認', '本人', p.at[1], p.at[2], '本人確認', p.at[1] ? [[p.at[1], '案内の準備を始めた'], [p.at[1] + 3, '本人確認の案内をSMSで送った'], ...(p.at[2] ? [[p.at[2], '本人確認が終わった']] : [])] : []);
+  p.ln.forEach((x, i) => { const a = i ? p.ln[i - 1] : p.at[3] - 2, g = x - a, F = (FAILS[p.name] || {})[i + 1], fl = F && [a + F[0], F[1]];
+    add((i + 1) + '回線目', '自動', a, x, '回線の申し込み', [[a, '申し込みを始めた'], ...(fl ? [[fl[0], '失敗：' + fl[1] + '。自動でやり直した', 1]] : []), [a + g * .32, '申し込みを終えた'], [a + g * .38, '支払いが終わった'], [a + g * .45, 'eSIMを登録に出した。ここからLinksMateの処理待ち'], [x, '電話番号が付いた']], fl); out.length && out[out.length - 1].name === (i + 1) + '回線目' && (out[out.length - 1].own = a + g * .45) });
+  return out;
+}
+const flag = r => (r.fail ? '<span class="fl ng">✕ 失敗1回・復旧済み</span>' : '') + (r.slow ? `<span class="fl sl">▲ 遅い（普段${r.u}分）</span>` : '');
+function machine(p, t) {
+  const R = steps(p, t); if (!R.length) return '';
+  const lo = R[0].a, hi = Math.max(...R.map(r => r.e || t)), W = Math.max(hi - lo, 1), x = m => (m - lo) / W * 100;
+  const step = [5, 10, 15, 30, 60, 120].find(k => W / k <= 5) || 120, tk = []; for (let m = Math.ceil(lo / step) * step; m <= hi; m += step) tk.push(m);
+  const bad = R.filter(r => r.slow || r.fail).length;
+  return `<p class="sub">時間の流れ（${HM(lo)}〜${HM(hi)}・${dur(W)}）</p><p class="mnote">${bad ? `遅い・失敗のあった段が${bad}つあります。` : '遅い段も失敗もありません。'}段を押すと、中の時刻が全部開きます。</p>
+<p class="lg"><span><i style="background:var(--me)"></i>本人</span><span><i style="background:var(--auto)"></i>自動</span><span><i style="background:var(--ext)"></i>LinksMateの処理待ち</span></p>
+<div class="wf"><div class="wx" aria-hidden="true">${tk.map(m => `<span style="left:${x(m)}%">${HM(m)}</span>`).join('')}</div>${R.map(r => { const e = r.e || t, cut = r.own ? Math.min(r.own, e) : e;
+    return `<details class="${r.slow || r.fail ? 'hot' : ''}"><summary><span class="wn"><b>${r.name}</b><small>${HM(r.a)}〜${r.e ? HM(r.e) : 'いま'}</small></span><span class="wt" aria-hidden="true">${tk.map(m => `<u style="left:${x(m)}%"></u>`).join('')}<i style="left:${x(r.a)}%;width:max(4px,${x(cut) - x(r.a)}%);background:var(--${r.who === '本人' ? 'me' : 'auto'})"></i>${e > cut ? `<i style="left:calc(${x(cut)}% + 2px);width:max(2px,calc(${x(e) - x(cut)}% - 2px));background:var(--ext)"></i>` : ''}${r.fail ? `<em style="left:${x(r.fail[0])}%">✕</em>` : ''}</span><span class="wd"><b>${dur(r.n)}${r.e ? '' : '（続いている）'}</b>${flag(r)}</span></summary><ol class="ev">${r.subs.map(q => `<li><time>${HM(q[0])}</time><span class="${q[2] ? 'bad' : ''}">${q[1]}</span></li>`).join('')}</ol></details>` }).join('')}</div>`;
+}
+function speed() {
+  const all = people.flatMap(p => steps(p, now).map(r => ({...r, p}))), L = v => Math.max(0, Math.min(100, Math.log(v / .25) / Math.log(40 / .25) * 100));
+  const ax = [[.5, '半分'], [1, '普段'], [2, '2倍'], [5, '5倍'], [10, '10倍'], [20, '20倍']];
+  return `<h1>段の速さ</h1><p class="lead2">${(k => k ? `いちばん遅れているのは<b>${k}</b>です。` : '遅い段はありません。')(Object.keys(USUAL).map(k => [k, all.filter(r => r.kind === k && r.slow).length]).sort((a, b) => b[1] - a[1]).filter(z => z[1]).map(z => z[0])[0])}</p>
+<p class="mnote">今日の全員の段を、普段の時間（これまでの中央値）の何倍かで並べています。1つの点が1回分。右にあるほど遅い。</p>
+<div class="sp"><div class="wx spx" aria-hidden="true">${ax.map(a => `<span style="left:${L(a[0])}%">${a[1]}</span>`).join('')}</div>${Object.entries(USUAL).map(([k, u]) => { const R = all.filter(r => r.kind === k), sl = R.filter(r => r.slow).sort((a, b) => b.n / b.u - a.n / a.u), fl = R.filter(r => r.fail);
+    return `<details ${sl.length ? 'open' : ''}><summary><span class="wn"><b>${k}</b><small>${k === '回線の申し込み' ? '自動' : '本人'}・普段${u}分</small></span><span class="wt" aria-hidden="true">${ax.map(a => `<u class="${a[0] === 1 ? 'one' : ''}" style="left:${L(a[0])}%"></u>`).join('')}${R.map(r => `<s class="${r.slow ? 'sl' : ''}" style="left:${L(r.n / r.u)}%;background:var(--${r.who === '本人' ? 'me' : 'auto'})" title="${r.p.name} ${r.name} ${dur(r.n)}"></s>`).join('')}</span><span class="wd"><b>今日${R.length}回</b>${fl.length ? `<span class="fl ng">✕ 失敗${fl.length}回</span>` : ''}${sl.length ? `<span class="fl sl">▲ 遅い${sl.length}回</span>` : ''}</span></summary>${sl.length || fl.length ? `<ul class="who2">${[...new Set([...sl, ...fl])].map(r => `<li><button type="button" class="btn" data-go="${people.indexOf(r.p)}">${r.p.name}</button><span>${r.name}・${dur(r.n)}${r.e ? '' : '（続いている）'} ${flag(r)}</span></li>`).join('')}</ul>` : '<p class="mnote">遅い回も失敗もありません。</p>'}</details>` }).join('')}</div>`;
+}
 function detail(p, t) {
   const L = p.ln.filter(x => x && x <= t);
   let h = `<dl class="facts">${Object.entries({...p.f, '稼働日': p.day.replace('稼働', ''), 'いま': say(p, t).filter(Boolean).join('・')}).map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>`;
-  if (L.length) h += `<p class="sub">電話番号が付いた時刻</p><dl class="facts">${L.map((x, i) => `<div><dt>${i + 1}回線目</dt><dd>${HM(x)}</dd></div>`).join('')}</dl>`;
+  h += machine(p, t);
   if (p.press) {
     const a = M('18:00'), b = 1350, x = m => (m - a) / (b - a) * 1000;
     h += `<div class="press"><p>「本人確認を始める」を押した時刻（${p.press.filter(q => q <= t).length}回）</p><svg viewBox="0 0 1000 46" preserveAspectRatio="none" role="img" aria-label="18時台に集中して押している"><line x1="0" y1="40" x2="1000" y2="40" stroke="var(--edge)" stroke-width="2"/>${p.press.filter(q => q <= t).map(q => `<rect x="${x(q)}" y="8" width="2.4" height="32" fill="var(--stop)"/>`).join('')}</svg></div>`;
@@ -372,10 +442,11 @@ function find() {
   $('q').setAttribute('aria-description', (hit + n) + '件');
 }
 const draw0 = draw; draw = function () { draw0(); const n = people.filter(p => stuck(p, now)).length; $('badge').textContent = n || ''; $('badge').hidden = !n; find() };
+$('speed').onclick = e => { const g = e.target.closest('[data-go]'); if (!g) return; open = +g.dataset.go; vOpen[VENDORS.findIndex(v => v.people.includes(people[open]))] = true; who = 'すべて'; $('q').value = ''; document.querySelector('[data-tab="いまの状況"]').click(); draw(); $('l' + open).scrollIntoView({block: 'start'}); scrollBy(0, -70) };
 $('q').oninput = () => draw();
 $('quiet').firstChild.onclick = () => { qOpen = !qOpen; find() };
 $('kids').firstChild.onclick = () => { kOpen = !kOpen; find() };
-document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const on = b.dataset.tab === 'いまの状況'; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelector('main').hidden = !on; document.querySelector('.clock').hidden = !on; $('other').hidden = on; $('other').textContent = 'ここに今の「' + b.dataset.tab + '」の画面がそのまま出ます。'; scrollTo(0, 0) });
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const on = b.dataset.tab === 'いまの状況'; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelector('main').hidden = !on; document.querySelector('.clock').hidden = !on; $('speed').hidden = b.dataset.tab !== '段の速さ'; if (!$('speed').hidden) $('speed').innerHTML = speed(); $('other').hidden = on || !$('speed').hidden; $('other').textContent = 'ここに今の「' + b.dataset.tab + '」の画面がそのまま出ます。'; scrollTo(0, 0) });
 draw();
 </script>
 </body>
