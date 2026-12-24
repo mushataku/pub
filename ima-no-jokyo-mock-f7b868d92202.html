@@ -140,6 +140,14 @@ button{font:inherit;color:inherit}
 .quiet li{display:flex;gap:var(--s3);align-items:center;border-top:1px solid var(--line);padding:var(--s1) var(--s4);min-height:56px}
 .quiet li b{flex:1;min-width:0;overflow-wrap:anywhere}
 .quiet li b small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
+.kids{order:99;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 45%,var(--surface))}
+.kids>button{display:block;width:100%;text-align:left;background:none;border:0;min-height:48px;padding:0 var(--s4);font-weight:700;color:var(--sub);cursor:pointer}
+.kids>button::after,.quiet>button::after{content:"を開く";font-weight:400;margin-left:var(--s1)}
+.kids>button[aria-expanded=true]::after,.quiet>button[aria-expanded=true]::after{content:"を閉じる"}
+.kids ul{list-style:none;margin:0 0 0 var(--s4);padding:0;border-left:3px solid var(--line)}
+.kids li{display:flex;gap:var(--s3);align-items:center;border-top:1px solid var(--line);padding:var(--s1) var(--s4) var(--s1) var(--s3);min-height:56px}
+.kids li b{flex:1;min-width:0;overflow-wrap:anywhere}
+.kids li b small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
 .other{padding:var(--s5) 0;color:var(--sub)}
 
 .clock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -205,6 +213,8 @@ const VENDORS = [
       ev: [['17:45', '自動', '3回線とも予約番号が出た'], ['17:46', '自動', '業者へメールとSMSで知らせた']]},
     {name: '小林さん', n: 2, day: '27日（日）稼働', f: {'本人確認': 'まだ', '本人へのSMS': 'なし'}, at: [M('19:40')], ln: [],
       ev: [['19:40', '業者', '入力のリンクを発行した'], ['19:48', '本人', 'リンクを開いた・iPhone（Safari）']]}]},
+  {name: '見本塾', kids: 15, people: [
+    {name: '前田さん', kid: 1, n: 1, day: '27日（日）稼働', f: {'本人確認': 'まだ', '本人へのSMS': 'なし'}, at: [M('18:20'), M('18:34')], ln: [], ev: [['18:20', '本人', '自分名義で申し込みを始めた'], ['18:34', '本人', '名前などの入力を終えた']]}]},
   {name: '例示通信', people: [
     {name: '加藤さん', n: 5, day: '28日（月）稼働', f: {'本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0, 0, 0], ev: [['00:00', '自動', '前日までに5回線とも電話番号が付いた']]}]}
 ];
@@ -256,7 +266,7 @@ function actionLog(p, t) {
 }
 const lastOf = (p, t) => Math.max(0, ...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])) && Math.max(0, ...[...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])].filter(x => x <= t));
 const ago = (m, t) => !m ? '今日は動きなし' : t - m < 1 ? 'たった今' : t - m < 60 ? Math.floor(t - m) + '分前' : Math.floor((t - m) / 60) + '時間前';
-const vOpen = VENDORS.map((_, i) => i < 2);
+const vOpen = VENDORS.map((_, i) => i < 3);
 const people = VENDORS.flatMap(v => v.people);
 let now = 1350, open = null;
 const $ = id => document.getElementById(id);
@@ -279,7 +289,7 @@ function say(p, t) {
 }
 $('board').innerHTML = VENDORS.map((v, vi) => `<section class="vendor" id="s${vi}" aria-labelledby="v${vi}"><div class="vrow"><h2><button type="button" class="vhead" data-v="${vi}" aria-controls="b${vi}"><span class="ar" aria-hidden="true"></span><span><span class="vn" id="v${vi}">${v.name}</span><span class="vs"></span></span><span class="la"></span></button></h2><button type="button" class="btn enter" data-enter="${v.name}">業者の画面へ</button></div><div class="vbody" id="b${vi}">
 <div class="grid st" aria-hidden="true"><span></span><div class="rail" style="height:20px">${ST.map((s, i) => `<span style="left:${i / 6 * 100}%">${s}</span>`).join('')}</div><span></span></div>
-${v.people.map(p => { const i = people.indexOf(p); return `<button type="button" class="lane grid" id="l${i}" data-i="${i}" aria-expanded="false" aria-controls="m${i}"><span class="nm">${p.name}<small></small></span><span class="rail" aria-hidden="true"><span class="done"></span>${ST.map((_, k) => `<span class="dot" style="left:${k / 6 * 100}%"></span>`).join('')}${Array.from({length: p.n - 1}, (_, k) => `<span class="tick" style="left:${(3 + (k + 1) / p.n) / 6 * 100}%"></span>`).join('')}<span class="car"></span></span><span class="nx"></span></button><div class="more" id="m${i}" hidden></div>` }).join('')}</div></section>`).join('');
+${v.people.map(p => { const i = people.indexOf(p); return `<button type="button" class="lane grid" id="l${i}" data-i="${i}" aria-expanded="false" aria-controls="m${i}"><span class="nm">${p.name}<small></small></span><span class="rail" aria-hidden="true"><span class="done"></span>${ST.map((_, k) => `<span class="dot" style="left:${k / 6 * 100}%"></span>`).join('')}${Array.from({length: p.n - 1}, (_, k) => `<span class="tick" style="left:${(3 + (k + 1) / p.n) / 6 * 100}%"></span>`).join('')}<span class="car"></span></span><span class="nx"></span></button><div class="more" id="m${i}" hidden></div>` }).join('')}${v.kids ? `<div class="kids" id="kids"><button type="button" aria-expanded="false" aria-controls="kl"></button><ul id="kl" hidden></ul></div>` : ''}</div></section>`).join('');
 document.querySelectorAll('.st .rail').forEach(r => r.style.cssText = 'height:20px;background:none');
 function detail(p, t) {
   const L = p.ln.filter(x => x && x <= t);
@@ -309,11 +319,11 @@ function draw() {
     const v = VENDORS[i], x = $('s' + i), bad = v.people.filter(p => stuck(p, now)).length;
     x.style.order = o; $('b' + i).hidden = !vOpen[i];
     x.querySelector('.vhead').setAttribute('aria-expanded', vOpen[i]);
-    x.querySelector('.vs').innerHTML = v.people.length + '人・' + v.people.reduce((a, p) => a + p.n, 0) + '回線' + (bad ? `・<b>${bad}人が停止</b>` : '');
+    x.querySelector('.vs').innerHTML = (v.kids ? '紹介した業者 ' + v.kids + '人・進行中 ' : '') + v.people.length + '人・' + v.people.reduce((a, p) => a + p.n, 0) + '回線' + (bad ? `・<b>${bad}人が停止</b>` : '');
     x.querySelector('.la').textContent = ago(m, now);
     v.people.map(p => [people.indexOf(p), lastOf(p, now)]).sort((a, b) => b[1] - a[1]).forEach(([k, z], o2) => {
       $('l' + k).style.order = $('m' + k).style.order = o2 + 1;
-      $('l' + k).querySelector('.nm small').textContent = people[k].n + '回線・' + ago(z, now);
+      $('l' + k).querySelector('.nm small').textContent = (people[k].kid ? '紹介・' : '') + people[k].n + '回線・' + ago(z, now);
     });
   });
   people.forEach((p, i) => {
@@ -330,7 +340,7 @@ function draw() {
     if (open === i) m.innerHTML = detail(p, now);
   });
 }
-$('board').addEventListener('click', e => { const w = e.target.closest('[data-who]'); if (w) { who = w.dataset.who; draw(); $('m' + open).querySelector(`[data-who="${who}"]`)?.focus({preventScroll: true}); return } const g = e.target.closest('.vhead'); if (g) { vOpen[+g.dataset.v] = !vOpen[+g.dataset.v]; return draw() } const l = e.target.closest('.lane'); if (l) { who = 'すべて'; open = open === +l.dataset.i ? null : +l.dataset.i; draw() } });
+$('board').addEventListener('click', e => { const w = e.target.closest('[data-who]'); if (w) { who = w.dataset.who; draw(); $('m' + open).querySelector(`[data-who="${who}"]`)?.focus({preventScroll: true}); return } const g = e.target.closest('.vhead'); if (g) { vOpen[+g.dataset.v] = !vOpen[+g.dataset.v]; return draw() } const l = e.target.closest('.lane'); if (l && l.dataset.i) { who = 'すべて'; open = open === +l.dataset.i ? null : +l.dataset.i; draw() } });
 $('helpGo').onclick = () => { who = 'すべて'; open = people.findIndex(p => stuck(p, now)); vOpen[VENDORS.findIndex(v => v.people.includes(people[open]))] = true; draw(); $('l' + open).scrollIntoView({block: 'center'}); $('l' + open).focus({preventScroll: true}) };
 $('copy').onclick = async () => {
   const txt = VENDORS[0].people.map(p => p.name + '：' + say(p, now).filter(Boolean).join('（') + (say(p, now)[1] ? '）' : '')).join('\n');
@@ -343,23 +353,28 @@ $('play').onclick = () => { if (timer) return stop(); if (now >= 1350) now = 106
 $('t').oninput = e => { stop(); now = +e.target.value; draw() };
 $('now').onclick = () => { stop(); now = 1350; draw() };
 const QUIET = [['試作テレコム', '最後の依頼 12月18日', 0], ['仮名通信', '最後の依頼 12月11日', 0], ['サンプル企画', '最後の依頼 11月29日', 0], ['見本第二', '依頼なし', 1], ['例文モバイル', '依頼なし', 1]];
-let qOpen = false;
+let qOpen = false, kOpen = false;
+const KIDS = ['石川さん', '岡田さん', '長谷川さん', '藤田さん', '後藤さん', '近藤さん', '村上さん', '遠藤さん', '青山さん', '坂本さん', '斉藤さん', '福田さん', '太田さん', '西村さん'].map((n, i) => [n, i % 5 === 4 ? '依頼なし' : '発行済み ' + (1 + i % 3) + '回線・12月' + (20 - i) + '日', i % 5 === 4]);
+function fold(id, list, title, unit, q, opened) {
+  const L = list.filter(x => x[0].includes(q)), show = opened || (q && L.length), b = $(id).firstChild, ul = $(id).querySelector('ul');
+  $(id).hidden = !L.length; b.textContent = title + ' ' + L.length + unit; b.setAttribute('aria-expanded', !!show); ul.hidden = !show;
+  ul.innerHTML = L.map(x => `<li><b>${x[0]}<small>${x[1]}</small></b>${x[2] ? '<button type="button" class="btn" data-say="削除">削除</button>' : ''}<button type="button" class="btn" data-enter="${x[0]}">画面へ</button></li>`).join('');
+  return L.length;
+}
 function find() {
   const q = $('q').value.trim(); let hit = 0;
   VENDORS.forEach((v, i) => { const all = !q || v.name.includes(q), any = all || v.people.some(p => p.name.includes(q)); $('s' + i).hidden = !any; hit += any;
     v.people.forEach(p => { const k = people.indexOf(p), ok = all || p.name.includes(q); $('l' + k).hidden = !ok; $('l' + k).style.display = ok ? '' : 'none'; if (!ok) $('m' + k).hidden = true });
     if (q && any) { $('b' + i).hidden = false } });
-  const L = QUIET.filter(x => x[0].includes(q)); const show = qOpen || (q && L.length);
-  $('quiet').hidden = !L.length;
-  $('quiet').firstChild.textContent = 'いま動きのない業者 ' + L.length + '社'; $('quiet').firstChild.setAttribute('aria-expanded', !!show);
-  $('ql').hidden = !show;
-  $('ql').innerHTML = L.map(x => `<li><b>${x[0]}<small>${x[1]}</small></b>${x[2] ? '<button type="button" class="btn" data-say="削除">削除</button>' : ''}<button type="button" class="btn" data-enter="${x[0]}">業者の画面へ</button></li>`).join('');
-  $('board').dataset.none = !hit && !L.length ? 1 : '';
-  $('q').setAttribute('aria-description', hit + L.length + '社');
+  const kv = VENDORS.findIndex(v => v.kids), kn = KIDS.filter(x => x[0].includes(q)).length;
+  const n = fold('quiet', QUIET, 'いま動きのない業者', '社', q, qOpen) + fold('kids', KIDS, 'ほかの紹介した業者', '人', q, kOpen);
+  if (q && VENDORS[kv].name.includes(q)) fold('kids', KIDS, 'ほかの紹介した業者', '人', '', kOpen); else if (q && kn) { $('s' + kv).hidden = false; $('b' + kv).hidden = false }
+  $('q').setAttribute('aria-description', (hit + n) + '件');
 }
 const draw0 = draw; draw = function () { draw0(); const n = people.filter(p => stuck(p, now)).length; $('badge').textContent = n || ''; $('badge').hidden = !n; find() };
 $('q').oninput = () => draw();
 $('quiet').firstChild.onclick = () => { qOpen = !qOpen; find() };
+$('kids').firstChild.onclick = () => { kOpen = !kOpen; find() };
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const on = b.dataset.tab === 'いまの状況'; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelector('main').hidden = !on; document.querySelector('.clock').hidden = !on; $('other').hidden = on; $('other').textContent = 'ここに今の「' + b.dataset.tab + '」の画面がそのまま出ます。'; scrollTo(0, 0) });
 draw();
 </script>
