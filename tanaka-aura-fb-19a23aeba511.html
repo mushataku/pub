@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>田仲さんへ｜アウラの話の続き</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#1f2328; --sub:#5b6470; --line:#d9dde3; --card:#ffffff;
+  --a:#2f6fdb; --a-soft:#dce8fb; --b:#d9822b; --b-soft:#fbe8d4; --c:#2e9e6a; --c-soft:#d8f1e4; --d:#8a63d2; --d-soft:#ebe2fa;
+  --g:#7d8590; --warn:#c2412d;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16181c; --fg:#e8eaed; --sub:#a3abb6; --line:#363b44; --card:#1e2127;
+    --a:#6ea2f5; --a-soft:#22344f; --b:#f0a55a; --b-soft:#47321d; --c:#5cc993; --c-soft:#1d3a2c; --d:#b394f0; --d-soft:#33284a;
+    --g:#6b7380; --warn:#f07c68;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.85;letter-spacing:.02em;font-size:16px;
+  word-break:normal;overflow-wrap:anywhere;line-break:strict}
+a{color:var(--a)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--a-soft);padding:.05em .35em;border-radius:4px}
+.band{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.45rem 1rem;font-size:.82rem;color:var(--sub)}
+.band b{color:var(--fg);font-weight:600}
+.band .now{margin-left:.6rem}
+main{max-width:760px;margin:0 auto;padding:1.2rem 1.1rem 4rem}
+header.top{padding:1.6rem 0 .6rem}
+header.top .to{font-size:.95rem;color:var(--sub)}
+h1{font-size:1.55rem;line-height:1.45;margin:.3rem 0 .8rem}
+h2{font-size:1.2rem;line-height:1.5;margin:2.8rem 0 .8rem;padding-left:.7rem;border-left:5px solid var(--a);scroll-margin-top:3.2rem}
+h2 .no{color:var(--a);margin-right:.4rem}
+p{margin:.7rem 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.1rem;margin:1rem 0 0}
+.toc ol{margin:.2rem 0;padding-left:1.4rem}
+.toc li{margin:.15rem 0}
+figure{margin:1rem 0 1.1rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem .8rem .7rem}
+figcaption{font-size:.85rem;color:var(--sub);margin-top:.5rem;padding:0 .2rem}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:inherit}
+svg .sub{fill:var(--sub)}
+.tips{display:grid;gap:.7rem;margin:.9rem 0}
+.tip{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.7rem .9rem}
+.tip b{display:block;margin-bottom:.15rem}
+.tip.warn{border-left-color:var(--warn)}
+.note{font-size:.85rem;color:var(--sub)}
+.bars{display:grid;gap:.55rem}
+.bar-row{display:grid;grid-template-columns:9.5em 1fr;gap:.6rem;align-items:center;font-size:.88rem}
+.bar-track{background:var(--bg);border:1px solid var(--line);border-radius:6px;height:1.55rem;position:relative}
+.bar{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:.4rem;font-size:.78rem;color:#fff;white-space:nowrap}
+.bar-val{position:absolute;top:0;left:calc(var(--w) + .4rem);line-height:1.55rem;font-size:.78rem;white-space:nowrap}
+.stack{display:flex;height:2.6rem;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.stack div{display:flex;align-items:center;justify-content:center;font-size:.72rem;line-height:1.2;text-align:center;padding:0 .15rem;color:#fff}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.35rem .9rem;margin-top:.7rem;font-size:.85rem}
+.legend span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.4em;vertical-align:-.05em;background:var(--sw)}
+.legend small{display:block;color:var(--sub);padding-left:1.25em;font-size:.8rem;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;font-size:.9rem}
+.col h3{margin:0 0 .3rem;font-size:.95rem}
+.col ul{margin:0;padding-left:1.1rem}
+.col.me{border-top:5px solid var(--a)}
+.col.ai{border-top:5px solid var(--d)}
+.tl{list-style:none;margin:0;padding:0 0 0 .4rem}
+.tl li{position:relative;padding:0 0 .9rem 1.6rem;border-left:3px solid var(--line);margin-left:.5rem}
+.tl li:last-child{border-left-color:transparent;padding-bottom:.2rem}
+.tl li::before{content:"";position:absolute;left:-.62rem;top:.35rem;width:1rem;height:1rem;border-radius:50%;background:var(--dot)}
+.tl b{display:block;font-size:.95rem}
+.ladder{display:grid;gap:.45rem}
+.rung{display:grid;grid-template-columns:7.5em 1fr;gap:.6rem;align-items:center;font-size:.9rem}
+.rung .x{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rung .d{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.35rem .6rem;line-height:1.5}
+.rung .d small{display:block;color:var(--sub);font-size:.8rem}
+.rung.me .d{border-color:var(--b);background:var(--b-soft)}
+@media (max-width:520px){
+  .two{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:7.2em 1fr;font-size:.8rem}
+  .rung{grid-template-columns:5.6em 1fr;font-size:.85rem}
+  .stack .lbl{font-size:0}
+  h1{font-size:1.35rem}
+}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+.src{font-size:.8rem;color:var(--sub)}
+.src li{margin:.2rem 0}
+</style>
+</head>
+<body>
+<div class="band"><b>アウラの話の続き</b><span class="now" id="now">はじめに</span></div>
+<main>
+
+<header class="top" id="s0" data-title="はじめに">
+  <div class="to">田仲さんへ　武者野より</div>
+  <h1>12月23日（水）の話の続き</h1>
+  <p>この前はありがとう！アウラの話、めちゃくちゃ楽しかったです。あのあと僕も気になって色々計算してみたので、図にしてまとめました。</p>
+  <nav class="toc">
+    <ol>
+      <li><a href="#s1">ここまでの道のり、速すぎる</a></li>
+      <li><a href="#s2">「規模 × 点数」のグラフ、見てみたい</a></li>
+      <li><a href="#s3">3億、3080 Tiに載るか計算してみた</a></li>
+      <li><a href="#s4">どれくらい読ませればいい？</a></li>
+      <li><a href="#s5">測るときの落とし穴</a></li>
+      <li><a href="#s6">途中に「測れる段」を置く</a></li>
+      <li><a href="#s7">AIとのメモ、2つに分けるとラク</a></li>
+      <li><a href="#s8">おまけ：いまのAIはどれくらいデカい？</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section id="s1" data-title="1. 道のり">
+<h2><span class="no">1</span>ここまでの道のり、速すぎる</h2>
+<figure>
+<ol class="tl">
+  <li style="--dot:var(--a)"><b>11月</b>ローカルで作り始める</li>
+  <li style="--dot:var(--a)"><b>11月末</b>クラウドへ引っ越し</li>
+  <li style="--dot:var(--c)"><b>12月頭</b>GPT・Claude・Geminiと同じ問題で比較</li>
+  <li style="--dot:var(--b)"><b>いま</b>シードを強化中・ローカルのGPU環境づくり</li>
+</ol>
+<figcaption>この前聞いた話を並べると、こう。ここまで約2か月。</figcaption>
+</figure>
+<p>2か月でここまで来るのは、なかなかいないです。特にいいなと思ったのは、<b>ほかのAIと同じ問題で点数を比べている</b>ところ。「なんか賢くなった気がする」で終わらせずに測ってるのは、プロでもサボる人が多い所です。</p>
+<p>微分積分や線形代数を「出てきたらやる」で独学してるのもすごい。僕は物理から入ったので、そこが土台になるのはよく分かります。</p>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-title="2. 規模×点数のグラフ">
+<h2><span class="no">2</span>「規模 × 点数」のグラフ、見てみたい</h2>
+<figure>
+<div class="legend" style="margin:0 0 .4rem">
+  <span style="--sw:var(--a)"><b style="color:var(--a)">A：まだ伸びる</b> → もっと大きくする</span>
+  <span style="--sw:var(--b)"><b style="color:var(--b)">B：頭打ち</b> → データや作り方を変える</span>
+</div>
+<svg viewBox="0 0 400 260" role="img" aria-label="パラメータ数と点数のグラフの例">
+  <line x1="40" y1="210" x2="390" y2="210" stroke="var(--sub)" stroke-width="1.5"/>
+  <line x1="40" y1="210" x2="40" y2="15" stroke="var(--sub)" stroke-width="1.5"/>
+  <text x="70" y="232" text-anchor="middle" font-size="14" class="sub">1,000万</text>
+  <text x="165" y="232" text-anchor="middle" font-size="14" class="sub">3,000万</text>
+  <text x="270" y="232" text-anchor="middle" font-size="14" class="sub">1億</text>
+  <text x="365" y="232" text-anchor="middle" font-size="14" class="sub">3億</text>
+  <text x="215" y="254" text-anchor="middle" font-size="14">パラメータの数</text>
+  <text x="22" y="112" text-anchor="middle" font-size="14" transform="rotate(-90 22 112)">テストの点数</text>
+  <polyline points="70,185 165,145 270,95 365,35" fill="none" stroke="var(--a)" stroke-width="3.5"/>
+  <g style="fill:var(--a)"><circle cx="70" cy="185" r="5"/><circle cx="165" cy="145" r="5"/><circle cx="270" cy="95" r="5"/><circle cx="365" cy="35" r="5"/></g>
+  <text x="352" y="30" text-anchor="end" font-size="16" font-weight="700" style="fill:var(--a)">A</text>
+  <polyline points="70,185 165,135 270,120 365,116" fill="none" stroke="var(--b)" stroke-width="3.5" stroke-dasharray="8 6"/>
+  <g style="fill:var(--b)"><circle cx="70" cy="185" r="5"/><circle cx="165" cy="135" r="5"/><circle cx="270" cy="120" r="5"/><circle cx="365" cy="116" r="5"/></g>
+  <text x="365" y="140" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--b)">B</text>
+</svg>
+<figcaption>線の形は例。横軸は目盛り1つで約3倍。AになるかBになるかは、作ってみないと分からない。</figcaption>
+</figure>
+<p>この前話した、大きさだけ変えたモデルを何個か作って同じテストを解かせるやつです。これ、僕がほんとに見てみたい。</p>
+<p>比べるときは、<b>同じデータを、同じトークン数だけ読ませる</b>のがコツです。「学習時間」でそろえると、大きいモデルほど1トークンが遅いぶん読める量が減って、右の点が低く出ます。そうすると、本当はAなのにBに見えてしまいます。</p>
+<p>そろえる量は、<b>いちばん大きいモデルに合わせる</b>のがおすすめです。1億までなら20億トークンが目安（<a href="#s4">4</a>で計算してみました）。3億は量も時間も重いので、最初は1,000万・3,000万・1億の3点で形を見て、後から足すのでも十分だと思います。</p>
+</section>
+
+<!-- 3 -->
+<section id="s3" data-title="3. 3億は載るか">
+<h2><span class="no">3</span>3億、3080 Tiに載るか計算してみた</h2>
+<figure>
+<div class="stack" aria-label="12GBの内訳">
+  <div class="lbl" style="flex:10;background:var(--a)">重み</div>
+  <div class="lbl" style="flex:10;background:var(--b)">勾配</div>
+  <div class="lbl" style="flex:10;background:var(--c)">Adam①</div>
+  <div class="lbl" style="flex:10;background:var(--d)">Adam②</div>
+  <div class="lbl" style="flex:12.5;background:var(--g)">画面など</div>
+  <div style="flex:47.5;background:var(--bg);color:var(--sub)">残り 約5〜6GB<br>途中の計算結果用</div>
+</div>
+<div class="legend">
+  <span style="--sw:var(--a)">重み 1.2GB<small>パラメータそのもの</small></span>
+  <span style="--sw:var(--b)">勾配 1.2GB<small>パラメータをどっちに動かすかのメモ</small></span>
+  <span style="--sw:var(--c)">Adamの記録① 1.2GB<small>勾配の平均（勢い）</small></span>
+  <span style="--sw:var(--d)">Adamの記録② 1.2GB<small>勾配のばらつき</small></span>
+  <span style="--sw:var(--g)">画面表示・CUDAなど 1〜2GB<small>学習に使えない分（目安）</small></span>
+</div>
+<figcaption>3億パラメータを学習するときの、12GBの使い道のざっくり計算。各4バイト×3億＝1.2GBが4つで、固定分は約4.8GB。</figcaption>
+</figure>
+<p><b>結論：載ると思う。</b>ただし、バッチ（一度に流す文章の束）と文の長さは小さめから始めるのがおすすめです。</p>
+<p>パラメータ（中の数字1個1個）をAdam（パラメータの動かし方を決める定番のやり方。Codexが書いたなら、たぶんこれ）で学習すると、1個につき4バイトの数字を4つ持つので、ざっくり16バイト。<a href="https://arxiv.org/abs/1910.02054">ZeROの論文</a>も、内訳は少し違いますが合計は同じ16バイトで見積もっています。3億個なら <b>16バイト × 3億 ＝ 約4.8GB</b> です。</p>
+<p>曲者は、図の右の空きに入る<b>途中の計算結果（活性化）</b>。一度に流す文章が長いほど、バッチが大きいほど膨らみます。詰まったら、下の3つを試してみて。</p>
+<div class="tips">
+  <div class="tip"><b>bf16で計算する</b>数字1個を4バイト（fp32）ではなく2バイトで計算するやり方。減るのは<b>途中の計算結果のほう</b>で、速くもなります。使えるかは <code>torch.cuda.is_bf16_supported()</code> が True になるかで確かめられます。入れるときは、Codexに「bf16のautocastで学習して」と頼めばいけるはず。</div>
+  <div class="tip"><b>gradient checkpointing</b>途中の計算結果を一部捨てて、必要なときに計算し直す。遅くなるかわりに、メモリがかなり空きます。</div>
+  <div class="tip"><b>gradient accumulation</b>小さいバッチで何回か回して、まとめて1回更新する。大きいバッチで学習したのと近い効果になります。</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-title="4. 読ませる量">
+<h2><span class="no">4</span>どれくらい読ませればいい？</h2>
+<figure>
+<div class="bars">
+  <div class="bar-row"><span>1,000万</span><div class="bar-track"><div class="bar" style="width:3.3%;background:var(--a)"></div><span class="bar-val" style="--w:3.3%">2億トークン</span></div></div>
+  <div class="bar-row"><span>3,000万</span><div class="bar-track"><div class="bar" style="width:10%;background:var(--a)"></div><span class="bar-val" style="--w:10%">6億トークン</span></div></div>
+  <div class="bar-row"><span>1億</span><div class="bar-track"><div class="bar" style="width:33%;background:var(--a)"></div><span class="bar-val" style="--w:33%">20億トークン</span></div></div>
+  <div class="bar-row"><span>3億</span><div class="bar-track"><div class="bar" style="width:100%;background:var(--a)">60億トークン</div></div></div>
+</div>
+<figcaption>左がパラメータの数、棒が読ませるトークン数の目安（パラメータ1個につき約20トークン）。この図は普通の目盛りで、長さがそのまま量です。</figcaption>
+</figure>
+<p>同じ計算時間を「モデルを大きくする」のに使うか「たくさん読ませる」のに使うか。その割り振りでいちばん賢くなるのは、「パラメータ1個につき約20トークン」くらいだと言われています（<a href="https://arxiv.org/abs/2203.15556">Chinchillaの論文</a>）。もっと大きいモデルで確かめた値なので、小さいモデルではずれることもあります。それと、これは<b>別々の文章をほぼ1回ずつ読ませた量</b>です。同じ文章を何周もさせた分は、同じようには数えられません（周回すると暗記に寄っていきます）。あくまで目安です。</p>
+<p>2のグラフで大きいモデルだけ伸びが悪かったら、<b>学習に使っていない文章で測った誤差（validation loss）</b>を見てみてください。最後までまだ下がり続けていたら、読ませる量が足りていないサインです。横ばいになっていたら、大きさの限界かもしれません。</p>
+<p>あと、3億×60億トークンを回すのは、3080 Tiだと<b>ざっくり数日〜数週間</b>の重さになりそうです（僕の概算で、実測ではないです）。最初は小さいほうから回すのがおすすめです。</p>
+</section>
+
+<!-- 5 -->
+<section id="s5" data-title="5. 測るときの落とし穴">
+<h2><span class="no">5</span>測るときの落とし穴</h2>
+<figure>
+<svg viewBox="0 0 400 250" role="img" aria-label="学習データとテスト問題の重なり">
+  <circle cx="150" cy="100" r="88" fill="var(--a-soft)" stroke="var(--a)" stroke-width="2"/>
+  <circle cx="275" cy="100" r="70" fill="var(--b-soft)" stroke="var(--b)" stroke-width="2" fill-opacity=".85"/>
+  <path d="M223.9 52.2 A88 88 0 0 1 223.9 147.8 A70 70 0 0 1 223.9 52.2 Z" fill="var(--warn)" fill-opacity=".25"/>
+  <text x="115" y="96" text-anchor="middle" font-size="17" font-weight="700">学習データ</text>
+  <text x="115" y="118" text-anchor="middle" font-size="14" class="sub">ネットの文章</text>
+  <text x="300" y="96" text-anchor="middle" font-size="17" font-weight="700">テスト問題</text>
+  <text x="300" y="118" text-anchor="middle" font-size="14" class="sub">過去問など</text>
+  <text x="200" y="215" text-anchor="middle" font-size="16" style="fill:var(--warn)" font-weight="700">重なった所は「解けた」のではなく</text>
+  <text x="200" y="238" text-anchor="middle" font-size="16" style="fill:var(--warn)" font-weight="700">「覚えていた」だけ</text>
+</svg>
+<figcaption>ネットにある過去問は、学習データにも入っていることが多いです。</figcaption>
+</figure>
+<div class="tips">
+  <div class="tip"><b>問題が学習データに混ざっていないか確かめる</b>テストに使う問題の文を、学習データの中で検索してみる。見つかったら、その問題は外すか差し替え。</div>
+  <div class="tip"><b>毎回同じ条件で測る</b>同じ問題セットで、答えのランダムさの設定（temperature）と乱数の種（random seed）も固定する。条件が揺れると、比べた差が本物か分からなくなります。</div>
+</div>
+</section>
+
+<!-- 6 -->
+<section id="s6" data-title="6. 測れる段">
+<h2><span class="no">6</span>途中に「測れる段」を置く</h2>
+<figure>
+<svg viewBox="0 0 400 270" role="img" aria-label="ゴールの階段">
+  <rect x="4" y="205" width="96" height="60" rx="6" fill="var(--c-soft)" stroke="var(--c)"/>
+  <rect x="102" y="150" width="96" height="115" rx="6" fill="var(--a-soft)" stroke="var(--a)"/>
+  <rect x="200" y="95" width="96" height="170" rx="6" fill="var(--a-soft)" stroke="var(--a)"/>
+  <rect x="298" y="30" width="98" height="235" rx="6" fill="var(--b-soft)" stroke="var(--b)"/>
+  <text x="52" y="195" text-anchor="middle" font-size="14" style="fill:var(--c)" font-weight="700">✓ できた</text>
+  <text x="52" y="230" text-anchor="middle" font-size="14">あいさつに</text>
+  <text x="52" y="249" text-anchor="middle" font-size="14">答えられる</text>
+  <text x="150" y="176" text-anchor="middle" font-size="14">小さい問題で</text>
+  <text x="150" y="195" text-anchor="middle" font-size="14">正答率を測る</text>
+  <text x="248" y="121" text-anchor="middle" font-size="14">その問題で</text>
+  <text x="248" y="140" text-anchor="middle" font-size="14">大手AIに並ぶ</text>
+  <text x="347" y="58" text-anchor="middle" font-size="14" font-weight="700">ChatGPT</text>
+  <text x="347" y="77" text-anchor="middle" font-size="14" font-weight="700">超え</text>
+</svg>
+<figcaption>ChatGPT超えまでの間に、数字で測れる段を何段か置くイメージ。</figcaption>
+</figure>
+<p>ChatGPT超えを目指すなら、途中に<b>数字で測れる段</b>があると、どこまで来たかが自分で分かって進みやすいと思います。</p>
+<p>段に使う問題は、<b>3〜7割くらい取れる難しさ</b>が一番差が見えます。0点か100点しか出ない問題だと、大きくしたときの伸びがグラフに出ないので。12月頭の大学の問題で点が低めだったなら、その手前に1段、少しやさしい問題を挟むと2のグラフが描きやすくなると思います。</p>
+</section>
+
+<!-- 7 -->
+<section id="s7" data-title="7. AIとのメモ">
+<h2><span class="no">7</span>AIとのメモ、2つに分けるとラク</h2>
+<figure>
+<div class="two">
+  <div class="col me"><h3>自分で考えて決めたこと</h3>
+    <ul><li>なぜシードとアウプラに分けたか</li><li>どの問題で測るか</li><li>何を試して、何がダメだったか</li></ul></div>
+  <div class="col ai"><h3>AIに書かせたこと</h3>
+    <ul><li>Codexに書かせたコード</li><li>ChatGPTに出させた案</li><li>そのまま使ったか、直したか</li></ul></div>
+</div>
+<figcaption>アウラなら、たぶんこんな感じに分かれそう。</figcaption>
+</figure>
+<p>僕も、自分で書いたコードはほぼないです（笑）。で、僕は「自分で決めたこと」と「AIに書かせたこと」を分けてメモしてます。</p>
+<p>これで助かった場面が2つあります。1つは<b>バグったとき</b>。僕がよく分かっていない所（＝AIに任せた所）から先に疑えるので、探すのが速くなりました。もう1つは<b>1か月後の自分</b>。「なんでこの形にしたんだっけ？」を思い出せます。</p>
+</section>
+
+<!-- 8 -->
+<section id="s8" data-title="8. おまけ">
+<h2><span class="no">8</span>おまけ：いまのAIはどれくらいデカい？</h2>
+<figure>
+<div class="ladder">
+  <div class="rung me"><span class="x">1倍</span><span class="d">アウラの次の目標<small>3億</small></span></div>
+  <div class="rung"><span class="x">5倍</span><span class="d"><a href="https://openai.com/index/gpt-2-1-5b-release/">GPT-2</a>（2019年）<small>15億</small></span></div>
+  <div class="rung"><span class="x">約100倍</span><span class="d"><a href="https://www.taskade.com/blog/open-source-llm-history">Gemma 4</a> の大きい版<small>約310億</small></span></div>
+  <div class="rung"><span class="x">約5,300倍</span><span class="d"><a href="https://www.thundercompute.com/blog/best-open-source-llms">DeepSeek V4 Pro</a><small>約1.6兆<br>うち1トークンごとに動くのは約490億</small></span></div>
+  <div class="rung"><span class="x">約9,300倍</span><span class="d"><a href="https://www.taskade.com/blog/open-source-llm-history">Kimi K3</a><small>約2.8兆（いま公開されている中で最大級）<br>うち1トークンごとに動くのは約1,040億</small></span></div>
+</div>
+<figcaption>アウラの次の目標（3億）を1としたときの、全体の数の倍率。ChatGPT・Claude・Geminiはパラメータの数を公開していません。</figcaption>
+</figure>
+<p>面白いのは、一番大きいKimi K3でも、1トークンごとに動くのは全体の4%くらいだということ。中に専門家をたくさん抱えて、トークンごとに必要な人だけ呼ぶ作り（MoE）になっています。動く分で比べると、差は約350倍まで縮みます。</p>
+<p>全部を毎回動かさないのは、計算を節約する考え方です（ただし重みは全部メモリに載せるので、メモリは減りません）。アウラのシードとアウプラの分け方とも、どこか通じる所がありそう。この前の続きで、そういう話もまたしたいです。</p>
+</section>
+
+<footer>
+  <p>グラフができたら、ぜひ見せてください！あと、もしGitHubに上げてたら、コードもめっちゃ見てみたいです（笑）<br>武者野</p>
+  <ul class="src">
+    <li>数字の出どころ：<a href="https://arxiv.org/abs/1910.02054">ZeRO（1パラメータ16バイト）</a>／<a href="https://arxiv.org/abs/2203.15556">Chinchilla（1パラメータ20トークン）</a>／<a href="https://openai.com/index/gpt-2-1-5b-release/">GPT-2</a>／<a href="https://www.taskade.com/blog/open-source-llm-history">Gemma 4・Kimi K3</a>／<a href="https://www.thundercompute.com/blog/best-open-source-llms">DeepSeek V4</a></li>
+    <li>大きいモデルの数字は解説記事からで、各社の公式資料ではありません。</li>
+  </ul>
+</footer>
+</main>
+<script>
+const now=document.getElementById('now');
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)now.textContent=e.target.dataset.title;});},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('[data-title]').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
