@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>いまの状況（見本）</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef2f3; --surface:#fff; --ink:#1b2428; --sub:#4a585f; --line:#cbd5d9; --edge:#7d8c93;
+  --go:#0a655f; --on-go:#fff; --stop:#a83410; --on-stop:#fff; --stop-bg:#fdeee7;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#12181b; --surface:#1a2226; --ink:#e4e9ea; --sub:#b0bcc1; --line:#38454b; --edge:#80919a;
+  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12181b; --surface:#1a2226; --ink:#e4e9ea; --sub:#b0bcc1; --line:#38454b; --edge:#80919a;
+  --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",YuGothic,Meiryo,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:var(--s4) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+h1,h2{word-break:keep-all;overflow-wrap:anywhere;margin:0;line-height:1.4}
+h1{font-size:1rem;font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--surface)}
+.top{display:flex;gap:var(--s3);align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.top small{font-size:.875rem;color:var(--sub)}
+.lead{font-size:clamp(1.625rem,4.4vw,2.5rem);font-weight:700;margin:var(--s3) 0 var(--s1);line-height:1.35}
+.lead b{color:var(--stop)}
+.lead.ok b{color:var(--go)}
+.count{color:var(--sub);margin:0 0 var(--s4)}
+.count span{white-space:nowrap;margin-right:var(--s3)}
+
+.help{background:var(--stop-bg);border:2px solid var(--stop);border-radius:12px;padding:var(--s3) var(--s4);margin-bottom:var(--s4);display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s4);align-items:center}
+.help[hidden]{display:none}
+.help p{margin:0}
+.help .t{font-weight:700;font-size:1.125rem}
+.help .next{margin-top:var(--s2);font-weight:700}
+.help .act{display:flex;gap:var(--s2);flex-wrap:wrap}
+.btn{min-height:44px;padding:0 var(--s3);border-radius:8px;border:1px solid var(--edge);background:var(--surface);font-weight:700;font-size:.9375rem;cursor:pointer}
+.btn.pri{background:var(--stop);border-color:var(--stop);color:var(--on-stop)}
+
+#board{display:flex;flex-direction:column}
+.vbody{display:flex;flex-direction:column}
+.vbody[hidden]{display:none}
+.vendor{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:var(--s4);overflow:clip}
+.vendor h2{font-size:1rem}
+.vhead{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:var(--s2);align-items:center;width:100%;min-height:60px;text-align:left;background:none;border:0;padding:var(--s2) var(--s4);cursor:pointer}
+.vhead:hover{background:color-mix(in srgb,var(--go) 6%,transparent)}
+.vhead:focus-visible{outline-offset:-4px}
+.vhead .ar{width:9px;height:9px;border-right:3px solid var(--sub);border-bottom:3px solid var(--sub);transform:rotate(-45deg);transition:transform .15s}
+.vhead[aria-expanded=true] .ar{transform:rotate(45deg)}
+.vhead .vn{font-size:1.25rem;font-weight:700}
+.vhead .vs{display:block;font-size:.875rem;font-weight:400;color:var(--sub)}
+.vhead .vs b{color:var(--stop)}
+.vhead .la{font-size:.875rem;font-weight:400;color:var(--sub);text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin:0 0 var(--s3)}
+.facts dt{font-size:.875rem;color:var(--sub)}
+.facts dd{margin:0;font-weight:700;font-size:.9375rem}
+.sub{font-size:.9375rem;font-weight:700;margin:var(--s3) 0 var(--s1)}
+.grid{display:grid;grid-template-columns:136px minmax(0,1fr) 208px;column-gap:var(--s5)}
+.st{padding:0 var(--s4);font-size:.875rem;color:var(--sub);height:28px}
+.st .rail::before{display:none}
+.st .rail span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lane{display:grid;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:var(--s3) var(--s4);min-height:84px;align-items:center;cursor:pointer}
+.lane:hover{background:color-mix(in srgb,var(--go) 6%,transparent)}
+.lane:focus-visible{outline-offset:-4px}
+.nm{font-weight:700;font-size:1.0625rem}
+.nm small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
+.rail{position:relative;height:36px;min-width:0}
+.rail::before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;border-radius:2px;background:var(--line)}
+.done{position:absolute;left:0;top:16px;height:4px;border-radius:2px;background:var(--go);transition:width .45s ease}
+.dot{position:absolute;top:11px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--edge)}
+.dot.on{background:var(--go);border-color:var(--go)}
+.tick{position:absolute;top:13px;width:3px;height:10px;margin-left:-1px;border-radius:1px;background:var(--edge)}
+.tick.on{background:var(--go)}
+.car{position:absolute;top:3px;height:30px;min-width:46px;margin-left:-23px;padding:0 8px;border-radius:15px 8px 8px 15px;border-radius:15px;background:var(--go);color:var(--on-go);font-size:.875rem;font-weight:700;line-height:30px;text-align:center;white-space:nowrap;transition:left .45s ease,background .2s;box-shadow:0 0 0 3px var(--surface)}
+.ng .car{background:var(--stop);color:var(--on-stop)}
+.ng .car::after{content:"";position:absolute;inset:-6px;border-radius:21px;border:2px solid var(--stop);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.94)}to{opacity:0;transform:scale(1.18)}}
+.nx{font-weight:700;font-size:.9375rem}
+.nx small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
+.ng .nx{color:var(--stop)}
+
+.more{border-top:1px dashed var(--line);padding:var(--s3) var(--s4) var(--s4);background:color-mix(in srgb,var(--bg) 55%,var(--surface))}
+.more[hidden]{display:none}
+.press{margin:0 0 var(--s3)}
+.press p{margin:0 0 var(--s1);font-size:.875rem;color:var(--sub)}
+.press svg{display:block;width:100%;height:46px}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:grid;grid-template-columns:52px 84px minmax(0,1fr);gap:var(--s2);padding:6px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.ev li:first-child{border-top:0}
+.ev time{font-variant-numeric:tabular-nums;color:var(--sub)}
+.ev .who{font-size:.875rem;color:var(--sub)}
+.ev .bad{color:var(--stop);font-weight:700}
+
+.clock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.clock div{max-width:1148px;margin:0 auto;display:flex;gap:var(--s3);align-items:center}
+.clock output{font-size:1.375rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.4em}
+.clock input{flex:1;min-width:0;height:44px;accent-color:var(--go)}
+@media (max-width:760px){
+  .st{display:none}
+  .grid{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);row-gap:var(--s2)}
+  .lane{padding:var(--s3)}
+  .lane .rail{grid-column:1/-1;grid-row:2;margin:0 23px}
+  .nx{text-align:right}
+  .vhead,.more{padding-left:var(--s3);padding-right:var(--s3)}
+  .help{grid-template-columns:1fr;padding:var(--s3)}
+  .ev li{grid-template-columns:48px minmax(0,1fr)}
+  .ev .who{display:none}
+  .clock .now{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>いまの状況</h1><small id="stamp"></small></div>
+  <p class="lead" id="lead" aria-live="polite"></p>
+  <p class="count" id="count"></p>
+  <section class="help" id="help" hidden aria-label="手が要る人">
+    <div><p class="t" id="helpT"></p><p id="helpP"></p><p id="helpN" class="next"></p></div>
+    <div class="act"><button class="btn pri" id="helpGo" type="button">経過を見る</button><button class="btn" id="copy" type="button">業者への報告をコピー</button></div>
+  </section>
+  <div id="board"></div>
+  <p class="count">見本です。名前と数字は架空で、どこにもつながっていません。</p>
+</main>
+<div class="clock"><div>
+  <button class="btn" id="play" type="button">今日を再生</button>
+  <output id="hm" for="t"></output>
+  <input id="t" type="range" min="1060" max="1350" step="1" value="1350" aria-label="時刻を戻して見る">
+  <button class="btn now" id="now" type="button">いまに戻る</button>
+</div></div>
+<script>
+const M = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m };
+const HM = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+const ST = ['リンク', '入力', '本人確認', '申し込み', '電話番号', '予約番号', '稼働'];
+const presses = [M('18:07'), ...Array.from({length: 14}, (_, i) => M('18:09') + i * .9), M('18:24'), M('18:30'), M('18:56'), M('18:57'), M('20:37')];
+const lines = (...a) => a.map(M);
+const VENDORS = [
+  {name: '見本商会', people: [
+    {name: '佐藤さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Chrome', '本人確認': '8分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('18:01'), M('18:13'), M('18:16')], ln: lines('18:32', '18:43', '18:52', '19:03', '19:12'),
+      ev: [['18:01', '本人', '名前などの入力を終えた・iPhone（Chrome）'], ['18:05', '自動', '本人確認の案内をSMSで送った'], ['18:13', '本人', '本人確認が終わった'], ['18:16', '自動', '1回線目を申し込んだ'], ['19:12', '自動', '5回線とも電話番号が付いた']]},
+    {name: '鈴木さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari（パソコン用の表示）', '本人確認': '始まっていない', '本人へのSMS': '3通・返信なし'}, at: [M('17:52'), M('18:02')], ln: [], press: presses,
+      ev: [['18:02', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['18:05', '自動', '本人確認の案内をSMSで送った'], ['18:07', '本人', '「本人確認を始める」を押した。画面はパソコン用の表示'], ['18:12', '自動', '5回押しても進まないので、管理者へ知らせた', 1], ['18:24', '本人', '終わっていないのに「終わりました」を押した', 1], ['20:37', '本人', '20回目を押した', 1], ['21:24', '人', '直し方をSMSで送った']]},
+    {name: '田中さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '27分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('20:38'), M('21:07'), M('21:10')], ln: lines('21:20', '21:30', '21:40', '21:50', '22:00'),
+      ev: [['20:38', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['20:40', '自動', '本人確認の案内をSMSで送った'], ['21:07', '本人', '本人確認が終わった'], ['21:10', '自動', '1回線目を申し込んだ'], ['22:00', '自動', '5回線とも電話番号が付いた']]},
+    {name: '山本さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '5分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('21:03'), M('21:10'), M('21:14')], ln: lines('21:24', '21:33', '21:41', '21:50', '22:00'),
+      ev: [['21:03', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['21:05', '自動', '本人確認の案内をSMSで送った'], ['21:10', '本人', '本人確認が終わった'], ['21:14', '自動', '1回線目を申し込んだ'], ['22:00', '自動', '5回線とも電話番号が付いた']]}]},
+  {name: '架空モバイル', people: [
+    {name: '中村さん', n: 3, day: '25日（金）稼働', f: {'使った端末': 'Android・Chrome', '本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0], num: M('17:45'),
+      ev: [['17:45', '自動', '3回線とも予約番号が出た'], ['17:46', '自動', '業者へメールとSMSで知らせた']]},
+    {name: '小林さん', n: 2, day: '27日（日）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': 'まだ', '本人へのSMS': 'なし'}, at: [M('19:40')], ln: [],
+      ev: [['19:40', '業者', '入力のリンクを発行した'], ['19:48', '本人', 'リンクを開いた・iPhone（Safari）']]}]},
+  {name: '例示通信', people: [
+    {name: '加藤さん', n: 5, day: '28日（月）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0, 0, 0], ev: [['00:00', '自動', '前日までに5回線とも電話番号が付いた']]}]}
+];
+const lastOf = (p, t) => Math.max(0, ...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])) && Math.max(0, ...[...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])].filter(x => x <= t));
+const ago = (m, t) => !m ? '今日は動きなし' : t - m < 1 ? 'たった今' : t - m < 60 ? Math.floor(t - m) + '分前' : Math.floor((t - m) / 60) + '時間前';
+const vOpen = VENDORS.map((_, i) => i < 2);
+const people = VENDORS.flatMap(v => v.people);
+let now = 1350, open = null;
+const $ = id => document.getElementById(id);
+const stuck = (p, t) => p.press && p.at.length < 3 && p.press.filter(x => x <= t).length >= 5;
+function pos(p, t) {
+  if (p.num !== undefined && p.num <= t) return 5;
+  const k = p.at.filter(x => x <= t).length - 1;
+  return k < 3 ? k : 3 + p.ln.filter(x => x <= t).length / p.n;
+}
+function say(p, t) {
+  const q = pos(p, t);
+  if (q < 0) return ['リンクの発行前', ''];
+  if (stuck(p, t)) return ['本人確認で止まっている', p.press.filter(x => x <= t).length + '回押しても進まない'];
+  if (q === 0) return ['契約者の入力待ち', '期限 25日 22:00'];
+  if (q === 1) return ['契約者の本人確認待ち', '期限 25日 23:00'];
+  if (q === 2) return ['自動で申し込み中', 'まもなく1回線目'];
+  if (q < 4) return ['自動で回線を追加中', p.ln.filter(x => x <= t).length + '/' + p.n + '回線'];
+  if (q === 4) return ['予約番号を待つ', '25日 9:00から自動'];
+  return ['受け取れます', p.day];
+}
+$('board').innerHTML = VENDORS.map((v, vi) => `<section class="vendor" id="s${vi}" aria-labelledby="v${vi}"><h2><button type="button" class="vhead" data-v="${vi}" aria-controls="b${vi}"><span class="ar" aria-hidden="true"></span><span><span class="vn" id="v${vi}">${v.name}</span><span class="vs"></span></span><span class="la"></span></button></h2><div class="vbody" id="b${vi}">
+<div class="grid st" aria-hidden="true"><span></span><div class="rail" style="height:20px">${ST.map((s, i) => `<span style="left:${i / 6 * 100}%">${s}</span>`).join('')}</div><span></span></div>
+${v.people.map(p => { const i = people.indexOf(p); return `<button type="button" class="lane grid" id="l${i}" data-i="${i}" aria-expanded="false" aria-controls="m${i}"><span class="nm">${p.name}<small></small></span><span class="rail" aria-hidden="true"><span class="done"></span>${ST.map((_, k) => `<span class="dot" style="left:${k / 6 * 100}%"></span>`).join('')}${Array.from({length: p.n - 1}, (_, k) => `<span class="tick" style="left:${(3 + (k + 1) / p.n) / 6 * 100}%"></span>`).join('')}<span class="car"></span></span><span class="nx"></span></button><div class="more" id="m${i}" hidden></div>` }).join('')}</div></section>`).join('');
+document.querySelectorAll('.st .rail').forEach(r => r.style.cssText = 'height:20px;background:none');
+function detail(p, t) {
+  const L = p.ln.filter(x => x && x <= t);
+  let h = `<dl class="facts">${Object.entries({...p.f, '稼働日': p.day.replace('稼働', ''), 'いま': say(p, t).filter(Boolean).join('・')}).map(a => `<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}</dl>`;
+  if (L.length) h += `<p class="sub">電話番号が付いた時刻</p><dl class="facts">${L.map((x, i) => `<div><dt>${i + 1}回線目</dt><dd>${HM(x)}</dd></div>`).join('')}</dl>`;
+  if (p.press) {
+    const a = M('18:00'), b = 1350, x = m => (m - a) / (b - a) * 1000;
+    h += `<div class="press"><p>「本人確認を始める」を押した時刻（${p.press.filter(q => q <= t).length}回）</p><svg viewBox="0 0 1000 46" preserveAspectRatio="none" role="img" aria-label="18時台に集中して押している"><line x1="0" y1="40" x2="1000" y2="40" stroke="var(--edge)" stroke-width="2"/>${p.press.filter(q => q <= t).map(q => `<rect x="${x(q)}" y="8" width="2.4" height="32" fill="var(--stop)"/>`).join('')}</svg></div>`;
+  }
+  const e = p.ev.filter(r => M(r[0]) <= t).reverse();
+  return h + '<p class="sub">これまでの経過（新しい順）</p>' + (e.length ? `<ol class="ev">${e.map(r => `<li><time>${r[0]}</time><span class="who">${r[1]}</span><span class="${r[3] ? 'bad' : ''}">${r[2]}</span></li>`).join('')}</ol>` : '<p>まだ記録がありません。</p>');
+}
+function draw() {
+  $('t').value = now; $('hm').textContent = HM(now);
+  $('stamp').textContent = '12月24日（木）' + HM(now) + (now >= 1350 ? '（いま）' : 'の様子');
+  const ng = people.filter(p => stuck(p, now));
+  $('lead').className = 'lead' + (ng.length ? '' : ' ok');
+  $('lead').innerHTML = ng.length ? `手が要るのは<b>${ng.length}人</b>。<wbr>ほかは順調です。` : '<b>全員、順調です。</b>';
+  const q = people.map(p => pos(p, now));
+  $('count').innerHTML = [['契約者の番', q.filter(x => x >= 0 && x < 2).length], ['自動で進行中', q.filter(x => x >= 2 && x < 5).length], ['受け取り可', q.filter(x => x >= 5).length]].map(a => `<span>${a[0]} ${a[1]}人</span>`).join('');
+  $('help').hidden = !ng.length;
+  if (ng.length) {
+    $('helpT').textContent = ng[0].name + '（見本商会）が本人確認に進めていません';
+    $('helpP').textContent = 'iPhoneがパソコン用の表示になっている可能性が高いです。' + (now >= M('21:24') ? '直し方は21:24にSMSで送りましたが、まだ動きがありません。' : '');
+    $('helpN').textContent = '次にすること：' + (now >= M('21:24') ? '業者の見本商会さんから、本人に電話で伝えてもらう' : '直し方をSMSで送る');
+  }
+  VENDORS.map((v, i) => [i, Math.max(...v.people.map(p => lastOf(p, now)))]).sort((a, b) => b[1] - a[1]).forEach(([i, m], o) => {
+    const v = VENDORS[i], x = $('s' + i), bad = v.people.filter(p => stuck(p, now)).length;
+    x.style.order = o; $('b' + i).hidden = !vOpen[i];
+    x.querySelector('.vhead').setAttribute('aria-expanded', vOpen[i]);
+    x.querySelector('.vs').innerHTML = v.people.length + '人・' + v.people.reduce((a, p) => a + p.n, 0) + '回線' + (bad ? `・<b>${bad}人が停止</b>` : '');
+    x.querySelector('.la').textContent = ago(m, now);
+    v.people.map(p => [people.indexOf(p), lastOf(p, now)]).sort((a, b) => b[1] - a[1]).forEach(([k, z], o2) => {
+      $('l' + k).style.order = $('m' + k).style.order = o2 + 1;
+      $('l' + k).querySelector('.nm small').textContent = people[k].n + '回線・' + ago(z, now);
+    });
+  });
+  people.forEach((p, i) => {
+    const l = $('l' + i), k = Math.max(0, pos(p, now)), s = say(p, now), pc = k / 6 * 100;
+    l.classList.toggle('ng', !!stuck(p, now));
+    l.querySelector('.done').style.width = pc + '%';
+    l.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j <= k));
+    l.querySelectorAll('.tick').forEach((d, j) => d.classList.toggle('on', 3 + (j + 1) / p.n <= k + .001));
+    const c = l.querySelector('.car'); c.style.left = pc + '%';
+    c.textContent = stuck(p, now) ? '停止' : k > 3 && k < 4 ? p.ln.filter(x => x <= now).length + '/' + p.n : k >= 5 ? '完了' : k === 4 ? '明日' : k >= 2 ? '自動' : '待ち';
+    l.querySelector('.nx').innerHTML = s[0] + '<small>' + s[1] + '</small>';
+    l.setAttribute('aria-expanded', open === i);
+    const m = $('m' + i); m.hidden = open !== i;
+    if (open === i) m.innerHTML = detail(p, now);
+  });
+}
+$('board').addEventListener('click', e => { const g = e.target.closest('.vhead'); if (g) { vOpen[+g.dataset.v] = !vOpen[+g.dataset.v]; return draw() } const l = e.target.closest('.lane'); if (l) { open = open === +l.dataset.i ? null : +l.dataset.i; draw() } });
+$('helpGo').onclick = () => { open = people.findIndex(p => stuck(p, now)); vOpen[VENDORS.findIndex(v => v.people.includes(people[open]))] = true; draw(); $('l' + open).scrollIntoView({block: 'center'}); $('l' + open).focus({preventScroll: true}) };
+$('copy').onclick = async () => {
+  const txt = VENDORS[0].people.map(p => p.name + '：' + say(p, now).filter(Boolean).join('（') + (say(p, now)[1] ? '）' : '')).join('\n');
+  let ok = true; try { await navigator.clipboard.writeText(txt) } catch (e) { ok = false }
+  $('copy').textContent = ok ? 'コピーしました' : 'コピーできませんでした'; setTimeout(() => $('copy').textContent = '業者への報告をコピー', 1800);
+};
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; $('play').textContent = '今日を再生' };
+$('play').onclick = () => { if (timer) return stop(); if (now >= 1350) now = 1060; $('play').textContent = '止める'; timer = setInterval(() => { now = Math.min(1350, now + 1); draw(); if (now >= 1350) stop() }, 55) };
+$('t').oninput = e => { stop(); now = +e.target.value; draw() };
+$('now').onclick = () => { stop(); now = 1350; draw() };
+draw();
+</script>
+</body>
+</html>
