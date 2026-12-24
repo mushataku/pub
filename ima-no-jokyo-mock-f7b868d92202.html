@@ -100,6 +100,26 @@ button{font:inherit;color:inherit}
 .ev .who{font-size:.875rem;color:var(--sub)}
 .ev .bad{color:var(--stop);font-weight:700}
 
+.now-env{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;margin:0 0 var(--s3)}
+.now-env b{font-size:1.0625rem;margin-right:var(--s2)}
+.chip{border:1px solid var(--edge);border-radius:6px;padding:1px 8px;font-size:.875rem;white-space:nowrap}
+.chip.chg{border-color:var(--ink);border-width:2px;font-weight:700}
+.chip.ng{border-color:var(--stop);border-width:2px;color:var(--stop);font-weight:700}
+.filter{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 var(--s3)}
+.filter .btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.visit{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:var(--s3);padding:var(--s2) var(--s3)}
+.visit header{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);align-items:center;padding-bottom:var(--s2)}
+.visit header time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:var(--s1)}
+.visit header small{font-size:.875rem;color:var(--sub);flex-basis:100%}
+.visit .by{font-size:.875rem;font-weight:700;background:var(--ink);color:var(--surface);border-radius:6px;padding:1px 8px}
+.visit .ev li{grid-template-columns:72px minmax(0,1fr)}
+.visit summary{cursor:pointer;min-height:32px}
+.visit details ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 var(--s3)}
+.visit details li{display:block;border:0;padding:2px 0}
+.log time{font-size:.875rem}
+.between{margin:0 0 var(--s3);padding:0 var(--s3)}
+.between li{grid-template-columns:72px 52px minmax(0,1fr)}
+
 .clock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .clock div{max-width:1148px;margin:0 auto;display:flex;gap:var(--s3);align-items:center}
 .clock output{font-size:1.375rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.4em}
@@ -116,6 +136,7 @@ button{font:inherit;color:inherit}
   .ev .who{display:none}
   .clock .now{display:none}
 }
+@media (max-width:760px){.between .who{display:block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -145,22 +166,68 @@ const presses = [M('18:07'), ...Array.from({length: 14}, (_, i) => M('18:09') + 
 const lines = (...a) => a.map(M);
 const VENDORS = [
   {name: '見本商会', people: [
-    {name: '佐藤さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Chrome', '本人確認': '8分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('18:01'), M('18:13'), M('18:16')], ln: lines('18:32', '18:43', '18:52', '19:03', '19:12'),
+    {name: '佐藤さん', n: 5, day: '26日（土）稼働', f: {'本人確認': '8分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('18:01'), M('18:13'), M('18:16')], ln: lines('18:32', '18:43', '18:52', '19:03', '19:12'),
       ev: [['18:01', '本人', '名前などの入力を終えた・iPhone（Chrome）'], ['18:05', '自動', '本人確認の案内をSMSで送った'], ['18:13', '本人', '本人確認が終わった'], ['18:16', '自動', '1回線目を申し込んだ'], ['19:12', '自動', '5回線とも電話番号が付いた']]},
-    {name: '鈴木さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari（パソコン用の表示）', '本人確認': '始まっていない', '本人へのSMS': '3通・返信なし'}, at: [M('17:52'), M('18:02')], ln: [], press: presses,
+    {name: '鈴木さん', n: 5, day: '26日（土）稼働', f: {'本人確認': '始まっていない', '本人へのSMS': '3通・返信なし'}, at: [M('17:52'), M('18:02')], ln: [], press: presses,
       ev: [['18:02', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['18:05', '自動', '本人確認の案内をSMSで送った'], ['18:07', '本人', '「本人確認を始める」を押した。画面はパソコン用の表示'], ['18:12', '自動', '5回押しても進まないので、管理者へ知らせた', 1], ['18:24', '本人', '終わっていないのに「終わりました」を押した', 1], ['20:37', '本人', '20回目を押した', 1], ['21:24', '人', '直し方をSMSで送った']]},
-    {name: '田中さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '27分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('20:38'), M('21:07'), M('21:10')], ln: lines('21:20', '21:30', '21:40', '21:50', '22:00'),
+    {name: '田中さん', n: 5, day: '26日（土）稼働', f: {'本人確認': '27分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('20:38'), M('21:07'), M('21:10')], ln: lines('21:20', '21:30', '21:40', '21:50', '22:00'),
       ev: [['20:38', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['20:40', '自動', '本人確認の案内をSMSで送った'], ['21:07', '本人', '本人確認が終わった'], ['21:10', '自動', '1回線目を申し込んだ'], ['22:00', '自動', '5回線とも電話番号が付いた']]},
-    {name: '山本さん', n: 5, day: '26日（土）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '5分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('21:03'), M('21:10'), M('21:14')], ln: lines('21:24', '21:33', '21:41', '21:50', '22:00'),
+    {name: '山本さん', n: 5, day: '26日（土）稼働', f: {'本人確認': '5分で完了', '本人へのSMS': '1通・届いた'}, at: [M('17:52'), M('21:03'), M('21:10'), M('21:14')], ln: lines('21:24', '21:33', '21:41', '21:50', '22:00'),
       ev: [['21:03', '本人', '名前などの入力を終えた・iPhone（Safari）'], ['21:05', '自動', '本人確認の案内をSMSで送った'], ['21:10', '本人', '本人確認が終わった'], ['21:14', '自動', '1回線目を申し込んだ'], ['22:00', '自動', '5回線とも電話番号が付いた']]}]},
   {name: '架空モバイル', people: [
-    {name: '中村さん', n: 3, day: '25日（金）稼働', f: {'使った端末': 'Android・Chrome', '本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0], num: M('17:45'),
+    {name: '中村さん', n: 3, day: '25日（金）稼働', f: {'本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0], num: M('17:45'),
       ev: [['17:45', '自動', '3回線とも予約番号が出た'], ['17:46', '自動', '業者へメールとSMSで知らせた']]},
-    {name: '小林さん', n: 2, day: '27日（日）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': 'まだ', '本人へのSMS': 'なし'}, at: [M('19:40')], ln: [],
+    {name: '小林さん', n: 2, day: '27日（日）稼働', f: {'本人確認': 'まだ', '本人へのSMS': 'なし'}, at: [M('19:40')], ln: [],
       ev: [['19:40', '業者', '入力のリンクを発行した'], ['19:48', '本人', 'リンクを開いた・iPhone（Safari）']]}]},
   {name: '例示通信', people: [
-    {name: '加藤さん', n: 5, day: '28日（月）稼働', f: {'使った端末': 'iPhone・Safari', '本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0, 0, 0], ev: [['00:00', '自動', '前日までに5回線とも電話番号が付いた']]}]}
+    {name: '加藤さん', n: 5, day: '28日（月）稼働', f: {'本人確認': '前日に完了', '本人へのSMS': '1通・届いた'}, at: [0, 0, 0, 0], ln: [0, 0, 0, 0, 0], ev: [['00:00', '自動', '前日までに5回線とも電話番号が付いた']]}]}
 ];
+// 本人がページを開いた回。環境は人でなく回に付く: [開始, 終了, 端末, 開いたアプリ, 画面の表示, 本人か, [[時刻, 何をした, 悪い印]]]
+const VISITS = {
+  '佐藤さん': [
+    ['17:56', '17:57', 'iPhone', 'LINEの中', 'スマホ用', 1, [['17:56:10', '入力のページを開いた'], ['17:56:31', 'リンクをコピーした']]],
+    ['17:57', '18:14', 'iPhone', 'Chrome', 'スマホ用', 1, [['17:57:20', '入力のページを開いた'], ['17:57:48', 'ログイン番号を入れた'], ['18:01:12', '入力を送信した'], ['18:06:02', '本人確認のページを開いた'], ['18:06:15', '「本人確認を始める」を押した'], ['18:13:40', '本人確認が終わって戻ってきた']]]],
+  '鈴木さん': [
+    ['17:58', '18:02', 'iPhone', 'Safari', 'スマホ用', 1, [['17:58:05', '入力のページを開いた'], ['17:58:40', 'ログイン番号を入れた'], ['18:02:11', '入力を送信した']]],
+    ['18:07', '18:31', 'iPhone', 'Safari', 'パソコン用', 1, [['18:07:02', '本人確認のページを開いた'], ['18:07:20', '「本人確認を始める」を押した'], ...Array.from({length: 14}, (_, i) => { const x = M('18:09') + i * .9; return [HM(x) + ':' + String(Math.floor(x % 1 * 60)).padStart(2, '0'), '「本人確認を始める」を押した', 1] }), ['18:24:05', '「終わりました」を押した。まだ終わっていない', 1], ['18:24:31', '「本人確認を始める」を押した', 1], ['18:30:02', '「本人確認を始める」を押した', 1]]],
+    ['18:55', '18:58', 'iPhone', 'Chrome', 'スマホ用', 1, [['18:55:40', '本人確認のページを開いた'], ['18:56:03', '「本人確認を始める」を押した', 1], ['18:57:10', '「本人確認を始める」を押した', 1]]],
+    ['20:36', '20:38', 'iPhone', 'Safari', 'パソコン用', 1, [['20:36:51', '本人確認のページを開いた'], ['20:37:12', '「本人確認を始める」を押した', 1]]],
+    ['21:25', '21:26', 'iPhone', 'Chrome', 'スマホ用', 0, [['21:25:14', '本人確認のページを開いた']]]],
+  '田中さん': [
+    ['20:30', '21:07', 'iPhone', 'Safari', 'スマホ用', 1, [['20:30:20', '入力のページを開いた'], ['20:31:02', 'ログイン番号を入れた'], ['20:38:15', '入力を送信した'], ['20:41:33', '「本人確認を始める」を押した'], ['21:07:08', '本人確認が終わって戻ってきた']]]],
+  '山本さん': [
+    ['20:58', '21:10', 'iPhone', 'Safari', 'スマホ用', 1, [['20:58:44', '入力のページを開いた'], ['21:03:19', '入力を送信した'], ['21:05:50', '「本人確認を始める」を押した'], ['21:10:21', '本人確認が終わって戻ってきた']]]],
+  '小林さん': [
+    ['19:48', '19:50', 'iPhone', 'LINEの中', 'スマホ用', 1, [['19:48:12', '入力のページを開いた'], ['19:49:30', '下まで見て閉じた']]]]
+};
+const seenVisits = (p, t) => (VISITS[p.name] || []).filter(v => M(v[0]) <= t).map(v => ({v, acts: v[6].filter(a => M(a[0]) <= t)}));
+const envKey = v => v[2] + v[3] + v[4];
+const envChips = (v, prev) => [2, 3, 4].map(k => `<span class="chip${k === 4 && v[k] === 'パソコン用' ? ' ng' : prev && prev[k] !== v[k] ? ' chg' : ''}">${v[k]}${k === 4 ? 'の表示' : ''}</span>`).join('');
+let who = 'すべて';
+function actionLog(p, t) {
+  const vs = seenVisits(p, t);
+  const mine = vs.filter(x => x.v[5]);
+  let h = '';
+  if (mine.length) {
+    const z = mine[mine.length - 1].v, kinds = new Set(mine.map(x => envKey(x.v))).size;
+    h += `<p class="sub">最後に使った環境（${z[0]}）</p><div class="now-env">${envChips(z)}${kinds > 1 ? `<span>今日は${kinds}通りの環境で開いています</span>` : ''}</div>`;
+  }
+  const others = p.ev.filter(e => e[1] !== '本人' && M(e[0]) <= t);
+  const n = {'本人': vs.reduce((a, x) => a + x.acts.length, 0), '業者': others.filter(e => e[1] === '業者').length, '自動': others.filter(e => e[1] === '自動').length, '管理者': others.filter(e => e[1] === '人').length};
+  const all = n['本人'] + n['業者'] + n['自動'] + n['管理者'];
+  h += `<p class="sub">行動ログ（全${all}件・新しい順）</p><div class="filter" role="group" aria-label="誰の行動を見るか">${Object.entries({'すべて': all, ...n}).filter(x => x[1]).map(x => `<button type="button" class="btn" data-who="${x[0]}" aria-pressed="${who === x[0]}">${x[0]} ${x[1]}</button>`).join('')}</div>`;
+  const row = (tm, w, x, bad) => `<li><time>${tm}</time><span class="who">${w}</span><span class="${bad ? 'bad' : ''}">${x}</span></li>`;
+  const one = a => `<li><time>${a[0]}</time><span class="${a[2] ? 'bad' : ''}">${a[1]}</span></li>`;
+  const runs = as => { let out = '', i = 0; while (i < as.length) { let j = i; while (j < as.length && as[j][1] === as[i][1]) j++; const g = as.slice(i, j); out += g.length < 3 ? g.map(one).join('') : `<li><time>${g[g.length - 1][0]}</time><details><summary class="${g[0][2] ? 'bad' : ''}">${g[0][1]}（続けて${g.length}回・${g[0][0]}まで）</summary><ol>${g.map(a => `<li><time>${a[0]}</time></li>`).join('')}</ol></details></li>`; i = j } return out };
+  const items = [];
+  if (who === 'すべて' || who === '本人') vs.forEach(({v, acts}, i) => {
+    const prev = v[5] ? vs.slice(0, i).filter(x => x.v[5]).map(x => x.v).pop() : null;
+    const diff = prev && envKey(prev) !== envKey(v);
+    items.push([M(v[0]), `<section class="visit"><header><span class="by">${v[5] ? '本人' : '不明'}</span><time>${v[0]}〜${M(v[1]) <= t ? v[1] : ''}</time>${envChips(v, prev)}${!v[5] ? '<small>別の端末です。業者か、ほかの人が開いた可能性があります。</small>' : diff ? '<small>前の回と環境が変わりました。</small>' : ''}</header><ol class="ev log">${runs([...acts].reverse())}</ol></section>`]);
+  });
+  others.forEach(e => { const w = e[1] === '人' ? '管理者' : e[1]; if (who === 'すべて' || who === w) items.push([M(e[0]), `<ol class="ev log between">${row(e[0], w, e[2], e[3])}</ol>`]) });
+  return h + (items.length ? items.sort((a, b) => b[0] - a[0]).map(x => x[1]).join('') : '<p>まだ記録がありません。</p>');
+}
 const lastOf = (p, t) => Math.max(0, ...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])) && Math.max(0, ...[...p.ev.map(e => M(e[0])), ...p.at, ...p.ln, ...(p.press || [])].filter(x => x <= t));
 const ago = (m, t) => !m ? '今日は動きなし' : t - m < 1 ? 'たった今' : t - m < 60 ? Math.floor(t - m) + '分前' : Math.floor((t - m) / 60) + '時間前';
 const vOpen = VENDORS.map((_, i) => i < 2);
@@ -196,8 +263,7 @@ function detail(p, t) {
     const a = M('18:00'), b = 1350, x = m => (m - a) / (b - a) * 1000;
     h += `<div class="press"><p>「本人確認を始める」を押した時刻（${p.press.filter(q => q <= t).length}回）</p><svg viewBox="0 0 1000 46" preserveAspectRatio="none" role="img" aria-label="18時台に集中して押している"><line x1="0" y1="40" x2="1000" y2="40" stroke="var(--edge)" stroke-width="2"/>${p.press.filter(q => q <= t).map(q => `<rect x="${x(q)}" y="8" width="2.4" height="32" fill="var(--stop)"/>`).join('')}</svg></div>`;
   }
-  const e = p.ev.filter(r => M(r[0]) <= t).reverse();
-  return h + '<p class="sub">これまでの経過（新しい順）</p>' + (e.length ? `<ol class="ev">${e.map(r => `<li><time>${r[0]}</time><span class="who">${r[1]}</span><span class="${r[3] ? 'bad' : ''}">${r[2]}</span></li>`).join('')}</ol>` : '<p>まだ記録がありません。</p>');
+  return h + actionLog(p, t);
 }
 function draw() {
   $('t').value = now; $('hm').textContent = HM(now);
@@ -238,8 +304,8 @@ function draw() {
     if (open === i) m.innerHTML = detail(p, now);
   });
 }
-$('board').addEventListener('click', e => { const g = e.target.closest('.vhead'); if (g) { vOpen[+g.dataset.v] = !vOpen[+g.dataset.v]; return draw() } const l = e.target.closest('.lane'); if (l) { open = open === +l.dataset.i ? null : +l.dataset.i; draw() } });
-$('helpGo').onclick = () => { open = people.findIndex(p => stuck(p, now)); vOpen[VENDORS.findIndex(v => v.people.includes(people[open]))] = true; draw(); $('l' + open).scrollIntoView({block: 'center'}); $('l' + open).focus({preventScroll: true}) };
+$('board').addEventListener('click', e => { const w = e.target.closest('[data-who]'); if (w) { who = w.dataset.who; draw(); $('m' + open).querySelector(`[data-who="${who}"]`)?.focus({preventScroll: true}); return } const g = e.target.closest('.vhead'); if (g) { vOpen[+g.dataset.v] = !vOpen[+g.dataset.v]; return draw() } const l = e.target.closest('.lane'); if (l) { who = 'すべて'; open = open === +l.dataset.i ? null : +l.dataset.i; draw() } });
+$('helpGo').onclick = () => { who = 'すべて'; open = people.findIndex(p => stuck(p, now)); vOpen[VENDORS.findIndex(v => v.people.includes(people[open]))] = true; draw(); $('l' + open).scrollIntoView({block: 'center'}); $('l' + open).focus({preventScroll: true}) };
 $('copy').onclick = async () => {
   const txt = VENDORS[0].people.map(p => p.name + '：' + say(p, now).filter(Boolean).join('（') + (say(p, now)[1] ? '）' : '')).join('\n');
   let ok = true; try { await navigator.clipboard.writeText(txt) } catch (e) { ok = false }
