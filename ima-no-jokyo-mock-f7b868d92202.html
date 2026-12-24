@@ -23,6 +23,7 @@
   --go:#5accbf; --on-go:#0d1f1d; --stop:#ffa27c; --on-stop:#2b1006; --stop-bg:#33211a;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",YuGothic,Meiryo,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:var(--s4) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
 h1,h2{word-break:keep-all;overflow-wrap:anywhere;margin:0;line-height:1.4}
@@ -120,6 +121,27 @@ button{font:inherit;color:inherit}
 .between{margin:0 0 var(--s3);padding:0 var(--s3)}
 .between li{grid-template-columns:72px 52px minmax(0,1fr)}
 
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:var(--s3)}
+.tabs{display:flex;overflow-x:auto;flex:1;min-width:0}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;min-height:52px;padding:0 var(--s3);font-weight:700;font-size:.9375rem;color:var(--sub);white-space:nowrap;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--go)}
+.tabs button:focus-visible{outline-offset:-4px}
+.tabs i{font-style:normal;background:var(--stop);color:var(--on-stop);border-radius:10px;padding:0 7px;margin-left:6px;font-size:.8125rem}
+.bar .btn{white-space:nowrap}
+.find{display:flex;margin:0 0 var(--s3)}
+.find input{flex:1;min-width:0;min-height:48px;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:10px;padding:0 var(--s3)}
+.vrow{display:flex;align-items:center}
+.vrow h2{flex:1;min-width:0}
+.enter{margin-right:var(--s4)}
+.quiet{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:var(--s4)}
+.quiet>button{display:block;width:100%;text-align:left;background:none;border:0;min-height:52px;padding:0 var(--s4);font-weight:700;cursor:pointer}
+.quiet ul{list-style:none;margin:0;padding:0}
+.quiet li{display:flex;gap:var(--s3);align-items:center;border-top:1px solid var(--line);padding:var(--s1) var(--s4);min-height:56px}
+.quiet li b{flex:1;min-width:0;overflow-wrap:anywhere}
+.quiet li b small{display:block;font-weight:400;font-size:.875rem;color:var(--sub)}
+.other{padding:var(--s5) 0;color:var(--sub)}
+
 .clock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--s2) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .clock div{max-width:1148px;margin:0 auto;display:flex;gap:var(--s3);align-items:center}
 .clock output{font-size:1.375rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:3.4em}
@@ -136,11 +158,13 @@ button{font:inherit;color:inherit}
   .ev .who{display:none}
   .clock .now{display:none}
 }
-@media (max-width:760px){.ev.between li{grid-template-columns:52px 52px minmax(0,1fr)}.ev.between .who{display:block}}
+@media (max-width:760px){.bar>div{flex-wrap:nowrap;padding:0 8px;gap:4px}.tabs button{padding:0 10px}.bar .btn{padding:0 10px;font-size:.875rem}.enter{margin-right:var(--s3)}.vhead .la{display:none}.quiet li,.quiet>button{padding-left:var(--s3);padding-right:var(--s3)}.ev.between li{grid-template-columns:52px 52px minmax(0,1fr)}.ev.between .who{display:block}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<nav class="bar" aria-label="管理者の画面"><div><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="いまの状況">いまの状況<i id="badge"></i></button><button type="button" role="tab" aria-selected="false" data-tab="収支">収支</button><button type="button" role="tab" aria-selected="false" data-tab="入金の遅れ">入金の遅れ</button></div><button type="button" class="btn" id="invite">＋ 業者を招待</button></div></nav>
+<p class="other" id="other" hidden style="max-width:1180px;margin:0 auto;padding:40px 16px"></p>
 <main>
   <div class="top"><h1>いまの状況</h1><small id="stamp"></small></div>
   <p class="lead" id="lead" aria-live="polite"></p>
@@ -149,7 +173,9 @@ button{font:inherit;color:inherit}
     <div><p class="t" id="helpT"></p><p id="helpP"></p><p id="helpN" class="next"></p></div>
     <div class="act"><button class="btn pri" id="helpGo" type="button">経過を見る</button><button class="btn" id="copy" type="button">業者への報告をコピー</button></div>
   </section>
+  <div class="find"><input id="q" type="search" placeholder="業者名・契約者名で探す" aria-label="業者名・契約者名で探す"></div>
   <div id="board"></div>
+  <section class="quiet" id="quiet"><button type="button" aria-expanded="false" aria-controls="ql"></button><ul id="ql" hidden></ul></section>
   <p class="count">見本です。名前と数字は架空で、どこにもつながっていません。</p>
 </main>
 <div class="clock"><div>
@@ -251,7 +277,7 @@ function say(p, t) {
   if (q === 4) return ['予約番号を待つ', '25日 9:00から自動'];
   return ['受け取れます', p.day];
 }
-$('board').innerHTML = VENDORS.map((v, vi) => `<section class="vendor" id="s${vi}" aria-labelledby="v${vi}"><h2><button type="button" class="vhead" data-v="${vi}" aria-controls="b${vi}"><span class="ar" aria-hidden="true"></span><span><span class="vn" id="v${vi}">${v.name}</span><span class="vs"></span></span><span class="la"></span></button></h2><div class="vbody" id="b${vi}">
+$('board').innerHTML = VENDORS.map((v, vi) => `<section class="vendor" id="s${vi}" aria-labelledby="v${vi}"><div class="vrow"><h2><button type="button" class="vhead" data-v="${vi}" aria-controls="b${vi}"><span class="ar" aria-hidden="true"></span><span><span class="vn" id="v${vi}">${v.name}</span><span class="vs"></span></span><span class="la"></span></button></h2><button type="button" class="btn enter" data-enter="${v.name}">業者の画面へ</button></div><div class="vbody" id="b${vi}">
 <div class="grid st" aria-hidden="true"><span></span><div class="rail" style="height:20px">${ST.map((s, i) => `<span style="left:${i / 6 * 100}%">${s}</span>`).join('')}</div><span></span></div>
 ${v.people.map(p => { const i = people.indexOf(p); return `<button type="button" class="lane grid" id="l${i}" data-i="${i}" aria-expanded="false" aria-controls="m${i}"><span class="nm">${p.name}<small></small></span><span class="rail" aria-hidden="true"><span class="done"></span>${ST.map((_, k) => `<span class="dot" style="left:${k / 6 * 100}%"></span>`).join('')}${Array.from({length: p.n - 1}, (_, k) => `<span class="tick" style="left:${(3 + (k + 1) / p.n) / 6 * 100}%"></span>`).join('')}<span class="car"></span></span><span class="nx"></span></button><div class="more" id="m${i}" hidden></div>` }).join('')}</div></section>`).join('');
 document.querySelectorAll('.st .rail').forEach(r => r.style.cssText = 'height:20px;background:none');
@@ -316,6 +342,25 @@ const stop = () => { clearInterval(timer); timer = null; $('play').textContent =
 $('play').onclick = () => { if (timer) return stop(); if (now >= 1350) now = 1060; $('play').textContent = '止める'; timer = setInterval(() => { now = Math.min(1350, now + 1); draw(); if (now >= 1350) stop() }, 55) };
 $('t').oninput = e => { stop(); now = +e.target.value; draw() };
 $('now').onclick = () => { stop(); now = 1350; draw() };
+const QUIET = [['試作テレコム', '最後の依頼 12月18日', 0], ['仮名通信', '最後の依頼 12月11日', 0], ['サンプル企画', '最後の依頼 11月29日', 0], ['見本第二', '依頼なし', 1], ['例文モバイル', '依頼なし', 1]];
+let qOpen = false;
+function find() {
+  const q = $('q').value.trim(); let hit = 0;
+  VENDORS.forEach((v, i) => { const all = !q || v.name.includes(q), any = all || v.people.some(p => p.name.includes(q)); $('s' + i).hidden = !any; hit += any;
+    v.people.forEach(p => { const k = people.indexOf(p), ok = all || p.name.includes(q); $('l' + k).hidden = !ok; $('l' + k).style.display = ok ? '' : 'none'; if (!ok) $('m' + k).hidden = true });
+    if (q && any) { $('b' + i).hidden = false } });
+  const L = QUIET.filter(x => x[0].includes(q)); const show = qOpen || (q && L.length);
+  $('quiet').hidden = !L.length;
+  $('quiet').firstChild.textContent = 'いま動きのない業者 ' + L.length + '社'; $('quiet').firstChild.setAttribute('aria-expanded', !!show);
+  $('ql').hidden = !show;
+  $('ql').innerHTML = L.map(x => `<li><b>${x[0]}<small>${x[1]}</small></b>${x[2] ? '<button type="button" class="btn" data-say="削除">削除</button>' : ''}<button type="button" class="btn" data-enter="${x[0]}">業者の画面へ</button></li>`).join('');
+  $('board').dataset.none = !hit && !L.length ? 1 : '';
+  $('q').setAttribute('aria-description', hit + L.length + '社');
+}
+const draw0 = draw; draw = function () { draw0(); const n = people.filter(p => stuck(p, now)).length; $('badge').textContent = n || ''; $('badge').hidden = !n; find() };
+$('q').oninput = () => draw();
+$('quiet').firstChild.onclick = () => { qOpen = !qOpen; find() };
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { const on = b.dataset.tab === 'いまの状況'; document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); document.querySelector('main').hidden = !on; document.querySelector('.clock').hidden = !on; $('other').hidden = on; $('other').textContent = 'ここに今の「' + b.dataset.tab + '」の画面がそのまま出ます。'; scrollTo(0, 0) });
 draw();
 </script>
 </body>
