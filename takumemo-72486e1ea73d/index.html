@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151817">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<title>卓メモ</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="stylesheet" href="./style.css">
+<style>h1,h2,h3{word-break:auto-phrase}</style>
+</head>
+<body>
+<header>
+  <h1>卓メモ</h1>
+  <div id="head-buttons" class="head-buttons" hidden>
+    <button id="help">使い方</button>
+    <button id="end-table">卓を終える</button>
+    <button id="back-table" class="primary" hidden>卓に戻る</button>
+  </div>
+</header>
+<p id="unsaved" class="warn" role="alert" hidden>この端末に保存できていません。閉じると記録が消えます。「卓を終える」の先にある「バックアップを書き出す」で控えを取ってください。</p>
+<main>
+  <section id="view-blocked" hidden>
+    <h2 id="blocked-title"></h2>
+    <p id="blocked-text"></p>
+    <div class="actions">
+      <button id="blocked-export" class="primary">いまの記録を書き出す</button>
+      <button id="blocked-new">この記録を別に残して、新しく始める</button>
+    </div>
+  </section>
+
+  <section id="view-table" hidden>
+    <p id="rules" class="warn">ハンドを捨ててから入力してください。スマホは卓に置かないでください。大会や店の決まりがあれば、そちらが優先です。</p>
+    <div id="home-guide" class="warn" hidden>
+      <p>iPhone の Safari は、7日使わないと記録を消すことがあります。ホーム画面に足して、そこから開くと消えにくくなります。</p>
+      <p>iPhone は共有ボタン、Android はメニューから「ホーム画面に追加」を選びます。前の記録は引き継がれないことがあるので、記録を始める前に足してください。</p>
+      <button id="home-guide-close">わかった。もう出さない</button>
+    </div>
+    <p id="hint">参加した人を押します。<span class="nb">1回でコール、</span><span class="nb">2回でレイズ、</span><span class="nb">3回で取り消し。</span><span class="nb">降りた人は触りません。</span></p>
+    <div id="table"></div>
+    <div id="post" hidden>
+      <h2>フロップ以降<small>（見た物だけ）</small></h2>
+      <div id="post-rows"></div>
+    </div>
+    <label for="count">席の数</label>
+    <select id="count">
+      <option value="6">6席</option><option value="8">8席</option><option value="9">9席</option><option value="10">10席</option>
+    </select>
+  </section>
+
+  <section id="view-review" hidden>
+    <div id="backup-due" class="warn" role="status" hidden>
+      <p id="backup-due-text"></p>
+      <button id="backup-due-export">いま書き出す</button>
+    </div>
+    <p id="baseline-unread" class="warn" role="alert" hidden>GTO の基準のファイルを読めなかったので、推定レンジとずれを出せません。電波のある所で開き直してください。記録は消えていません。</p>
+    <div id="review-list">
+      <h2>相手を選ぶ</h2>
+      <label for="search">名前かメモで探す</label>
+      <input id="search" type="search" autocomplete="off">
+      <div id="players"></div>
+      <h2>バックアップ</h2>
+      <p>記録はこの端末の中だけにあります。機種を替える前に書き出してください。相手の名前とメモも入るので、人に渡さないでください。</p>
+      <div class="actions">
+        <button id="export">バックアップを書き出す</button>
+        <button id="import-button">バックアップを読み込む</button>
+        <input id="import" type="file" accept="application/json,.json" hidden aria-label="バックアップのファイル">
+      </div>
+    </div>
+    <div id="review-player" hidden>
+      <button id="to-list">← 相手の一覧</button>
+      <h2 id="r-name"></h2>
+      <p id="r-note"></p>
+      <button id="r-edit">名前とメモを直す</button>
+
+      <div id="r-analysis">
+      <h2>推定レンジ</h2>
+      <div class="selects">
+        <div><label for="r-position">この人の位置</label><select id="r-position"></select></div>
+        <div><label for="r-scene">場面</label><select id="r-scene"></select></div>
+      </div>
+      <div class="toggle" role="group" aria-label="表の見せ方">
+        <button id="show-range">推定レンジ</button>
+        <button id="show-diff">GTO と比べる</button>
+      </div>
+      <p id="r-rate"></p>
+      <p id="r-caution" class="sub"></p>
+      <table id="chart" aria-label="13×13 の推定レンジ表"><tbody></tbody></table>
+      <ul id="legend"></ul>
+      <p class="sub">右上がスーテッド、左下がオフスート。どの手が入るかは、手の強さの順から当てた<strong>推定</strong>です。</p>
+      <div id="r-shown"></div>
+
+      <h2>GTO とのずれ</h2>
+      <div id="r-gaps"></div>
+      <h2>数字</h2>
+      <div id="r-metrics"></div>
+      <p class="sub">推定のかっこ内は、本当の値が8割の見込みで入る幅。記録が少ない間は<strong>仮の平均</strong>に寄っています。GTO どおりの人にも偶然起きるくらいの偏りは、ずれと言いません。</p>
+      <p id="r-excluded" class="sub"></p>
+      </div>
+      <h2>フロップ以降の実測</h2>
+      <ul id="r-post" class="plain"></ul>
+      <div id="r-baseline"></div>
+    </div>
+    <div id="credits"></div>
+  </section>
+</main>
+
+<div id="bar" hidden>
+  <button id="undo">戻す</button>
+  <button id="skip">見て<wbr>なかった</button>
+  <button id="save" class="primary">記録して次へ</button>
+</div>
+<div id="toast" role="status"></div>
+
+<dialog id="player-sheet" aria-labelledby="p-title">
+  <h2 id="p-title"></h2>
+  <label for="p-name">名前</label>
+  <input id="p-name" autocomplete="off" maxlength="40">
+  <label for="p-note">メモ</label>
+  <textarea id="p-note" rows="3"></textarea>
+  <div id="p-seat">
+    <label for="p-move">席を移る</label>
+    <select id="p-move"></select>
+    <div class="actions">
+      <button id="p-button">この席を BTN にする</button>
+      <button id="p-leave">席を立つ（記録は残ります）</button>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="p-delete">この人を消す</button>
+    <button class="primary" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<dialog id="sit-sheet" aria-labelledby="sit-title">
+  <h2 id="sit-title">だれが座りましたか</h2>
+  <div id="sit-list" class="actions"></div>
+  <div class="actions"><button data-close>やめる</button></div>
+</dialog>
+
+<dialog id="hand-sheet" aria-labelledby="hand-title">
+  <h2 id="hand-title"></h2>
+  <div id="hand-frame" tabindex="0" role="region" aria-label="見えた手の表"><div id="hand-grid"></div></div>
+  <p class="sub">右上がスーテッド、左下がオフスート。表は動かせます。</p>
+  <div class="actions">
+    <button id="hand-clear">見てない</button>
+    <button data-close>閉じる</button>
+  </div>
+</dialog>
+
+<dialog id="end-sheet" aria-labelledby="end-title">
+  <h2 id="end-title">卓を離れましたか</h2>
+  <p>ここから先は相手の分析です。プレー中に見ると、大会や店の規則に触れることがあります。</p>
+  <div class="actions">
+    <button data-close>まだ卓にいる</button>
+    <button id="end-ok" class="primary">離れた。分析を開く</button>
+  </div>
+</dialog>
+
+<dialog id="export-sheet" aria-labelledby="export-title">
+  <h2 id="export-title">ファイルを保存できましたか</h2>
+  <p>取り消したときや、保存した場所が分からないときは「まだ」を選んで、もう一度書き出してください。</p>
+  <div class="actions">
+    <button data-close>まだ</button>
+    <button id="export-ok" class="primary">保存できた</button>
+  </div>
+</dialog>
+
+<dialog id="import-sheet" aria-labelledby="import-title">
+  <h2 id="import-title">記録を置き換えますか</h2>
+  <p id="import-text"></p>
+  <div class="actions">
+    <button data-close>やめる</button>
+    <button id="import-ok">置き換える（元に戻せません）</button>
+  </div>
+</dialog>
+
+<dialog id="help-sheet" aria-labelledby="help-title">
+  <h2 id="help-title">使い方</h2>
+  <ol>
+    <li>最初に、ディーラーボタンの人の「名前・席」を押し、「この席を BTN にする」を選びます。以後は1ハンドごとに自動で進みます。</li>
+    <li>参加した人を、動いた順に押します。1回でコール、2回でレイズ。2人目のレイズは3ベットになります。</li>
+    <li>フロップ以降は、見た物だけ押します。押さなければ「見てない」になり、割合の計算に入りません。</li>
+    <li>「記録して次へ」。よそ見していたハンドは「見てなかった」。</li>
+    <li>卓を離れたら「卓を終える」。相手ごとの推定レンジと、GTO とのずれが見られます。</li>
+  </ol>
+  <p>同じ人が2回レイズしたハンド（オープンして4ベットなど）は、1回目だけ記録できます。</p>
+  <p>ハンドを捨ててから入力し、スマホは卓に置かないでください。大会や店の決まりが優先です。</p>
+  <p>記録はこの端末の中だけに残り、外へは送りません。</p>
+  <div class="actions"><button class="primary" data-close>閉じる</button></div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
