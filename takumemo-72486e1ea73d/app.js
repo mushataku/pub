@@ -713,7 +713,6 @@ function renderGaps(list, seen, game) {
 
 const sources = baselineView({ el, gameName: GAME, baselines: BASELINES });
 const equity = equityView({ el, choice, cardMark, suitMark, boardMarks, pickCards, pickHand });
-$('equity').onclick = () => equity.openEmpty();
 $('equity-range').onclick = () => equity.openRange(chosenRange);
 
 $('save').onclick = () => finish(true);
@@ -815,14 +814,26 @@ $('blocked-new').onclick = () => {
   else say('別に残せませんでした。先に書き出してください');
 };
 
-store.onOtherTab(() => {
-  for (const d of document.querySelectorAll('dialog[open]')) {
-    sheet = null;
-    d.close();
-  }
-  start();
-});
+// 勝率の計算だけのタブ。記録は読まず、書かない。閉じると記録のほうへ戻る
+function startEquityTab() {
+  document.title = `勝率の計算 | ${document.title}`;
+  document.body.classList.add('equity-tab');
+  equity.openEmpty();
+  $('equity-sheet').addEventListener('cancel', (e) => { if (e.target === $('equity-sheet')) e.preventDefault(); });
+  $('equity-sheet').addEventListener('close', (e) => { if (e.target === $('equity-sheet')) location.replace('./'); });
+}
+
 buildBoardGrid();
-start();
+if (new URLSearchParams(location.search).has('equity')) startEquityTab();
+else {
+  store.onOtherTab(() => {
+    for (const d of document.querySelectorAll('dialog[open]')) {
+      sheet = null;
+      d.close();
+    }
+    start();
+  });
+  start();
+}
 navigator.storage?.persist?.();
 navigator.serviceWorker?.register('./sw.js');
