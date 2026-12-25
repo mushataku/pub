@@ -1,11 +1,11 @@
 // 端末への保存と、保存の形の版。読み書きはここだけ。失敗は返すだけで、利用者に何を見せるかは app.js が決める
-import { BOARD_SIZE, CARDS, emptyStreets, HANDS, isBettor, NO_CBET, RESPONSES, SEAT_COUNTS, STREETS } from './core.js';
+import { BOARD_SIZE, CARDS, CASH, DEPTHS, emptyStreets, GAMES, HANDS, isBettor, newSetup, NO_CBET, RESPONSES, SEAT_COUNTS, STREETS } from './core.js';
 import { combosOf } from './made.js';
 
 // 端末に残っている記録の名前。表示名を変えても、これは変えない
 const KEY = 'poker-log';
 const ASIDE = `${KEY}-aside`;
-export const SCHEMA = 5;
+export const SCHEMA = 6;
 // 形を変えるときは SCHEMA を上げ、{ 前の版: (data) => 次の版の data } をここに足す
 const MIGRATIONS = {
   2: (data) => ({ ...data, exportedAt: null, homeGuideClosed: false }),
@@ -16,6 +16,11 @@ const MIGRATIONS = {
     const bet = cbet ? x.raises.at(-1) : cbet === false ? NO_CBET : null;
     return { ...x, streets: [{ ...flop, bet, vs }, ...rest], suits: {} };
   }),
+  // 版5までの記録と卓は、全部キャッシュ
+  5: (data) => {
+    const { hands, last, ...rest } = eachHand(data, (x) => ({ ...x, jams: [] }));
+    return { ...rest, setup: newSetup(), hands: hands.map((h) => ({ ...h, setup: CASH })), last: last && { ...last, setup: newSetup() } };
+  },
 };
 // 1ハンドの形は、記録・途中の入力・「戻す」の控えの3か所にある
 function eachHand(data, change) {
@@ -64,13 +69,22 @@ function isAfterFlop(d, who) {
 }
 const isSuit = (x) => typeof x === 'string' && /^[AKQJT2-9-]?[shdc]$/.test(x);
 
+const isJams = (d) => Array.isArray(d.jams) && d.jams.every((x) => d.raises.includes(x));
+
+// who は、上書きの鍵として書いてよいか
+function isSetup(x, who) {
+  return isMap(x) && GAMES.includes(x.game) && DEPTHS.includes(x.depth) && typeof x.isIcm === 'boolean' &&
+    isMap(x.depths) && Object.entries(x.depths).every(([i, depth]) => who(i) && DEPTHS.includes(depth));
+}
+const isHandSetup = (x, who) => (x?.game === 'cash' ? Object.keys(x).length === 1 : isSetup(x, who));
+
 function isDraft(d, seats) {
   const isSeat = (i) => Number.isInteger(i) && Boolean(seats[i]);
-  return isMap(d) && [d.raises, d.calls].every((x) => Array.isArray(x) && x.every(isSeat)) && isAfterFlop(d, (i) => isSeat(Number(i)));
+  return isMap(d) && [d.raises, d.calls].every((x) => Array.isArray(x) && x.every(isSeat)) && isJams(d) && isAfterFlop(d, (i) => isSeat(Number(i)));
 }
 
 function isHand(h) {
-  return isMap(h) && isIds(h.order) && isIds(h.raises) && isIds(h.calls) &&
+  return isMap(h) && isIds(h.order) && isIds(h.raises) && isIds(h.calls) && isJams(h) && isHandSetup(h.setup, (id) => h.order.includes(id)) &&
     [...h.raises, ...h.calls].every((id) => h.order.includes(id)) && isAfterFlop(h, (id) => h.order.includes(id));
 }
 
@@ -78,6 +92,7 @@ function isState(s) {
   if (!isMap(s) || !isMap(s.players) || !Array.isArray(s.seats) || !Array.isArray(s.hands)) return false;
   const people = Object.entries(s.players);
   const seated = s.seats.filter((x) => x !== null);
+  const isTable = (x) => isSetup(x, (seat) => Boolean(s.seats[seat]));
   return ['table', 'review'].includes(s.mode) && Number.isInteger(s.nextId) &&
     people.every(([id, p]) => p && p.id === id && typeof p.name === 'string' && typeof p.note === 'string') &&
     people.every(([id]) => /^p\d+$/.test(id) && Number(id.slice(1)) < s.nextId) &&
@@ -85,8 +100,8 @@ function isState(s) {
     new Set(seated).size === seated.length &&
     Number.isInteger(s.button) && s.button >= 0 && s.button < s.seats.length &&
     (s.exportedAt === null || Number.isFinite(s.exportedAt)) && typeof s.homeGuideClosed === 'boolean' &&
-    isDraft(s.draft, s.seats) && s.hands.every(isHand) &&
-    (s.last === null || (isMap(s.last) && Number.isInteger(s.last.button) && typeof s.last.recorded === 'boolean' && isDraft(s.last.draft, s.seats)));
+    isTable(s.setup) && isDraft(s.draft, s.seats) && s.hands.every(isHand) &&
+    (s.last === null || (isMap(s.last) && Number.isInteger(s.last.button) && typeof s.last.recorded === 'boolean' && isTable(s.last.setup) && isDraft(s.last.draft, s.seats)));
 }
 
 // { state } / { empty: true } / { error: 'broken' | 'version', text } / { error: 'unavailable' }

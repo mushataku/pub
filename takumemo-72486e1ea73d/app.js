@@ -3,11 +3,16 @@ import * as range from './range.js';
 import * as store from './store.js';
 import * as tendency from './tendency.js';
 import { suitChoices } from './made.js';
+import { baselineView } from './baseline-view.js';
 import { equityView } from './equity-view.js';
 
 const $ = (id) => document.getElementById(id);
 // 読めなくても記録は続けられるように、失敗を null で受けて分析の画面で知らせる
-const baseline = await import('./baseline.js').then((m) => m.BASELINE ?? null, () => null);
+const [cashBaseline, mttBaseline] = await Promise.all([
+  import('./baseline.js').then((m) => m.BASELINE ?? null, () => null),
+  import('./baseline-mtt.js').then((m) => m.BASELINE_MTT ?? null, () => null),
+]);
+const BASELINES = { cash: cashBaseline, mtt: mttBaseline };
 
 // 自分（席1）を手前の中央に置き、そこから時計回り。[列, 行]
 const LAYOUT = {
@@ -16,6 +21,7 @@ const LAYOUT = {
   9: [[2, 4], [1, 4], [1, 3], [1, 2], [1, 1], [3, 1], [3, 2], [3, 3], [3, 4]],
   10: [[2, 4], [1, 4], [1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [3, 4]],
 };
+const GAME = { cash: 'キャッシュ', mtt: 'トーナメント' };
 const STREET = ['フロップ', 'ターン', 'リバー'];
 const AGAIN = ['Cベット', 'フロップに続けて2発目', 'ターンに続けて3発目'];
 const ACTION = { bet: 'ベット', check: 'チェック', fold: 'フォールド', call: 'コール', raise: 'レイズ' };
@@ -40,7 +46,8 @@ const FOLDS = {
 
 let state = null; // 読めない記録があるときは null のまま。書き込まない
 let blockedText = '';
-let view = { id: null, behind: 2, opener: null, diff: false, isSeenOnly: true, allHands: false }; // 分析で見ている相手と場面
+// 分析で見ている相手と場面。after は、フロップ以降と一覧に使う記録の種類（both なら両方）
+let view = { id: null, game: 'cash', depth: null, behind: 2, opener: null, isJam: false, diff: false, after: 'both', isSeenOnly: true, allHands: false };
 let openStreets = new Set(); // 開いてあるターンとリバーの欄
 let sheet = null; // { id, seat } 名前とメモを直している人
 
@@ -130,6 +137,13 @@ const isInstalled = () => navigator.standalone === true || matchMedia('(display-
 function renderTable() {
   $('rules').hidden = state.hands.length > 0;
   $('home-guide').hidden = state.homeGuideClosed || isInstalled();
+  const { game, depth, depths, isIcm } = state.setup;
+  const isMtt = game === 'mtt';
+  $('mtt').hidden = $('icm').hidden = !isMtt;
+  $('depths').replaceChildren(...core.DEPTHS.map((d) => choice(d, d === depth, () => { core.setDepth(state, d); commit(); }, `スタック ${d}BB`)));
+  $('icm').setAttribute('aria-pressed', String(isIcm));
+  $('icm-why').hidden = !isIcm;
+  $('game').value = game;
   const pos = core.positions(state);
   const cells = state.seats.map((id, i) => {
     const [col, row] = LAYOUT[state.seats.length][i];
@@ -145,6 +159,7 @@ function renderTable() {
       'button',
       { className: 'act', onclick: () => { core.tapSeat(state, i); commit(); } },
       el('span', { className: 'pos', textContent: pos[i] ?? '' }),
+      ...(isMtt && depths[i] ? [el('span', { className: 'depth', textContent: `${depths[i]}BB` })] : []),
       el('span', { className: 'name', textContent: name }),
       el('span', { className: 'action', textContent: action || '—' }),
     );
@@ -197,15 +212,17 @@ function streetRows(i, seats) {
       el('div', { className: 'post-buttons' }, ...buttons),
     ];
     const shown = i === 0 ? [shownButton(seat, name)] : [];
+    const jam = i === 0 && state.setup.game === 'mtt' && d.raises.includes(seat) ? [choice('オールイン', d.jams.includes(seat), act(() => core.tapJam(state, seat)), `${name}のレイズはオールイン`)] : [];
+    for (const b of jam) b.classList.add('jam');
     const betName = seat === raiser ? 'Cベットを' : `${STREET[i]}で`;
     const bets = seats.length < 2 ? [] : [choice('打った', bet === seat, act(() => core.tapBet(state, i, seat)), `${name} ${betName}打った`)];
     if (isBet && seat !== bet) {
       const isCbet = bet === raiser;
       return el('div', { className: 'post-row' }, ...line(isCbet ? 'Cベットに' : 'ベットに', [
-        ...answer(isCbet ? 'Cベットに' : `${STREET[i]}のベットに`, vs[seat], (r) => core.tapResponse(state, i, seat, r)), ...shown,
+        ...answer(isCbet ? 'Cベットに' : `${STREET[i]}のベットに`, vs[seat], (r) => core.tapResponse(state, i, seat, r)), ...shown, ...jam,
       ]));
     }
-    return el('div', { className: 'post-row' }, ...line(seat === raiser && !isBet && seats.length > 1 ? 'Cベットは？' : '', [...bets, ...shown]),
+    return el('div', { className: 'post-row' }, ...line(seat === raiser && !isBet && seats.length > 1 ? 'Cベットは？' : '', [...bets, ...jam, ...shown]),
       ...(isBet && isRaised ? line('レイズに', answer(`${STREET[i]}のレイズに`, reply, (r) => core.tapReply(state, i, r), { ...RESPONSE, raise: 'もう一度レイズ' })) : []));
   });
   if (isBet || seats.length < 2) return rows;
@@ -328,6 +345,10 @@ function openPlayer(id, seat) {
       el('option', { value: '', textContent: `いまは席${seat + 1}` }),
       ...state.seats.flatMap((other, i) => (i === seat ? [] : [el('option', { value: i, textContent: other ? `席${i + 1}（${state.players[other].name}と入れ替え）` : `席${i + 1}（空き）` })])),
     );
+    $('p-depth-box').hidden = state.setup.game !== 'mtt';
+    $('p-depth').replaceChildren(...[null, ...core.DEPTHS].map((d) => el('option', {
+      value: d ?? '', textContent: d ? `${d}BB` : `卓と同じ（いまは${state.setup.depth}BB）`, selected: d === (state.setup.depths[seat] ?? null),
+    })));
   }
   $('player-sheet').showModal();
 }
@@ -350,8 +371,10 @@ function renderReview() {
   const due = core.handsToBackUp(state);
   $('backup-due').hidden = !due;
   $('backup-due-text').textContent = `書き出しを確かめていない記録が${due}ハンドあります。端末から消えたときのために、バックアップを書き出してください。`;
-  $('baseline-unread').hidden = Boolean(baseline);
-  renderCredits();
+  const unread = (player ? [view.game] : core.GAMES).filter((g) => !BASELINES[g]);
+  $('baseline-unread').hidden = !unread.length;
+  $('baseline-unread').textContent = `${unread.map((g) => GAME[g]).join('と')}の GTO の基準のファイルを読めなかったので、推定レンジとずれを出せません。電波のある所で開き直してください。記録は消えていません。`;
+  sources.renderCredits();
   if (player) renderPlayer(player);
   else renderList();
 }
@@ -364,13 +387,20 @@ function renderList() {
     .sort((x, y) => y.n - x.n)
     .map(({ p, n }) => el(
       'button',
-      { className: 'player', onclick: () => { view = { ...view, id: p.id, isSeenOnly: true, allHands: false }; render(); scrollTo(0, 0); } },
+      { className: 'player', onclick: () => {
+        const game = range.mostPlayed(state.hands, p.id)?.game ?? state.setup.game;
+        view = { ...view, id: p.id, game, depth: usualDepth(p.id), after: 'both', isSeenOnly: true, allHands: false };
+        render();
+        scrollTo(0, 0);
+      } },
       el('span', { className: 'player-name', textContent: p.name }),
       el('span', { textContent: `${n}ハンドの記録` }),
       el('span', { className: 'sub', textContent: p.note }),
     ));
   $('players').replaceChildren(...(rows.length ? rows : [el('p', { textContent: '当てはまる人がいません。別の言葉で探してください。' })]));
 }
+
+const usualDepth = (id) => range.mostPlayed(core.handsOf(state.hands, 'mtt'), id)?.depth ?? state.setup.depth;
 
 function renderSelects(n) {
   view.behind = Math.min(view.behind, n - 1);
@@ -379,27 +409,38 @@ function renderSelects(n) {
   const seats = Array.from({ length: n }, (_, i) => n - 1 - i);
   const option = (value, textContent, selected) => el('option', { value, textContent, selected });
   $('r-position').replaceChildren(...seats.map((b) => option(b, core.positionName(n, b), b === view.behind)));
+  const openers = seats.filter((b) => b > view.behind);
+  const isMtt = view.game === 'mtt';
   $('r-scene').replaceChildren(
     ...(view.behind ? [option('', '最初に入る', view.opener === null)] : []),
-    ...seats.filter((b) => b > view.behind).map((b) => option(b, `${core.positionName(n, b)} がレイズ`, b === view.opener)),
+    ...openers.map((b) => option(b, `${core.positionName(n, b)} がレイズ`, b === view.opener && !(isMtt && view.isJam))),
+    ...(isMtt ? openers.map((b) => option(`${b}${JAM}`, `${core.positionName(n, b)} がオールイン`, b === view.opener && view.isJam)) : []),
   );
 }
+const JAM = 'j'; // 場面の選択肢で、オールインの印
+
+// 1つの種類の記録だけで出した推定。基準を読めなければ model と list は null
+function analyze(game, id) {
+  const hands = core.handsOf(state.hands, game);
+  const model = BASELINES[game] && range.fit(range.scenesOf(hands, id), BASELINES[game]);
+  return { game, raw: core.stats(hands, id), model, list: model && range.metrics(model, state.seats.length, game === 'mtt' ? view.depth : undefined) };
+}
+const handsAfter = () => (view.after === 'both' ? state.hands : core.handsOf(state.hands, view.after));
 
 function renderPlayer(p) {
-  const raw = core.stats(state.hands, p.id);
   $('r-name').textContent = p.name;
   $('r-note').textContent = p.note;
   $('r-note').hidden = !p.note;
-  const n = state.seats.length;
-  const model = baseline && range.fit(range.scenesOf(state.hands, p.id), baseline);
-  const list = model && range.metrics(model, n);
-  const faced = tendency.faced(state.hands, p.id);
-  const streets = tendency.streets(state.hands, p.id);
-  const past = tendency.history(state.hands, p.id);
-  renderGlance(list, raw.n, faced.duel);
-  $('r-range').hidden = $('r-gto').hidden = $('r-baseline').hidden = !baseline;
-  if (baseline) renderAnalysis(model, list, raw, n, past);
-  renderHistory(past, p.id, model);
+  const found = Object.fromEntries(core.GAMES.map((g) => [g, analyze(g, p.id)]));
+  const played = core.GAMES.filter((g) => found[g].raw.n);
+  const hands = handsAfter();
+  const faced = tendency.faced(hands, p.id);
+  const streets = tendency.streets(hands, p.id);
+  renderGlance((played.length ? played : [view.game]).map((g) => found[g]), core.stats(hands, p.id).n, faced.duel);
+  renderAnalysis(found[view.game], tendency.history(state.hands, p.id));
+  $('r-after').hidden = played.length < 2;
+  $('after-games').replaceChildren(...Object.entries({ both: '両方', ...GAME }).map(([g, label]) => choice(label, view.after === g, () => { view.after = g; view.allHands = false; render(); })));
+  renderHistory(tendency.history(hands, p.id), p.id, found);
   renderStreets(streets);
   renderFaced(faced, streets[0].faced);
 }
@@ -407,30 +448,36 @@ function renderPlayer(p) {
 // 打ち方や見えた手と同じ場面の言い方
 function where(s) {
   const at = core.positionName(s.n, s.behind);
-  if (s.kind === 'other') return `${at}・リンプや複数人の場面`;
-  return `${at}・${s.kind === 'first' ? '最初に入る' : `${core.positionName(s.n, s.opener)} がレイズ`}`;
+  const what = s.kind === 'other' ? 'リンプや複数人の場面' : s.kind === 'first' ? '最初に入る' : `${core.positionName(s.n, s.opener)} が${s.isJam ? 'オールイン' : 'レイズ'}`;
+  return `${s.depth ? `${GAME.mtt} ${s.depth}BB・` : ''}${at}・${what}`;
 }
 
 // ---- ひと目で分かる欄。言い切れる傾向だけ ----
 
 const hasNoBase = (list) => list.every((m) => m.gto === null);
+const NO_BASE = { cash: '基準なし。この卓の人数の GTO の基準が無いので、', mtt: '基準なし。記録した場面の GTO の基準が無いので、' };
 
-function renderGlance(list, seen, duel) {
+// found は種類ごとの推定、seen と duel はフロップ以降に使う記録の、ハンド数と1対1で打たれた対応
+function renderGlance(found, seen, duel) {
   const said = (title, fact, tip) => el('li', {}, el('strong', { textContent: title }), `（${fact}）`, el('div', { textContent: `対策: ${tip}` }));
   const soon = (items) => (items.length ? [el('li', { textContent: `まだ言い切れない。いまのままなら、${items.map(([name, need]) => `${name}はあと${need}ハンドほど`).join('、')}で言える見込み` })] : []);
   const lines = (rows) => el('ul', { className: 'plain' }, ...(rows.length ? rows : [el('li', { textContent: 'いまの記録では言い切れる傾向なし' })]));
-  const gaps = list ? range.gaps(list) : [];
-  const near = list ? range.handsNeeded(list, seen).filter((x) => !gaps.some((g) => g.key === x.key)) : [];
-  const word = FOLDS[tendency.foldWord(duel.fold, duel.n)];
-  const need = tendency.foldNeeds(duel.fold, duel.n, seen);
-  const cannot = !list ? '基準のファイルを読めなかったので、出せません。' : hasNoBase(list) ? '基準なし。この卓の人数の GTO の基準が無いので、言えません。' : '';
-  $('r-glance').replaceChildren(
-    el('h3', { textContent: 'プリフロップ' }),
-    cannot ? el('p', { textContent: cannot }) : lines([
+  const preflop = ({ game, raw, model, list }) => {
+    const title = el('h3', { textContent: `プリフロップ（${GAME[game]}の${raw.n}ハンド）` });
+    const cannot = !list ? '基準のファイルを読めなかったので、出せません。' : hasNoBase(list) ? `${NO_BASE[game]}言えません。` : '';
+    if (cannot) return [title, el('p', { textContent: cannot })];
+    const gaps = range.gaps(list);
+    const near = range.handsNeeded(list, model.seen).filter((x) => !gaps.some((g) => g.key === x.key));
+    return [title, lines([
       ...gaps.map((g) => said(`${METRIC[g.key]}が${SIDE[g.side]}`, `実測 ${g.k}/${g.n}`, TIPS[g.key][g.side])),
       ...soon(near.map((x) => [METRIC[x.key], x.need])),
-    ]),
-    el('h3', { textContent: 'フロップ以降' }),
+    ])];
+  };
+  const word = FOLDS[tendency.foldWord(duel.fold, duel.n)];
+  const need = tendency.foldNeeds(duel.fold, duel.n, seen);
+  $('r-glance').replaceChildren(
+    ...found.flatMap(preflop),
+    el('h3', { textContent: `フロップ以降${view.after === 'both' ? '' : `（${GAME[view.after]}だけ）`}` }),
     lines([
       ...(word ? [said(word.title, `1対1で打たれた${duel.n}回のうち、降りたのは${duel.fold}回`, word.tip)] : []),
       ...soon(need ? [['打たれたときの降り方', need]] : []),
@@ -441,22 +488,23 @@ function renderGlance(list, seen, duel) {
 
 // ---- 見えた手の一覧 ----
 
-function renderHistory(past, id, model) {
+function renderHistory(past, id, found) {
   const seen = past.filter((x) => x.hand);
   const all = view.isSeenOnly ? seen : past;
   $('show-seen').textContent = `見えた手だけ（${seen.length}）`;
   $('show-every').textContent = `全部（${past.length}）`;
   $('show-seen').setAttribute('aria-pressed', String(view.isSeenOnly));
   $('show-every').setAttribute('aria-pressed', String(!view.isSeenOnly));
-  const rows = (view.allHands ? all : all.slice(0, HANDS_AT_FIRST)).map((x) => handRow(x, id, model));
+  const rows = (view.allHands ? all : all.slice(0, HANDS_AT_FIRST)).map((x) => handRow(x, id, found[x.h.setup.game].model));
   $('r-hand-list').replaceChildren(...(rows.length ? rows : [el('li', { textContent: view.isSeenOnly ? '見えた手の記録はまだありません。' : 'ボードやフロップ以降の記録はまだありません。' })]));
   $('r-hand-more').hidden = all.length <= HANDS_AT_FIRST || view.allHands;
   $('r-hand-more').textContent = `残り${all.length - rows.length}件を開く`;
 }
 
 function handRow({ h, hand, suit, scene, streets }, id, model) {
-  const isOut = model && hand && scene && scene.kind !== 'other' && range.isOutside(model, scene, hand);
-  const facts = [scene && where(scene), core.actionLabel(h, id) || 'チェック'].filter(Boolean).join('・');
+  const { isIcm } = h.setup;
+  const isOut = model && hand && scene && !isIcm && scene.kind !== 'other' && range.isOutside(model, scene, hand);
+  const facts = [scene && where(scene), core.actionLabel(h, id) || 'チェック', h.jams.includes(id) && 'オールイン', isIcm && '入賞の直前・決勝卓'].filter(Boolean).join('・');
   return el(
     'li',
     { className: 'metric' },
@@ -478,10 +526,10 @@ function didText(acts) {
   return [acts.bet === false && 'チェック', acts.response && RESPONSE[acts.response]].filter(Boolean).join('して');
 }
 
-// 表の印から、その手のいちばん新しいハンドへ
-function jumpTo(hand, kind) {
-  const seen = tendency.history(state.hands, view.id).filter((x) => x.hand);
-  const at = seen.findIndex((x) => x.hand === hand && x.scene?.kind === kind);
+// 表の印から、そのハンドへ
+function jumpTo(h) {
+  if (view.after !== h.setup.game) view.after = 'both';
+  const at = tendency.history(handsAfter(), view.id).filter((x) => x.hand).findIndex((x) => x.h === h);
   view.isSeenOnly = true;
   view.allHands ||= at >= HANDS_AT_FIRST;
   render();
@@ -530,28 +578,48 @@ function renderFaced({ duel, cbet }, flop) {
   );
 }
 
-function renderAnalysis(model, list, raw, n, past) {
+function renderAnalysis({ game, raw, model, list }, past) {
+  const n = state.seats.length;
+  const isMtt = game === 'mtt';
+  $('r-game').value = game;
+  $('r-depth-box').hidden = !isMtt;
+  $('r-depth').replaceChildren(...core.DEPTHS.map((d) => el('option', { value: d, textContent: `${d}BB`, selected: d === view.depth })));
+  $('r-source').textContent = `${GAME[game]}の記録 ${raw.n}ハンドだけで出しています。${isMtt ? 'スタックの深さが違っても、GTO から同じだけずれると仮定して、全部の深さの記録をまとめています。' : ''}`;
+  $('r-range').hidden = $('r-gto').hidden = $('r-baseline').hidden = !model;
+  chosenRange = null;
+  if (!model) return;
   renderSelects(n);
-  const scene = { kind: view.opener === null ? 'first' : 'face', n, behind: view.behind, opener: view.opener ?? undefined };
-  renderChart(model, scene, past);
-  renderGaps(list, model.seen);
+  const scene = {
+    kind: view.opener === null ? 'first' : 'face', n, behind: view.behind, opener: view.opener ?? undefined,
+    ...(isMtt && { depth: view.depth, isJam: view.opener !== null && view.isJam }),
+  };
+  renderChart(model, scene, past.filter((x) => x.h.setup.game === game && !x.h.setup.isIcm));
+  renderGaps(list, model.seen, game);
+  $('r-range-note').hidden = !isMtt;
   $('r-metrics').replaceChildren(...list.map((m) => el(
     'div',
     { className: 'metric' },
     el('strong', { textContent: METRIC[m.key] }),
-    el('span', { textContent: `${m.gto === null ? '基準なし・' : `GTO ${pct(m.gto)} に対し`}${guess(m)}・実測 ${m.n ? `${m.k}/${m.n}` : '記録なし'}${m.weak ? '（この基準はコールが少なめ。多くてもずれとは限りません）' : ''}` }),
+    el('span', { textContent: `${m.gto === null ? '基準なし・' : `GTO ${pct(m.gto)} に対し`}${m.mid === null ? '' : `${guess(m)}・`}実測 ${m.n ? `${m.k}/${m.n}` : '記録なし'}${m.weak ? isMtt ? '（基準の弱い場面が混ざる。多くてもずれとは限りません）' : '（この基準はコールが少なめ。多くてもずれとは限りません）' : ''}` }),
   )));
   const uncovered = list.find((m) => m.key === 'enter').uncovered;
   $('r-excluded').textContent = [
     model.other && `リンプや複数人が絡んだ${model.other}回は、基準と比べられないので上の数字に入れていません。`,
     uncovered && `GTO の基準が無い場面の${uncovered}回は、数字の行から外しています。`,
+    model.icm && `入賞の直前・決勝卓の${model.icm}回は、GTO と比べず、推定にも使っていません。`,
     raw.n && `すべての場面の実測: 参加 ${raw.vpip}/${raw.n}・レイズ ${raw.pfr}/${raw.n}・リンプ ${raw.limp}/${raw.n}・3ベット ${raw.tb}/${raw.tbN}`,
   ].filter(Boolean).join(' ');
-  renderBaseline(n);
+  sources.renderPremise(game, n, view.depth);
 }
 
 // 基準が弱く、ずれと言わない側があるときの断り
-function cautionOf(gto) {
+function cautionOf(gto, scene) {
+  if (scene.depth) {
+    const [low, high] = [gto.low.enter, gto.high.enter];
+    if (low === null && high === null) return 'この場面は、基準が当てにならないか、1つ浅いスタックの基準がありません。ずれとは言いません。';
+    if (high === null) return `この場面の基準はコールが少なめです。広く参加していても、ずれとは言いません。オープンの大きさ・アンテの有無・1つ浅いスタックまで見て、参加が ${pct(low)} より少ないときだけ、降りすぎと言います。`;
+    return `GTO の参加は、オープンの大きさ・アンテの有無・1つ浅いスタックで ${pct(low)}〜${pct(high)} の間を動きます。その外に出たときだけ、ずれと言います。`;
+  }
   if (gto.high.enter === null) return 'この場面の基準はコールが少なめです。広く参加していても、ずれとは言いません。';
   if (gto.low.enter === null) return 'オープンが大きい卓やレーキの高い卓では、GTO の参加はこれより下がります。どこまで下がるかを計算していないので、降りすぎとは言いません。';
   if (gto.low.enter < gto.enter) return `オープンが 3BB でレーキの高い卓なら、GTO の参加は ${pct(gto.low.enter)} まで下がります。それより少ないときだけ、降りすぎと言います。`;
@@ -561,9 +629,16 @@ function cautionOf(gto) {
 let chosenRange = null; // 表に出ている推定。勝率の計算へ渡す
 function renderChart(model, scene, past) {
   const rate = range.sceneRate(model, scene);
-  chosenRange = { who: state.players[view.id].name, where: where(scene), rate };
+  $('r-table').hidden = !rate;
+  if (!rate) {
+    $('r-rate').textContent = 'この場面の基準はありません。推定レンジも出せません。';
+    $('r-caution').textContent = '';
+    return;
+  }
+  chosenRange = { who: state.players[view.id].name, where: `${scene.depth ? '' : `${GAME.cash}・`}${where(scene)}`, act: scene.isJam ? 'call' : 'raise', rate };
   const cells = new Map(range.chart(rate).map((c) => [c.hand, c]));
-  const marked = new Set(past.filter((x) => x.hand && x.scene?.kind === scene.kind).map((x) => x.hand));
+  // 手ごとの、いちばん新しいハンド
+  const marked = new Map(past.filter((x) => x.hand && x.scene?.kind === scene.kind && x.scene.isJam === scene.isJam).reverse().map((x) => [x.hand, x.h]));
   const marks = view.diff ? DIFFS : KINDS;
   $('show-range').setAttribute('aria-pressed', String(!view.diff));
   $('show-diff').setAttribute('aria-pressed', String(view.diff));
@@ -583,7 +658,7 @@ function renderChart(model, scene, past) {
   $('r-rate').textContent = view.diff && noBase
     ? '基準なし。この場面の GTO の基準が無いので、比べられません。'
     : `参加 ${guess(rate.enter)}・${noBase ? '基準なし' : `GTO ${pct(rate.gto.enter)}`} ／ うちレイズ ${guess(rate.raise)}・${noBase ? '基準なし' : `GTO ${pct(rate.gto.raise)}`}`;
-  $('r-caution').textContent = noBase ? '' : cautionOf(rate.gto);
+  $('r-caution').textContent = noBase ? '' : cautionOf(rate.gto, scene);
   const item = (kind, [mark, label]) => {
     const key = el('span', { className: 'key', textContent: mark });
     key.dataset.kind = kind;
@@ -593,7 +668,7 @@ function renderChart(model, scene, past) {
   seenKey.dataset.seen = 'true';
   $('chart').onclick = (e) => {
     const hand = seenNear(e);
-    if (hand) jumpTo(hand, scene.kind);
+    if (hand) jumpTo(marked.get(hand));
   };
   $('legend').replaceChildren(...Object.entries(marks).map(([k, m]) => item(k, m)), el('li', {}, seenKey, '見えた手（実物）。押すとハンドへ'));
 
@@ -611,7 +686,7 @@ function seenNear(e) {
   return near[0]?.dataset.hand;
 }
 
-function renderGaps(list, seen) {
+function renderGaps(list, seen, game) {
   const found = range.gaps(list);
   const skipped = (g) => list.find((m) => m.key === g.key).n - g.n;
   if (found.length) {
@@ -619,13 +694,13 @@ function renderGaps(list, seen) {
       'li',
       {},
       el('strong', { textContent: `${METRIC[g.key]}が${SIDE[g.side]}` }),
-      el('div', { textContent: `GTO ${g.isFloor ? 'は低く見ても ' : ''}${pct(g.gto)} に対し${guess(g)}・実測 ${g.k}/${g.n}${skipped(g) ? `（基準の弱い場面の${skipped(g)}回を除く）` : ''}` }),
+      el('div', { textContent: `GTO ${g.isEdge ? `は${g.side === 'low' ? '低く' : '高く'}見ても ` : ''}${pct(g.gto)} に対し${guess(g)}・実測 ${g.k}/${g.n}${skipped(g) ? `（基準の弱い場面の${skipped(g)}回を除く）` : ''}` }),
     ))));
     return;
   }
   const text = [];
   if (hasNoBase(list)) {
-    text.push('基準なし。この卓の人数の GTO の基準が無いので、ずれは出せません。推定だけ見られます。');
+    text.push(`${NO_BASE[game]}ずれは出せません。${game === 'cash' ? '推定だけ見られます。' : ''}`);
   } else {
     text.push('まだ言えるずれはありません。');
     if (seen < range.FIRST_LOOK) text.push(`まず${range.FIRST_LOOK}ハンドほど記録すると、傾向が見え始めます。`);
@@ -634,44 +709,24 @@ function renderGaps(list, seen) {
   $('r-gaps').replaceChildren(...text.map((t) => el('p', { textContent: t })));
 }
 
-function renderCredits() {
-  if (!baseline) return $('credits').replaceChildren();
-  const link = (href, textContent) => el('a', { href, textContent, target: '_blank', rel: 'noopener noreferrer' });
-  $('credits').replaceChildren(
-    el('h2', { textContent: 'GTO の基準の出典' }),
-    el('ul', { className: 'plain' }, ...baseline.meta.sources.map((s) => el(
-      'li', {}, link(s.url, s.title), `（${s.license}）。`, link(s.dataUrl, s.dataTitle), '（', link(s.dataLicenseUrl, s.dataLicense), '）',
-    ))),
-    el('p', { className: 'sub', textContent: 'リンクは新しいタブで開きます。' }),
-  );
-}
-
-function renderBaseline(n) {
-  const title = el('h2', { textContent: 'GTO の基準の前提' });
-  const table = range.baselineTable(baseline, n);
-  if (!table) {
-    $('r-baseline').replaceChildren(title, el('p', { textContent: '基準なし。推定の土台には、席の順番から計算した仮の値を使っています。' }));
-    return;
-  }
-  const src = baseline.meta.sources.find((s) => s.id === table.source);
-  const rows = [
-    ['対象', `${n <= 6 ? 6 : 9}人卓のキャッシュゲーム${n === 6 || n === 9 ? '' : `（${n}人卓は、後ろに残る人数が同じ席で読む）`}`],
-    ['スタック', `${baseline.meta.stackBb}BB`], ['レーキ', table.rake], ['オープンの大きさ', table.openBb],
-    ['リンプ', table.limps ? 'あり' : 'なし'], ['解の誤差', `${table.gapBb}BB`],
-    ['作り方', src.how], ['日付', src.date],
-  ];
-  $('r-baseline').replaceChildren(title, el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })])));
-}
-
 // ---- 押したときの動き ----
 
+const sources = baselineView({ el, gameName: GAME, baselines: BASELINES });
 const equity = equityView({ el, choice, cardMark, suitMark, boardMarks, pickCards, pickHand });
 $('equity').onclick = () => equity.openEmpty();
 $('equity-range').onclick = () => equity.openRange(chosenRange);
 
 $('save').onclick = () => finish(true);
 $('skip').onclick = () => finish(false);
-$('undo').onclick = () => { core.undo(state); openStreets = new Set(); commit(); say('1つ前のハンドに戻しました'); };
+$('undo').onclick = () => {
+  const before = JSON.stringify(state.setup);
+  core.undo(state);
+  openStreets = new Set();
+  commit();
+  say(`1つ前のハンドに戻しました${before === JSON.stringify(state.setup) ? '' : '。卓の種類やスタックも、そのときの物に戻しています'}`);
+};
+$('game').onchange = () => { core.setGame(state, $('game').value); commit(); };
+$('icm').onclick = () => { core.toggleIcm(state); commit(); };
 $('count').onchange = () => { core.resize(state, Number($('count').value)); commit(); };
 $('board').onclick = () => pickCards(draftBoard);
 $('board-clear').onclick = () => { picking.clear(); renderBoardSheet(); };
@@ -691,6 +746,7 @@ $('p-move').onchange = () => {
   core.move(state, sheet.seat, Number($('p-move').value));
   $('player-sheet').close();
 };
+$('p-depth').onchange = () => { core.setSeatDepth(state, sheet.seat, Number($('p-depth').value) || null); commit(); };
 $('p-button').onclick = () => { core.setButton(state, sheet.seat); $('player-sheet').close(); };
 $('p-leave').onclick = () => { savePlayerText(); core.leave(state, sheet.seat); $('player-sheet').close(); };
 $('p-delete').onclick = () => {
@@ -712,7 +768,14 @@ $('search').oninput = renderList;
 $('to-list').onclick = () => { view.id = null; render(); scrollTo(0, 0); };
 $('r-edit').onclick = () => openPlayer(view.id, null);
 $('r-position').onchange = () => { view.behind = Number($('r-position').value); render(); };
-$('r-scene').onchange = () => { view.opener = $('r-scene').value === '' ? null : Number($('r-scene').value); render(); };
+$('r-scene').onchange = () => {
+  const { value } = $('r-scene');
+  view.opener = value === '' ? null : parseInt(value, 10);
+  view.isJam = value.endsWith(JAM);
+  render();
+};
+$('r-game').onchange = () => { view.game = $('r-game').value; view.depth = usualDepth(view.id); render(); };
+$('r-depth').onchange = () => { view.depth = Number($('r-depth').value); render(); };
 $('show-range').onclick = () => { view.diff = false; render(); };
 $('show-diff').onclick = () => { view.diff = true; render(); };
 

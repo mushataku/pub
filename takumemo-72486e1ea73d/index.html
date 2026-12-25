@@ -43,6 +43,11 @@
       <button id="home-guide-close">わかった。もう出さない</button>
     </div>
     <p id="hint">参加した人を押します。<span class="nb">1回でコール、</span><span class="nb">2回でレイズ、</span><span class="nb">3回で取り消し。</span><span class="nb">降りた人は触りません。</span></p>
+    <div id="mtt" hidden>
+      <p id="depths-label" class="sub">だいたいのスタック（BB）</p>
+      <div id="depths" role="group" aria-labelledby="depths-label"></div>
+      <p id="icm-why" class="warn" hidden>入賞の直前・決勝卓の印が付いています。賞金の差で正しい打ち方が変わるので、この間のハンドは GTO と比べません。</p>
+    </div>
     <div id="table"></div>
     <div id="post" hidden>
       <h2>フロップ以降<small>（見た物だけ）</small></h2>
@@ -50,6 +55,9 @@
       <div id="post-rows"></div>
       <div id="post-later"></div>
     </div>
+    <button id="icm" hidden>入賞の直前・決勝卓</button>
+    <label for="game">卓の種類</label>
+    <select id="game"><option value="cash">キャッシュ</option><option value="mtt">トーナメント</option></select>
     <label for="count">席の数</label>
     <select id="count">
       <option value="6">6席</option><option value="8">8席</option><option value="9">9席</option><option value="10">10席</option>
@@ -61,7 +69,7 @@
       <p id="backup-due-text"></p>
       <button id="backup-due-export">いま書き出す</button>
     </div>
-    <p id="baseline-unread" class="warn" role="alert" hidden>GTO の基準のファイルを読めなかったので、推定レンジとずれを出せません。電波のある所で開き直してください。記録は消えていません。</p>
+    <p id="baseline-unread" class="warn" role="alert" hidden></p>
     <div id="review-list">
       <h2>相手を選ぶ</h2>
       <label for="search">名前かメモで探す</label>
@@ -84,8 +92,13 @@
       <p id="r-note"></p>
       <button id="r-edit">名前とメモを直す</button>
 
-      <div id="r-range">
       <h2>推定レンジ</h2>
+      <div class="selects">
+        <div><label for="r-game">記録の種類</label><select id="r-game"><option value="cash">キャッシュ</option><option value="mtt">トーナメント</option></select></div>
+        <div id="r-depth-box"><label for="r-depth">スタックの深さ</label><select id="r-depth"></select></div>
+      </div>
+      <p id="r-source" class="sub"></p>
+      <div id="r-range">
       <div class="selects">
         <div><label for="r-position">この人の位置</label><select id="r-position"></select></div>
         <div><label for="r-scene">場面</label><select id="r-scene"></select></div>
@@ -96,12 +109,18 @@
       </div>
       <p id="r-rate"></p>
       <p id="r-caution" class="sub"></p>
+      <div id="r-table">
       <table id="chart" aria-label="13×13 の推定レンジ表"><tbody></tbody></table>
       <ul id="legend"></ul>
       <p class="sub">右上がスーテッド、左下がオフスート。どの手が入るかは、手の強さの順から当てた<strong>推定</strong>です。</p>
       <button id="equity-range">この推定レンジで勝率を計算</button>
       </div>
+      </div>
       <h2>見えた手とハンドの一覧</h2>
+      <div id="r-after" hidden>
+        <p id="after-label" class="sub">見えた手の一覧と、フロップ以降の数字に使う記録</p>
+        <div id="after-games" class="toggle" role="group" aria-labelledby="after-label"></div>
+      </div>
       <div class="toggle" role="group" aria-label="一覧に出すハンド">
         <button id="show-seen"></button>
         <button id="show-every"></button>
@@ -119,6 +138,7 @@
       <h2>数字</h2>
       <div id="r-metrics"></div>
       <p class="sub">推定のかっこ内は、本当の値が8割の見込みで入る幅。記録が少ない間は<strong>仮の平均</strong>に寄っています。GTO どおりの人にも偶然起きるくらいの偏りは、ずれと言いません。</p>
+      <p id="r-range-note" class="sub">比べる相手は、GTO の値そのものでなく、オープンの大きさ・アンテの有無と、1つ浅いスタックまで入れた幅です。その外に出たときだけ、ずれと言います。</p>
       <p id="r-excluded" class="sub"></p>
       </div>
       <h2>フロップ以降の実測</h2>
@@ -145,6 +165,10 @@
   <div id="p-seat">
     <label for="p-move">席を移る</label>
     <select id="p-move"></select>
+    <div id="p-depth-box">
+      <label for="p-depth">この人のスタック（席を立つか移ると、卓と同じに戻ります）</label>
+      <select id="p-depth"></select>
+    </div>
     <div class="actions">
       <button id="p-button">この席を BTN にする</button>
       <button id="p-leave">席を立つ（記録は残ります）</button>
@@ -223,6 +247,7 @@
     <li>フロップ以降は、見た物だけ押します。打った人の「打った」を押すと、ほかの人の対応を選べます。押さなければ「見てない」になり、割合の計算に入りません。</li>
     <li>ターンとリバーは、見たときだけ「＋ ターン」「＋ リバー」で開きます。</li>
     <li>ボードは任意です。「ボード」を押して、フロップ3枚・ターン・リバーの順に選びます。選んだカードをもう一度押すと外れ、次に選んだカードがそこに入ります。途中の枚数でも記録できます。</li>
+    <li>トーナメントでは、下の「卓の種類」を替えます。だいたいのスタックを選んでおき、ブラインドが上がったら選び直します。1人だけ短い・深いときは、その人の「名前・席」で替えます。レイズがオールインなら「オールイン」も押します。</li>
     <li>「記録して次へ」。よそ見していたハンドは「見てなかった」。</li>
     <li>卓を離れたら「卓を終える」。相手ごとの傾向・推定レンジ・見えた手・ストリートごとの打ち方が見られます。</li>
   </ol>

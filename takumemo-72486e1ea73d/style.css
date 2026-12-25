@@ -36,6 +36,11 @@ a { color: #9cc7ff; }
 input, select, textarea { display: block; width: 100%; min-height: 44px; padding: var(--s2); }
 label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color: var(--sub); }
 
+#mtt { margin-bottom: var(--s3); }
+#mtt p { margin: 0 0 var(--s1); }
+#mtt .warn { margin: var(--s2) 0 0; }
+#depths { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s1); }
+#depths button { padding: 0; font-variant-numeric: tabular-nums; }
 #table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
 .seat { display: flex; flex-direction: column; min-height: 112px; }
 .seat button { width: 100%; padding: var(--s1); font-size: .875rem; }
@@ -59,6 +64,7 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .post-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); margin-top: var(--s1); }
 .post-buttons button { padding: 0; font-size: .875rem; }
 .post-buttons .shown { grid-column: 4; }
+.post-buttons .jam { grid-column: 2 / span 2; }
 .post-buttons + .post-name { margin-top: var(--s2); }
 #post-later { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s3); }
 #post-later section { grid-column: 1 / -1; }
@@ -92,7 +98,9 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .player-name { font-weight: 700; }
 .selects { display: grid; grid-template-columns: 2fr 3fr; gap: var(--s2); }
 .selects > div { min-width: 0; }
-.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); margin: var(--s3) 0; }
+.toggle { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s1); margin: var(--s3) 0; }
+#icm { width: 100%; margin-top: var(--s3); }
+#after-games button { padding: var(--s1); font-size: .875rem; }
 #r-rate, .metric { font-variant-numeric: tabular-nums; }
 #chart { width: 100%; table-layout: fixed; border-collapse: collapse; }
 #chart td { height: 36px; padding: 0; border: 1px solid var(--bg); background: var(--surface); text-align: center; font-size: .75rem; line-height: 1.2; color: var(--sub); overflow-wrap: normal; }

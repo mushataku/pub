@@ -3,6 +3,9 @@ import { combosOf, RANKS, SUITS } from './made.js';
 
 export { SUITS };
 export const SEAT_COUNTS = [6, 8, 9, 10];
+export const GAMES = ['cash', 'mtt'];
+// トーナメントのスタックの深さの帯（BB）。app/baseline-mtt.js にある深さと同じ
+export const DEPTHS = [10, 15, 20, 30, 50, 100];
 
 // 13×13 の表の手。対角より右上がスーテッド、左下がオフスート
 export function handAt(row, col) {
@@ -16,11 +19,35 @@ export const CARDS = [...SUITS].flatMap((s) => [...RANKS].map((r) => r + s));
 export const BOARD_SIZE = 5;
 
 export function newState(count = 9) {
-  const s = { mode: 'table', nextId: 1, players: {}, seats: [], button: 0, draft: emptyDraft(), hands: [], last: null, exportedAt: null, homeGuideClosed: false };
+  const s = { mode: 'table', nextId: 1, players: {}, seats: [], button: 0, setup: newSetup(), draft: emptyDraft(), hands: [], last: null, exportedAt: null, homeGuideClosed: false };
   s.seats = Array(count).fill(null);
   for (let i = 0; i < count; i++) sitNew(s, i, i === 0 ? '自分' : `席${i + 1}の人`);
   s.button = count - 1;
   return s;
+}
+
+// 卓の設定。depth は卓全体のだいたいのスタック、depths は1人だけ違うときの上書き、isIcm は入賞の直前・決勝卓の印。
+// キャッシュの間も、トーナメントに戻したときのために持っておく。ハンドには CASH か、この形で残る（depths の鍵だけ、席でなく人になる）
+export const newSetup = () => ({ game: 'cash', depth: DEPTHS.at(-1), depths: {}, isIcm: false });
+export const CASH = { game: 'cash' };
+
+export function setGame(s, game) {
+  s.setup.game = game;
+  settle(s);
+}
+
+export function setDepth(s, depth) {
+  s.setup.depth = depth;
+}
+
+// depth が null なら、卓と同じに戻す
+export function setSeatDepth(s, seat, depth) {
+  if (depth === null) delete s.setup.depths[seat];
+  else s.setup.depths[seat] = depth;
+}
+
+export function toggleIcm(s) {
+  s.setup.isIcm = !s.setup.isIcm;
 }
 
 // フロップ・ターン・リバーの1つぶん。bet は、だれが打ったか（NOBODY＝だれも打たず／NO_CBET＝版4までの記録で、
@@ -32,9 +59,9 @@ const emptyStreet = () => ({ bet: null, vs: {}, reply: null });
 export const emptyStreets = () => STREETS.map(emptyStreet);
 export const isBettor = (bet) => bet !== null && bet !== NOBODY && bet !== NO_CBET;
 
-// shown は見えた手、suits はそのスートについて分かっていること（形は made.js）
+// jams はオールインの印が付いたレイズの人、shown は見えた手、suits はそのスートについて分かっていること（形は made.js）
 export function emptyDraft() {
-  return { raises: [], calls: [], streets: emptyStreets(), shown: {}, suits: {}, board: [] };
+  return { raises: [], calls: [], jams: [], streets: emptyStreets(), shown: {}, suits: {}, board: [] };
 }
 
 export function sitNew(s, seat, name) {
@@ -49,6 +76,7 @@ export function sitNew(s, seat, name) {
 export function sit(s, seat, id) {
   dropFromDraft(s, seat);
   s.seats[seat] = null;
+  setSeatDepth(s, seat, null);
   settle(s);
   s.seats[seat] = id;
   s.last = null;
@@ -64,6 +92,7 @@ export function resize(s, count) {
   const seats = s.seats.slice(0, count);
   while (seats.length < count) seats.push(null);
   s.seats = seats;
+  for (const seat of Object.keys(s.setup.depths)) if (seat >= count) setSeatDepth(s, seat, null);
   s.draft = emptyDraft();
   s.last = null;
   if (s.button >= count || !s.seats[s.button]) s.button = s.seats.some(Boolean) ? nextOccupied(s, count - 1) : 0;
@@ -171,6 +200,7 @@ export const standingSeats = (s, street) => standing(draftHand(s), street).map((
 // 居なくなった人の入力と、前提の消えた入力を捨てる
 function settle(s) {
   const d = s.draft;
+  d.jams = d.jams.filter((seat) => s.setup.game === 'mtt' && d.raises.includes(seat));
   const all = participants(s);
   if (all.length < 2) d.board = [];
   for (const seat of Object.keys(d.shown).map(Number)) if (!all.includes(seat)) setShown(s, seat, null);
@@ -216,6 +246,11 @@ export function tapSeat(s, seat) {
       d.calls.push(seat);
     }
   });
+}
+
+export function tapJam(s, seat) {
+  const { jams } = s.draft;
+  s.draft.jams = jams.includes(seat) ? jams.filter((x) => x !== seat) : [...jams, seat];
 }
 
 export function actionLabel(draft, seat) {
@@ -276,15 +311,17 @@ export function clearBoard(s) {
 
 // record=false は「見てなかった」＝ BTN だけ進めて、集計の分母に入れない
 export function finishHand(s, now, record) {
-  s.last = { draft: structuredClone(s.draft), button: s.button, recorded: record };
+  s.last = { draft: structuredClone(s.draft), button: s.button, setup: structuredClone(s.setup), recorded: record };
   if (record) {
     const pid = (i) => s.seats[i];
     const byId = (map) => Object.fromEntries(Object.entries(map).map(([i, x]) => [pid(i), x]));
     s.hands.push({
       t: now,
+      setup: s.setup.game === 'cash' ? CASH : { ...s.setup, depths: byId(s.setup.depths) },
       order: actingOrder(s).map(pid),
       raises: s.draft.raises.map(pid),
       calls: s.draft.calls.map(pid),
+      jams: s.draft.jams.map(pid),
       streets: s.draft.streets.map(({ bet, vs, reply }) => ({ bet: isBettor(bet) ? pid(bet) : bet, vs: byId(vs), reply })),
       shown: byId(s.draft.shown),
       suits: byId(s.draft.suits),
@@ -302,17 +339,37 @@ export function handsToBackUp(s) {
   return n >= BACKUP_EVERY ? n : 0;
 }
 
+// 卓の設定も、そのハンドのときの物へ戻す
 export function undo(s) {
   if (!s.last) return false;
   if (s.last.recorded) s.hands.pop();
   s.draft = s.last.draft;
   s.button = s.last.button;
+  s.setup = s.last.setup;
   s.last = null;
   return true;
 }
 
-// その人が最初に選んだ場面。first=まだ誰も入っていない / face=1人のレイズだけに直面 / other=リンプや複数人が絡む / null=選ぶ機会なし
+export const handsOf = (hands, game) => hands.filter((h) => h.setup.game === game);
+
+const depthOf = ({ depth, depths }, id) => depths[id] ?? depth;
+
+// 最初にレイズした人のオールインを受ける側か。打ち返しても、受けた（コール）と数える。基準にも、受けるか降りるかしか無い
+const facesJam = (h, id) => id !== h.raises[0] && h.jams.includes(h.raises[0]);
+
+// その人が最初に選んだ場面。first=まだ誰も入っていない / face=1人のレイズだけに直面 / other=リンプや複数人が絡む / null=選ぶ機会なし。
+// トーナメントには、場面の深さ（レイズに直面したら2人の短いほう）と、直面したのがオールインかを足す
 export function sceneOf(h, id) {
+  const scene = choiceOf(h, id);
+  if (!scene || h.setup.game === 'cash') return scene;
+  const own = depthOf(h.setup, id);
+  if (scene.kind !== 'face') return { ...scene, depth: own, isJam: false };
+  const [opener] = h.raises;
+  const isJam = facesJam(h, id);
+  return { ...scene, depth: Math.min(own, depthOf(h.setup, opener)), isJam, act: isJam && scene.act === 'raise' ? 'call' : scene.act };
+}
+
+function choiceOf(h, id) {
   const at = h.order.indexOf(id);
   if (at < 0) return null;
   const n = h.order.length;
@@ -341,10 +398,12 @@ export function stats(hands, id) {
     const openAt = opener ? h.order.indexOf(opener) : Infinity;
     const called = h.calls.includes(id);
     const raised = h.raises.includes(id);
+    const isJam = facesJam(h, id);
     r.n++;
     if (called || raised) r.vpip++;
-    if (raised) r.pfr++;
+    if (raised && !isJam) r.pfr++;
     if (called && at < openAt) r.limp++;
+    if (isJam) continue;
     const threeBetAt = threeBettor ? h.order.indexOf(threeBettor) : Infinity;
     if (id === threeBettor || (at > openAt && (at < threeBetAt || threeBetAt < openAt))) r.tbN++;
     if (id === threeBettor) r.tb++;

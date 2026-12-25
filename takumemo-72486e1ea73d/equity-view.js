@@ -11,7 +11,7 @@ const percent = (x) => (x * 100).toFixed(1);
 const score = ({ win, lose, tie }) => `${win}勝${lose}敗${tie}分`;
 const isHalf = (row) => row.win === row.lose && !row.tie;
 
-// 部品（ボタン・札・選ぶ窓）は app.js の物を受け取る
+// 部品（ボタン・札・選ぶ窓）は app.js の物を受け取る。range は { who, where, act: 最初に選んでおく行動, rate }
 export function equityView({ el, choice, cardMark, suitMark, boardMarks, pickCards, pickHand }) {
   // seats の hand は null・{ cards }・{ hand, suit }（AKs の形）・{ act }（推定レンジ）のどれか
   let input = null;
@@ -136,7 +136,7 @@ export function equityView({ el, choice, cardMark, suitMark, boardMarks, pickCar
     };
     const toShape = () => pickHand(`${name}の手`, hand?.hand, (h) => { document.getElementById('hand-sheet').close(); change(() => (seat.hand = { hand: h })); });
     const isTaken = input.seats.some((s) => s !== seat && s.hand?.act);
-    const toRange = choice('推定レンジ', Boolean(hand?.act), () => change(() => (seat.hand = { act: hand?.act ?? 'raise' })), `${name} 推定レンジ`);
+    const toRange = choice('推定レンジ', Boolean(hand?.act), () => change(() => (seat.hand = { act: hand?.act ?? input.range.act })), `${name} 推定レンジ`);
     toRange.disabled = !input.range || isTaken;
     return el('div', { className: 'eq-seat' },
       el('div', { className: 'eq-name' }, el('strong', { textContent: name }), el('span', { className: 'eq-hand' }, ...handMarks(hand))),
@@ -278,7 +278,7 @@ export function equityView({ el, choice, cardMark, suitMark, boardMarks, pickCar
 
   return {
     openEmpty: () => open(null, [{ hand: null }, { hand: null }]),
-    openRange: (range) => open(range, [{ hand: null }, { hand: { act: 'raise' } }]),
+    openRange: (range) => open(range, [{ hand: null }, { hand: { act: range.act } }]),
     // 記録した1ハンドから。見えた手を id の人から順に入れ、1人だけなら、もう1人は空けておく
     openHand(h, id, players, range) {
       const ids = [id, ...Object.keys(h.shown).filter((x) => x !== id)].slice(0, MOST_PLAYERS);
