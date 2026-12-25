@@ -45,6 +45,7 @@
     <div id="table"></div>
     <div id="post" hidden>
       <h2>フロップ以降<small>（見た物だけ）</small></h2>
+      <button id="board" hidden></button>
       <div id="post-rows"></div>
     </div>
     <label for="count">席の数</label>
@@ -104,6 +105,11 @@
       </div>
       <h2>フロップ以降の実測</h2>
       <ul id="r-post" class="plain"></ul>
+      <div id="r-boards">
+        <h2>ボードを記録したハンド</h2>
+        <ul id="r-board-list" class="plain"></ul>
+        <button id="r-board-more"></button>
+      </div>
       <div id="r-baseline"></div>
     </div>
     <div id="credits"></div>
@@ -153,6 +159,16 @@
   </div>
 </dialog>
 
+<dialog id="board-sheet" aria-labelledby="board-title">
+  <h2 id="board-title">ボード</h2>
+  <p id="board-now" role="status"></p>
+  <div id="board-grid"></div>
+  <div class="actions two">
+    <button id="board-clear">全部消す</button>
+    <button class="primary" data-close>閉じる</button>
+  </div>
+</dialog>
+
 <dialog id="end-sheet" aria-labelledby="end-title">
   <h2 id="end-title">卓を離れましたか</h2>
   <p>ここから先は相手の分析です。プレー中に見ると、大会や店の規則に触れることがあります。</p>
@@ -186,6 +202,7 @@
     <li>最初に、ディーラーボタンの人の「名前・席」を押し、「この席を BTN にする」を選びます。以後は1ハンドごとに自動で進みます。</li>
     <li>参加した人を、動いた順に押します。1回でコール、2回でレイズ。2人目のレイズは3ベットになります。</li>
     <li>フロップ以降は、見た物だけ押します。押さなければ「見てない」になり、割合の計算に入りません。</li>
+    <li>ボードは任意です。「ボード」を押して、フロップ3枚・ターン・リバーの順に選びます。選んだカードをもう一度押すと外れ、次に選んだカードがそこに入ります。途中の枚数でも記録できます。</li>
     <li>「記録して次へ」。よそ見していたハンドは「見てなかった」。</li>
     <li>卓を離れたら「卓を終える」。相手ごとの推定レンジと、GTO とのずれが見られます。</li>
   </ol>

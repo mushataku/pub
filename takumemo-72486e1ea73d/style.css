@@ -60,6 +60,25 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .post-buttons button { padding: 0; font-size: .875rem; }
 .post-buttons .shown { grid-column: 4; }
 
+/* ボードの札。スートは記号と色の両方で分ける */
+.suit-s { color: #f2f2f2; }
+.suit-h { color: #ff8a8a; }
+.suit-d { color: #7cc0ff; }
+.suit-c { color: #7fdc98; }
+.board { display: inline-flex; flex-wrap: wrap; vertical-align: middle; }
+.street { display: inline-flex; gap: var(--s2); }
+.street + .street { border-left: 2px solid var(--border); margin-left: var(--s2); padding-left: var(--s2); }
+.card { font-weight: 700; white-space: nowrap; }
+#board { width: 100%; }
+#board .board { margin-left: var(--s2); }
+/* 320px で1行に7枚、4スートで8行。スクロールなしで52枚が見える幅と高さ */
+#board-sheet { width: min(520px, 100%); padding-left: 2px; padding-right: 2px; border-left: 0; border-right: 0; }
+#board-sheet h2, #board-now { margin: 0 var(--s2) var(--s1); }
+.suit-block { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin-bottom: var(--s1); }
+.suit-block button { padding: 0; border-radius: 4px; font-size: 1rem; }
+#board-grid button[aria-pressed="true"] { background: var(--maybe); border: 3px solid var(--accent); }
+.actions.two { grid-template-columns: 1fr 1fr; padding: 0 var(--s2); margin-top: var(--s2); }
+
 #hand-frame { overflow: auto; max-height: 56dvh; overscroll-behavior: contain; }
 #hand-grid { display: grid; grid-template-columns: repeat(13, 44px); gap: 2px; width: max-content; }
 #hand-grid button { width: 44px; min-height: 44px; padding: 0; font-size: .875rem; border-radius: 4px; }
@@ -85,7 +104,7 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .key { display: inline-grid; place-items: center; width: 24px; height: 24px; font-size: .75rem; }
 .plain { list-style: none; margin: 0; padding: 0; }
 .metric { padding: var(--s2) 0; border-bottom: 1px solid var(--surface); }
-.metric strong, .metric span { display: block; }
+.metric strong, .metric > span:not(.board) { display: block; }
 #r-gaps ol { padding-left: 1.5em; margin: 0; }
 #r-gaps li { margin-bottom: var(--s3); }
 dl { margin: 0; } dt { color: var(--sub); } dd { margin: 0 0 var(--s2); }

@@ -16,6 +16,9 @@ const LAYOUT = {
 const RESPONSE = { fold: '降りた', call: 'コール', raise: 'レイズ' };
 const KINDS = { raise: ['●', 'レイズしそう'], call: ['○', 'コールしそう'], maybe: ['△', 'あり得る'] };
 const DIFFS = { wide: ['＋', 'GTO より広い'], tight: ['−', 'GTO より狭い'], same: ['・', 'GTO で入る手'] };
+const SUIT = { s: '♠', h: '♥', d: '♦', c: '♣' };
+const SUIT_NAME = { s: 'スペード', h: 'ハート', d: 'ダイヤ', c: 'クラブ' };
+const BOARDS_AT_FIRST = 20;
 const METRIC = { enter: '参加', open: '最初のレイズ', threeBet: '3ベット', coldCall: 'レイズへのコール' };
 const TIPS = {
   enter: { high: '弱い手でも入ってくる。強い手は大きめに打って、コールさせる。', low: '入ってくる手が強い。参加してきたら、弱めの手では付き合わない。' },
@@ -26,7 +29,7 @@ const TIPS = {
 
 let state = null; // 読めない記録があるときは null のまま。書き込まない
 let blockedText = '';
-let view = { id: null, behind: 2, opener: null, diff: false }; // 分析で見ている相手と場面
+let view = { id: null, behind: 2, opener: null, diff: false, allBoards: false }; // 分析で見ている相手と場面
 let sheet = null; // { id, seat } 名前とメモを直している人
 
 // ---- 保存と、失敗したときに見せる物 ----
@@ -83,6 +86,13 @@ function choice(label, on, onclick, name) {
   return b;
 }
 
+// 記号に異体字セレクタを足すのは、端末が絵文字の形で出して色が効かなくならないように
+const cardMark = (card) => el('span', { className: `card suit-${card[1]}`, textContent: `${card[0]}${SUIT[card[1]]}\uFE0E` });
+// フロップ・ターン・リバーを分けて出す。外した所は「？」
+function boardMarks(board) {
+  const streets = [board.slice(0, 3), board.slice(3, 4), board.slice(4)].filter((x) => x.length);
+  return el('span', { className: 'board' }, ...streets.map((cards) => el('span', { className: 'street' }, ...cards.map((c) => (c ? cardMark(c) : el('span', { className: 'card sub', textContent: '？' }))))));
+}
 const pct = (x) => `${Math.round(x * 100)}%`;
 const ratio = (k, n) => (n ? `${k}/${n}（${pct(k / n)}）` : '記録なし');
 const guess = (b) => `推定 ${pct(b.mid)}（${Math.round(b.lo * 100)}〜${pct(b.hi)}）`;
@@ -170,6 +180,29 @@ function renderPost() {
   });
   $('post-rows').replaceChildren(...rows);
   $('post').hidden = rows.length === 0;
+  $('board').hidden = seats.length < 2;
+  $('board').replaceChildren('ボード', ...(d.board.length ? [boardMarks(d.board)] : []));
+}
+
+function renderBoardSheet() {
+  const board = state.draft.board;
+  const full = board.filter(Boolean).length === core.BOARD_SIZE;
+  for (const b of $('board-grid').querySelectorAll('button')) {
+    const on = board.includes(b.dataset.card);
+    b.setAttribute('aria-pressed', String(on));
+    b.disabled = full && !on;
+  }
+  $('board-now').replaceChildren(board.length ? boardMarks(board) : 'まだ選んでいません');
+  $('board-clear').disabled = !board.length;
+}
+
+function buildBoardGrid() {
+  $('board-grid').replaceChildren(...[...core.SUITS].map((suit) => el('div', { className: 'suit-block' }, ...core.CARDS.filter((c) => c[1] === suit).map((card) => {
+    const b = el('button', { onclick: () => { core.tapCard(state, card); commit(); renderBoardSheet(); } }, cardMark(card));
+    b.dataset.card = card;
+    b.setAttribute('aria-label', `${SUIT_NAME[suit]}の${card[0]}`);
+    return b;
+  }))));
 }
 
 function openHand(seat) {
@@ -251,7 +284,7 @@ function renderList() {
     .sort((x, y) => y.n - x.n)
     .map(({ p, n }) => el(
       'button',
-      { className: 'player', onclick: () => { view = { ...view, id: p.id }; render(); scrollTo(0, 0); } },
+      { className: 'player', onclick: () => { view = { ...view, id: p.id, allBoards: false }; render(); scrollTo(0, 0); } },
       el('span', { className: 'player-name', textContent: p.name }),
       el('span', { textContent: `${n}ハンドの記録` }),
       el('span', { className: 'sub', textContent: p.note }),
@@ -282,8 +315,31 @@ function renderPlayer(p) {
     line('Cベットを打った', raw.cbet, raw.cbetN),
     ...core.RESPONSES.map((r) => line(`Cベットに${RESPONSE[r]}`, raw[r], raw.vsN)),
   );
+  renderBoards(p.id);
   $('r-analysis').hidden = $('r-baseline').hidden = !baseline;
   if (baseline) renderAnalysis(p, raw);
+}
+
+// 打ち方や見えた手と同じ場面の言い方
+function where(s) {
+  const at = core.positionName(s.n, s.behind);
+  if (s.kind === 'other') return `${at}・リンプや複数人の場面`;
+  return `${at}・${s.kind === 'first' ? '最初に入る' : `${core.positionName(s.n, s.opener)} がレイズ`}`;
+}
+
+function renderBoards(id) {
+  const all = core.boardHands(state.hands, id);
+  const rows = (view.allBoards ? all : all.slice(0, BOARDS_AT_FIRST)).map((h) => {
+    const after = id === core.lastRaiser(h)
+      ? h.cbet !== null && `Cベットを${h.cbet ? '打った' : '打たず'}`
+      : h.vs[id] && `Cベットに${RESPONSE[h.vs[id]]}`;
+    const facts = [`${where(core.sceneOf(h, id))}・${core.actionLabel(h, id)}`, after, h.shown[id] && `見えた手 ${h.shown[id]}`];
+    return el('li', { className: 'metric' }, boardMarks(h.board), el('span', { textContent: facts.filter(Boolean).join(' ／ ') }));
+  });
+  $('r-boards').hidden = !all.length;
+  $('r-board-list').replaceChildren(...rows);
+  $('r-board-more').hidden = rows.length === all.length;
+  $('r-board-more').textContent = `残り${all.length - rows.length}件を開く`;
 }
 
 function renderAnalysis(p, raw) {
@@ -350,16 +406,11 @@ function renderChart(p, model, scene) {
   seenKey.dataset.seen = 'true';
   $('legend').replaceChildren(...Object.entries(marks).map(([k, m]) => item(k, m)), el('li', {}, seenKey, '見えた手（推定でなく実物）'));
 
-  const where = (s) => {
-    if (!s || s.kind === 'other') return 'リンプや複数人の場面（推定の対象外）';
-    const at = core.positionName(s.n, s.behind);
-    const what = s.kind === 'first' ? '最初に入る' : `${core.positionName(s.n, s.opener)} がレイズ`;
-    return `${at}・${what}${s.act === 'raise' ? '・レイズ' : '・コール'}`;
-  };
+  const scened = (s) => (!s || s.kind === 'other' ? 'リンプや複数人の場面（推定の対象外）' : `${where(s)}${s.act === 'raise' ? '・レイズ' : '・コール'}`);
   $('r-shown').replaceChildren(...(shown.length ? [
     el('h3', { textContent: '見えた手' }),
     el('ul', { className: 'plain' }, ...shown.map(({ hand, scene: s }) => el('li', {
-      textContent: `${hand}（${where(s)}）${s && s.kind !== 'other' && range.isOutside(model, s, hand) ? '＝推定の外' : ''}`,
+      textContent: `${hand}（${scened(s)}）${s && s.kind !== 'other' && range.isOutside(model, s, hand) ? '＝推定の外' : ''}`,
     }))),
   ] : []));
 }
@@ -429,6 +480,9 @@ $('save').onclick = () => finish(true);
 $('skip').onclick = () => finish(false);
 $('undo').onclick = () => { core.undo(state); commit(); say('1つ前のハンドに戻しました'); };
 $('count').onchange = () => { core.resize(state, Number($('count').value)); commit(); };
+$('board').onclick = () => { renderBoardSheet(); $('board-sheet').showModal(); };
+$('board-clear').onclick = () => { core.clearBoard(state); commit(); renderBoardSheet(); };
+$('r-board-more').onclick = () => { view.allBoards = true; render(); };
 $('help').onclick = () => $('help-sheet').showModal();
 $('end-table').onclick = () => $('end-sheet').showModal();
 $('end-ok').onclick = () => { $('end-sheet').close(); state.mode = 'review'; view.id = null; commit(); scrollTo(0, 0); };
@@ -510,6 +564,7 @@ store.onOtherTab(() => {
   }
   start();
 });
+buildBoardGrid();
 start();
 navigator.storage?.persist?.();
 navigator.serviceWorker?.register('./sw.js');

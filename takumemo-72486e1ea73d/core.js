@@ -9,6 +9,11 @@ export function handAt(row, col) {
 }
 export const HANDS = [...RANKS].flatMap((_, r) => [...RANKS].map((_, c) => handAt(r, c)));
 
+export const SUITS = 'shdc';
+export const CARDS = [...SUITS].flatMap((s) => [...RANKS].map((r) => r + s));
+// 0〜2 がフロップ、3 がターン、4 がリバー。外した所は null で空け、後ろの札の段をずらさない
+export const BOARD_SIZE = 5;
+
 export function newState(count = 9) {
   const s = { mode: 'table', nextId: 1, players: {}, seats: [], button: 0, draft: emptyDraft(), hands: [], last: null, exportedAt: null, homeGuideClosed: false };
   s.seats = Array(count).fill(null);
@@ -18,7 +23,7 @@ export function newState(count = 9) {
 }
 
 export function emptyDraft() {
-  return { raises: [], calls: [], cbet: null, vs: {}, shown: {} };
+  return { raises: [], calls: [], cbet: null, vs: {}, shown: {}, board: [] };
 }
 
 export function sitNew(s, seat, name) {
@@ -101,6 +106,7 @@ function changeDraft(s, change) {
     d.cbet = null;
     d.vs = {};
   }
+  if (d.raises.length + d.calls.length < 2) d.board = [];
   for (const seat of [...Object.keys(d.vs), ...Object.keys(d.shown)].map(Number)) {
     if (d.raises.includes(seat) || d.calls.includes(seat)) continue;
     delete d.vs[seat];
@@ -155,6 +161,24 @@ export function setShown(s, seat, hand) {
   else delete s.draft.shown[seat];
 }
 
+// 選んである札をもう一度選ぶと外す。埋まっていれば足さない
+export function tapCard(s, card) {
+  const board = s.draft.board;
+  const at = board.indexOf(card);
+  if (at >= 0) {
+    board[at] = null;
+    while (board.length && board.at(-1) === null) board.pop();
+    return;
+  }
+  const hole = board.indexOf(null);
+  if (hole >= 0) board[hole] = card;
+  else if (board.length < BOARD_SIZE) board.push(card);
+}
+
+export function clearBoard(s) {
+  s.draft.board = [];
+}
+
 // record=false は「見てなかった」＝ BTN だけ進めて、集計の分母に入れない
 export function finishHand(s, now, record) {
   s.last = { draft: structuredClone(s.draft), button: s.button, recorded: record };
@@ -168,6 +192,7 @@ export function finishHand(s, now, record) {
       cbet: s.draft.cbet,
       vs: Object.fromEntries(Object.entries(s.draft.vs).map(([i, x]) => [pid(i), x])),
       shown: Object.fromEntries(Object.entries(s.draft.shown).map(([i, x]) => [pid(i), x])),
+      board: [...s.draft.board],
     });
   }
   s.draft = emptyDraft();
@@ -241,4 +266,9 @@ export function stats(hands, id) {
 
 export function shownHands(hands, id) {
   return hands.filter((h) => h.shown[id]).map((h) => ({ hand: h.shown[id], scene: sceneOf(h, id) }));
+}
+
+// その人が参加し、ボードを記録したハンド。新しい順
+export function boardHands(hands, id) {
+  return hands.filter((h) => h.board.length && (h.raises.includes(id) || h.calls.includes(id))).reverse();
 }

@@ -1,13 +1,17 @@
 // 端末への保存と、保存の形の版。読み書きはここだけ。失敗は返すだけで、利用者に何を見せるかは app.js が決める
-import { HANDS, RESPONSES, SEAT_COUNTS } from './core.js';
+import { BOARD_SIZE, CARDS, HANDS, RESPONSES, SEAT_COUNTS } from './core.js';
 
 // 端末に残っている記録の名前。表示名を変えても、これは変えない
 const KEY = 'poker-log';
 const ASIDE = `${KEY}-aside`;
-export const SCHEMA = 3;
+export const SCHEMA = 4;
 // 形を変えるときは SCHEMA を上げ、{ 前の版: (data) => 次の版の data } をここに足す
 const MIGRATIONS = {
   2: (data) => ({ ...data, exportedAt: null, homeGuideClosed: false }),
+  3: (data) => {
+    const boardless = (x) => ({ ...x, board: [] });
+    return { ...data, draft: boardless(data.draft), hands: data.hands.map(boardless), last: data.last && { ...data.last, draft: boardless(data.last.draft) } };
+  },
 };
 
 // 端末によっては、触っただけで例外になる。必ず try の中で呼ぶ
@@ -34,8 +38,15 @@ export function decode(text) {
 const isMap = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const isIds = (x) => Array.isArray(x) && x.every((id) => typeof id === 'string');
 
+// 外した所の null は途中にだけ在る
+function isBoard(b) {
+  if (!Array.isArray(b) || b.length > BOARD_SIZE || b.at(-1) === null) return false;
+  const cards = b.filter((x) => x !== null);
+  return cards.every((x) => CARDS.includes(x)) && new Set(cards).size === cards.length;
+}
+
 function isAfterFlop(d) {
-  return [true, false, null].includes(d.cbet) &&
+  return [true, false, null].includes(d.cbet) && isBoard(d.board) &&
     isMap(d.vs) && Object.values(d.vs).every((x) => RESPONSES.includes(x)) &&
     isMap(d.shown) && Object.values(d.shown).every((x) => HANDS.includes(x));
 }
