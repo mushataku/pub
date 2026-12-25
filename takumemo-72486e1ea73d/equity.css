@@ -1,0 +1,19 @@
+/* 勝率の計算の画面だけ。色と間隔は style.css の変数を使う */
+.eq-head { position: sticky; top: calc(-1 * var(--s3)); z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: calc(-1 * var(--s3)) 0 0; padding: var(--s2) 0; background: var(--bg); }
+.eq-head h2 { margin: 0; }
+.eq-seat { margin-bottom: var(--s2); border: 1px solid var(--border); border-radius: 8px; padding: var(--s2); }
+.eq-seats > button, .eq-seat > button, .eq-cards { width: 100%; margin-top: var(--s2); }
+.eq-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s2); }
+.eq-group { display: grid; gap: var(--s1); margin-top: var(--s2); }
+.eq-group button { padding: var(--s1); font-size: .875rem; }
+.eq-group.two { grid-template-columns: 1fr 1fr; }
+.eq-group.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.eq-group.four { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+.eq-group.four button { padding: var(--s1) 0; font-size: .75rem; }
+/* 人が多くて幅つきのときは、表だけを横に動かす。数字は途中で折らない */
+.eq-frame { overflow-x: auto; margin: var(--s3) 0; }
+.eq-table td span { display: block; white-space: nowrap; }
+.eq-table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.eq-table caption { padding-bottom: var(--s1); text-align: left; font-size: 1rem; font-weight: 700; }
+.eq-table th, .eq-table td { padding: var(--s1); border-bottom: 1px solid var(--surface); text-align: right; vertical-align: top; }
+.eq-table tr > :first-child { position: sticky; left: 0; min-width: 6em; padding-left: 0; background: var(--bg); text-align: left; font-weight: 400; }

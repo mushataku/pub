@@ -3,6 +3,7 @@ import * as range from './range.js';
 import * as store from './store.js';
 import * as tendency from './tendency.js';
 import { suitChoices } from './made.js';
+import { equityView } from './equity-view.js';
 
 const $ = (id) => document.getElementById(id);
 // 読めなくても記録は続けられるように、失敗を null で受けて分析の画面で知らせる
@@ -222,25 +223,50 @@ function shownButton(seat, name) {
   return b;
 }
 
-function renderBoardSheet() {
-  const board = state.draft.board;
-  const full = board.filter(Boolean).length === core.BOARD_SIZE;
-  for (const b of $('board-grid').querySelectorAll('button')) {
-    const on = board.includes(b.dataset.card);
-    b.setAttribute('aria-pressed', String(on));
-    b.disabled = full && !on;
-  }
-  $('board-now').replaceChildren(board.length ? boardMarks(board) : 'まだ選んでいません');
-  $('board-clear').disabled = !board.length;
+// カードを選ぶ窓。of は { title, cards(), isOff(card), tap(card), clear() }。tap が true を返したら、選び終わりとして閉じる
+let picking = null;
+function pickCards(of) {
+  picking = of;
+  $('board-title').textContent = of.title;
+  renderBoardSheet();
+  $('board-sheet').showModal();
 }
+function renderBoardSheet() {
+  const cards = picking.cards();
+  for (const b of $('board-grid').querySelectorAll('button')) {
+    const on = cards.includes(b.dataset.card);
+    b.setAttribute('aria-pressed', String(on));
+    b.disabled = !on && picking.isOff(b.dataset.card);
+  }
+  $('board-now').replaceChildren(cards.length ? boardMarks(cards) : 'まだ選んでいません');
+  $('board-clear').disabled = !cards.length;
+}
+const draftBoard = {
+  title: 'ボード',
+  cards: () => state.draft.board,
+  isOff: () => state.draft.board.filter(Boolean).length === core.BOARD_SIZE,
+  tap: (card) => { core.tapCard(state, card); commit(); },
+  clear: () => { core.clearBoard(state); commit(); },
+};
 
 function buildBoardGrid() {
   $('board-grid').replaceChildren(...[...core.SUITS].map((suit) => el('div', { className: 'suit-block' }, ...core.CARDS.filter((c) => c[1] === suit).map((card) => {
-    const b = el('button', { onclick: () => { core.tapCard(state, card); commit(); renderBoardSheet(); } }, cardMark(card));
+    const b = el('button', { onclick: () => (picking.tap(card) ? $('board-sheet').close() : renderBoardSheet()) }, cardMark(card));
     b.dataset.card = card;
     b.setAttribute('aria-label', `${SUIT_NAME[suit]}の${card[0]}`);
     return b;
   }))));
+}
+
+// 169通りの表から手を1つ選ぶ窓
+function pickHand(title, hand, onpick) {
+  $('hand-title').textContent = title;
+  $('hand-suits').hidden = $('hand-clear').hidden = true;
+  $('hand-pick').hidden = false;
+  $('hand-close').textContent = '閉じる';
+  $('hand-grid').replaceChildren(...core.HANDS.map((h) => choice(h, hand === h, () => onpick(h))));
+  if (!$('hand-sheet').open) $('hand-sheet').showModal();
+  $('hand-frame').scrollTo(0, 0);
 }
 
 // 手を選ぶ → スートで役かドローが変わるときだけ、続けてスートを聞く
@@ -248,13 +274,13 @@ function openHand(seat, isPicked = false) {
   const { shown, suits, board } = state.draft;
   const hand = shown[seat];
   const choices = hand ? suitChoices(hand, board) : [];
-  $('hand-title').textContent = `${state.players[state.seats[seat]].name}の手${isPicked ? ` ${hand}` : ''}`;
-  const pick = (h) => () => {
+  const pick = (h) => {
     core.setShown(state, seat, h);
     commit();
     if (h && suitChoices(h, state.draft.board).length) openHand(seat, true);
     else $('hand-sheet').close();
   };
+  pickHand(`${state.players[state.seats[seat]].name}の手${isPicked ? ` ${hand}` : ''}`, hand, pick);
   $('hand-suits').hidden = !choices.length;
   $('hand-suit-buttons').replaceChildren(...choices.map((suit) => {
     const b = choice('', suits[seat] === suit, () => { core.setSuit(state, seat, suit); $('hand-sheet').close(); commit(); }, suitName(suit));
@@ -263,11 +289,8 @@ function openHand(seat, isPicked = false) {
   }));
   // スートを聞いている間の「見てない」は、手ごと消すと読み取れないので出さない
   $('hand-pick').hidden = $('hand-clear').hidden = isPicked;
-  $('hand-close').textContent = isPicked ? 'スートは分からない' : '閉じる';
-  $('hand-grid').replaceChildren(...core.HANDS.map((h) => choice(h, hand === h, pick(h))));
-  $('hand-clear').onclick = pick(null);
-  if (!$('hand-sheet').open) $('hand-sheet').showModal();
-  $('hand-frame').scrollTo(0, 0);
+  if (isPicked) $('hand-close').textContent = 'スートは分からない';
+  $('hand-clear').onclick = () => pick(null);
 }
 
 function openSit(seat) {
@@ -444,6 +467,7 @@ function handRow({ h, hand, suit, scene, streets }, id, model) {
       if (!cards.length && !did) return [];
       return [el('span', {}, `${STREET[i]} `, ...(cards.length ? [boardMarks(cards)] : []), did && `: ${held ? `${held.text}で` : ''}${did}`)];
     }),
+    ...(hand ? [el('button', { textContent: 'この手で勝率を計算', onclick: () => equity.openHand(h, id, state.players, chosenRange) })] : []),
   );
 }
 
@@ -534,8 +558,10 @@ function cautionOf(gto) {
   return '';
 }
 
+let chosenRange = null; // 表に出ている推定。勝率の計算へ渡す
 function renderChart(model, scene, past) {
   const rate = range.sceneRate(model, scene);
+  chosenRange = { who: state.players[view.id].name, where: where(scene), rate };
   const cells = new Map(range.chart(rate).map((c) => [c.hand, c]));
   const marked = new Set(past.filter((x) => x.hand && x.scene?.kind === scene.kind).map((x) => x.hand));
   const marks = view.diff ? DIFFS : KINDS;
@@ -639,12 +665,16 @@ function renderBaseline(n) {
 
 // ---- 押したときの動き ----
 
+const equity = equityView({ el, choice, cardMark, suitMark, boardMarks, pickCards, pickHand });
+$('equity').onclick = () => equity.openEmpty();
+$('equity-range').onclick = () => equity.openRange(chosenRange);
+
 $('save').onclick = () => finish(true);
 $('skip').onclick = () => finish(false);
 $('undo').onclick = () => { core.undo(state); openStreets = new Set(); commit(); say('1つ前のハンドに戻しました'); };
 $('count').onchange = () => { core.resize(state, Number($('count').value)); commit(); };
-$('board').onclick = () => { renderBoardSheet(); $('board-sheet').showModal(); };
-$('board-clear').onclick = () => { core.clearBoard(state); commit(); renderBoardSheet(); };
+$('board').onclick = () => pickCards(draftBoard);
+$('board-clear').onclick = () => { picking.clear(); renderBoardSheet(); };
 $('r-hand-more').onclick = () => { view.allHands = true; render(); };
 $('show-seen').onclick = () => { view.isSeenOnly = true; view.allHands = false; render(); };
 $('show-every').onclick = () => { view.isSeenOnly = false; view.allHands = false; render(); };
