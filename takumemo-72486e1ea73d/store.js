@@ -1,18 +1,26 @@
 // 端末への保存と、保存の形の版。読み書きはここだけ。失敗は返すだけで、利用者に何を見せるかは app.js が決める
-import { BOARD_SIZE, CARDS, HANDS, RESPONSES, SEAT_COUNTS } from './core.js';
+import { BOARD_SIZE, CARDS, emptyStreets, HANDS, isBettor, NO_CBET, RESPONSES, SEAT_COUNTS, STREETS } from './core.js';
+import { combosOf } from './made.js';
 
 // 端末に残っている記録の名前。表示名を変えても、これは変えない
 const KEY = 'poker-log';
 const ASIDE = `${KEY}-aside`;
-export const SCHEMA = 4;
+export const SCHEMA = 5;
 // 形を変えるときは SCHEMA を上げ、{ 前の版: (data) => 次の版の data } をここに足す
 const MIGRATIONS = {
   2: (data) => ({ ...data, exportedAt: null, homeGuideClosed: false }),
-  3: (data) => {
-    const boardless = (x) => ({ ...x, board: [] });
-    return { ...data, draft: boardless(data.draft), hands: data.hands.map(boardless), last: data.last && { ...data.last, draft: boardless(data.last.draft) } };
-  },
+  3: (data) => eachHand(data, (x) => ({ ...x, board: [] })),
+  // Cベットと対応は、フロップの入力になる
+  4: (data) => eachHand(data, ({ cbet, vs, ...x }) => {
+    const [flop, ...rest] = emptyStreets();
+    const bet = cbet ? x.raises.at(-1) : cbet === false ? NO_CBET : null;
+    return { ...x, streets: [{ ...flop, bet, vs }, ...rest], suits: {} };
+  }),
 };
+// 1ハンドの形は、記録・途中の入力・「戻す」の控えの3か所にある
+function eachHand(data, change) {
+  return { ...data, draft: change(data.draft), hands: data.hands.map(change), last: data.last && { ...data.last, draft: change(data.last.draft) } };
+}
 
 // 端末によっては、触っただけで例外になる。必ず try の中で呼ぶ
 const place = (storage) => storage ?? globalThis.localStorage;
@@ -45,21 +53,25 @@ function isBoard(b) {
   return cards.every((x) => CARDS.includes(x)) && new Set(cards).size === cards.length;
 }
 
-function isAfterFlop(d) {
-  return [true, false, null].includes(d.cbet) && isBoard(d.board) &&
-    isMap(d.vs) && Object.values(d.vs).every((x) => RESPONSES.includes(x)) &&
-    isMap(d.shown) && Object.values(d.shown).every((x) => HANDS.includes(x));
+// who は、打った人・対応した人・手を見せた人として書いてよいか
+function isAfterFlop(d, who) {
+  const isStreet = (x) => isMap(x) && (!isBettor(x.bet) || who(x.bet)) &&
+    isMap(x.vs) && Object.entries(x.vs).every(([i, r]) => who(i) && RESPONSES.includes(r)) &&
+    (x.reply === null || RESPONSES.includes(x.reply));
+  return isBoard(d.board) && Array.isArray(d.streets) && d.streets.length === STREETS.length && d.streets.every(isStreet) &&
+    isMap(d.shown) && Object.entries(d.shown).every(([i, x]) => who(i) && HANDS.includes(x)) &&
+    isMap(d.suits) && Object.entries(d.suits).every(([i, x]) => d.shown[i] && isSuit(x) && combosOf(d.shown[i], x, []).length);
 }
+const isSuit = (x) => typeof x === 'string' && /^[AKQJT2-9-]?[shdc]$/.test(x);
 
 function isDraft(d, seats) {
   const isSeat = (i) => Number.isInteger(i) && Boolean(seats[i]);
-  return isMap(d) && [d.raises, d.calls].every((x) => Array.isArray(x) && x.every(isSeat)) && isAfterFlop(d) &&
-    [...Object.keys(d.vs), ...Object.keys(d.shown)].every((i) => isSeat(Number(i)));
+  return isMap(d) && [d.raises, d.calls].every((x) => Array.isArray(x) && x.every(isSeat)) && isAfterFlop(d, (i) => isSeat(Number(i)));
 }
 
 function isHand(h) {
   return isMap(h) && isIds(h.order) && isIds(h.raises) && isIds(h.calls) &&
-    [...h.raises, ...h.calls].every((id) => h.order.includes(id)) && isAfterFlop(h);
+    [...h.raises, ...h.calls].every((id) => h.order.includes(id)) && isAfterFlop(h, (id) => h.order.includes(id));
 }
 
 function isState(s) {

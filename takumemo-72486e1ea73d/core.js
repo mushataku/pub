@@ -1,6 +1,8 @@
 // 記録と集計の決まり（画面・保存・時刻には触らない）
+import { combosOf, RANKS, SUITS } from './made.js';
+
+export { SUITS };
 export const SEAT_COUNTS = [6, 8, 9, 10];
-const RANKS = 'AKQJT98765432';
 
 // 13×13 の表の手。対角より右上がスーテッド、左下がオフスート
 export function handAt(row, col) {
@@ -9,7 +11,6 @@ export function handAt(row, col) {
 }
 export const HANDS = [...RANKS].flatMap((_, r) => [...RANKS].map((_, c) => handAt(r, c)));
 
-export const SUITS = 'shdc';
 export const CARDS = [...SUITS].flatMap((s) => [...RANKS].map((r) => r + s));
 // 0〜2 がフロップ、3 がターン、4 がリバー。外した所は null で空け、後ろの札の段をずらさない
 export const BOARD_SIZE = 5;
@@ -22,8 +23,18 @@ export function newState(count = 9) {
   return s;
 }
 
+// フロップ・ターン・リバーの1つぶん。bet は、だれが打ったか（NOBODY＝だれも打たず／NO_CBET＝版4までの記録で、
+// 最後のレイズの人が打たなかったことだけ分かる／null＝見てない）。vs は打たれた人の対応、reply はレイズされた打ち手の対応
+export const NOBODY = 'none';
+export const NO_CBET = 'noCbet';
+export const STREETS = [0, 1, 2];
+const emptyStreet = () => ({ bet: null, vs: {}, reply: null });
+export const emptyStreets = () => STREETS.map(emptyStreet);
+export const isBettor = (bet) => bet !== null && bet !== NOBODY && bet !== NO_CBET;
+
+// shown は見えた手、suits はそのスートについて分かっていること（形は made.js）
 export function emptyDraft() {
-  return { raises: [], calls: [], cbet: null, vs: {}, shown: {}, board: [] };
+  return { raises: [], calls: [], streets: emptyStreets(), shown: {}, suits: {}, board: [] };
 }
 
 export function sitNew(s, seat, name) {
@@ -33,16 +44,20 @@ export function sitNew(s, seat, name) {
   return id;
 }
 
-// 席が変わると、途中の入力と「取り消す」の席番号が別人を指すので、その席の入力と取り消しを捨てる
+// 席が変わると、途中の入力と「取り消す」の席番号が別人を指すので、その席の入力と取り消しを捨てる。
+// 押されていなくても居る BB の入力も消えるよう、いちど空席にして見直してから座らせる
 export function sit(s, seat, id) {
   dropFromDraft(s, seat);
+  s.seats[seat] = null;
+  settle(s);
   s.seats[seat] = id;
   s.last = null;
+  settle(s);
 }
 
 export function leave(s, seat) {
   sit(s, seat, null);
-  if (s.button === seat && s.seats.some(Boolean)) s.button = nextOccupied(s, seat);
+  if (s.button === seat && s.seats.some(Boolean)) setButton(s, nextOccupied(s, seat));
 }
 
 export function resize(s, count) {
@@ -59,7 +74,7 @@ export function move(s, from, to) {
   const [a, b] = [s.seats[from], s.seats[to]];
   sit(s, from, b);
   sit(s, to, a);
-  if (!s.seats[s.button]) s.button = nextOccupied(s, s.button);
+  if (!s.seats[s.button]) setButton(s, nextOccupied(s, s.button));
 }
 
 export function nextOccupied(s, from) {
@@ -95,23 +110,86 @@ export function positions(s) {
   return Object.fromEntries(order.map((seat, i) => [seat, positionName(order.length, order.length - 1 - i)]));
 }
 
-export const lastRaiser = (draft) => draft.raises.at(-1);
+// ---- フロップ以降にだれが居るか。h は記録か、席の番号で書いた途中の入力＋行動順 ----
 
-// 最後のレイズが変わるか、相手がいなくなったら、それを前提にしたフロップ以降の入力を捨てる
-function changeDraft(s, change) {
+export const lastRaiser = (h) => h.raises.at(-1);
+
+// フロップへ進みうる人。だれもレイズしなかったときの BB は、押されていなくてもチェックで残っている
+export function entrants(h) {
+  const isIn = (x) => h.raises.includes(x) || h.calls.includes(x);
+  const isLimped = !h.raises.length && h.calls.length > 0;
+  return h.order.filter((x, i) => isIn(x) || (isLimped && i === h.order.length - 1));
+}
+
+// フロップ以降に行動する順。SB が最初で BTN が最後。2人のときは BB が先
+const afterFlop = (order) => (order.length === 2 ? [order[1], order[0]] : [...order.slice(-2), ...order.slice(0, -2)]);
+
+// 最後のレイズより前に動いた人は、それに降りたかもしれない
+function atFlop(h) {
+  const raiser = lastRaiser(h);
+  const at = (x) => h.order.indexOf(x);
+  const isFirstLap = h.raises.every((x) => at(x) <= at(raiser));
+  const all = entrants(h);
+  return afterFlop(h.order).filter((x) => all.includes(x)).map((who) => ({
+    who, sure: raiser === undefined || who === raiser || (isFirstLap && at(who) > at(raiser)),
+  }));
+}
+
+// そのストリートを終えて、次へ進みうる人
+function afterStreet(here, street) {
+  const { bet, vs, reply } = street;
+  if (bet === NOBODY) return here;
+  if (!isBettor(bet)) return here.map(({ who }) => ({ who, sure: false }));
+  const from = here.findIndex((x) => x.who === bet);
+  const turns = [...here.slice(from), ...here.slice(0, from)].map((x) => x.who);
+  const lastRaise = turns.findLastIndex((who) => vs[who] === 'raise');
+  const isSure = (who) => {
+    if (who === bet) return lastRaise < 0 || reply !== null;
+    return vs[who] !== undefined && reply !== 'raise' && turns.indexOf(who) >= lastRaise;
+  };
+  return here.filter(({ who }) => (who === bet ? reply : vs[who]) !== 'fold').map(({ who }) => ({ who, sure: isSure(who) }));
+}
+
+// そのストリートに居る人を、行動する順に。sure=false は、前に降りたかを見ていない人。
+// 行動を記録したストリートには2人以上居るので、候補が2人なら2人とも居る
+export function standing(h, street) {
+  let here = atFlop(h);
+  for (let i = 0; ; i++) {
+    const { bet, vs } = h.streets[i];
+    if (bet !== null) here = here.map((x) => ({ ...x, sure: x.sure || here.length === 2 || x.who === bet || vs[x.who] !== undefined }));
+    if (i === street) return here;
+    here = afterStreet(here, h.streets[i]);
+  }
+}
+
+// ---- 途中の入力 ----
+
+const draftHand = (s) => ({ ...s.draft, order: actingOrder(s) });
+export const participants = (s) => entrants(draftHand(s));
+export const standingSeats = (s, street) => standing(draftHand(s), street).map((x) => x.who);
+
+// 居なくなった人の入力と、前提の消えた入力を捨てる
+function settle(s) {
   const d = s.draft;
-  const before = lastRaiser(d);
-  change(d);
-  if (lastRaiser(d) !== before || d.raises.length + d.calls.length < 2) {
-    d.cbet = null;
-    d.vs = {};
+  const all = participants(s);
+  if (all.length < 2) d.board = [];
+  for (const seat of Object.keys(d.shown).map(Number)) if (!all.includes(seat)) setShown(s, seat, null);
+  for (const [seat, suit] of Object.entries(d.suits)) if (!combosOf(d.shown[seat], suit, d.board).length) delete d.suits[seat];
+  for (const i of STREETS) {
+    const here = standingSeats(s, i);
+    const street = d.streets[i];
+    if (here.length < 2 || (isBettor(street.bet) && !here.includes(street.bet))) d.streets[i] = emptyStreet();
+    for (const seat of Object.keys(street.vs)) if (!here.includes(Number(seat))) delete street.vs[seat];
+    if (!Object.values(street.vs).includes('raise')) street.reply = null;
   }
-  if (d.raises.length + d.calls.length < 2) d.board = [];
-  for (const seat of [...Object.keys(d.vs), ...Object.keys(d.shown)].map(Number)) {
-    if (d.raises.includes(seat) || d.calls.includes(seat)) continue;
-    delete d.vs[seat];
-    delete d.shown[seat];
-  }
+}
+
+// 最後のレイズが変わったら、それを前提にしたフロップ以降の入力を捨てる
+function changeDraft(s, change) {
+  const before = lastRaiser(s.draft);
+  change(s.draft);
+  if (lastRaiser(s.draft) !== before) s.draft.streets = emptyStreets();
+  settle(s);
 }
 
 function dropFromDraft(s, seat) {
@@ -119,6 +197,12 @@ function dropFromDraft(s, seat) {
     d.raises = d.raises.filter((x) => x !== seat);
     d.calls = d.calls.filter((x) => x !== seat);
   });
+}
+
+export function setButton(s, seat) {
+  s.button = seat;
+  s.last = null;
+  settle(s);
 }
 
 // タップで フォールド → コール → レイズ → フォールド。何回目のレイズかは押した順で決まる
@@ -140,25 +224,35 @@ export function actionLabel(draft, seat) {
   return i < 0 ? '' : i === 0 ? 'レイズ' : `${i + 2}ベット`;
 }
 
-export function participants(s) {
-  return actingOrder(s).filter((i) => s.draft.raises.includes(i) || s.draft.calls.includes(i));
-}
-
-// フロップ以降の3つは、同じ物をもう一度押すと「見てない」に戻る
-export function tapCbet(s, did) {
-  s.draft.cbet = s.draft.cbet === did ? null : did;
-  if (s.draft.cbet !== true) s.draft.vs = {};
+// フロップ以降の入力は、同じ物をもう一度押すと「見てない」に戻る。who は席の番号か NOBODY
+export function tapBet(s, street, who) {
+  const isSame = s.draft.streets[street].bet === who;
+  s.draft.streets[street] = { ...emptyStreet(), bet: isSame ? null : who };
+  settle(s);
 }
 
 export const RESPONSES = ['fold', 'call', 'raise'];
-export function tapResponse(s, seat, response) {
-  if (s.draft.vs[seat] === response) delete s.draft.vs[seat];
-  else s.draft.vs[seat] = response;
+export function tapResponse(s, street, seat, response) {
+  const { vs } = s.draft.streets[street];
+  if (vs[seat] === response) delete vs[seat];
+  else vs[seat] = response;
+  settle(s);
+}
+
+export function tapReply(s, street, response) {
+  const at = s.draft.streets[street];
+  at.reply = at.reply === response ? null : response;
+  settle(s);
 }
 
 export function setShown(s, seat, hand) {
+  delete s.draft.suits[seat];
   if (hand) s.draft.shown[seat] = hand;
   else delete s.draft.shown[seat];
+}
+
+export function setSuit(s, seat, suit) {
+  s.draft.suits[seat] = suit;
 }
 
 // 選んである札をもう一度選ぶと外す。埋まっていれば足さない
@@ -168,11 +262,12 @@ export function tapCard(s, card) {
   if (at >= 0) {
     board[at] = null;
     while (board.length && board.at(-1) === null) board.pop();
-    return;
+  } else {
+    const hole = board.indexOf(null);
+    if (hole >= 0) board[hole] = card;
+    else if (board.length < BOARD_SIZE) board.push(card);
   }
-  const hole = board.indexOf(null);
-  if (hole >= 0) board[hole] = card;
-  else if (board.length < BOARD_SIZE) board.push(card);
+  settle(s);
 }
 
 export function clearBoard(s) {
@@ -184,14 +279,15 @@ export function finishHand(s, now, record) {
   s.last = { draft: structuredClone(s.draft), button: s.button, recorded: record };
   if (record) {
     const pid = (i) => s.seats[i];
+    const byId = (map) => Object.fromEntries(Object.entries(map).map(([i, x]) => [pid(i), x]));
     s.hands.push({
       t: now,
       order: actingOrder(s).map(pid),
       raises: s.draft.raises.map(pid),
       calls: s.draft.calls.map(pid),
-      cbet: s.draft.cbet,
-      vs: Object.fromEntries(Object.entries(s.draft.vs).map(([i, x]) => [pid(i), x])),
-      shown: Object.fromEntries(Object.entries(s.draft.shown).map(([i, x]) => [pid(i), x])),
+      streets: s.draft.streets.map(({ bet, vs, reply }) => ({ bet: isBettor(bet) ? pid(bet) : bet, vs: byId(vs), reply })),
+      shown: byId(s.draft.shown),
+      suits: byId(s.draft.suits),
       board: [...s.draft.board],
     });
   }
@@ -234,9 +330,9 @@ export function sceneOf(h, id) {
   return { kind: 'other', n, behind, act };
 }
 
-// 全部の場面をそのまま数えた実測。見ていない物は分母に入れない
+// プリフロップの全部の場面をそのまま数えた実測
 export function stats(hands, id) {
-  const r = { n: 0, vpip: 0, pfr: 0, limp: 0, tb: 0, tbN: 0, cbet: 0, cbetN: 0, fold: 0, call: 0, raise: 0, vsN: 0 };
+  const r = { n: 0, vpip: 0, pfr: 0, limp: 0, tb: 0, tbN: 0 };
   for (const h of hands) {
     const scene = sceneOf(h, id);
     if (!scene) continue;
@@ -252,23 +348,6 @@ export function stats(hands, id) {
     const threeBetAt = threeBettor ? h.order.indexOf(threeBettor) : Infinity;
     if (id === threeBettor || (at > openAt && (at < threeBetAt || threeBetAt < openAt))) r.tbN++;
     if (id === threeBettor) r.tb++;
-    if (id === lastRaiser(h) && h.cbet !== null) {
-      r.cbetN++;
-      if (h.cbet) r.cbet++;
-    }
-    if (h.vs[id]) {
-      r.vsN++;
-      r[h.vs[id]]++;
-    }
   }
   return r;
-}
-
-export function shownHands(hands, id) {
-  return hands.filter((h) => h.shown[id]).map((h) => ({ hand: h.shown[id], scene: sceneOf(h, id) }));
-}
-
-// その人が参加し、ボードを記録したハンド。新しい順
-export function boardHands(hands, id) {
-  return hands.filter((h) => h.board.length && (h.raises.includes(id) || h.calls.includes(id))).reverse();
 }

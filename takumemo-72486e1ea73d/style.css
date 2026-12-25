@@ -59,6 +59,10 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .post-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); margin-top: var(--s1); }
 .post-buttons button { padding: 0; font-size: .875rem; }
 .post-buttons .shown { grid-column: 4; }
+.post-buttons + .post-name { margin-top: var(--s2); }
+#post-later { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s3); }
+#post-later section { grid-column: 1 / -1; }
+#hand-suit-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: var(--s2); margin-bottom: var(--s3); }
 
 /* ボードの札。スートは記号と色の両方で分ける */
 .suit-s { color: #f2f2f2; }
@@ -69,7 +73,7 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 .street { display: inline-flex; gap: var(--s2); }
 .street + .street { border-left: 2px solid var(--border); margin-left: var(--s2); padding-left: var(--s2); }
 .card { font-weight: 700; white-space: nowrap; }
-#board { width: 100%; }
+#board { width: 100%; margin-bottom: var(--s2); }
 #board .board { margin-left: var(--s2); }
 /* 320px で1行に7枚、4スートで8行。スクロールなしで52枚が見える幅と高さ */
 #board-sheet { width: min(520px, 100%); padding-left: 2px; padding-right: 2px; border-left: 0; border-right: 0; }
@@ -99,12 +103,16 @@ label { display: block; margin: var(--s3) 0 var(--s1); font-size: .875rem; color
 #chart [data-kind="call"], .key[data-kind="call"], #chart [data-kind="tight"], .key[data-kind="tight"] { background: var(--call); }
 #chart [data-kind="maybe"], .key[data-kind="maybe"], #chart [data-kind="same"], .key[data-kind="same"] { background: var(--maybe); }
 #chart [data-seen="true"], .key[data-seen="true"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* 印のマスは表の升目に合わせて小さい。押した所に近い印を app.js が選ぶ */
+#chart button { width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; line-height: inherit; font-size: inherit; }
 #legend { list-style: none; margin: var(--s2) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 #legend li { display: flex; align-items: center; gap: var(--s1); }
 .key { display: inline-grid; place-items: center; width: 24px; height: 24px; font-size: .75rem; }
 .plain { list-style: none; margin: 0; padding: 0; }
 .metric { padding: var(--s2) 0; border-bottom: 1px solid var(--surface); }
 .metric strong, .metric > span:not(.board) { display: block; }
+.jumped { outline: 3px solid var(--accent); outline-offset: 2px; }
+#r-glance li { margin-bottom: var(--s2); }
 #r-gaps ol { padding-left: 1.5em; margin: 0; }
 #r-gaps li { margin-bottom: var(--s3); }
 dl { margin: 0; } dt { color: var(--sub); } dd { margin: 0 0 var(--s2); }

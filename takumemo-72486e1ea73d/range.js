@@ -23,10 +23,11 @@ export const PRIOR = {
   share: { mean: -1.2, sd: 0.9, offsetSd: 0.6 },
 };
 export const MIN_SCENES = 10; // これより少ない場面からは、ずれを言わない
+export const FIRST_LOOK = 30; // これより少ないハンド数の推定は、ほとんど仮の平均なので、先の見込みを言わない
+export const MAX_WAIT = 300; // これより先のハンド数の見込みは言わない
 const MIN_GAP = 0.03; // これより小さいずれは、対策を変えるほどでない
 // 基準どおりの人に、4つの数字の多い・少ないのどれかを言ってしまう見込みを、合わせて5%以下にする
 const CHANCE = 0.05 / 8;
-const CHANCE_Z = 2.5; // 片側が CHANCE になる標準偏差の数
 const SAMPLES = 1000;
 
 const sigmoid = (x) => 1 / (1 + Math.exp(-x));
@@ -168,11 +169,13 @@ function draws(model, scene) {
   });
 }
 
-// 80% の幅
+// 画面に出す幅は 80%。その両側に残す割合
+export const TAIL = 0.1;
+
 function band(values) {
   const v = Float64Array.from(values).sort();
   const q = (p) => v[Math.floor(p * (v.length - 1))];
-  return { mid: q(0.5), lo: q(0.1), hi: q(0.9) };
+  return { mid: q(0.5), lo: q(TAIL), hi: q(1 - TAIL) };
 }
 
 export function sceneRate(model, scene) {
@@ -286,16 +289,25 @@ export function gaps(list) {
     .slice(0, 3);
 }
 
-// いまの推定が当たっているとして、ずれと言えるまでにあと何ハンド要るか。300 を超えるか、差が小さすぎて言わないなら null
+// いまの推定が当たっているとして、ずれと言えるまでにあと何ハンド要るか。近い順の [{ key, need }]。
+// 遠すぎる数字と、差が小さすぎて言わない数字は入れない
 export function handsNeeded(list, seen) {
-  const need = candidates(list).map((s) => {
-    const gap = over(s, s.mid);
+  if (seen < FIRST_LOOK) return [];
+  const need = (s) => {
+    const perHand = s.n ? s.n / seen : 0.4;
+    const isEnough = (more) => {
+      const [k, n] = [s.k + Math.round(s.mid * more), s.n + more];
+      return n >= MIN_SCENES && over(s, k / n) > 0 && byChance({ ...s, k, n }) <= CHANCE;
+    };
+    let more = 0;
+    while (more <= MAX_WAIT * perHand && !isEnough(more)) more++;
+    // 仮の平均が効いている間は幅の縮み方が鈍いので、いまの幅からの見積もりのほうが多ければ、そちらを取る
     const half = s.side === 'high' ? s.mid - s.lo : s.hi - s.mid;
-    // 仮の平均が効いている間は幅の縮み方が鈍いので、標本だけの見積もりと、いまの幅からの見積もりの大きいほうを取る
-    const scenes = Math.max((CHANCE_Z ** 2 * s.mid * (1 - s.mid)) / gap ** 2, s.n * (half / gap) ** 2);
-    const perHand = seen && s.n ? s.n / seen : 0.4;
-    return Math.max(MIN_SCENES, scenes) / perHand - seen;
-  });
-  const least = Math.min(...need);
-  return least > 300 ? null : Math.max(10, Math.ceil(least / 10) * 10);
+    more = Math.max(more, s.n * (half / over(s, s.mid)) ** 2 - s.n);
+    return Math.max(10, Math.ceil(more / perHand / 10) * 10);
+  };
+  return candidates(list).map((s) => ({ key: s.key, need: need(s) }))
+    .filter((x) => x.need <= MAX_WAIT)
+    .sort((a, b) => a.need - b.need)
+    .filter((x, i, all) => all.findIndex((y) => y.key === x.key) === i);
 }

@@ -47,6 +47,7 @@
       <h2>フロップ以降<small>（見た物だけ）</small></h2>
       <button id="board" hidden></button>
       <div id="post-rows"></div>
+      <div id="post-later"></div>
     </div>
     <label for="count">席の数</label>
     <select id="count">
@@ -76,10 +77,11 @@
     <div id="review-player" hidden>
       <button id="to-list">← 相手の一覧</button>
       <h2 id="r-name"></h2>
+      <div id="r-glance" role="region" aria-label="言い切れる傾向"></div>
       <p id="r-note"></p>
       <button id="r-edit">名前とメモを直す</button>
 
-      <div id="r-analysis">
+      <div id="r-range">
       <h2>推定レンジ</h2>
       <div class="selects">
         <div><label for="r-position">この人の位置</label><select id="r-position"></select></div>
@@ -94,8 +96,20 @@
       <table id="chart" aria-label="13×13 の推定レンジ表"><tbody></tbody></table>
       <ul id="legend"></ul>
       <p class="sub">右上がスーテッド、左下がオフスート。どの手が入るかは、手の強さの順から当てた<strong>推定</strong>です。</p>
-      <div id="r-shown"></div>
+      </div>
+      <h2>見えた手とハンドの一覧</h2>
+      <div class="toggle" role="group" aria-label="一覧に出すハンド">
+        <button id="show-seen"></button>
+        <button id="show-every"></button>
+      </div>
+      <ul id="r-hand-list" class="plain"></ul>
+      <button id="r-hand-more"></button>
 
+      <h2>ストリートごとの打ち方</h2>
+      <p class="sub">「幅」は、本当の割合が8割の見込みで入る範囲。「見えた手だけの内訳」は、最後まで手を見せたハンドだけの偏った数で、傾向ではありません。</p>
+      <div id="r-streets"></div>
+
+      <div id="r-gto">
       <h2>GTO とのずれ</h2>
       <div id="r-gaps"></div>
       <h2>数字</h2>
@@ -104,12 +118,7 @@
       <p id="r-excluded" class="sub"></p>
       </div>
       <h2>フロップ以降の実測</h2>
-      <ul id="r-post" class="plain"></ul>
-      <div id="r-boards">
-        <h2>ボードを記録したハンド</h2>
-        <ul id="r-board-list" class="plain"></ul>
-        <button id="r-board-more"></button>
-      </div>
+      <ul id="r-faced" class="plain"></ul>
       <div id="r-baseline"></div>
     </div>
     <div id="credits"></div>
@@ -151,11 +160,17 @@
 
 <dialog id="hand-sheet" aria-labelledby="hand-title">
   <h2 id="hand-title"></h2>
-  <div id="hand-frame" tabindex="0" role="region" aria-label="見えた手の表"><div id="hand-grid"></div></div>
-  <p class="sub">右上がスーテッド、左下がオフスート。表は動かせます。</p>
+  <div id="hand-suits">
+    <p>スートも分かれば押してください。<span class="nb">役やドローが変わります。</span></p>
+    <div id="hand-suit-buttons"></div>
+  </div>
+  <div id="hand-pick">
+    <div id="hand-frame" tabindex="0" role="region" aria-label="見えた手の表"><div id="hand-grid"></div></div>
+    <p class="sub">右上がスーテッド、左下がオフスート。表は動かせます。</p>
+  </div>
   <div class="actions">
     <button id="hand-clear">見てない</button>
-    <button data-close>閉じる</button>
+    <button id="hand-close" data-close>閉じる</button>
   </div>
 </dialog>
 
@@ -201,10 +216,11 @@
   <ol>
     <li>最初に、ディーラーボタンの人の「名前・席」を押し、「この席を BTN にする」を選びます。以後は1ハンドごとに自動で進みます。</li>
     <li>参加した人を、動いた順に押します。1回でコール、2回でレイズ。2人目のレイズは3ベットになります。</li>
-    <li>フロップ以降は、見た物だけ押します。押さなければ「見てない」になり、割合の計算に入りません。</li>
+    <li>フロップ以降は、見た物だけ押します。打った人の「打った」を押すと、ほかの人の対応を選べます。押さなければ「見てない」になり、割合の計算に入りません。</li>
+    <li>ターンとリバーは、見たときだけ「＋ ターン」「＋ リバー」で開きます。</li>
     <li>ボードは任意です。「ボード」を押して、フロップ3枚・ターン・リバーの順に選びます。選んだカードをもう一度押すと外れ、次に選んだカードがそこに入ります。途中の枚数でも記録できます。</li>
     <li>「記録して次へ」。よそ見していたハンドは「見てなかった」。</li>
-    <li>卓を離れたら「卓を終える」。相手ごとの推定レンジと、GTO とのずれが見られます。</li>
+    <li>卓を離れたら「卓を終える」。相手ごとの傾向・推定レンジ・見えた手・ストリートごとの打ち方が見られます。</li>
   </ol>
   <p>同じ人が2回レイズしたハンド（オープンして4ベットなど）は、1回目だけ記録できます。</p>
   <p>ハンドを捨ててから入力し、スマホは卓に置かないでください。大会や店の決まりが優先です。</p>

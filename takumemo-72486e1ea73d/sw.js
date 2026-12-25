@@ -1,6 +1,6 @@
 // 電波の無い店でも開けるようにする。つながる時は常に新しい版を取り、取れない時だけ控えを出す
 const CACHE = 'poker-log';
-const FILES = ['./', './core.js', './range.js', './store.js', './baseline.js', './app.js', './style.css', './manifest.webmanifest', './icon.png'];
+const FILES = ['./', './core.js', './made.js', './tendency.js', './range.js', './store.js', './baseline.js', './app.js', './style.css', './manifest.webmanifest', './icon.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
