@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>トケイ（仮）は何をしているのか｜最初からの説明</title>
+<title>ワカルは何をしているのか｜最初からの説明</title>
 <style>
 :root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--s2:#f47230;--s3:#00b894;--btn:#165299;--onbtn:#fff}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#8cc0f7;--onbtn:#10151b}}
@@ -67,7 +67,7 @@ a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 h3{margin:56px 0 12px;scroll-margin-top:56px}h3 .no{display:inline-block;font-size:.875rem;border:1px solid var(--ctl);border-radius:4px;padding:0 8px;margin-right:4px;vertical-align:2px}
 .lab{display:block;font-size:.875rem;line-height:1.5;font-weight:700;color:var(--sub);margin:0 0 2px}
-.tatoe,.tokei{padding-left:16px;border-left:1px solid var(--ctl)}
+.tatoe,.wakaru{padding-left:16px;border-left:1px solid var(--ctl)}
 .owari,.gain{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
 .kind{font-size:.875rem;line-height:1.5;margin:12px 0 0;color:var(--sub);font-weight:700}
 .calc,.pair{max-width:40em;margin:0 0 1.4em;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);overflow-x:auto}
@@ -116,59 +116,59 @@ th{word-break:keep-all}
 <noscript><style>figure:has(.draw,canvas,#k9,.plot,#waves,#cut,#rings){display:none}</style></noscript>
 </head>
 <body>
-<div class="bar" data-chrome><b>トケイは何をしているのか</b><span id="sec"></span><span id="now-step"></span></div>
+<div class="bar" data-chrome><b>ワカルは何をしているのか</b><span id="sec"></span><span id="now-step"></span></div>
 <main>
-<h1>小さいAI<wbr><span style="white-space:nowrap">「トケイ（仮）」は、</span><wbr>何を<wbr>しているのか</h1>
-<p>このページは、小さいAI「トケイ（仮）」の計算を、数式まで追って確かめたい人に向けた説明です。<b>なぜこの実験をしたのか、何がおもしろいのかは、<a href="https://mushataku.github.io/pub/mini-llm-how-c9fc75e5b000.html">先に読むお話</a>にまとめました。</b></p>
+<h1>小さいAI<wbr><span style="white-space:nowrap">「ワカル」は、</span><wbr>何を<wbr>しているのか</h1>
+<p>このページは、小さいAI「ワカル」の計算を、数式まで追って確かめたい人に向けた説明です。<b>なぜこの実験をしたのか、何がおもしろいのかは、<a href="https://mushataku.github.io/pub/mini-llm-how-c9fc75e5b000.html">先に読むお話</a>にまとめました。</b></p>
 <p>はじめの「5分コース」は、数式に入る前のおさらいです。実験のコードも、この説明も、AIのClaudeが作りました。</p>
 <noscript><p>図は、JavaScriptを使える設定にすると出ます。文章と、章の開け閉めは、このまま使えます。</p></noscript>
 <h2 id="gofun">5分コース</h2>
 <div class="course">
 <h3>教えたのは、<wbr>時計の足し算だけ</h3>
-<p>10時の5時間後は、3時です。AI「トケイ」に解かせたのは、この足し算を、1周113時間の時計でする問題です。たとえば100時の30時間後は、130から1周ぶんの113を引いて、17時です。</p>
+<p>10時の5時間後は、3時です。AI「ワカル」に解かせたのは、この足し算を、1周113時間の時計でする問題です。たとえば100時の30時間後は、130から1周ぶんの113を引いて、17時です。</p>
 <figure><p class="ft">1周すると、0に戻って数え直す</p><div class="draw" id="k1"></div></figure>
 <p class="to"><a href="#start">詳しく：1章「何をしたのか」</a></p>
 <h3>AIは、<wbr>つまみの付いた<wbr>計算</h3>
-<p>AIは、数を入れると、決まった計算をして、答えの数を出します。計算の中には、あとから変えられる数があり、ここでは「つまみ」と呼びます（トケイには226,688個あります）。正解とのずれが減る方へ、つまみを少しずつ回すことのくり返しが「学習」です。</p>
+<p>AIは、数を入れると、決まった計算をして、答えの数を出します。計算の中には、あとから変えられる数があり、ここでは「つまみ」と呼びます（ワカルには226,688個あります）。正解とのずれが減る方へ、つまみを少しずつ回すことのくり返しが「学習」です。</p>
 <figure><p class="ft">つまみ1個の例。2を入れて、6が出れば正解</p><div class="draw" id="k2"></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
 <p class="to"><a href="#shower">詳しく：2章「つまみ1個で、学習を計算する」</a></p>
 <h3>3割だけ<wbr>答えを見せて、<wbr>残りは試験にした</h3>
 <p>問題は、はじめの時刻が113通り、進む時間が113通りで、全部で12,769問です。足し算のやり方は教えず、そのうち3割の問題と答えだけを見せました。残りの7割は隠しておき、答えを覚えただけなのかどうかを見分ける試験に使いました。</p>
-<figure><p class="ft">1マスが1問。青が見せた問題、灰色が隠した問題</p><canvas id="k3" role="img" aria-label="113かける113のマス目。青いマスが3割、灰色のマスが7割で、でたらめに散らばっている"></canvas><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">1マスが1問。青が見せた問題、灰色が隠した問題</p><canvas id="k3" role="img" aria-label="113かける113のマス目。青いマスが3割、灰色のマスが7割で、でたらめに散らばっている"></canvas><p class="kind">ワカルを測った値</p></figure>
 <p class="to"><a href="#miwake">詳しく：5章「暗記か、理解かを見分ける」</a></p>
 <h3>最初は、<wbr>丸暗記だった</h3>
 <p>見せた問題を全部解いて、つまみを回すまでを1回と数えると、200回で、見せた問題は全問正解になりました。でも、隠した問題の正解率は1.5%で、でたらめに答えたときの0.9%とほとんど変わりません。見せた問題の答えを、丸暗記しただけでした。</p>
-<figure><p class="ft">200回学習したときの正解率</p><div class="hb"><span>見せた問題</span><i style="width:100%"></i><span>100%</span><span>隠した問題</span><i class="o" style="width:1.5%"></i><span>1.5%</span></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">200回学習したときの正解率</p><div class="hb"><span>見せた問題</span><i style="width:100%"></i><span>100%</span><span>隠した問題</span><i class="o" style="width:1.5%"></i><span>1.5%</span></div><p class="kind">ワカルを測った値</p></figure>
 <p class="to"><a href="#anki">詳しく：13章のステップ64「はじめの200回で、丸暗記した」</a></p>
 <h3>続けると、<wbr>急に解けた</h3>
 <p>隠した問題の正解率は、5,000回でも、まだ17%でした。ところが、そこから急に上がり、7,200回で全問正解になりました。見せる問題は、増やしていません。</p>
-<figure><p class="ft">学習した回数と、正解率</p><div class="draw" id="k5"></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">学習した回数と、正解率</p><div class="draw" id="k5"></div><p class="kind">ワカルを測った値</p></figure>
 <p class="to"><a href="#kyuni">詳しく：13章のステップ66「そのあと、急に解けた」</a></p>
 <h3>中をのぞくと、<wbr>数字が<wbr>輪に並んでいた</h3>
-<p>トケイは、0から112までの数字を、1つにつき128個の数で表しています。その数をもとに、数字を平面の点として描くと、学習の前はでたらめな位置にあり、学習のあとは輪に並んでいました。輪にするようには、教えていません。</p>
-<figure><p class="ft">点1つが、数字1つ。線は、学習のあとに隣どうしになる数字を結んだもの</p><div class="duo"><div><canvas role="img" aria-label="学習の前。点はばらばらで、線がもつれている"></canvas>学習の前</div><div><canvas role="img" aria-label="学習のあと。点が輪に並んでいる"></canvas>学習のあと</div></div><p class="kind">トケイを測った値</p></figure>
+<p>ワカルは、0から112までの数字を、1つにつき128個の数で表しています。その数をもとに、数字を平面の点として描くと、学習の前はでたらめな位置にあり、学習のあとは輪に並んでいました。輪にするようには、教えていません。</p>
+<figure><p class="ft">点1つが、数字1つ。線は、学習のあとに隣どうしになる数字を結んだもの</p><div class="duo"><div><canvas role="img" aria-label="学習の前。点はばらばらで、線がもつれている"></canvas>学習の前</div><div><canvas role="img" aria-label="学習のあと。点が輪に並んでいる"></canvas>学習のあと</div></div><p class="kind">ワカルを測った値</p></figure>
 <p class="to"><a href="#wa">詳しく：14章「解けるようになったAIの、中を見る」</a></p>
 <h3>輪に並ぶと、<wbr>足し算ができる</h3>
 <p>輪の上なら、時刻を角度に変えられます。10時は300°、5時間は150°なので、足すと450°です。1周の360°を引くと90°で、これは3時の角度です。</p>
 <figure><p class="ft">0時を0°として、右回りに角度をはかる</p><div class="draw" id="k7"></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="memo"><b class="lab">まだ確かめていないこと</b>同じ足し算をする別のAIは、輪の角度を足していたと、<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>が報告しています。トケイも同じだと考えられますが、途中の計算までは調べていません。</p>
+<p class="memo"><b class="lab">まだ確かめていないこと</b>同じ足し算をする別のAIは、輪の角度を足していたと、<a href="https://arxiv.org/abs/2301.05217">2023年の論文</a>が報告しています。ワカルも同じだと考えられますが、途中の計算までは調べていません。</p>
 <p class="to"><a href="#mazete">詳しく：8章「集めた点から、答えの点を作る」</a></p>
 <h3>輪が3つあると、<wbr>正解だけが<wbr>そろう</h3>
-<p>トケイの輪は3つで、0から112まで数えて0に戻るあいだに、4回転、13回転、28回転します。輪が1つだけだと、正解とほとんど同じ高さの山が、ほかにもできます。3つを重ねると、物理の干渉のように、正解の所だけで山がぴったりそろい、いちばん高く残ります。</p>
-<figure><p class="ft">100時の30時間後。山が高いほど、正解の向きに近い</p><div class="draw" id="k8"></div><p class="kind">式から計算した図。トケイを測った物ではありません</p></figure>
-<p class="memo"><b class="lab">確かめたこと</b>輪が3つあることは、トケイを測って確かめました。重ねると正解だけがそろうことは、計算で確かめました。</p>
+<p>ワカルの輪は3つで、0から112まで数えて0に戻るあいだに、4回転、13回転、28回転します。輪が1つだけだと、正解とほとんど同じ高さの山が、ほかにもできます。3つを重ねると、物理の干渉のように、正解の所だけで山がぴったりそろい、いちばん高く残ります。</p>
+<figure><p class="ft">100時の30時間後。山が高いほど、正解の向きに近い</p><div class="draw" id="k8"></div><p class="kind">式から計算した図。ワカルを測った物ではありません</p></figure>
+<p class="memo"><b class="lab">確かめたこと</b>輪が3つあることは、ワカルを測って確かめました。重ねると正解だけがそろうことは、計算で確かめました。</p>
 <p class="to"><a href="#kasaneru">詳しく：15章「なぜ、輪が3つも要るのか」</a></p>
 <h3>輪を消すと、<wbr>解けなくなった</h3>
-<p>トケイが本当に輪を使っているのかを、学習のあとで確かめました。数字を表す数の中から輪だけを消すと、隠した問題の正解率は100%から0.9%に落ちました。反対に、輪だけを残して、ほかを消しても、100%のままでした。</p>
-<figure><p class="ft">輪に手を加えたときの、隠した問題の正解率</p><div id="k9"></div><p class="kind">トケイを測った値</p></figure>
+<p>ワカルが本当に輪を使っているのかを、学習のあとで確かめました。数字を表す数の中から輪だけを消すと、隠した問題の正解率は100%から0.9%に落ちました。反対に、輪だけを残して、ほかを消しても、100%のままでした。</p>
+<figure><p class="ft">輪に手を加えたときの、隠した問題の正解率</p><div id="k9"></div><p class="kind">ワカルを測った値</p></figure>
 <p class="to"><a href="#nuku">詳しく：16章「輪を本当に使っているのか」</a></p>
 <h3>急に見えても、<wbr>輪は先に<wbr>育っていた</h3>
 <p>4,000回では、隠した問題の正解率は、まだ9.6%でした。それでも、数字を表す数のうち、輪の形になっている割合は、はじめの5.9%から22%に増えていました。外からは急に見えても、中の輪は、その前から少しずつ育っていました。</p>
-<figure><p class="ft">隠した問題の正解率と、輪の割合</p><div class="draw" id="k10"></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">隠した問題の正解率と、輪の割合</p><div class="draw" id="k10"></div><p class="kind">ワカルを測った値</p></figure>
 <p class="memo"><b class="lab">まだ確かめていないこと</b>輪が育ったことが、急に解けた原因なのかは、分かっていません。</p>
 <p class="to"><a href="#sodatu">詳しく：17章「急に解けたのか、少しずつだったのか」</a></p>
 <h3>まとめと、<wbr>正式な名前</h3>
-<p>時計の足し算を、例だけで教えました。トケイは、はじめは丸暗記し、ずっとあとで急に、初めて見る問題も解けるようになりました。中では数字が輪に並んでいて、その輪を消すと解けなくなりました。</p>
+<p>時計の足し算を、例だけで教えました。ワカルは、はじめは丸暗記し、ずっとあとで急に、初めて見る問題も解けるようになりました。中では数字が輪に並んでいて、その輪を消すと解けなくなりました。</p>
 <p>ほかの記事を読むときのために、正式な名前を挙げます。</p>
 <ul class="names">
 <li>つまみ：<b>パラメータ</b></li>
@@ -184,8 +184,8 @@ th{word-break:keep-all}
 <p hidden><button type="button" id="all"></button></p>
 <p class="group">学び方</p>
 <details class="ch"><summary><h2>1. 何を<wbr>したのか</h2><span class="n">ステップ1〜4</span></summary><div class="here" id="start"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>トケイの計算</span><span>分かったこと</span></p><ol><li aria-current=true><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
-<p class="gain"><b class="lab">この章で分かること</b>トケイに解かせた問題と、教えたこと、教えなかったこと。</p>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>ワカルの計算</span><span>分かったこと</span></p><ol><li aria-current=true><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
+<p class="gain"><b class="lab">この章で分かること</b>ワカルに解かせた問題と、教えたこと、教えなかったこと。</p>
 <h3 id="modoru"><span class="no">ステップ1</span> 10時の<wbr>5時間後は<wbr>3時</h3>
 <p class="tatoe"><b class="lab">たとえ</b>時計の針は、12まで来ると、また初めから数え始めます。このページでは、12時のことを0時と書きます。</p>
 <figure><p class="ft">10時から5時間進むと、3時に着く</p><div class="draw" id="d12"></div></figure>
@@ -200,7 +200,7 @@ th{word-break:keep-all}
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(16,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/17"><math><mrow><mi>c</mi></mrow></math><span>答えの時刻</span></span><span class="nu" style="grid-row:2;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:4/span 2"><math><mrow><mn>10</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:4/span 2"><math><mrow><mi>a</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:6/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:8/span 2"><math><mrow><mn>5</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:8/span 2"><math><mrow><mi>b</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:10/span 2"><math><mrow><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:10/span 2"><math><mrow><mo stretchy="false">)</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:12/span 2"><math><mrow><mspace width=".3em"></mspace><mi>mod</mi><mspace width=".3em"></mspace><mn>12</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:12/span 2"><math><mrow><mspace width=".3em"></mspace><mi>mod</mi><mspace width=".3em"></mspace><mn>12</mn></mrow></math></span><span class="nu" style="grid-row:2;grid-column:14/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:14/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:16/span 2"><math><mrow><mn>3</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:16/span 2"><math><mrow><mi>c</mi></mrow></math></span><span class="dn" style="grid-row:4;grid-column:9/-1"><math><mrow><mi>b</mi></mrow></math><span>進む時間</span></span><span class="dl" style="grid-row:4/5;grid-column:5"></span><span class="dn" style="grid-row:5;grid-column:5/-1"><math><mrow><mi>a</mi></mrow></math><span>はじめの時刻</span></span></div></div>
 <p><math><mrow><mi>a</mi></mrow></math> や <math><mrow><mi>b</mi></mrow></math> は、いろいろな数字を入れるための名前です。上の行の10と5を、名前に置きかえただけです。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>時計の足し算は、「足して、1周の長さで割った余りを取る」と書けます。</p>
-<h3 id="hyaku"><span class="no">ステップ3</span> トケイの時計は、<wbr>1周113時間</h3>
+<h3 id="hyaku"><span class="no">ステップ3</span> ワカルの時計は、<wbr>1周113時間</h3>
 <p class="tatoe"><b class="lab">たとえ</b>1日が113時間ある星の時計を思い浮かべてください。数字が増えるだけで、することは同じです。</p>
 <figure><p class="ft">1周113時間の時計。動かして試せます</p><div class="dial" id="d113"></div>
 <p class="out" id="o113" aria-live="polite"></p>
@@ -208,21 +208,21 @@ th{word-break:keep-all}
 <div class="step"><label for="b113">進む時間</label><button type="button" aria-label="進む時間を1減らす">−</button><input type="range" id="b113" min="0" max="112" value="30"><button type="button" aria-label="進む時間を1増やす">＋</button></div></figure>
 <div class="calc"><p class="lab">手計算：100時の30時間後</p><p class="lhs">進んだ先</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>100</mn><mo>+</mo><mn>30</mn></mrow></math></span><span class="why">時刻に、進む時間を足す</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>130</mn></mrow></math></span><span class="why">113より大きい</span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">針が指す時刻</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>130</mn><mo>−</mo><mn>113</mn></mrow></math></span><span class="why">1周ぶんを引く</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>17</mn></mrow></math></span><span class="why">答えは17時</span></div></div>
-<p class="tokei"><b class="lab">トケイでは</b>トケイに解かせたのは、この1周113時間の足し算です。数字は0から112まであります。あとで計算の中身を手で追うときは、数を小さくするために、12時間の時計を使います。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>ワカルに解かせたのは、この1周113時間の足し算です。数字は0から112まであります。あとで計算の中身を手で追うときは、数を小さくするために、12時間の時計を使います。</p>
 <details class="more"><summary>もっと詳しく：なぜ113なのか</summary>
 <p>1周が長いほど問題の数が増えて、答えを覚えただけなのかどうかを調べやすくなります。同じ113で中を調べた<a href="https://arxiv.org/abs/2301.05217">論文</a>があるので、結果も比べられます。113は素数（1とその数でしか割り切れない数）で、この性質は<a href="#kasaneru">15章</a>で使います。</p>
 </details>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイが解くのは、<math><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mspace width=".3em"></mspace><mi>mod</mi><mspace width=".3em"></mspace><mn>113</mn></mrow></math> という問題です。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルが解くのは、<math><mrow><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mspace width=".3em"></mspace><mi>mod</mi><mspace width=".3em"></mspace><mn>113</mn></mrow></math> という問題です。</p>
 <h3 id="rei"><span class="no">ステップ4</span> やり方は<wbr>教えず、<wbr>例だけを見せた</h3>
 <p class="tatoe"><b class="lab">たとえ</b>知らない国の言葉を、文法は習わずに、会話の例だけを何度も聞いて覚えるようなものです。</p>
 <figure><p class="ft">見せた物と、教えていない物</p><div class="memos" style="grid-template-columns:1fr"><div><b>見せた物</b>100 と 30 なら 17<br>5 と 8 なら 13<br>60 と 60 なら 7　……</div><div><b>教えていない物</b>足し算のやり方<br>1周で0に戻ること<br>100が30より大きいこと</div></div></figure>
-<p>AIは、数を入れると、決まった計算をして、数を出す物です。トケイもそうです。例を何度も見せると、中の計算が少しずつ変わり、正しい答えが出るようになります。</p>
-<p class="tokei"><b class="lab">トケイでは</b>見せていない問題まで解けるようになりました。中を調べると、0から112までの数字が、輪の形に並んでいました。このページの前半で、計算のしかたと変わり方を説明し、後半で、起きたことと輪の話をします。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイは、やり方を教わらずに、例だけから時計の足し算を身につけたAIです。</p>
+<p>AIは、数を入れると、決まった計算をして、数を出す物です。ワカルもそうです。例を何度も見せると、中の計算が少しずつ変わり、正しい答えが出るようになります。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>見せていない問題まで解けるようになりました。中を調べると、0から112までの数字が、輪の形に並んでいました。このページの前半で、計算のしかたと変わり方を説明し、後半で、起きたことと輪の話をします。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルは、やり方を教わらずに、例だけから時計の足し算を身につけたAIです。</p>
 <p class="ends" data-chrome><a class="open" href="#shower">次は2章：つまみ1個で、学習を計算する</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>2. つまみ1個で、<wbr>学習を<wbr>計算する</h2><span class="n">ステップ5〜13</span></summary><div class="here" id="shower"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>トケイの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li aria-current=true><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>ワカルの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li aria-current=true><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>AIの「学習」とは、どういう計算なのか。</p>
 <h3 id="tumami"><span class="no">ステップ5</span> つまみを回すと、<wbr>答えが変わる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>シャワーのつまみを回すと、出てくるお湯の温度が変わります。</p>
@@ -296,7 +296,7 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#fuyasu">次は3章：つまみを、たくさんに増やす</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>3. つまみを、<wbr>たくさんに<wbr>増やす</h2><span class="n">ステップ14〜18</span></summary><div class="here" id="fuyasu"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>トケイの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li aria-current=true><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>ワカルの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li aria-current=true><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>数やつまみが何個あっても、計算のしかたは同じだということ。</p>
 <h3 id="narabi"><span class="no">ステップ14</span> 数を並べて、<wbr>1つの物として扱う</h3>
 <p class="tatoe"><b class="lab">たとえ</b>身長と体重を (170, 60) と並べて書けば、1人ぶんの記録になります。</p>
@@ -333,7 +333,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算</p><p class="lhs">次の1つ目</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>−</mo><mn>0.05</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">幅は、<a href="#shower">2章</a>と同じ0.05</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.2</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">かけ算を先に計算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.2</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">次の2つ目</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>−</mo><mn>0.05</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why"></span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.3</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">かけ算を先に計算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.3</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">新しい答え</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>2</mn><mo>×</mo><mn>1.2</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>1.3</mn></mrow></math></span><span class="why">新しいつまみで計算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2.4</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>1.3</mn></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2.4</mn><mo>+</mo><mn>3.9</mn></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>6.3</mn></mrow></math></span><span class="why">ずれは −1 から 0.3 へ。0に近づいた</span></div></div>
-<p class="tokei"><b class="lab">トケイでは</b>つまみは226,688個あります。1回の学習で、全部のつまみの傾きを出して、全部を動かします。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>つまみは226,688個あります。1回の学習で、全部のつまみの傾きを出して、全部を動かします。</p>
 <details class="more"><summary>もっと詳しく：1つだけ動かす微分の書き方</summary>
 <p>ほかのつまみを止めて、1つだけ動かした微分を<b>偏微分</b>といい、<math><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac></mrow></math> のように書きます。全部のつまみを傾きと反対へ動かす方法を<b>勾配降下法</b>といいます。</p>
 </details>
@@ -341,7 +341,7 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#mageru">次は4章：まっすぐな計算に、曲げる計算を入れる</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>4. まっすぐな計算に、<wbr>曲げる計算を<wbr>入れる</h2><span class="n">ステップ19〜20</span></summary><div class="here" id="mageru"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>トケイの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li aria-current=true><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>ワカルの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li aria-current=true><a href="#mageru">曲げる</a></li><li><a href="#miwake">見分け方</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>なぜAIの計算には、折れ曲がりが要るのか。</p>
 <h3 id="relu"><span class="no">ステップ19</span> マイナスだけ、<wbr>0にする</h3>
 <p class="tatoe"><b class="lab">たとえ</b>コップの水は、ふちをこえた分だけあふれます。こえなければ、あふれる量は0です。</p>
@@ -364,14 +364,14 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#miwake">次は5章：暗記か、理解かを見分ける</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>5. 暗記か、<wbr>理解かを<wbr>見分ける</h2><span class="n">ステップ21〜25</span></summary><div class="here" id="miwake"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>トケイの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li aria-current=true><a href="#miwake">見分け方</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><b>学び方</b><span>ワカルの計算</span><span>分かったこと</span></p><ol><li><a href="#start">問題</a></li><li><a href="#shower">つまみ1個</a></li><li><a href="#fuyasu">つまみを増やす</a></li><li><a href="#mageru">曲げる</a></li><li aria-current=true><a href="#miwake">見分け方</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>正解できたとき、それが丸暗記かどうかを、どう確かめるか。</p>
 <h3 id="zenbu"><span class="no">ステップ21</span> 問題は<wbr>全部で<wbr>何問あるか</h3>
 <p class="tatoe"><b class="lab">たとえ</b>上着が3着、ズボンが2本なら、組み合わせは 3 × 2 ＝ 6通りです。</p>
 <figure><p class="ft">12時間の時計なら、マスの数だけ問題がある</p><div class="draw" id="grid12"></div></figure>
 <div class="calc"><p class="lab">手計算：12時間の時計</p><p class="lhs">問題の数</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>12</mn><mo>×</mo><mn>12</mn></mrow></math></span><span class="why">はじめの時刻が12通り、進む時間が12通り</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>144</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算：113時間の時計</p><p class="lhs">問題の数</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>113</mn><mo>×</mo><mn>113</mn></mrow></math></span><span class="why">どちらも113通り</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>12,769</mn></mrow></math></span><span class="why"></span></div></div>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイの問題は、全部で12,769問です。数が決まっているので、全部を調べられます。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルの問題は、全部で12,769問です。数が決まっているので、全部を調べられます。</p>
 <h3 id="marume"><span class="no">ステップ22</span> 長い数は、<wbr>短くして書く</h3>
 <p class="tatoe"><b class="lab">たとえ</b>身長が170.3cmの人は、「170cmくらい」と言います。</p>
 <p>このページでは、長く続く数を、途中の桁で短くします。多くは、小数第2位か第3位までです。1つ下の位を四捨五入します。短くしたときは、「＝」の代わりに「≒」（だいたい等しい）と書きます。</p>
@@ -387,7 +387,7 @@ th{word-break:keep-all}
 <figure><p class="ft">青が見せた問題、灰色が隠した問題</p><p class="back" style="margin:0 0 4px;font-size:.875rem">横：はじめの時刻 0 → 112</p>
 <canvas id="grid" tabindex="0" role="img" aria-label="113かける113のマス目。見せた3割のマスがまんべんなく散らばっている"></canvas>
 <p class="back" style="font-size:.875rem">縦：進む時間 上が0、下が112</p>
-<p class="out" id="gridout" aria-live="polite"></p><p class="kind">トケイを測った値</p><figcaption>1マスが1問。実際に使った分け方です。マスに触れるか、矢印キーで動かすと、どの問題かが出ます。</figcaption></figure>
+<p class="out" id="gridout" aria-live="polite"></p><p class="kind">ワカルを測った値</p><figcaption>1マスが1問。実際に使った分け方です。マスに触れるか、矢印キーで動かすと、どの問題かが出ます。</figcaption></figure>
 <details class="more"><summary>もっと詳しく：足す順番を入れ替えただけの問題は、ずるにならないか</summary>
 <p>「100と30」を隠していても、「30と100」は見せたかもしれません。順番を入れ替えても答えは同じだと気づけば、解けてしまいます。隠した問題のうち、入れ替えた相手を見せてあったのは30%でした。入れ替えだけで解けるのは、多くてもこの分だけです。</p>
 </details>
@@ -403,20 +403,20 @@ th{word-break:keep-all}
 <p class="tatoe"><b class="lab">たとえ</b>サイコロの目は、でたらめに言っても、6回に1回くらい当たります。</p>
 <div class="calc"><p class="lab">手計算：12時間の時計</p><p class="lhs">でたらめに答えて当たる割合</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>÷</mo><mn>12</mn></mrow></math></span><span class="why">答えの候補は12個</span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>0.083</mn></mrow></math></span><span class="why">約8%</span></div></div>
 <div class="calc"><p class="lab">手計算：113時間の時計</p><p class="lhs">でたらめに答えて当たる割合</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why">答えの候補は113個</span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>0.009</mn></mrow></math></span><span class="why">約0.9%</span></div></div>
-<p class="tokei"><b class="lab">トケイでは</b>隠した問題の正解率が0.9%くらいなら、何も分かっていないのと同じです。99%をこえたときに、「解けるようになった」と呼ぶことにします。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイの正解率は、当てずっぽうの0.9%と、満点の100%のあいだで読みます。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>隠した問題の正解率が0.9%くらいなら、何も身についていないのと同じです。99%をこえたときに、「解けるようになった」と呼ぶことにします。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルの正解率は、当てずっぽうの0.9%と、満点の100%のあいだで読みます。</p>
 <p class="ends" data-chrome><a class="open" href="#ten">次は6章：数字を、平面の点にする</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
-<p class="group">トケイの計算</p>
+<p class="group">ワカルの計算</p>
 <details class="ch"><summary><h2>6. 数字を、<wbr>平面の<wbr>点にする</h2><span class="n">ステップ26〜32</span></summary><div class="here" id="ten"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li aria-current=true><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li aria-current=true><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>ただの記号だった数字を、計算できる数の並びに変える方法。</p>
-<p>ここからは、「10時の5時間後は?」という1問を、AIの計算の順に、最後まで手で解きます。12時間の時計を使い、数は人が決めます。学習で得た値ではありません。ところどころに、「トケイでは」どうなっているかを書きます。</p>
+<p>ここからは、「10時の5時間後は?」という1問を、AIの計算の順に、最後まで手で解きます。12時間の時計を使い、数は人が決めます。学習で得た値ではありません。ところどころに、「ワカルでは」どうなっているかを書きます。</p>
 <h3 id="kigou"><span class="no">ステップ26</span> AIにとって、<wbr>数字は<wbr>ただの記号</h3>
 <p class="tatoe"><b class="lab">たとえ</b>読めない外国の文字が、カードに1つずつ書いてあります。どれが大きいか、どれが隣かは、見ても分かりません。</p>
-<figure><p class="ft">トケイから見た「10」「5」「＝」</p><div class="memos"><div><b>◇</b>10のこと</div><div><b>△</b>5のこと</div><div><b>☆</b>＝のこと</div></div><p class="kind">考え方の図。測った物ではありません</p></figure>
+<figure><p class="ft">ワカルから見た「10」「5」「＝」</p><div class="memos"><div><b>◇</b>10のこと</div><div><b>△</b>5のこと</div><div><b>☆</b>＝のこと</div></div><p class="kind">考え方の図。測った物ではありません</p></figure>
 <p>「10の次が11」も「10は5より大きい」も、AIは知りません。計算するには、記号を数に変える必要があります。</p>
-<p class="tokei"><b class="lab">トケイでは</b>記号は、0から112までの113種類と、「＝」の1種類です。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>記号は、0から112までの113種類と、「＝」の1種類です。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>記号のままでは計算できないので、まず数に変えます。</p>
 <h3 id="kakudo"><span class="no">ステップ27</span> 時刻を、<wbr>針の角度に<wbr>変える</h3>
 <p class="tatoe"><b class="lab">たとえ</b>時計の針は、12時間で1回り、360度回ります。</p>
@@ -456,16 +456,16 @@ th{word-break:keep-all}
 <p>10の行を読むと (0.5, −0.87)、5の行を読むと (−0.87, 0.5) です。このように、記号を数の並びに変える表を<b>埋め込み</b>と呼びます。</p>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(10,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/11"><math><mrow><mo stretchy="false">(</mo><mi>cos</mi><mo>&#8289;</mo><mi>A</mi><mo>,</mo><mi>sin</mi><mo>&#8289;</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></math><span>その数字の点</span></span><span class="nu" style="grid-row:2;grid-column:2/span 2"><math><mrow><mi>E</mi><mo>[</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:2/span 2"><math><mrow><mi>E</mi><mo>[</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:4/span 2"><math><mrow><mn>10</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:4/span 2"><math><mrow><mi>a</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:6/span 2"><math><mrow><mo>]</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>]</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:8/span 2"><math><mrow><mo>≒</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:8/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:10/span 2"><math><mrow><mo stretchy="false">(</mo><mn>0.5</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.87</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:10/span 2"><math><mrow><mo stretchy="false">(</mo><mi>cos</mi><mo>&#8289;</mo><mi>A</mi><mo>,</mo><mi>sin</mi><mo>&#8289;</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></math></span><span class="dn" style="grid-row:4;grid-column:5/-1"><math><mrow><mi>a</mi></mrow></math><span>数字（記号）</span></span></div></div>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>埋め込みは、数字ごとに数の並びを1行ずつ書いた表です。</p>
-<h3 id="hyakunijuhachi"><span class="no">ステップ32</span> トケイは、<wbr>数字1つを<wbr>128個の数で持つ</h3>
+<h3 id="hyakunijuhachi"><span class="no">ステップ32</span> ワカルは、<wbr>数字1つを<wbr>128個の数で持つ</h3>
 <p class="tatoe"><b class="lab">たとえ</b>人を身長と体重の2つで書く代わりに、128項目の記録で書くようなものです。</p>
-<figure><p class="ft">学習を終えたトケイの埋め込みの、100の行</p><div class="cells" id="cells" role="img" aria-label="100の埋め込みを表す128個の数。青がプラス、橙がマイナス"></div>
-<div class="legend" style="margin:8px 0 0"><span><i class="sq" style="background:var(--s1)"></i>プラス</span><span><i class="sq" style="background:var(--s2)"></i>マイナス</span></div><p class="kind">トケイを測った値</p><figcaption>1マスが1個の数。32個ずつ4段に折り返しています。濃いほど0から遠い数です。</figcaption></figure>
-<p>12時間の例では、人が輪の点を決めました。トケイでは、誰も決めていません。学習を始める前の128個は、でたらめな数です。この表の数も全部つまみなので、学習で変わっていきます。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイの数字1つは128個の数で、始めはでたらめです。</p>
+<figure><p class="ft">学習を終えたワカルの埋め込みの、100の行</p><div class="cells" id="cells" role="img" aria-label="100の埋め込みを表す128個の数。青がプラス、橙がマイナス"></div>
+<div class="legend" style="margin:8px 0 0"><span><i class="sq" style="background:var(--s1)"></i>プラス</span><span><i class="sq" style="background:var(--s2)"></i>マイナス</span></div><p class="kind">ワカルを測った値</p><figcaption>1マスが1個の数。32個ずつ4段に折り返しています。濃いほど0から遠い数です。</figcaption></figure>
+<p>12時間の例では、人が輪の点を決めました。ワカルでは、誰も決めていません。学習を始める前の128個は、でたらめな数です。この表の数も全部つまみなので、学習で変わっていきます。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルの数字1つは128個の数で、始めはでたらめです。</p>
 <p class="ends" data-chrome><a class="open" href="#atumeru">次は7章：2つの数字の情報を、1か所に集める</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>7. 2つの数字の<wbr>情報を、<wbr>1か所に<wbr>集める</h2><span class="n">ステップ33〜41</span></summary><div class="here" id="atumeru"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li aria-current=true><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li aria-current=true><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>別々に置かれた10と5を、Attention（アテンション）という計算で集める手順。</p>
 <h3 id="memo"><span class="no">ステップ33</span> 3枚のメモと、<wbr>答えを書く場所</h3>
 <p class="tatoe"><b class="lab">たとえ</b>3人が1枚ずつメモを持っています。3人目が答えを書く係ですが、ほかの2人のメモは、まだ見ていません。</p>
@@ -475,7 +475,7 @@ th{word-break:keep-all}
 <h3 id="sirusi"><span class="no">ステップ34</span> メモに、<wbr>何番目かの<wbr>印をつける</h3>
 <p class="tatoe"><b class="lab">たとえ</b>演劇の座席には、席の番号がついています。誰が座っても、席の番号は変わりません。</p>
 <figure><p class="ft">印も、数の並びにする</p><div class="memos"><div>1番目<b>10</b>印 (1, 0)</div><div>2番目<b>5</b>印 (0, 1)</div><div>3番目<b>＝</b>印 (−1, −1)</div></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="tokei"><b class="lab">トケイでは</b>印は、埋め込みと同じ128個の数の並びで、埋め込みに足します。印の数も、学習で変わるつまみです。ここでは見やすいように、点と印を別々に書きます。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>印は、埋め込みと同じ128個の数の並びで、埋め込みに足します。印の数も、学習で変わるつまみです。ここでは見やすいように、点と印を別々に書きます。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>印があるので、同じ数字でも、何番目に来たかを区別できます。</p>
 <h3 id="nafuda"><span class="no">ステップ35</span> 印から、<wbr>名札を<wbr>作る</h3>
 <p class="tatoe"><b class="lab">たとえ</b>本の背表紙です。中を全部読まなくても、何の本かが分かります。</p>
@@ -484,7 +484,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：1番目のメモの名札、2つ目の数</p><p class="lhs">内積</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>×</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>×</mo><mn>2</mn></mrow></math></span><span class="why">印 (1, 0) と、2列目 (0, 2)</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0</mn><mo>+</mo><mn>0</mn><mo>×</mo><mn>2</mn></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0</mn><mo>+</mo><mn>0</mn></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(8,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/9"><math><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow></math><span>1番目の名札</span></span><span class="nu" style="grid-row:2;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:2/span 2"><math><mrow><mi>i</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:4/span 2"><math><mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></span><span class="le" style="grid-row:3;grid-column:4/span 2"><math><mrow><mi>K</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:6/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:8/span 2"><math><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:8/span 2"><math><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow></math></span><span class="dn" style="grid-row:4;grid-column:5/-1"><math><mrow><mi>K</mi></mrow></math><span>つまみの表</span></span><span class="dl" style="grid-row:4/5;grid-column:3"></span><span class="dn" style="grid-row:5;grid-column:3/-1"><math><mrow><mi>i</mi></mrow></math><span>1番目のメモの印</span></span></div></div>
 <p>同じ計算で、2番目の名札は (0, 2)、3番目の名札は (−2, −2) になります。</p>
-<p class="tokei"><b class="lab">トケイでは</b>この手計算では、名札を印だけから作りました。トケイでは、埋め込みと印を足した128個の並びに、行列をかけて作ります。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>この手計算では、名札を印だけから作りました。ワカルでは、埋め込みと印を足した128個の並びに、行列をかけて作ります。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>名札は、そのメモが何者かを示す、数の並びです。</p>
 <h3 id="sagasi"><span class="no">ステップ36</span> 「＝」のメモが、<wbr>探し物を<wbr>書く</h3>
 <p class="tatoe"><b class="lab">たとえ</b>図書館で、「こういう本を探しています」と書いた紙を出します。</p>
@@ -492,7 +492,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：1つ目の数</p><p class="lhs">内積</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0</mn></mrow></math></span><span class="why">1列目は (−1, 0)</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0</mn></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn><mo>+</mo><mn>0</mn></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算：2つ目の数</p><p class="lhs">内積</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">2列目は (0, −1)</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0</mn><mo>+</mo><mn>1</mn></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(8,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/9"><math><mrow><mi>q</mi></mrow></math><span>探し物</span></span><span class="nu" style="grid-row:2;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>,</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:2/span 2"><math><mrow><mi>i</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:4/span 2"><math><mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></span><span class="le" style="grid-row:3;grid-column:4/span 2"><math><mrow><mi>Q</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:6/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:8/span 2"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:8/span 2"><math><mrow><mi>q</mi></mrow></math></span><span class="dn" style="grid-row:4;grid-column:5/-1"><math><mrow><mi>Q</mi></mrow></math><span>つまみの表</span></span><span class="dl" style="grid-row:4/5;grid-column:3"></span><span class="dn" style="grid-row:5;grid-column:3/-1"><math><mrow><mi>i</mi></mrow></math><span>「＝」のメモの印</span></span></div></div>
-<p class="tokei"><b class="lab">トケイでは</b>探し物も、埋め込みと印を足した並びに、行列をかけて作ります。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>探し物も、埋め込みと印を足した並びに、行列をかけて作ります。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>探し物 (1, 1) を、これから3枚の名札と見くらべます。</p>
 <h3 id="aiten"><span class="no">ステップ37</span> 探し物と名札の<wbr>内積を取る</h3>
 <p class="tatoe"><b class="lab">たとえ</b>探し物の紙と背表紙を見くらべて、合っている本ほど高い点数をつけます。</p>
@@ -502,7 +502,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：3番目のメモ（＝）</p><p class="lhs">点数</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">(1, 1) と (−2, −2) の内積</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(10,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/11"><math><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></math><span>1番目の点数</span></span><span class="ul" style="grid-row:2/3;grid-column:10"></span><span class="up" style="grid-row:2;grid-column:1/7"><math><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow></math><span>1番目の名札</span></span><span class="nu" style="grid-row:3;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:2/span 2"><math><mrow><mi>q</mi></mrow></math></span><span class="nu" style="grid-row:3;grid-column:4/span 2"><math><mrow><mo>·</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:4/span 2"><math><mrow><mo>·</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:6/span 2"><math><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:8/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:8/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:10/span 2"><math><mrow><mn>2</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:10/span 2"><math><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></math></span><span class="dn" style="grid-row:5;grid-column:3/-1"><math><mrow><mi>q</mi></mrow></math><span>探し物</span></span></div></div>
 <figure><p class="ft">10と5の点数が高く、「＝」の点数は低い</p><div class="draw" id="scorefig"></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>見るべきメモの点数が高くなるように、行列の数を選びます。ここでは人が選び、トケイでは学習で決まります。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>見るべきメモの点数が高くなるように、行列の数を選びます。ここでは人が選び、ワカルでは学習で決まります。</p>
 <h3 id="exp"><span class="no">ステップ38</span> 点数を、<wbr>必ずプラスの数に<wbr>変える</h3>
 <p class="tatoe"><b class="lab">たとえ</b>1時間たつごとに、同じ倍率で増える細菌がいます。時間を戻せば、同じ倍率で減ります。減っても、0より小さくはなりません。</p>
 <p>点数はマイナスのこともあるので、そのままでは割合にできません。そこで、「点数が1増えると、約2.718倍になる数」に変えます。この2.718…という決まった数を <math><mrow><mi>e</mi></mrow></math> と書きます。<math><mrow><mi>e</mi></mrow></math> を <math><mrow><mi>s</mi></mrow></math> 回かけた数を <math><mrow><msup><mi>e</mi><mi>s</mi></msup></mrow></math>（eのs乗）と書きます。<math><mrow><mi>e</mi></mrow></math> の0乗は1とします。<math><mrow><mi>s</mi></mrow></math> が半端な数のときは、あいだをなめらかにつないで決めます。電卓で出せます。</p>
@@ -525,7 +525,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：10のメモの中身</p><p class="lhs">1つ目の欄</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>0.5</mn><mo>×</mo><mn>2</mn></mrow></math></span><span class="why">横の位置を2倍</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">2つ目の欄</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.87</mn><mo>×</mo><mn>2</mn></mrow></math></span><span class="why">縦の位置を2倍</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.74</mn></mrow></math></span><span class="why"></span></div></div>
 <figure><p class="ft">3枚のメモの、運ぶ中身</p><div class="scroll" tabindex="0" role="region" aria-label="運ぶ中身の表"><table><tr><th>メモ</th><th>欄1</th><th>欄2</th><th>欄3</th><th>欄4</th></tr><tr><td>10</td><td>1</td><td>−1.74</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td><td>−1.74</td><td>1</td></tr><tr><td>＝</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="tokei"><b class="lab">トケイでは</b>中身も、埋め込みと印を足した並びに、つまみの表をかけて作ります。<math><mrow><mi>a</mi></mrow></math> 用と <math><mrow><mi>b</mi></mrow></math> 用の欄が、この例のようにきれいに分かれているわけではありません。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>中身も、埋め込みと印を足した並びに、つまみの表をかけて作ります。<math><mrow><mi>a</mi></mrow></math> 用と <math><mrow><mi>b</mi></mrow></math> 用の欄が、この例のようにきれいに分かれているわけではありません。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>中身は、割合に応じて運ばれる、数の並びです。</p>
 <h3 id="mazeru"><span class="no">ステップ41</span> 割合をかけて、<wbr>足し合わせる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>2つのジュースを半分ずつ混ぜると、どちらの味も半分の濃さで入ります。</p>
@@ -536,8 +536,8 @@ th{word-break:keep-all}
 <p>「＝」のメモに、(0.5, −0.87, −0.87, 0.5) が入りました。前の2つが10の点の横と縦、後ろの2つが5の点の横と縦です。</p>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(22,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/23"><math><mrow><msub><mi>v</mi><mn>3</mn></msub></mrow></math><span>3番目の中身</span></span><span class="ul" style="grid-row:2/3;grid-column:22"></span><span class="up" style="grid-row:2;grid-column:1/19"><math><mrow><msub><mi>α</mi><mn>3</mn></msub></mrow></math><span>3番目の割合</span></span><span class="nu" style="grid-row:3;grid-column:2/span 2"><math><mrow><mn>0.50</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:2/span 2"><math><mrow><msub><mi>α</mi><mn>1</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:6/span 2"><math><mrow><mn>1</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:6/span 2"><math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:8/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:8/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:10/span 2"><math><mrow><mn>0.50</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:10/span 2"><math><mrow><msub><mi>α</mi><mn>2</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:12/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:12/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:14/span 2"><math><mrow><mn>0</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:14/span 2"><math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:16/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:16/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:18/span 2"><math><mrow><mn>0.00</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:18/span 2"><math><mrow><msub><mi>α</mi><mn>3</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:20/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:20/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:22/span 2"><math><mrow><mn>0</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:22/span 2"><math><mrow><msub><mi>v</mi><mn>3</mn></msub></mrow></math></span><span class="dn" style="grid-row:5;grid-column:7/-1"><math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math><span>1番目の中身</span></span><span class="dl" style="grid-row:5/6;grid-column:3"></span><span class="dn" style="grid-row:6;grid-column:3/-1"><math><mrow><msub><mi>α</mi><mn>1</mn></msub></mrow></math><span>1番目の割合</span></span></div></div>
 <p>名札と探し物を作る所からここまでを、まとめて<b>Attention</b>（アテンション）と呼びます。</p>
-<figure><p class="ft">トケイが、どのメモの中身を運んだか</p><div class="hb"><span><math><mrow><mi>a</mi></mrow></math> のメモ</span><i style="width:50%"></i><span>50%</span><span><math><mrow><mi>b</mi></mrow></math> のメモ</span><i style="width:50%"></i><span>50%</span><span>＝ のメモ</span><i style="width:0.2%"></i><span>0.2%</span></div><p class="kind">トケイを測った値</p><figcaption>全12,769問の平均。</figcaption></figure>
-<details class="more"><summary>もっと詳しく：トケイの Attention の細かい形</summary>
+<figure><p class="ft">ワカルが、どのメモの中身を運んだか</p><div class="hb"><span><math><mrow><mi>a</mi></mrow></math> のメモ</span><i style="width:50%"></i><span>50%</span><span><math><mrow><mi>b</mi></mrow></math> のメモ</span><i style="width:50%"></i><span>50%</span><span>＝ のメモ</span><i style="width:0.2%"></i><span>0.2%</span></div><p class="kind">ワカルを測った値</p><figcaption>全12,769問の平均。</figcaption></figure>
+<details class="more"><summary>もっと詳しく：ワカルの Attention の細かい形</summary>
 <p>探し物、名札、中身は、32個の数の並びです。並びが長いと内積が大きくなりやすいので、点数を <math><mrow><msqrt><mrow><mn>32</mn></mrow></msqrt></mrow></math> で割ってから割合にします。この計算を4組、別々のつまみで同時に行います。1組をヘッドと呼びます。組ごとに違う集め方ができます。100時の30時間後での、組ごとの割合です。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="組ごとの割合"><table><tr><th>組</th><th>100のメモ</th><th>30のメモ</th><th>＝のメモ</th></tr><tr><td>1</td><td>0.347</td><td>0.650</td><td>0.003</td></tr><tr><td>2</td><td>0.144</td><td>0.854</td><td>0.001</td></tr><tr><td>3</td><td>0.779</td><td>0.218</td><td>0.003</td></tr><tr><td>4</td><td>0.604</td><td>0.395</td><td>0.000</td></tr></table></div>
 <p>集めた物は、行列で128個の並びに戻し、「＝」のメモに足します。元の中身を捨てずに足すこの形を、残差接続といいます。</p>
@@ -546,7 +546,7 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#mazete">次は8章：集めた点から、答えの点を作る</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>8. 集めた点から、<wbr>答えの点を<wbr>作る</h2><span class="n">ステップ42〜50</span></summary><div class="here" id="mazete"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li aria-current=true><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li aria-current=true><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>2つの点から、角度を足した点を作る計算と、そこで曲げる計算が要る理由。</p>
 <h3 id="kaiten"><span class="no">ステップ42</span> 10時の点を、<wbr>5時間ぶん<wbr>回す</h3>
 <p class="tatoe"><b class="lab">たとえ</b>針を手で押して、5時間ぶん進めます。</p>
@@ -614,12 +614,12 @@ th{word-break:keep-all}
 <div class="draw" id="folds"></div>
 <p class="out" id="foldout" aria-live="polite"></p></figure>
 <p><math><mrow><mi>ReLU</mi><mo>&#8289;</mo></mrow></math> を1つ足すごとに、折れ目が1つ増えます。折れ目の場所は、つまみで決まります。このように「行列で混ぜて、曲げて、また行列で混ぜる」段を<b>MLP</b>（エムエルピー）と呼びます。</p>
-<p class="tokei"><b class="lab">トケイでは</b>この段で、128個の数を512個に広げて曲げます。折れ目を作れる所が512個あります。Attentionの割合も、<math><mrow><mi>a</mi></mrow></math> と <math><mrow><mi>b</mi></mrow></math> の両方で変わるので、かけ算の材料になります。トケイがこの手計算と同じ手順でかけ算をしているかは、直接は確かめていません。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>この段で、128個の数を512個に広げて曲げます。折れ目を作れる所が512個あります。Attentionの割合も、<math><mrow><mi>a</mi></mrow></math> と <math><mrow><mi>b</mi></mrow></math> の両方で変わるので、かけ算の材料になります。ワカルがこの手計算と同じ手順でかけ算をしているかは、直接は確かめていません。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>曲げる計算をたくさん集めると、加法定理のかけ算に、近い計算ができます。</p>
 <p class="ends" data-chrome><a class="open" href="#kouho">次は9章：候補の1つ1つに、点をつける</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>9. 候補の1つ1つに、<wbr>点をつける</h2><span class="n">ステップ51〜52</span></summary><div class="here" id="kouho"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li aria-current=true><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li aria-current=true><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>作った点から、「答えは3時」と選ぶ方法。</p>
 <h3 id="mukikurabe"><span class="no">ステップ51</span> 作った点と、<wbr>候補の点を<wbr>くらべる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>2人で車を押すとき、同じ向きなら力が合わさり、反対向きなら打ち消し合います。</p>
@@ -631,13 +631,13 @@ th{word-break:keep-all}
 <h3 id="erabu"><span class="no">ステップ52</span> 12個の中で、<wbr>いちばん<wbr>高いのは3時</h3>
 <p class="tatoe"><b class="lab">たとえ</b>審査員が全員に点をつけて、いちばん高い人を選びます。</p>
 <figure><p class="ft">12個の候補の点数</p><div class="draw" id="cand12"></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="tokei"><b class="lab">トケイでは</b>113個の候補に点をつけます。100時の30時間後では、17時の点数が70.33でいちばん高く、2番目は70時の52.60でした。この問題は、学習では見せていません。</p>
-<figure><p class="ft">100時の30時間後での、113個の候補の点数</p><div id="score"></div><p class="kind">トケイを測った値</p><figcaption>横が候補の時刻。棒の下端は、いちばん低い点数です。</figcaption></figure>
+<p class="wakaru"><b class="lab">ワカルでは</b>113個の候補に点をつけます。100時の30時間後では、17時の点数が70.33でいちばん高く、2番目は70時の52.60でした。この問題は、学習では見せていません。</p>
+<figure><p class="ft">100時の30時間後での、113個の候補の点数</p><div id="score"></div><p class="kind">ワカルを測った値</p><figcaption>横が候補の時刻。棒の下端は、いちばん低い点数です。</figcaption></figure>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>AIの答えは、点数がいちばん高い候補です。</p>
 <p class="ends" data-chrome><a class="open" href="#gosa2">次は10章：点数を確率にして、誤差を出す</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>10. 点数を<wbr>確率にして、<wbr>誤差を出す</h2><span class="n">ステップ53〜56</span></summary><div class="here" id="gosa2"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li aria-current=true><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li aria-current=true><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>「どれくらい自信があるか」まで含めて、失敗の大きさを1つの数にする方法。</p>
 <h3 id="kakuritu"><span class="no">ステップ53</span> 候補の点数を、<wbr>確率にする</h3>
 <p class="tatoe"><b class="lab">たとえ</b>天気予報は「雨」とだけ言わずに、「雨の確率は80%」と言います。自信の強さも伝わります。</p>
@@ -661,7 +661,7 @@ th{word-break:keep-all}
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(8,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/9"><math><mrow><mi>L</mi></mrow></math><span>誤差</span></span><span class="nu" style="grid-row:2;grid-column:2/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo>&#8289;</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:2/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo>&#8289;</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:4/span 2"><math><mrow><mn>0.18</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:4/span 2"><math><mrow><mi>p</mi></mrow></math></span><span class="nu" style="grid-row:2;grid-column:6/span 2"><math><mrow><mo>≒</mo></mrow></math></span><span class="le" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:2;grid-column:8/span 2"><math><mrow><mn>1.71</mn></mrow></math></span><span class="le" style="grid-row:3;grid-column:8/span 2"><math><mrow><mi>L</mi></mrow></math></span><span class="dn" style="grid-row:4;grid-column:5/-1"><math><mrow><mi>p</mi></mrow></math><span>正解の候補の確率</span></span></div></div>
 <figure><p class="ft">正解の確率が0に近いほど、誤差は大きくなる</p><div class="draw" id="lossfig"></div></figure>
 <p><a href="#shower">2章</a>では、ずれの2乗を誤差にしました。候補から選ぶ問題では、代わりにこの誤差を使います。「誤差を小さくするようにつまみを動かす」のは同じです。</p>
-<p class="tokei"><b class="lab">トケイでは</b>学習を始める前の誤差は、平均4.75でした。113個の候補に同じ確率をつけた当てずっぽうなら、<math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo>&#8289;</mo><mo>(</mo><mn>1</mn><mo>÷</mo><mn>113</mn><mo>)</mo></mrow></math> で4.73です。ほとんど同じ値です。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>学習を始める前の誤差は、平均4.75でした。113個の候補に同じ確率をつけた当てずっぽうなら、<math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>ln</mi><mo>&#8289;</mo><mo>(</mo><mn>1</mn><mo>÷</mo><mn>113</mn><mo>)</mo></mrow></math> で4.73です。ほとんど同じ値です。</p>
 <details class="more"><summary>もっと詳しく：いちばん高いのに、確率が18%しかない理由</summary>
 <p>点数の差が小さいからです。もし、つまみが変わって、12個の点数が全部5倍になれば、3時の確率は45%、10倍にすると65%になります。順番は同じでも、差が開けば、自信が強くなります。学習では、誤差を減らすために、この差も広がっていきます。</p>
 </details>
@@ -670,17 +670,17 @@ th{word-break:keep-all}
 <p class="tatoe"><b class="lab">たとえ</b>クラスの出来は、全員の点の平均で表せます。</p>
 <div class="calc"><p class="lab">手計算：誤差が 1.71、0.69、0.03 の3問</p><p class="lhs">平均</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mo stretchy="false">(</mo><mn>1.71</mn><mo>+</mo><mn>0.69</mn><mo>+</mo><mn>0.03</mn><mo stretchy="false">)</mo><mo>÷</mo><mn>3</mn></mrow></math></span><span class="why">足して、問題の数で割る</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo stretchy="false">(</mo><mn>2.40</mn><mo>+</mo><mn>0.03</mn><mo stretchy="false">)</mo><mo>÷</mo><mn>3</mn></mrow></math></span><span class="why">左から足す</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2.43</mn><mo>÷</mo><mn>3</mn></mrow></math></span><span class="why"></span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>0.81</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(22,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/23"><math><mrow><mi>L</mi></mrow></math><span>誤差の平均</span></span><span class="ul" style="grid-row:2/3;grid-column:22"></span><span class="up" style="grid-row:2;grid-column:1/19"><math><mrow><mi>n</mi></mrow></math><span>問題の数</span></span><span class="nu" style="grid-row:3;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:2/span 2"><math><mrow><mo stretchy="false">(</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:4/span 2"><math><mrow><mn>1.71</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:4/span 2"><math><mrow><msub><mi>L</mi><mn>1</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:6/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:6/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:8/span 2"><math><mrow><mn>0.69</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:8/span 2"><math><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:10/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:10/span 2"><math><mrow><mo>+</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:12/span 2"><math><mrow><mn>0.03</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:12/span 2"><math><mrow><msub><mi>L</mi><mn>3</mn></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:14/span 2"><math><mrow><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:14/span 2"><math><mrow><mo stretchy="false">)</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:16/span 2"><math><mrow><mo>÷</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:16/span 2"><math><mrow><mo>÷</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:18/span 2"><math><mrow><mn>3</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:18/span 2"><math><mrow><mi>n</mi></mrow></math></span><span class="nu" style="grid-row:3;grid-column:20/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:20/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:22/span 2"><math><mrow><mn>0.81</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:22/span 2"><math><mrow><mi>L</mi></mrow></math></span><span class="dn" style="grid-row:5;grid-column:5/-1"><math><mrow><msub><mi>L</mi><mn>1</mn></msub></mrow></math><span>1問目の誤差</span></span></div></div>
-<p class="tokei"><b class="lab">トケイでは</b>見せる3,831問を全部解いて、誤差の平均を1つ出します。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>見せる3,831問を全部解いて、誤差の平均を1つ出します。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>小さくしたい数は、誤差の平均、1つだけです。</p>
 <p class="ends" data-chrome><a class="open" href="#issyu">次は11章：1回の学習が、一周つながる</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>11. 1回の学習が、<wbr>一周<wbr>つながる</h2><span class="n">ステップ57〜58</span></summary><div class="here" id="issyu"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li aria-current=true><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li aria-current=true><a href="#issyu">つまみを動かす</a></li><li><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>ここまでの計算が、つまみを動かす所まで、どうつながるか。</p>
 <h3 id="issyuu"><span class="no">ステップ57</span> 入り口から出口まで、<wbr>そして<wbr>入り口へ</h3>
 <p class="tatoe"><b class="lab">たとえ</b>料理を作り、味見をして、レシピを少し直す。また作ります。</p>
 <figure><p class="ft">1回の学習。右の数は、12時間の例で出てきた値</p><ol class="loop"><li><b>数字を入れる</b><small>10 と 5</small></li><li><b>点にする</b>（<a href="#ten">6章</a>）<small>(0.5, −0.87) と (−0.87, 0.5)</small></li><li><b>情報を集める</b>（<a href="#atumeru">7章</a>）<small>(0.5, −0.87, −0.87, 0.5)</small></li><li><b>曲げて、答えの点を作る</b>（<a href="#mazete">8章</a>）<small>(0, 1)</small></li><li><b>候補に点をつける</b>（<a href="#kouho">9章</a>）<small>3時が1でいちばん高い</small></li><li><b>確率と誤差を出す</b>（<a href="#gosa2">10章</a>）<small>確率0.18、誤差1.71</small></li><li><b>全部のつまみの傾きを出して、少し動かす</b>（<a href="#shower">2章</a>・<a href="#fuyasu">3章</a>）<small>埋め込みの表も、行列の中の数も、全部がつまみ</small></li></ol><p class="back">↑ 最初へ戻って、くり返す</p><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<p class="tokei"><b class="lab">トケイでは</b>3,831問を全部解いて、つまみを1度動かすまでを「1回」と数えます。これを10,000回くり返しました。</p>
+<p class="wakaru"><b class="lab">ワカルでは</b>3,831問を全部解いて、つまみを1度動かすまでを「1回」と数えます。これを10,000回くり返しました。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>学習の1回とは、「解く、誤差を出す、つまみを動かす」の一周です。</p>
 <h3 id="rensa"><span class="no">ステップ58</span> 傾きは、<wbr>出口から入り口へ<wbr>順に出せる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>歯車が2つかみ合っています。1つ目が2倍の速さで次を回し、次が8倍で最後を回せば、合わせて16倍です。</p>
@@ -689,7 +689,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：つまみが1増えると、答えは2増える</p><p class="lhs">つまみの傾き</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn><mo>×</mo><mn>2</mn></mrow></math></span><span class="why">出口の傾きに、答えの増え方をかける</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>16</mn></mrow></math></span><span class="why"><a href="#shower">2章</a>で出した傾きと同じ</span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(10,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/11"><math><mrow><mi>g</mi></mrow></math><span>つまみの傾き</span></span><span class="ul" style="grid-row:2/3;grid-column:10"></span><span class="up" style="grid-row:2;grid-column:1/7"><math><mrow><mi>x</mi></mrow></math><span>入れる数（答えの増え方）</span></span><span class="nu" style="grid-row:3;grid-column:2/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:2/span 2"><math><mrow><msub><mi>g</mi><mi>y</mi></msub></mrow></math></span><span class="nu" style="grid-row:3;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:6/span 2"><math><mrow><mn>2</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:6/span 2"><math><mrow><mi>x</mi></mrow></math></span><span class="nu" style="grid-row:3;grid-column:8/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:8/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:10/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>16</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:10/span 2"><math><mrow><mi>g</mi></mrow></math></span><span class="dn" style="grid-row:5;grid-column:3/-1"><math><mrow><msub><mi>g</mi><mi>y</mi></msub></mrow></math><span>答えについての傾き</span></span></div></div>
 <figure><p class="ft">出口から入り口へ、かけながら戻る</p><div class="memos"><div>つまみ<b>−16</b></div><div>←<br>2をかける</div><div>答え<b>−8</b></div></div><p class="kind">人が値を決めた例。学習で得た値ではありません</p></figure>
-<details class="more"><summary>もっと詳しく：トケイの、実際の動かし方（AdamW）</summary>
+<details class="more"><summary>もっと詳しく：ワカルの、実際の動かし方（AdamW）</summary>
 <p>傾きをそのまま使わず、つまみごとに、傾きの最近の平均 <math><mrow><mi>G</mi></mrow></math> と、傾きの2乗の最近の平均 <math><mrow><mi>R</mi></mrow></math> を持ちます。毎回、<math><mrow><mi>G</mi></mrow></math> は「0.9倍して、新しい傾きの0.1倍を足す」、<math><mrow><mi>R</mi></mrow></math> は「0.98倍して、新しい傾きの2乗の0.02倍を足す」と直します。</p>
 <p>そして、<math><mrow><mn>0.001</mn><mo>×</mo><mi>G</mi><mo>÷</mo><msqrt><mrow><mi>R</mi></mrow></msqrt></mrow></math> だけ動かします。どちらの平均も0から始まるので、始めのうちは小さすぎる分を補正します。割り算のおかげで、傾きの大きいつまみも小さいつまみも、1回に動く量が似た大きさになります。この方法を AdamW（アダムダブリュー）といいます。</p>
 </details>
@@ -700,11 +700,11 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#wasureru">次は12章：つまみを少しずつ縮める</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>12. つまみを<wbr>少しずつ<wbr>縮める</h2><span class="n">ステップ59〜62</span></summary><div class="here" id="wasureru"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>トケイの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li aria-current=true><a href="#wasureru">忘れる力</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><b>ワカルの計算</b><span>分かったこと</span></p><ol><li><a href="#ten">点にする</a></li><li><a href="#atumeru">集める</a></li><li><a href="#mazete">角度を足す</a></li><li><a href="#kouho">候補の点</a></li><li><a href="#gosa2">確率と誤差</a></li><li><a href="#issyu">つまみを動かす</a></li><li aria-current=true><a href="#wasureru">忘れる力</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>学習に入れた「忘れる力」と、それを切ると何が変わったか。</p>
 <h3 id="tidimu"><span class="no">ステップ59</span> 毎回、<wbr>0.999倍に<wbr>する</h3>
 <p class="tatoe"><b class="lab">たとえ</b>人が通らない道は、少しずつ草にうもれていきます。</p>
-<p>トケイの学習では、誤差を減らすのとは別に、毎回、全部のつまみを0.999倍します。このページでは、これを「忘れる力」と呼びます。正式な名前は、重み減衰です。</p>
+<p>ワカルの学習では、誤差を減らすのとは別に、毎回、全部のつまみを0.999倍します。このページでは、これを「忘れる力」と呼びます。正式な名前は、重み減衰です。</p>
 <div class="calc"><p class="lab">手計算：値が2のつまみ</p><p class="lhs">1回あと</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>2</mn><mo>×</mo><mn>0.999</mn></mrow></math></span><span class="why">0.1%だけ縮む</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.998</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">2回あと</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>1.998</mn><mo>×</mo><mn>0.999</mn></mrow></math></span><span class="why">もう一度縮む</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.996002</mn></mrow></math></span><span class="why"></span></div></div>
 <figure><p class="ft">縮むだけなら、1,000回で0.368倍になる</p><div class="draw" id="decayfig"></div></figure>
@@ -714,12 +714,12 @@ th{word-break:keep-all}
 <p>値が2、傾きが −3 のつまみで計算します。動かす幅は0.001です。</p>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">次のつまみ</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>0.999</mn><mo>×</mo><mn>2</mn><mo>−</mo><mn>0.001</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">縮めてから、傾きと反対へ動かす</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.998</mn><mo>−</mo><mn>0.001</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">縮んだ値</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1.998</mn><mo>−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.003</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">動かす量</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2.001</mn></mrow></math></span><span class="why">縮んだ分より、押し戻す分が大きい</span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(18,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/19"><math><mrow><mi>w</mi><mo>′</mo></mrow></math><span>次のつまみ</span></span><span class="ul" style="grid-row:2/4;grid-column:18"></span><span class="up" style="grid-row:2;grid-column:1/15"><math><mrow><mi>g</mi></mrow></math><span>傾き</span></span><span class="ul" style="grid-row:3/4;grid-column:14"></span><span class="up" style="grid-row:3;grid-column:1/11"><math><mrow><mi>η</mi></mrow></math><span>動かす幅</span></span><span class="nu" style="grid-row:4;grid-column:2/span 2"><math><mrow><mn>0.999</mn></mrow></math></span><span class="le" style="grid-row:5;grid-column:2/span 2"><math><mrow><mn>0.999</mn></mrow></math></span><span class="nu" style="grid-row:4;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:5;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:4;grid-column:6/span 2"><math><mrow><mn>2</mn></mrow></math></span><span class="le" style="grid-row:5;grid-column:6/span 2"><math><mrow><mi>w</mi></mrow></math></span><span class="nu" style="grid-row:4;grid-column:8/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo></mrow></math></span><span class="le" style="grid-row:5;grid-column:8/span 2"><math><mrow><mo form="prefix" lspace="0" rspace="0">−</mo></mrow></math></span><span class="nu" style="grid-row:4;grid-column:10/span 2"><math><mrow><mn>0.001</mn></mrow></math></span><span class="le" style="grid-row:5;grid-column:10/span 2"><math><mrow><mi>η</mi></mrow></math></span><span class="nu" style="grid-row:4;grid-column:12/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:5;grid-column:12/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:4;grid-column:14/span 2"><math><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></math></span><span class="le" style="grid-row:5;grid-column:14/span 2"><math><mrow><mi>g</mi></mrow></math></span><span class="nu" style="grid-row:4;grid-column:16/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="le" style="grid-row:5;grid-column:16/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:4;grid-column:18/span 2"><math><mrow><mn>2.001</mn></mrow></math></span><span class="le" style="grid-row:5;grid-column:18/span 2"><math><mrow><mi>w</mi><mo>′</mo></mrow></math></span><span class="dn" style="grid-row:6;grid-column:7/-1"><math><mrow><mi>w</mi></mrow></math><span>いまのつまみ</span></span></div></div>
-<p>上の式は、<a href="#shower">2章</a>の単純な動かし方に、縮める分を足した物です。トケイは<a href="#issyu">11章</a>の「もっと詳しく」の動かし方なので、数はこのとおりではありません。大まかには、誤差を減らすのに要るつまみは、縮むと誤差が増えるので、傾きが生まれて押し戻されます。要らないつまみは、縮み続けると考えられます。</p>
+<p>上の式は、<a href="#shower">2章</a>の単純な動かし方に、縮める分を足した物です。ワカルは<a href="#issyu">11章</a>の「もっと詳しく」の動かし方なので、数はこのとおりではありません。大まかには、誤差を減らすのに要るつまみは、縮むと誤差が増えるので、傾きが生まれて押し戻されます。要らないつまみは、縮み続けると考えられます。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>忘れる力の下では、使われ続けるつまみだけが、大きいまま残ります。</p>
 <h3 id="naze"><span class="no">ステップ61</span> なぜ、<wbr>忘れる力を<wbr>入れるのか</h3>
 <p class="tatoe"><b class="lab">たとえ</b>九九を、答えを1つずつ紙に書いて持ち歩くより、計算のしかたを1つ覚えるほうが、荷物は軽くなります。</p>
 <figure><p class="ft">暗記と仕組みの、つまみの使い方</p><div class="two"><div id="figA"></div><div id="figB"></div></div><p class="kind">考え方の図。測った物ではありません</p></figure>
-<p>同じ正解を出せるなら、小さいつまみで済む形のほうが、縮め続ける学習では残りやすくなります。暗記より仕組みのほうが小さく済む、というのが<a href="https://arxiv.org/abs/2301.05217">ナンダらの論文</a>の説明です。論文が調べたのは、同じ足し算をさせた別のAIで、トケイではありません。</p>
+<p>同じ正解を出せるなら、小さいつまみで済む形のほうが、縮め続ける学習では残りやすくなります。暗記より仕組みのほうが小さく済む、というのが<a href="https://arxiv.org/abs/2301.05217">ナンダらの論文</a>の説明です。論文が調べたのは、同じ足し算をさせた別のAIで、ワカルではありません。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>忘れる力は、荷物の軽い解き方を残す方向に働く、と考えられています。</p>
 <h3 id="kiru"><span class="no">ステップ62</span> 忘れる力だけを<wbr>切ってみる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>肥料が要るかを知るには、肥料だけをやめた鉢を、隣で育てます。ほかは全部同じにします。</p>
@@ -727,35 +727,35 @@ th{word-break:keep-all}
 <div class="scroll" tabindex="0" role="region" aria-label="忘れる力の有無の比較"><table><tr><th></th><th>忘れる力あり</th><th>忘れる力なし</th></tr><tr><td>1組目</td><td>6,800回で99%をこえた</td><td>10,000回でも 2.2%</td></tr><tr><td>2組目</td><td>13,100回で99%をこえた</td><td>13,100回でも 1.2%</td></tr></table></div>
 <p>数字は、隠した問題の正解率です。つまみ全体の大きさも測りました。全部のつまみを2乗して足し、その平方根を取った値です。</p>
 <figure><p class="ft">つまみ全体の大きさ</p><div class="legend"><span><i style="background:var(--s1)"></i>忘れる力あり</span><span><i style="background:var(--s3)"></i>忘れる力なし</span></div>
-<div class="plot" id="cn" tabindex="0" role="img" aria-label="つまみ全体の大きさ。忘れる力があると、増えたあと減っていき、ないと、増えたまま残る"></div><p class="kind">トケイを測った値</p><figcaption>1組目。グラフに触れると数字が出ます。</figcaption></figure>
+<div class="plot" id="cn" tabindex="0" role="img" aria-label="つまみ全体の大きさ。忘れる力があると、増えたあと減っていき、ないと、増えたまま残る"></div><p class="kind">ワカルを測った値</p><figcaption>1組目。グラフに触れると数字が出ます。</figcaption></figure>
 <p>忘れる力があると、200回の頃に60.3まで増えたあと、最後は29.2まで減りました。ないほうは、73.9まで増えたままです。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>この条件と回数の中では、忘れる力を切ると、隠した問題は解けるようになりませんでした。</p>
 <p class="ends" data-chrome><a class="open" href="#okita">次は13章：学習させたら、何が起きたか</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <p class="group">分かったこと</p>
 <details class="ch"><summary><h2>13. 学習させたら、<wbr>何が<wbr>起きたか</h2><span class="n">ステップ63〜66</span></summary><div class="here" id="okita"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li aria-current=true><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li aria-current=true><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>1万回の学習のあいだに、2つの正解率がどう変わったか。</p>
 <h3 id="yomu"><span class="no">ステップ63</span> グラフの<wbr>読み方</h3>
 <p class="tatoe"><b class="lab">たとえ</b>身長の記録と同じです。横が時間、縦が伸びた量です。</p>
 <p>横は、学習した回数です。縦は、正解率です。青が見せた問題、橙が隠した問題（初めて見る問題）です。</p>
-<figure><p class="ft">1つの回数につき、青と橙の点が1つずつある</p><div class="draw" id="g1"></div><p class="kind">トケイを測った値</p><figcaption>5,000回の所に印をつけました。</figcaption></figure>
+<figure><p class="ft">1つの回数につき、青と橙の点が1つずつある</p><div class="draw" id="g1"></div><p class="kind">ワカルを測った値</p><figcaption>5,000回の所に印をつけました。</figcaption></figure>
 <p>5,000回の所を縦に見てください。青は100%、橙は17%です。見せた問題は全部解けるのに、初めて見る問題は、大部分が解けていません。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>暗記か理解かは、橙の線の高さで分かります。</p>
 <h3 id="anki"><span class="no">ステップ64</span> はじめの<wbr>200回で、<wbr>丸暗記した</h3>
 <p class="tatoe"><b class="lab">たとえ</b>ドリルの答えだけを、先に覚えてしまいました。</p>
-<figure><p class="ft">① 青だけが、すぐに100%になる</p><div class="draw" id="g2"></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">① 青だけが、すぐに100%になる</p><div class="draw" id="g2"></div><p class="kind">ワカルを測った値</p></figure>
 <p>200回で、見せた問題は全問正解になりました。隠した問題は1.5%で、当てずっぽうとほとんど同じです。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイは、まず暗記しました。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルは、まず暗記しました。</p>
 <h3 id="teitai"><span class="no">ステップ65</span> 5,000回まで、<wbr>初めての問題は<wbr>解けない</h3>
 <p class="tatoe"><b class="lab">たとえ</b>毎日練習しているのに、試合では勝てない時期が続きます。</p>
-<figure><p class="ft">② 青は満点のまま、橙は低い</p><div class="draw" id="g3"></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">② 青は満点のまま、橙は低い</p><div class="draw" id="g3"></div><p class="kind">ワカルを測った値</p></figure>
 <p>隠した問題の正解率は、1,000回で3.3%、4,000回で9.6%、5,000回でも17%です。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>満点を取ったあとも、長いあいだ、初めて見る問題は解けないままでした。</p>
 <h3 id="kyuni"><span class="no">ステップ66</span> そのあと、<wbr>急に<wbr>解けた</h3>
 <p class="tatoe"><b class="lab">たとえ</b>自転車に、ある日から乗れるようになるのに似ています。</p>
 <figure><p class="ft">③ 橙が急に上がる　④ 満点のまま</p><div class="legend"><span><i style="background:var(--s1)"></i>見せた問題</span><span><i style="background:var(--s2)"></i>隠した問題</span><span><i style="background:var(--s3)"></i>隠した問題（忘れる力なし）</span></div>
-<div class="plot" id="c1" tabindex="0" role="img" aria-label="学習回数ごとの正解率。見せた問題はすぐ100%。隠した問題は5000回まで低く、そこから急に上がって99%をこえる。忘れる力がないと低いまま"></div><p class="kind">トケイを測った値</p><figcaption>緑は、忘れる力を切ったAIの、隠した問題の正解率です。グラフに触れると数字が出ます。</figcaption></figure>
+<div class="plot" id="c1" tabindex="0" role="img" aria-label="学習回数ごとの正解率。見せた問題はすぐ100%。隠した問題は5000回まで低く、そこから急に上がって99%をこえる。忘れる力がないと低いまま"></div><p class="kind">ワカルを測った値</p><figcaption>緑は、忘れる力を切ったAIの、隠した問題の正解率です。グラフに触れると数字が出ます。</figcaption></figure>
 <p>6,000回で58%、6,800回で99%をこえました。7,200回では、隠した8,938問に全部正解しました。新しい問題は足していません。設定も変えていません。</p>
 <p>暗記よりずっとあとに、初めて見る問題が解けるようになる。この現象は<a href="https://arxiv.org/abs/2201.02177">2022年の論文</a>で報告され、<b>グロッキング</b>（<span lang="en">grokking</span>）と名づけられました。</p>
 <details class="more"><summary>もっと詳しく：誤差で見ると</summary>
@@ -767,7 +767,7 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#wa">次は14章：解けるようになったAIの、中を見る</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>14. 解けるように<wbr>なったAIの、<wbr>中を見る</h2><span class="n">ステップ67〜70</span></summary><div class="here" id="wa"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li aria-current=true><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li aria-current=true><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>128個の数の中に、数字がどんな形で並んでいたか。</p>
 <h3 id="kage"><span class="no">ステップ67</span> 128個の数を、<wbr>平面の点として<wbr>見る</h3>
 <p class="tatoe"><b class="lab">たとえ</b>立体の置物に光を当てて、壁の影を見ます。向きを選ぶと、形がよく分かります。</p>
@@ -778,22 +778,22 @@ th{word-break:keep-all}
 <p class="owari"><b class="lab">ここまでで分かったこと</b>数がいくつ並んでいても、内積を2回取れば、平面の点として見られます。</p>
 <h3 id="wadeta"><span class="no">ステップ68</span> 0から112までが、<wbr>輪に<wbr>並んでいた</h3>
 <p class="tatoe"><b class="lab">たとえ</b>ばらばらに置いたビーズが、いつのまにか首飾りの形に並んでいたようなものです。</p>
-<figure><p class="ft">トケイの埋め込みを、3つの平面に写した</p><p class="now" id="now" aria-live="off"></p>
+<figure><p class="ft">ワカルの埋め込みを、3つの平面に写した</p><p class="now" id="now" aria-live="off"></p>
 <div class="rings" id="rings"></div>
-<div class="ctl"><button type="button" class="main" id="play">再生</button><input type="range" id="t" min="0" step="1" value="0" aria-label="学習した回数"></div><p class="kind">トケイを測った値</p><figcaption>点が数字、線は、その輪で隣り合う数字を結んだもの。写す向きは、学習を終えたトケイで決め、どの時点も同じ向きに写しています。0が右、左回りになるように回して描きました。橙の印が0です。「4回転」の意味は、次のステップで説明します。</figcaption></figure>
-<p>「再生」を押すと、でたらめだった点が、輪になっていく様子が見られます。<a href="#ten">6章</a>では、人が数字を輪の上に置きました。トケイには、輪も角度も教えていません。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイは、数字を輪の上の点として持つようになっていました。</p>
+<div class="ctl"><button type="button" class="main" id="play">再生</button><input type="range" id="t" min="0" step="1" value="0" aria-label="学習した回数"></div><p class="kind">ワカルを測った値</p><figcaption>点が数字、線は、その輪で隣り合う数字を結んだもの。写す向きは、学習を終えたワカルで決め、どの時点も同じ向きに写しています。0が右、左回りになるように回して描きました。橙の印が0です。「4回転」の意味は、次のステップで説明します。</figcaption></figure>
+<p>「再生」を押すと、でたらめだった点が、輪になっていく様子が見られます。<a href="#ten">6章</a>では、人が数字を輪の上に置きました。ワカルには、輪も角度も教えていません。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルは、数字を輪の上の点として持つようになっていました。</p>
 <h3 id="hayasa"><span class="no">ステップ69</span> 輪ごとに、<wbr>回る速さが<wbr>違う</h3>
 <p class="tatoe"><b class="lab">たとえ</b>時計の短針は1日に2回り、長針は24回りします。同じ時間でも、進む角度が違います。</p>
-<p>0から112まで数えて0に戻るあいだに、<math><mrow><mi>k</mi></mrow></math> 回りする輪を、「<math><mrow><mi>k</mi></mrow></math> 回転の輪」と呼びます。トケイの輪は、4回転、13回転、28回転の3つでした。</p>
+<p>0から112まで数えて0に戻るあいだに、<math><mrow><mi>k</mi></mrow></math> 回りする輪を、「<math><mrow><mi>k</mi></mrow></math> 回転の輪」と呼びます。ワカルの輪は、4回転、13回転、28回転の3つでした。</p>
 <div class="calc"><p class="lab">手計算：4回転の輪で、数字が1つ進むときの角度</p><p class="lhs">角度</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>360</mn><mo>×</mo><mn>4</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why">4回りぶんの角度を、113個に分ける</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1440</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why"></span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>12.74</mn></mrow></math></span><span class="why">約13度ずつ進む</span></div></div>
 <div class="pair"><p class="lab">式：上が数字、下が文字</p><div class="pg" style="grid-template-columns:minmax(0,1fr) repeat(14,auto) minmax(0,1fr)"><span class="up" style="grid-row:1;grid-column:1/15"><math><mrow><mi>ω</mi></mrow></math><span>1つ進むときの角度（オメガ）</span></span><span class="ul" style="grid-row:2/3;grid-column:14"></span><span class="up" style="grid-row:2;grid-column:1/11"><math><mrow><mi>P</mi></mrow></math><span>1周の長さ</span></span><span class="nu" style="grid-row:3;grid-column:2/span 2"><math><mrow><mn>360</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:2/span 2"><math><mrow><mn>360</mn></mrow></math></span><span class="nu" style="grid-row:3;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:4/span 2"><math><mrow><mo>×</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:6/span 2"><math><mrow><mn>4</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:6/span 2"><math><mrow><mi>k</mi></mrow></math></span><span class="nu" style="grid-row:3;grid-column:8/span 2"><math><mrow><mo>÷</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:8/span 2"><math><mrow><mo>÷</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:10/span 2"><math><mrow><mn>113</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:10/span 2"><math><mrow><mi>P</mi></mrow></math></span><span class="nu" style="grid-row:3;grid-column:12/span 2"><math><mrow><mo>≒</mo></mrow></math></span><span class="le" style="grid-row:4;grid-column:12/span 2"><math><mrow><mo>=</mo></mrow></math></span><span class="nu" style="grid-row:3;grid-column:14/span 2"><math><mrow><mn>12.74</mn></mrow></math></span><span class="le" style="grid-row:4;grid-column:14/span 2"><math><mrow><mi>ω</mi></mrow></math></span><span class="dn" style="grid-row:5;grid-column:7/-1"><math><mrow><mi>k</mi></mrow></math><span>何回りするか</span></span></div></div>
-<figure><p class="ft">4回転の輪。0から30、100から17は、同じ向きに同じだけ回る</p><div style="max-width:300px;margin:0 auto"><canvas id="r1" role="img" aria-label="学習を終えたトケイの4回転の輪。0、30、100、17の場所に印がある"></canvas></div><p class="kind">トケイを測った値</p></figure>
+<figure><p class="ft">4回転の輪。0から30、100から17は、同じ向きに同じだけ回る</p><div style="max-width:300px;margin:0 auto"><canvas id="r1" role="img" aria-label="学習を終えたワカルの4回転の輪。0、30、100、17の場所に印がある"></canvas></div><p class="kind">ワカルを測った値</p></figure>
 <p>0から30へも、100から17へも（130は、113を引くと17）、数字は30進みます。計算では、次の角度だけ回るはずです。</p>
 <div class="calc"><p class="lab">手計算：4回転の輪で、数字が30進むときの角度</p><p class="lhs">回る角度</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>12.74</mn><mo>×</mo><mn>30</mn></mrow></math></span><span class="why">1つぶんの角度の30倍</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>382.2</mn></mrow></math></span><span class="why">かけた</span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">向きの変化</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>382.2</mn><mo>−</mo><mn>360</mn></mrow></math></span><span class="why">1回りぶんは、元の向きに戻る</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>22.2</mn></mrow></math></span><span class="why">約22度</span></div></div>
 <p>図の点から測ると、0から30までは24度、100から17までは21度の回転でした。3つの輪の全部の点でならすと、等間隔に並んだ場合の角度からのずれは、約1.2度です。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイの中には、速さの違う輪が3つありました。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルの中には、速さの違う輪が3つありました。</p>
 <h3 id="hayakute"><span class="no">ステップ70</span> 何回りしても、<wbr>答えの向きは<wbr>同じ</h3>
 <p class="tatoe"><b class="lab">たとえ</b>5倍の速さで回る時計でも、12時間たてば、ちょうど5回りして元の向きに戻ります。</p>
 <p>12時間の時計に、5回転の輪を使ってみます。1時間で進む角度は、<math><mrow><mn>30</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>150</mn></mrow></math> 度です。</p>
@@ -803,7 +803,7 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#kasaneru">次は15章：なぜ、輪が3つも要るのか</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>15. なぜ、<wbr>輪が<wbr>3つも要るのか</h2><span class="n">ステップ71〜75</span></summary><div class="here" id="kasaneru"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li aria-current=true><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li aria-current=true><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>速さの違う輪を重ねると、正解だけが高く残るしくみ。</p>
 <h3 id="sacos"><span class="no">ステップ71</span> 点数は、<wbr>角度の差で<wbr>決まる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>2本の時計の針が重なるほど高い点、反対を向くほど低い点をつけます。</p>
@@ -819,7 +819,7 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算</p><p class="lhs">進む回り数</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>4</mn><mo>×</mo><mn>28</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why">113進むと4回り</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>112</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why">1回りに、ほんの少し足りない</span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>0.99</mn></mrow></math></span><span class="why"></span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">残りの角度</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>360</mn><mo>−</mo><mn>360</mn><mo>×</mo><mn>112</mn><mo>÷</mo><mn>113</mn></mrow></math></span><span class="why">1回りまでの残り</span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>3.19</mn></mrow></math></span><span class="why">約3度しか違わない</span></div></div>
 <div class="calc"><p class="lab">手計算</p><p class="lhs">45時の点数</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mi>cos</mi><mo>&#8289;</mo><mn>3.19</mn><mo>°</mo></mrow></math></span><span class="why">差のcos</span></div><div class="ln"><span class="rel">≒</span><span class="ex"><math><mrow><mn>0.998</mn></mrow></math></span><span class="why">正解の1と、ほとんど同じ</span></div></div>
-<figure><p class="ft">4回転の輪だけの点数。17時のほかにも、高い山がある</p><div class="draw" id="wave1"></div><p class="kind">式から計算した図。トケイを測った物ではありません</p></figure>
+<figure><p class="ft">4回転の輪だけの点数。17時のほかにも、高い山がある</p><div class="draw" id="wave1"></div><p class="kind">式から計算した図。ワカルを測った物ではありません</p></figure>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>輪が1つだと、正解と、別の候補を、はっきり区別できません。</p>
 <h3 id="kasane"><span class="no">ステップ73</span> 速さの違う輪の<wbr>点数を、<wbr>足す</h3>
 <p class="tatoe"><b class="lab">たとえ</b>物理の干渉と同じです。山と山がそろう所は強くなり、山と谷が重なる所は弱くなります。</p>
@@ -831,7 +831,7 @@ th{word-break:keep-all}
 <p><math><mrow><mi>j</mi></mrow></math> は正解からいくつ離れているか（45時なら28）、<math><mrow><msub><mi>ω</mi><mn>1</mn></msub></mrow></math> と <math><mrow><msub><mi>ω</mi><mn>2</mn></msub></mrow></math> は、それぞれの輪で1つ進むときの角度です。正解は <math><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow></math> なので、どの輪でも1です。</p>
 <figure><p class="ft">輪を1つ、2つ、3つと重ねる。ボタンで切り替え</p><div class="seg" id="wseg" role="group" aria-label="重ねる輪の数"><button type="button" aria-pressed="true">輪1つ</button><button type="button" aria-pressed="false">輪2つ</button><button type="button" aria-pressed="false">輪3つ</button></div>
 <div id="waves"></div>
-<p class="out" id="wout" aria-live="polite"></p><p class="kind">式から計算した図。トケイを測った物ではありません</p><figcaption>足したあと、輪の数で割っています。</figcaption></figure>
+<p class="out" id="wout" aria-live="polite"></p><p class="kind">式から計算した図。ワカルを測った物ではありません</p><figcaption>足したあと、輪の数で割っています。</figcaption></figure>
 <p>2番目に高い候補の点数は、輪が1つで0.998、2つで0.938、3つで0.761です（2つと3つのときの2番目は、45時とは別の候補です）。正解の1との差が開いていきます。</p>
 <details class="more"><summary>もっと詳しく：輪が1つでも、正解がいちばん高いのは確かか</summary>
 <p>点数がちょうど1になるのは、<math><mrow><mi>k</mi><mo>×</mo><mi>j</mi></mrow></math> が113で割り切れるときだけです。113は素数なので、<math><mrow><mi>k</mi></mrow></math> が1から112なら、<math><mrow><mi>j</mi></mrow></math> が113で割り切れるしかありません。候補は0から112までなので、それは正解だけです。</p>
@@ -844,24 +844,24 @@ th{word-break:keep-all}
 <div class="calc"><p class="lab">手計算：2つ目の数</p><p class="lhs">2つ目</p><div class="ln"><span class="rel"></span><span class="ex"><math><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">波の並びの2つ目は −1</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2</mn><mo>+</mo><mn>1</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">1つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></math></span><span class="why">2つ目のかけ算</span></div><div class="ln"><span class="rel">=</span><span class="ex"><math><mrow><mn>1</mn></mrow></math></span><span class="why">元の1</span></div></div>
 <p>113個の数の並びも、同じように分けられます。平らな分と、0から112までのあいだに1回、2回、……56回くり返す波です。くり返す回数ごとに、<math><mrow><mi>cos</mi><mo>&#8289;</mo></mrow></math> の波と <math><mrow><mi>sin</mi><mo>&#8289;</mo></mrow></math> の波が1つずつあります。この2つを横と縦にすると、前の章の「<math><mrow><mi>k</mi></mrow></math> 回転の輪」になります。波ごとの量は、内積で1通りに決まります。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>113個の数の並びは、平らな分と、1回転から56回転までの波に、過不足なく分けられます。</p>
-<h3 id="syuturyoku"><span class="no">ステップ75</span> トケイの出口にも、<wbr>同じ速さの波が<wbr>あった</h3>
+<h3 id="syuturyoku"><span class="no">ステップ75</span> ワカルの出口にも、<wbr>同じ速さの波が<wbr>あった</h3>
 <p class="tatoe"><b class="lab">たとえ</b>オーケストラの録音を、音の高さごとに分けて、どの高さの音がどれだけ入っているかを調べます。</p>
-<p>全12,769問について、トケイが出した113個の点数を集めました。その点数が問題ごとに変わる分（ばらつき）を、波に分けました。取り出したのは、<math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> だけで決まり、4、13、28、56回転する波です。</p>
+<p>全12,769問について、ワカルが出した113個の点数を集めました。その点数が問題ごとに変わる分（ばらつき）を、波に分けました。取り出したのは、<math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> だけで決まり、4、13、28、56回転する波です。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="出口の点数を調べた結果"><table><tr><th>調べたこと</th><th>結果</th></tr><tr><td>点数のばらつきのうち、この4つの波で説明できる割合</td><td>99.2%</td></tr><tr><td>この4つの波だけを残したときの、隠した問題の正解率</td><td>100%</td></tr><tr><td>この4つの波だけを消したときの正解率</td><td>2.3%</td></tr></table></div>
 <p>56回転の波は、埋め込みの中にも弱く入っていました（ばらつきの3.1%）。はっきりした輪は、4、13、28回転の3つです。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="測ったことと、論文の説明"><table><tr><th>話</th><th>どこから来たか</th></tr><tr><td>出口の点数は、ほとんどが <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> で決まる波でできている</td><td><b>トケイで測った</b></td></tr><tr><td>波を重ねると、正解だけが高く残る</td><td><b>計算</b>。この章の前のステップで確かめた</td></tr><tr><td>Attentionと曲げる計算で、加法定理のかけ算をしている</td><td><b>論文の説明</b>。<a href="https://arxiv.org/abs/2301.05217">ナンダら（2023年）</a>が、自分たちのAIを調べて示した</td></tr><tr><td>トケイの途中の段も、論文と同じ手順で動いている</td><td><b>確かめていない</b></td></tr></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="測ったことと、論文の説明"><table><tr><th>話</th><th>どこから来たか</th></tr><tr><td>出口の点数は、ほとんどが <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> で決まる波でできている</td><td><b>ワカルで測った</b></td></tr><tr><td>波を重ねると、正解だけが高く残る</td><td><b>計算</b>。この章の前のステップで確かめた</td></tr><tr><td>Attentionと曲げる計算で、加法定理のかけ算をしている</td><td><b>論文の説明</b>。<a href="https://arxiv.org/abs/2301.05217">ナンダら（2023年）</a>が、自分たちのAIを調べて示した</td></tr><tr><td>ワカルの途中の段も、論文と同じ手順で動いている</td><td><b>確かめていない</b></td></tr></table></div>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>入り口の輪と、出口の波は測れました。あいだの計算の手順は、論文の説明を借りています。</p>
 <p class="ends" data-chrome><a class="open" href="#nuku">次は16章：輪を本当に使っているのか</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>16. 輪を<wbr>本当に<wbr>使っているのか</h2><span class="n">ステップ76〜78</span></summary><div class="here" id="nuku"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li aria-current=true><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li aria-current=true><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>輪がたまたまあるだけなのか、答えを出すのに使われているのか。</p>
 <h3 id="nuite"><span class="no">ステップ76</span> 輪だけを<wbr>抜いて、<wbr>解かせてみる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>機械の部品を1つ外して止まれば、その部品を使っていたと分かります。</p>
-<p>学習を終えたトケイの埋め込みを波に分け、3つの輪（4、13、28回転の波）だけを引き算で消して、隠した問題を解かせました。逆に、輪と平らな分だけを残して、ほかを全部消すこともしました。「＝」の行と、ほかの段のつまみは、変えていません。</p>
-<figure><p class="ft">輪を抜いた時と、輪だけ残した時</p><div class="cut" id="cut"></div><p class="kind">トケイを測った値</p><figcaption>小さい図は、手を加えたあとの埋め込み。棒は、隠した問題の正解率です。</figcaption></figure>
+<p>学習を終えたワカルの埋め込みを波に分け、3つの輪（4、13、28回転の波）だけを引き算で消して、隠した問題を解かせました。逆に、輪と平らな分だけを残して、ほかを全部消すこともしました。「＝」の行と、ほかの段のつまみは、変えていません。</p>
+<figure><p class="ft">輪を抜いた時と、輪だけ残した時</p><div class="cut" id="cut"></div><p class="kind">ワカルを測った値</p><figcaption>小さい図は、手を加えたあとの埋め込み。棒は、隠した問題の正解率です。</figcaption></figure>
 <p>輪を抜くと、正解率は100%から0.9%に落ちました。当てずっぽうと同じです。輪だけを残すと、100%のままでした。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイは、輪を使って答えています。埋め込みは、輪と平らな分だけで足りました。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルは、輪を使って答えています。埋め込みは、輪と平らな分だけで足りました。</p>
 <h3 id="taisyo"><span class="no">ステップ77</span> 何を<wbr>抜いても<wbr>壊れるわけではない</h3>
 <p class="tatoe"><b class="lab">たとえ</b>薬を試すときは、薬の入っていない錠剤も試して、比べます。</p>
 <p>輪とは別の速さの波を、くじ引きで3つ選んで抜きました。10通り試した正解率の平均は100%で、落ちませんでした。</p>
@@ -872,13 +872,13 @@ th{word-break:keep-all}
 <p class="owari"><b class="lab">ここまでで分かったこと</b>別の波を抜いても壊れず、輪を抜いたときに壊れました。</p>
 <h3 id="ikutu"><span class="no">ステップ78</span> 1つでは足りず、<wbr>3つで<wbr>満点になる</h3>
 <p class="tatoe"><b class="lab">たとえ</b>3本足の椅子は、2本では安定しません。</p>
-<figure><p class="ft">残した輪の数と、隠した問題の正解率</p><div class="scroll" tabindex="0" role="region" aria-label="残した輪の数と正解率"><table><tr><th>残した輪</th><th>隠した問題の正解率</th></tr><tr><td>1つ</td><td>4.4%〜6.4%</td></tr><tr><td>2つ</td><td>19%〜42%</td></tr><tr><td>3つ</td><td>100%</td></tr></table></div><p class="kind">トケイを測った値</p><figcaption>1つと2つは、どの輪を残すかで3通りあります。</figcaption></figure>
-<p><a href="#kasaneru">15章</a>の図では、輪が1つでも、正解がわずかに高く残りました。トケイでは、1つにすると、ほとんど解けません。残りの段のつまみが、3つの輪がそろっている前提で決まっているからだと考えられますが、確かめてはいません。</p>
-<p class="owari"><b class="lab">ここまでで分かったこと</b>トケイは、3つの輪を合わせて使っていました。</p>
+<figure><p class="ft">残した輪の数と、隠した問題の正解率</p><div class="scroll" tabindex="0" role="region" aria-label="残した輪の数と正解率"><table><tr><th>残した輪</th><th>隠した問題の正解率</th></tr><tr><td>1つ</td><td>4.4%〜6.4%</td></tr><tr><td>2つ</td><td>19%〜42%</td></tr><tr><td>3つ</td><td>100%</td></tr></table></div><p class="kind">ワカルを測った値</p><figcaption>1つと2つは、どの輪を残すかで3通りあります。</figcaption></figure>
+<p><a href="#kasaneru">15章</a>の図では、輪が1つでも、正解がわずかに高く残りました。ワカルでは、1つにすると、ほとんど解けません。残りの段のつまみが、3つの輪がそろっている前提で決まっているからだと考えられますが、確かめてはいません。</p>
+<p class="owari"><b class="lab">ここまでで分かったこと</b>ワカルは、3つの輪を合わせて使っていました。</p>
 <p class="ends" data-chrome><a class="open" href="#sodatu">次は17章：急に解けたのか、少しずつだったのか</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>17. 急に<wbr>解けたのか、<wbr>少しずつだったのか</h2><span class="n">ステップ79〜80</span></summary><div class="here" id="sodatu"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li aria-current=true><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li aria-current=true><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>正解率が急に上がる前に、中で何が進んでいたか。</p>
 <h3 id="wariai2"><span class="no">ステップ79</span> 埋め込みのうち、<wbr>輪が占める<wbr>割合を測る</h3>
 <p class="tatoe"><b class="lab">たとえ</b>庭の草を全部集めて、そのうち何割が芝生かを量ります。</p>
@@ -891,21 +891,21 @@ th{word-break:keep-all}
 <figure><p class="ft">上が正解率、下が輪の割合。横の回数はそろえてある</p><p class="now"><i class="sq" style="display:inline-block;background:var(--s2)"></i> 隠した問題の正解率</p>
 <div class="plot" id="u1" tabindex="0" role="img" aria-label="隠した問題の正解率。4000回では低く、そのあと急に上がる"></div>
 <p class="now" style="margin-top:16px"><i class="sq" style="display:inline-block;background:var(--s1)"></i> 埋め込みのうち、輪の割合</p>
-<div class="plot" id="u2" tabindex="0" role="img" aria-label="輪の割合。4000回までに少しずつ増え、最後は9割をこえる"></div><p class="kind">トケイを測った値</p></figure>
+<div class="plot" id="u2" tabindex="0" role="img" aria-label="輪の割合。4000回までに少しずつ増え、最後は9割をこえる"></div><p class="kind">ワカルを測った値</p></figure>
 <div class="scroll" tabindex="0" role="region" aria-label="正解率と輪の割合"><table><tr><th>学習した回数</th><th>正解率</th><th>輪の割合</th></tr><tr><td>0回</td><td>0.9%</td><td>5.9%</td></tr><tr><td>1,000回</td><td>3.3%</td><td>13%</td></tr><tr><td>4,000回</td><td>9.6%</td><td>22%</td></tr><tr><td>6,800回</td><td>99%</td><td>54%</td></tr><tr><td>10,000回</td><td>100%</td><td>94%</td></tr></table></div>
 <p>4,000回での正解率は、まだ9.6%です。それでも、輪の割合は5.9%から22%まで増えていました。解けるようになったあとも輪の割合は増え、最後は94%になりました。</p>
-<p>どの3つの輪を見るかは、学習を終えたトケイを見て決めました。途中で「この輪が育つ」と言い当てたわけではありません。</p>
+<p>どの3つの輪を見るかは、学習を終えたワカルを見て決めました。途中で「この輪が育つ」と言い当てたわけではありません。</p>
 <p class="owari"><b class="lab">ここまでで分かったこと</b>外からは急に見えても、中の輪は、正解率が上がる前から少しずつ育っていました。</p>
 <p class="ends" data-chrome><a class="open" href="#ryo">次は18章：見せる問題の数を変えると</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>18. 見せる問題の数を<wbr>変えると</h2><span class="n">ステップ81</span></summary><div class="here" id="ryo"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li aria-current=true><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li aria-current=true><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>見せる問題を増やすと、解けるようになる時期がどう変わるか。</p>
 <h3 id="ryoo"><span class="no">ステップ81</span> たくさん見せるほど、<wbr>早く<wbr>解けた</h3>
 <p class="tatoe"><b class="lab">たとえ</b>例文をたくさん読んだほうが、言葉の使い方の決まりに早く気づきそうです。</p>
 <p>見せる割合を6通りにして、3体ずつ、合わせて18体を育てました。</p>
 <figure><p class="ft">見せる割合と、99%をこえるまでの回数</p><div class="legend"><span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="5" fill="var(--s1)"/></svg> 99%をこえた回数</span><span><svg width="12" height="12" style="display:inline;width:12px;vertical-align:-1px"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--s2)" stroke-width="2"/></svg> ここで打ち切った（まだ解けない）</span></div>
-<div class="plot" id="c3"></div><p class="kind">トケイを測った値</p><figcaption>点1つがAI 1体。上にあるほど、時間がかかっています。縦の目盛りは、1つ上がるごとに2倍になります。</figcaption></figure>
+<div class="plot" id="c3"></div><p class="kind">ワカルを測った値</p><figcaption>点1つがAI 1体。上にあるほど、時間がかかっています。縦の目盛りは、1つ上がるごとに2倍になります。</figcaption></figure>
 <details class="more"><summary>もっと詳しく：数字の表</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="教える量と分かるまでの回数"><table id="tbl"></table></div>
 </details>
@@ -915,23 +915,23 @@ th{word-break:keep-all}
 <p class="ends" data-chrome><a class="open" href="#mada">次は19章：まだ分からないこと</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>19. まだ<wbr>分からないこと</h2></summary><div class="here" id="mada"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li aria-current=true><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li aria-current=true><a href="#mada">まだ分からないこと</a></li><li><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>この実験からは言えないこと。</p>
 <ul>
-<li><b>あいだの段の計算の手順。</b>加法定理のかけ算を、トケイのどのつまみがどう作っているかは、確かめていません。</li>
-<li><b>輪が、急に解けた原因なのか。</b>輪は先に育っていましたが、先に起きたことが原因とは限りません。途中のトケイから輪を抜く実験は、していません。</li>
+<li><b>あいだの段の計算の手順。</b>加法定理のかけ算を、ワカルのどのつまみがどう作っているかは、確かめていません。</li>
+<li><b>輪が、急に解けた原因なのか。</b>輪は先に育っていましたが、先に起きたことが原因とは限りません。途中のワカルから輪を抜く実験は、していません。</li>
 <li><b>忘れる力が、必ず要るのか。</b>切ったAIは解けませんでしたが、続けたのは長くて13,100回です。</li>
 <li><b>いつ解けるかを、前もって当てられるか。</b>輪の割合から時期を予告する実験は、していません。</li>
-<li><b>会話するAIも、同じように賢くなるのか。</b>トケイは足し算だけの小さいAIです。同じしくみが大きいAIにもあるとは、言えません。</li>
+<li><b>会話するAIも、同じように賢くなるのか。</b>ワカルは足し算だけの小さいAIです。同じしくみが大きいAIにもあるとは、言えません。</li>
 </ul>
 <p>グロッキングも、中に輪ができることも、論文ですでに報告されています。この実験は新しい発見ではなく、手元で一から作り直して、同じことが起きるのを確かめたものです。</p>
 <p class="ends" data-chrome><a class="open" href="#buntan">次は20章：誰が、何をしたか</a><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
 <details class="ch"><summary><h2>20. 誰が、<wbr>何を<wbr>したか</h2></summary><div class="here" id="buntan"></div>
-<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>トケイの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li aria-current=true><a href="#buntan">分担</a></li></ol></div>
+<div class="map" role="navigation" aria-label="全体の地図" data-chrome><p><span>学び方</span><span>ワカルの計算</span><b>分かったこと</b></p><ol><li><a href="#okita">起きたこと</a></li><li><a href="#wa">頭の中の輪</a></li><li><a href="#kasaneru">輪を重ねる</a></li><li><a href="#nuku">輪を抜く</a></li><li><a href="#sodatu">先に育つ輪</a></li><li><a href="#ryo">教える量</a></li><li><a href="#mada">まだ分からないこと</a></li><li aria-current=true><a href="#buntan">分担</a></li></ol></div>
 <p class="gain"><b class="lab">この章で分かること</b>人が決めたことと、AIが作った物。</p>
 <p><b>武者野さん</b>が決めたのは、方向です。小さいAIで、「なぜ賢くなるのか」を見せることを軸にする、と決めました。</p>
-<p><b>Claude</b>（AI）が作ったのは、手を動かす部分です。トケイのコード、学習と測定、実験ページ、そしてこの説明を作りました。</p>
+<p><b>Claude</b>（AI）が作ったのは、手を動かす部分です。ワカルのコード、学習と測定、実験ページ、そしてこの説明を作りました。</p>
 <p>武者野さんが自分で考えたことや感想は、ノートの表紙に本人が書きます。このページには入っていません。</p>
 <p class="ends" data-chrome><a class="shut" href="#list">この章を閉じて、一覧へ戻る</a></p>
 </details>
@@ -941,8 +941,8 @@ th{word-break:keep-all}
 <tr><th>このページの言い方</th><th>正式な用語</th><th>ひとこと</th></tr>
 <tr><td>つまみ</td><td>パラメータ、重み（<span lang="en">parameter, weight</span>）</td><td>学習で変わる数 <math><mrow><mi>w</mi></mrow></math></td></tr>
 <tr><td>誤差 <math><mrow><mi>L</mi></mrow></math></td><td>損失（<span lang="en">loss</span>）</td><td>小さくしたい数</td></tr>
-<tr><td>傾きと反対へ動かす</td><td>勾配降下法（<span lang="en">gradient descent</span>）</td><td>トケイでは、その改良版を使った</td></tr>
-<tr><td>学習した回数</td><td>ステップ（<span lang="en">step</span>）</td><td>トケイでは、見せる問題を全部解いて1回。このページの「ステップ1」などの番号とは、別の意味</td></tr>
+<tr><td>傾きと反対へ動かす</td><td>勾配降下法（<span lang="en">gradient descent</span>）</td><td>ワカルでは、その改良版を使った</td></tr>
+<tr><td>学習した回数</td><td>ステップ（<span lang="en">step</span>）</td><td>ワカルでは、見せる問題を全部解いて1回。このページの「ステップ1」などの番号とは、別の意味</td></tr>
 <tr><td>見せた問題</td><td>訓練データ（<span lang="en">training data</span>）</td><td>学習に使う</td></tr>
 <tr><td>初めて見る問題、隠した問題</td><td>テストデータ（<span lang="en">test data</span>）</td><td>試験にだけ使う</td></tr>
 <tr><td>暗記</td><td>過学習（<span lang="en">overfitting</span>）</td><td>見せた問題だけできる状態</td></tr>
@@ -957,7 +957,7 @@ th{word-break:keep-all}
 <tr><td>動かす幅</td><td>学習率（<span lang="en">learning rate</span>）</td><td>1回にどれだけ動かすか。<math><mrow><mi>η</mi></mrow></math></td></tr>
 <tr><td>うしろから傾きを伝える</td><td>誤差逆伝播（<span lang="en">backpropagation</span>）</td><td>全部のつまみの傾きを出す手順</td></tr>
 <tr><td>探し物・名札・中身</td><td><span lang="en">Query, Key, Value</span></td><td>情報を集めるときの3つの並び</td></tr>
-<tr><td>曲げる計算</td><td>活性化関数（<span lang="en">activation function</span>）</td><td>トケイではReLU</td></tr>
+<tr><td>曲げる計算</td><td>活性化関数（<span lang="en">activation function</span>）</td><td>ワカルではReLU</td></tr>
 <tr><td>曲げて、かけ算を作る段</td><td>MLP（<span lang="en">multilayer perceptron</span>）</td><td>混ぜて、曲げて、また混ぜる</td></tr>
 </table></div>
 <h3>出典</h3>
