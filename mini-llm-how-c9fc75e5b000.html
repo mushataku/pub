@@ -57,6 +57,7 @@ figure{margin:24px 0 28px}
 .sum{width:100%;font-size:1rem}.sum th{font-weight:700}.sum td,.sum th{padding:10px 12px 10px 0;vertical-align:top}
 .links{display:flex;flex-wrap:wrap;gap:12px}.links a{display:inline-block;min-height:44px;padding:10px 16px;line-height:1.4;border:1px solid var(--btn);border-radius:8px;font-weight:700;text-decoration:none}
 a:focus-visible,h2:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.scroll+p{margin-top:1.1em}
 .small{font-size:.875rem;line-height:1.7;color:var(--sub)}
 .talk{margin:24px 0 0;max-width:36em}
 .talk .add{border-color:transparent;background:none;color:var(--btn);padding:8px 0;font-size:.9375rem;text-align:left}
@@ -156,7 +157,7 @@ main hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 <p>最初の疑問に戻ります。丸暗記していたAIが、途中から「分かる」ようになることは、ありました。ただし、数字を小さくする決まりを付けたときの話です。そのとき中では、教えてもいない輪ができていました。</p>
 <p>いちばんおもしろいのは、ここです。</p>
 <div class="scroll" data-fig="表: 2つの満点の比べ" data-late tabindex="0" role="region" aria-label="200回と7,200回の比べ"><table class="sum"><tr><th></th><th>200回</th><th>7,200回</th></tr><tr><th>練習問題</th><td>100%</td><td>100%</td></tr><tr><th>初めて見る問題</th><td>1.5%</td><td>100%</td></tr><tr><th>中身</th><td>丸暗記</td><td>輪で解く</td></tr></table></div>
-<p style="margin-top:1.1em">練習問題の点数だけを見ていたら、この2つは同じ「満点のAI」です。200回で「もう伸びない」とやめていたら、輪ができることにも気づけませんでした。<b>同じ満点でも、中身はまったくの別物だった。</b>だから、中をのぞく意味があります。</p>
+<p>練習問題の点数だけを見ていたら、この2つは同じ「満点のAI」です。200回で「もう伸びない」とやめていたら、輪ができることにも気づけませんでした。<b>同じ満点でも、中身はまったくの別物だった。</b>だから、中をのぞく意味があります。</p>
 <h2>まだ<wbr>言えないこと</h2>
 <ul>
 <li>これは、とても小さいAIに、1種類の問題だけを解かせた結果です。ChatGPTの中でも同じことが起きているとは、まだ言えません。</li>
@@ -250,6 +251,8 @@ const norm=s=>s.replace(/\s/g,''),mark=s=>norm(s.normalize('NFKC'));
 // 図・クイズ・表・下の帯は、本文では1行の目印で指す。名前は story.html の data-fig
 const figs=new Map([...main.querySelectorAll('[data-fig]')].map(e=>[mark(e.dataset.fig),e]));
 const orig={top:[...main.childNodes].filter(n=>n!==rest),rest:[...rest.childNodes]};
+// 見出しの折り返し位置（<wbr>）は Markdown に書けないので、最初の文と同じ文の見出しには story.html の物を使う
+const hinted=new Map([...orig.top,...orig.rest].filter(n=>/^H\d$/.test(n.nodeName)).map(n=>[n.textContent,[...n.childNodes].map(c=>c.cloneNode(true))]));
 const stash=make('div');stash.hidden=true;document.body.append(stash);  // 本文に無い図の置き場。図を描くコードが見失わないように
 const LINK=/^https:\/\/[^\s"<>]+$/;
 function inline(s){const out=[],re=/\*\*([^]+?)\*\*|~~([^]+?)~~|\*(?![\s*])([^*\n]+?)\*|\[([^\]\n]*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)/g;let at=0,m;
@@ -283,7 +286,7 @@ function render(md){const top=[],low=[],used=new Set;let out=top,small=false;
     if(c.t==='fig'){const k=mark(c.v),f=figs.get(k);
       if(!f||used.has(k)){push(make('p','nofig',f?`この目印は2つあります（2つ目には何も出ません）：${c.v}`:`この目印の図はありません：${c.v}`),c);continue}
       used.add(k);push(f,c);small||=f.matches('.links');if(f.id==='quiz')out=low}
-    else if(c.t==='h')push(phrase(wrap('h'+c.n,c.v)),c);
+    else if(c.t==='h'){const e=wrap('h'+c.n,c.v),h=!e.firstElementChild&&hinted.get(e.textContent);if(h)e.replaceChildren(...h.map(x=>x.cloneNode(true)));push(h?e:phrase(e),c)}
     else if(c.t==='hr')push(make('hr'),c);
     else if(c.t==='p')push(wrap('p',c.v,small?'small':''),c);
     else if(c.t==='quote')push(wrap('p',c.v,'ask'),c);
