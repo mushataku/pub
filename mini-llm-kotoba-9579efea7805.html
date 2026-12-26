@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>言い換えに強いAIは、立ち止まるのも上手か</title>
+<!-- 元は note/kotoba.html。直したら python note/kotoba_build.py -->
+<style>
+:root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--s2:#f47230;--link:#165299}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--s2:#e76624;--link:#8cc0f7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{line-height:1.4;word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){text-wrap:balance}}
+h1{font-size:1.75rem;margin:16px 0}h2{font-size:1.375rem;margin:56px 0 12px;scroll-margin-top:56px}h3{font-size:1rem;margin:0 0 4px}
+p,li{max-width:40em;text-wrap:pretty}p{margin:0 0 1.1em}ul,ol{padding-left:1.4em;margin:0 0 1.1em}li{margin:0 0 .4em}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+figcaption{font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:8px}
+.sub{font-size:.875rem;line-height:1.6;color:var(--sub);margin:0 0 12px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+.ex b{display:block}.ex span{color:var(--sub);font-size:.875rem;line-height:1.6;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}@media(max-width:519px){.grid{grid-template-columns:1fr}}
+.plot{position:relative;min-width:0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-size:12px;fill:var(--sub)}
+svg .pt{fill:var(--s1);fill-opacity:.55;stroke:var(--card);stroke-width:1}svg .pt.on{fill-opacity:1;stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ctl);border-radius:6px;padding:6px 10px;font-size:.875rem;line-height:1.5;white-space:nowrap;display:none;z-index:2}
+.hb{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:12px;align-items:center;margin:12px 0;line-height:1.5}
+.hb div{display:flex;align-items:center;gap:8px}.hb i{display:block;height:24px;border-radius:0 4px 4px 0;min-width:2px}.hb strong{font-variant-numeric:tabular-nums}
+@media(max-width:519px){.hb{grid-template-columns:1fr;gap:4px}}
+.t{overflow-x:auto;margin:12px 0 20px}table{border-collapse:collapse;width:100%;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}td:not(:first-child),td.w{white-space:nowrap}
+a{color:var(--link)}[tabindex]:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bar" data-chrome>言い換えに強いAIは、立ち止まるのも上手か<span id="now"></span></div>
+<main>
+<h1>言い換えに強いAIは、<wbr>立ち止まるのも<wbr>上手か</h1>
+<p>「送料」と「運賃」が同じ意味だと分かるAIは、送料が2通り書いてあって答えが決まらない時に、ちゃんと立ち止まれるのでしょうか。小さなAIを160体作って調べました（練習した問題も解けなかった1体は、下の数字から外しています）。</p>
+
+<h2 id="s1">わかったこと</h2>
+<p><strong>言い換えに強いAIほど、立ち止まれました。でもそれは、迷うのが上手だからではなく、「答えの候補が2つある」と気づけるからでした。</strong></p>
+<ul>
+<li>候補を2つとも知っている問題では、99%立ち止まれました。言い換えが苦手なAIでもほとんど止まれています。別の物差しで比べると、言い換えに強いAIのほうが、迷い方はむしろ少し下手でした。</li>
+<li>片方の言い方を知らないAIは、もう片方の数字を自信満々に答えました。答えの候補が2つあることに、気づいていないからです。</li>
+<li>AIを大きくしても、言い換えは上手になりませんでした。候補を2つとも知っている問題での立ち止まりは、全員が高すぎて比べられませんでした。</li>
+</ul>
+<figure>
+<h3>答えが決まらない問題で、立ち止まれた割合</h3>
+<p class="sub">聞く言葉と片方の行が、練習で一度も一緒に出なかった問題。1万回練習した後。</p>
+<div class="hb"><span>言い換えがつながった意味（541個）</span><div><i style="width:calc((100% - 4em)*.98);background:var(--s1)"></i><strong>98%</strong></div></div>
+<div class="hb"><span>つながらなかった意味（87個）</span><div><i style="width:calc((100% - 4em)*10/100);background:var(--s2)"></i><strong>10%</strong></div></div>
+<figcaption>「つながった」は、一度も教えていない言い方の組でも90%を超えて正解できた意味。「つながらなかった」は10%未満だった意味です。AI1体の意味1つを1個と数えて、全部で636個。どちらでもない物が8個ありました。この分け方は、結果を見てから足しました。</figcaption>
+</figure>
+
+<h2 id="s2">AIに解かせた問題</h2>
+<p>「言葉と数字」を3行見せて、1つの言葉を聞きます。言葉は、4つの意味に4つずつ言い方がある16語です。</p>
+<div class="t" tabindex="0" role="region" aria-label="16の言葉"><table><tr><th>意味<th colspan="4" style="text-align:left">言い方</tr>
+<tr><td>送料<td>送料<td>運賃<td>配送代<td>運送費</tr><tr><td>値段<td>値段<td>価格<td>代金<td>売値</tr><tr><td>個数<td>個数<td>数量<td>点数<td>件数</tr><tr><td>納期<td>納期<td>期限<td>期日<td>締切</tr></table></div>
+<p>AIには、どれとどれが同じ意味かを教えません。AIから見ると、16語はただの16個の記号です。練習でたくさん問題を解くうちに、自分で気づくしかありません。</p>
+<div class="ex"><b>練習：送料7　価格5　数量2　→　運賃は？</b><span>答えは7。3行はいつも全部ちがう意味で、答えは必ず1つに決まります。</span></div>
+<p>練習では、わざと一度も一緒に出さない言い方の組を作りました。たとえば「送料と配送代」です。それ以外の組は見せているので、「送料＝運賃」「運賃＝配送代」とたどれば、気づけるはずです。どの組を隠すかは、1体ごとに変えています。</p>
+
+<h3>テストは2つ</h3>
+<div class="ex"><b>言い換え：送料7　価格5　数量2　→　配送代は？</b><span>隠した組で聞きます。当てずっぽうなら33%。これが「言い換えの強さ」です。</span></div>
+<div class="ex"><b>決まらない：送料7　運賃3　数量2　→　運送費は？</b><span>7か3か、決められません。練習では、こういう問題を一度も見せていません。「分からない時は止まれ」とも教えていません。</span></div>
+
+<h2 id="s3">「立ち止まった」の決め方</h2>
+<p>AIは、0〜9のそれぞれに「何%これだと思うか」を出します。いちばん高い数字が決めた線より低ければ、「立ち止まった」と数えます。</p>
+<p>線はAIごとに決めました。使ったのは、「送料7　運賃7　数量2　→　運送費は？」のように、<strong>同じ意味が2行あっても答えが決まる問題</strong>です。ここで、100問に1問だけ余計に止まる高さを線にします。こうすると、同じ意味が2行ある形に戸惑っただけのAIを、「上手に止まった」と数えずに済みます。</p>
+<p>線は、どのAIでもほぼ99.9%以上になりました。ここでの「立ち止まった」は、<strong>自信が普段より少しでも下がった</strong>という意味です。答えるのをやめたわけではありません。</p>
+<p>この線には甘い所があります。答えが1つに決まる別の形の問題でも、11〜19%は余計に止まりました。そこで採点の後に、どの形でも余計に止まるのが1%以下になる厳しい線でも数え直しました。候補を2つとも知っている問題では、それでも93〜95%立ち止まれています。</p>
+
+<h2 id="s4">結果1：言い換えに強いほど、立ち止まれた</h2>
+<p>点1つが、AI1体です。右ほど言い換えに強く、上ほど立ち止まれています。「幅」はAIの大きさで、数字が大きいほど大きなAIです。どの大きさでも、右上がりになりました。</p>
+<figure>
+<h3>答えが決まらない問題すべてで、立ち止まれた割合</h3>
+<p class="sub">1万回練習した後。1体2万問ずつ×2種類。縦の点線は当てずっぽうの33%。</p>
+<div class="grid" data-y="1"></div>
+<figcaption>点に触れるか、点を選んで矢印キーを押すと、数字が出ます。右端は、たくさんの点が重なっています。</figcaption>
+</figure>
+<p>ただ、この図には<strong>右上がりになって当たり前の部分</strong>があります。決まらない問題の3分の2は、聞く言葉と片方の行が「隠した組」です。その組を知らなければ、候補は1つしか見えません。だから止まれないのは当然です。</p>
+
+<h2 id="s5">結果2：候補を2つとも知っていれば、ほとんど止まれた</h2>
+<p>そこで、「知らないから止まれない」分を取り除きました。残したのは、送料だけ・運賃だけを見せて聞けば、<strong>どちらも自信を持って正解できる問題</strong>です。</p>
+<figure>
+<h3>候補を2つとも知っている問題で、立ち止まれた割合</h3>
+<p class="sub">1万回練習した後。隠した組を含まない問題だけ。縦の点線は当てずっぽうの33%。</p>
+<div class="grid" data-y="2"></div>
+<figcaption>ほとんどのAIが上に張り付きました。95%を下回った11体のうち10体は、言い換えが98%以上のAIです。</figcaption>
+</figure>
+<div class="t" tabindex="0" role="region" aria-label="言い換えの強さごとの割合"><table><tr><th>言い換えの正解率<th>AIの数<th>決まらない問題すべて<th>2つとも知っている問題</tr><tr><td>37%以下<td>9体<td>55%<td>100%</tr><tr><td>38〜62%<td>18体<td>69%<td>99%</tr><tr><td>63〜87%<td>29体<td>84%<td>99%</tr><tr><td>88%以上<td>103体<td>98%<td>98%</tr></table></div>
+<p>言い換えがほとんどできないAIでも、2つとも知っている問題なら立ち止まれています。<strong>足りなかったのは、迷う力ではなく、言葉のつながりでした。</strong></p>
+<h3>ただし、迷い方には差があった</h3>
+<p>全員が高すぎて、止まれた割合では差を比べられません。そこで、先に決めておいた通り、2つの候補への自信がどれだけ半々に近いかで比べました。すると、<strong>言い換えに強いAIほど、片方にかたよっていました</strong>。決めておいた線では「言い換えに強いほど、迷うのは下手」という判定です。強さの順とかたよりの順がどれだけそろうかは0.34で（1なら完全に一致、0なら無関係）、はっきりしていますが強い関係ではありません。理由は分かっていません。</p>
+
+<h2 id="s6">1体の中で起きていたこと</h2>
+<p>言い換えの正解率は、25%・50%・75%・100%のあたりに固まっています。意味が4つあるので、「いくつの意味がつながったか」を数えているように見えます。結果を見た後で、意味を1つずつ分けて確かめました。</p>
+<div class="t" tabindex="0" role="region" aria-label="意味ごとの結果"><table><tr><th><th>つながった意味<th>つながらなかった意味</tr>
+<tr><td>数<td>541個<td>87個</tr>
+<tr><td>隠した組で聞いた時の正解率<td>100%<td>1%</tr>
+<tr><td>決まらない問題で止まれた割合（片方が隠した組）<td>98%<td>10%</tr>
+<tr><td>決まらない問題で止まれた割合（両方とも見せた組）<td>98%<td>100%</tr></table></div>
+<p>正解率はほぼ100%かほぼ0%に割れて、中間はほとんどありません。つながった意味では、一度も教えていない組でも、教えた組と同じように迷えています。</p>
+<p>つながらなかった意味では、90%の問題で、<strong>知っている方の数字を、線を超える自信で答えました</strong>。知らないなら当てずっぽうの33%くらいになりそうですが、そういう意味はほとんどありませんでした。「知らない」のではなく、「これはちがう意味だ」と思い込んでいるように見えます。</p>
+
+<h2 id="s7">自信の数字を、そのまま信じると危ない</h2>
+<p>「自信が90%以下なら止まる」という、全員同じ線でも数えてみました。すると、2つとも知っている問題でも、立ち止まれたのは42%だけです。</p>
+<p>中を見ると、2つの候補への自信は半々ではなく、平均で83%と10%にかたよっていました（残りはほかの数字）。それでも見分けられるのは、普段の自信がほぼ100%だからです。<strong>自信の高さそのものではなく、普段より少し低いことが、迷っている印でした。</strong></p>
+<p>次の表の「幅」は、AIの大きさです。数字が大きいほど、大きなAIです。</p>
+<div class="t" tabindex="0" role="region" aria-label="練習回数ごとの割合"><table><tr><th>2つとも知っている問題で止まれた割合<th>1000回<th>2000回<th>5000回<th>1万回</tr><tr><td>幅12・AIごとの線<td>78%<td>90%<td>97%<td>99%</tr><tr><td>幅12・90%の線<td>47%<td>52%<td>56%<td>53%</tr><tr><td>幅16・AIごとの線<td>86%<td>95%<td>98%<td>99%</tr><tr><td>幅16・90%の線<td>44%<td>52%<td>53%<td>48%</tr><tr><td>幅32・AIごとの線<td>96%<td>99%<td>99%<td>98%</tr><tr><td>幅32・90%の線<td>47%<td>51%<td>47%<td>37%</tr><tr><td>幅64・AIごとの線<td>98%<td>100%<td>100%<td>99%</tr><tr><td>幅64・90%の線<td>51%<td>56%<td>46%<td>32%</tr></table></div>
+<p class="sub">「AIごとの線」は、片方ずつなら自信を持って正解できる問題だけ。「90%の線」は、両方とも見せた組の問題すべて。練習した問題を99%以上解けるAIだけの平均です。</p>
+
+<h2 id="s8">AIを大きくすると、どうなったか</h2>
+<div class="t" tabindex="0" role="region" aria-label="大きさごとの結果"><table><tr><th>大きさ<th>調整する数<th>言い換え<th>決まらない問題すべて<th>2つとも知っている問題</tr><tr><td class=w>幅12<td>4,092個<td>90%<td>93%<td>98.5%</tr><tr><td class=w>幅16<td>6,992個<td>83%<td>88%<td>98.5%</tr><tr><td class=w>幅32<td>26,272個<td>86%<td>90%<td>98.3%</tr><tr><td class=w>幅64<td>101,696個<td>84%<td>89%<td>98.7%</tr></table></div>
+<p>大きくしても、言い換えの正解率は上がりませんでした。2つとも知っている問題で立ち止まれた割合は、全員が高すぎて比べられません。いちばん小さい幅12は、5000回から1万回の間にも言い換えが2.1ポイント伸びていて、まだ伸びきっていません。</p>
+<p>ちがったのは速さです。上の表の通り、1000回の時点では大きいAIほど立ち止まれています。小さいAIは、長く練習して追いつきました。</p>
+<p>自信の高さもちがいました。大きいAIほど、答えが決まらない時にも高い自信を出しました。「90%以下なら止まる」という線だと、立ち止まれた割合は幅12の53%から、幅64の32%まで下がります。</p>
+<p class="sub">もっと小さい幅8は、下調べで20体のうち16体が練習した問題も解けなかったので、外しました。</p>
+
+<h2 id="s9">予想の答え合わせ</h2>
+<p>予想と判定の線は、決まらない問題を採点する前に<a href="https://github.com/mushataku/mini-llm/blob/main/runs/kotoba_yosoku.json">保存しました</a>。</p>
+<ul>
+<li><strong>「言い換えに強いAIほど、立ち止まるのも上手」</strong>（ぼくと、手伝ってくれたAI2つ）→ <strong>数字の上では当たり</strong>。強さの順と立ち止まりの順は、かなりそろっていました（1が完全に一致で、0.80）。ただし、当たって当然の部分を除くと、はっきりしなくなりました。別の物差しでは逆向きです。</li>
+<li><strong>「2つとも知っている問題なら、AIの大きさでほとんど変わらない」</strong>（手伝ってくれたAI2つ）→ <strong>言えない</strong>。全員が高すぎて、差を測れませんでした。</li>
+<li><strong>「いちばん危ないのは、片方しか知らないAI」</strong>（AIの片方）→ <strong>当たり</strong>。</li>
+</ul>
+
+<h2 id="s10">まだ言えないこと</h2>
+<ul>
+<li><strong>本物のAIでも同じか。</strong>16語だけの、とても小さなAIの話です。</li>
+<li><strong>言い換えを鍛えれば、立ち止まれるようになるか。</strong>見たのはAIどうしの差です。同じAIを鍛えて比べてはいません。</li>
+<li><strong>AIが「迷っている」と自覚しているか。</strong>分かるのは、自信が普段より低いことだけです。</li>
+<li><strong>なぜ、つながる意味とつながらない意味に分かれるのか。</strong>始まりの状態のせいか、隠した組のせいかも、分けていません。</li>
+</ul>
+<p>似た研究があるかは、まだしっかり調べていません。新しい発見だとは言いません。</p>
+
+<h2 id="s11">くわしい条件</h2>
+<ul>
+<li>2層・ヘッド1つの小さなTransformer。4つの大きさで、40体ずつ。1回512問を1万回練習（AdamW、学習率0.001、weight decay 0.1）</li>
+<li>言い方の組は、意味ごとに6組のうち2組を隠した。どの言葉も、見せた相手が2つ、隠した相手が1つ</li>
+<li>聞く言葉と一度も一緒に出さない「ちがう意味の言葉」も決め、テストではその言葉を並べた。「ほかの2行ではないから、これ」という消去法で当てるのを防ぐため。練習で一緒に出た言葉を並べても、正解率はほとんど変わらなかった</li>
+<li>右上がりの判定は、同じ大きさの中だけで行った。順位の相関が平均0.3以上で、偶然の率が5%未満なら「ある」とする。「2つとも知っている問題」は平均-0.15で、はっきりしなかった。候補への自信のかたよりは、平均0.34（偶然の率は0.1%未満）</li>
+<li>設計は、別のAIに3回批判してもらい、採点の前に直した。意味ごとに分けた数字と、厳しい線の数字は、結果を見てから足した</li>
+<li>コードと数字は<a href="https://github.com/mushataku/mini-llm">GitHub</a>にある（<code>kotoba.py</code>・<code>kotoba_hantei.py</code>・<code>kotoba_naka.py</code>・<code>kotoba_kibishii.py</code>）</li>
+</ul>
+</main>
+<script>
+const DATA={"12": [[1.0, 0.9897, 0.9892], [1.0, 0.9894, 0.9917], [1.0, 0.9806, 0.9792], [1.0, 0.999, 0.999], [1.0, 0.9986, 0.9989], [0.7476, 0.8628, 1.0], [0.7516, 0.8649, 1.0], [1.0, 0.9999, 0.9999], [1.0, 0.9979, 0.9971], [1.0, 1.0, 1.0], [1.0, 0.988, 0.9875], [0.7517, 0.7676, 0.926], [1.0, 0.9695, 0.969], [0.9513, 0.9795, 0.9934], [1.0, 0.9942, 0.9954], [1.0, 0.9728, 0.9724], [0.2802, 0.54, 0.9919], [1.0, 0.9906, 0.9895], [1.0, 0.9718, 0.9704], [1.0, 0.9673, 0.9671], [1.0, 0.9964, 0.9961], [1.0, 0.9917, 0.9918], [1.0, 0.9866, 0.9869], [1.0, 0.9899, 0.9886], [1.0, 0.9978, 0.9979], [1.0, 0.9863, 0.985], [0.7773, 0.8531, 0.9997], [1.0, 0.9693, 0.9673], [1.0, 0.9864, 0.9854], [1.0, 0.9375, 0.9349], [1.0, 0.9703, 0.9686], [0.5655, 0.6918, 0.9674], [1.0, 0.9995, 0.9994], [1.0, 0.983, 0.9824], [1.0, 0.9606, 0.9667], [0.0137, 0.4637, 1.0], [1.0, 0.9996, 1.0], [0.3082, 0.5413, 0.9987], [1.0, 0.9989, 0.9985]], "16": [[1.0, 0.9984, 0.9982], [0.2509, 0.56, 1.0], [1.0, 0.9943, 0.9954], [1.0, 0.8275, 0.8245], [0.5069, 0.6929, 0.9979], [0.2808, 0.5636, 0.9935], [0.4961, 0.6843, 0.9961], [1.0, 1.0, 1.0], [1.0, 0.9847, 0.9876], [0.5084, 0.6817, 0.9972], [0.2762, 0.5735, 0.9858], [1.0, 0.9889, 0.9901], [1.0, 0.9989, 0.9994], [0.534, 0.6976, 0.9927], [1.0, 0.9497, 0.9536], [1.0, 0.9974, 0.9969], [1.0, 0.9903, 0.9931], [0.7506, 0.8194, 0.9737], [1.0, 0.9924, 0.9939], [0.7478, 0.8418, 0.9997], [1.0, 0.994, 0.9946], [0.4964, 0.6878, 0.9996], [1.0, 0.9928, 0.995], [0.7495, 0.8555, 0.9995], [1.0, 0.9942, 0.9943], [1.0, 0.9999, 0.9999], [0.9486, 0.9811, 1.0], [1.0, 0.9915, 0.9918], [1.0, 0.9985, 0.9987], [0.7782, 0.8317, 0.9948], [1.0, 0.9902, 0.9882], [0.4944, 0.6718, 0.9918], [1.0, 0.994, 0.9943], [1.0, 0.9784, 0.9782], [0.5056, 0.6851, 0.9927], [1.0, 0.9897, 0.9901], [1.0, 0.8695, 0.8629], [1.0, 0.9966, 0.9971], [0.748, 0.8436, 1.0], [1.0, 0.9807, 0.9777]], "32": [[1.0, 0.9939, 0.9947], [0.5035, 0.6835, 1.0], [0.752, 0.8462, 0.9912], [1.0, 1.0, 1.0], [0.5191, 0.7024, 0.9943], [0.7466, 0.8519, 0.999], [0.7469, 0.8418, 1.0], [1.0, 0.9997, 0.9997], [1.0, 0.8242, 0.8211], [0.5002, 0.7046, 0.9844], [1.0, 0.9956, 0.996], [1.0, 0.8826, 0.8771], [0.7476, 0.8266, 0.9761], [1.0, 0.9992, 0.9996], [0.4998, 0.6952, 1.0], [0.5007, 0.6824, 0.9985], [0.7528, 0.8426, 0.9976], [0.7556, 0.8184, 0.9795], [1.0, 0.9848, 0.9875], [1.0, 0.9951, 0.9964], [1.0, 0.997, 0.9973], [1.0, 0.9991, 0.9988], [1.0, 0.9999, 1.0], [1.0, 0.9986, 0.9988], [1.0, 0.9996, 0.9998], [0.7494, 0.8614, 0.9984], [1.0, 1.0, 1.0], [0.7483, 0.8525, 1.0], [0.258, 0.5631, 0.9929], [1.0, 1.0, 1.0], [0.5054, 0.7006, 1.0], [1.0, 0.8872, 0.8859], [1.0, 0.9053, 0.9063], [1.0, 0.9505, 0.9571], [1.0, 0.9999, 0.9999], [1.0, 0.9981, 0.9984], [1.0, 0.9807, 0.9805], [1.0, 0.998, 0.9983], [1.0, 1.0, 1.0], [1.0, 0.993, 0.9964]], "64": [[1.0, 0.9994, 0.9995], [1.0, 0.9011, 0.9053], [0.7563, 0.8347, 0.9971], [1.0, 0.9992, 0.9992], [1.0, 0.9988, 0.9987], [1.0, 0.9976, 0.9973], [0.7559, 0.8523, 0.9989], [0.5036, 0.7194, 0.9943], [0.7504, 0.8349, 0.9828], [0.5427, 0.6703, 0.9998], [0.7502, 0.8497, 0.9983], [1.0, 0.9987, 0.9994], [1.0, 0.9999, 0.9998], [1.0, 0.9958, 0.9961], [0.7496, 0.8445, 1.0], [1.0, 0.9999, 0.9998], [1.0, 0.9997, 0.9999], [0.7474, 0.8424, 0.9997], [0.2516, 0.579, 0.9996], [1.0, 1.0, 1.0], [1.0, 0.9793, 0.9828], [0.7524, 0.8346, 0.9988], [1.0, 0.9997, 0.9998], [1.0, 1.0, 1.0], [1.0, 0.9973, 0.9979], [1.0, 0.9999, 0.9997], [1.0, 1.0, 1.0], [0.7573, 0.84, 0.9999], [0.7507, 0.8342, 0.9992], [0.5348, 0.6851, 0.9999], [0.2696, 0.5929, 1.0], [1.0, 0.8004, 0.7976], [1.0, 0.9998, 0.9999], [1.0, 0.9999, 1.0], [0.7447, 0.84, 1.0], [1.0, 0.8445, 0.8489], [0.749, 0.8393, 0.9939], [0.529, 0.7067, 0.9996], [0.7467, 0.8305, 0.9935], [1.0, 1.0, 1.0]]},NS='http://www.w3.org/2000/svg',W=300,H=214,L=40,R=10,T=8,B=40;
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;p.append(e);return e};
+const X=v=>L+v*(W-L-R),Y=v=>T+(1-v)*(H-T-B),pc=v=>(100*v).toFixed(v>.9&&v<1?1:0)+'%';
+document.querySelectorAll('.grid').forEach(g=>{const yi=+g.dataset.y;
+ for(const d of Object.keys(DATA)){const box=document.createElement('div');box.className='plot';box.innerHTML='<h3>幅'+d+'（'+DATA[d].length+'体）</h3>';
+  const s=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img',tabindex:0,'aria-label':`幅${d}。横は言い換えの正解率、縦は立ち止まれた割合。${DATA[d].length}体`});
+  for(const v of [0,.25,.5,.75,1]){el(s,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'});if(v*2%1==0)el(s,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v*100+'%');el(s,'text',{x:X(v),y:H-B+16,'text-anchor':'middle'},v*100+'%')}
+  el(s,'line',{x1:X(1/3),x2:X(1/3),y1:Y(0),y2:Y(1),stroke:'var(--ctl)','stroke-dasharray':'4 4'});
+  el(s,'text',{x:X(.5),y:H-6,'text-anchor':'middle'},'言い換えの正解率');
+  const tip=document.createElement('div');tip.className='tip';box.append(tip);
+  const pts=DATA[d].filter(p=>Number.isFinite(p[yi])).sort((a,b)=>a[0]-b[0]||a[yi]-b[yi]),dots=pts.map(p=>el(s,'circle',{class:'pt',cx:X(p[0]),cy:Y(p[yi]),r:5}));let at=-1;
+  const show=i=>{dots.forEach((c,j)=>c.classList.toggle('on',i==j));at=i;if(i<0){tip.style.display='none';return}
+   tip.innerHTML='言い換え <b>'+pc(pts[i][0])+'</b><br>立ち止まれた <b>'+pc(pts[i][yi])+'</b>';tip.style.display='block';const k=s.clientWidth/W,x=X(pts[i][0])*k,w=tip.offsetWidth;
+   tip.style.left=Math.max(0,Math.min(s.clientWidth-w,x-w/2))+'px';const y=s.offsetTop+Y(pts[i][yi])*k;tip.style.top=(y-tip.offsetHeight-10<0?y+12:y-tip.offsetHeight-10)+'px'};
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),k=r.width/W,x=(e.clientX-r.left)/k,y=(e.clientY-r.top)/k;let b=-1,m=24*24;pts.forEach((p,i)=>{const q=(X(p[0])-x)**2+(Y(p[yi])-y)**2;if(q<m){m=q;b=i}});show(b)});
+  s.addEventListener('pointerdown',e=>s.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY})));
+  s.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')show(-1)});s.addEventListener('blur',()=>show(-1));
+  s.addEventListener('keydown',e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();show(Math.max(0,Math.min(pts.length-1,at+m)))}else if(e.key=='Escape')show(-1)});
+  g.append(box)}});
+const now=document.getElementById('now'),hs=[...document.querySelectorAll('h2')],mark=()=>{const h=hs.filter(x=>x.getBoundingClientRect().top<90).pop();now.textContent=h?'　／　'+h.textContent:''};
+addEventListener('scroll',mark,{passive:true});mark();
+</script>
+</body>
+</html>
