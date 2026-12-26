@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>「4＋5＝」を手で計算する</title>
+<!-- 元は note/hand.html。直したら python note/build.py -->
+<style>
+:root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--s2:#f47230;--s3:#00b894;--btn:#165299;--onbtn:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#8cc0f7;--onbtn:#10151b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+h1,h2{line-height:1.4;word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2){text-wrap:balance}}
+h1{font-size:1.75rem;margin:16px 0 16px}
+h2{font-size:1.375rem;margin:64px 0 12px;scroll-margin-top:56px}
+p{max-width:40em;margin:0 0 1.1em;text-wrap:pretty}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+figcaption{font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;line-height:1.5;margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}
+svg{display:block;width:100%}
+svg text{font-size:12px;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ctl);border-radius:6px;padding:6px 10px;font-size:.875rem;line-height:1.5;white-space:nowrap;display:none}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:480px;margin:0 auto}.rings div:first-child{grid-column:1/-1}
+.rings div{min-width:0;text-align:center;font-size:.875rem;line-height:1.4;color:var(--sub)}
+canvas{width:100%;aspect-ratio:1;display:block}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:12px}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--btn)}
+button{font:inherit;line-height:1.4;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ctl);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.choices{display:grid;gap:8px;margin:16px 0}.choices button{text-align:left}
+.choices button[aria-pressed=true]{border:2px solid var(--btn);font-weight:700}
+.now{font-size:1rem;line-height:1.6;margin:0 0 8px;font-variant-numeric:tabular-nums}
+textarea{font:inherit;width:100%;min-height:72px;border:1px solid var(--ctl);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+a{color:var(--btn)}
+.quote{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 16px}
+
+main{max-width:640px}
+h1,h2,h3{word-break:auto-phrase}
+h2{margin:52px 0 8px}
+h3{margin:28px 0 4px;font-size:1rem}
+math{font-size:1.1em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{font-size:1.1em;display:block math;width:max-content;min-width:100%;margin:0}
+.eq mtable.al>mtr>mtd{padding:.45em 0;text-align:left;math-style:normal}.eq mtable.al>mtr>mtd:first-child{text-align:right}
+/* 行列のかっこは、書体によって伸びないので線で描く */
+.eq mo:has(+mtable.mat),.eq mtable.mat+mo{display:none}
+.eq mtable.mat{border:solid currentColor;border-width:0 1.5px;border-radius:.6em;margin:0 .12em;padding:.1em .15em}
+.eq mtable.mat>mtr>mtd,.eq mtable.al>mtr>mtd mtable.mat>mtr>mtd{padding:.12em .28em;text-align:right!important}
+@media(max-width:374px){.eq{padding:14px 8px}.eq math{font-size:.88em}}
+.k{color:var(--btn)}.k mi{font-weight:700}
+.t{overflow-x:auto;margin:12px 0 20px}.t table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t .hit td{font-weight:700;background:var(--card)}
+.small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">「4＋5＝」を手で計算する</div>
+<main>
+<h1>「4＋5＝」を<wbr>手で計算する</h1>
+<p>ワカルの計算を3次元に縮めて、行列の中身を全部書きます。1周が6の足し算なので、答えは <math><mrow><mn>4</mn><mo>+</mo><mn>5</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>3</mn></mrow></math>。</p>
+<p><b>青が、フィットで決めるパラメータ</b>です。ここの数字は、計算しやすいように手で決めた物で、学習の結果ではありません。</p>
+
+<h2>1. 数字をベクトルに置きかえる</h2>
+<p><math><mrow><mrow class="k"><mi>E</mi></mrow></mrow></math> は数字ごと、<math><mrow><mrow class="k"><mi>P</mi></mrow></mrow></math> は「何番目に書いてあるか」ごとに決まったベクトルです。</p>
+<h3>4（1番目）</h3>
+<div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mrow class="k"><msub><mi>E</mi><mn>4</mn></msub></mrow><mo>+</mo><mrow class="k"><msub><mi>P</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>+</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+<h3>5（2番目）</h3>
+<div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mrow class="k"><msub><mi>E</mi><mn>5</mn></msub></mrow><mo>+</mo><mrow class="k"><msub><mi>P</mi><mn>2</mn></msub></mrow><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>+</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+<h3>＝（3番目）</h3>
+<div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mrow class="k"><msub><mi>E</mi><mo>=</mo></msub></mrow><mo>+</mo><mrow class="k"><msub><mi>P</mi><mn>3</mn></msub></mrow><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>+</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+
+<h2>2. 混ぜる重みを決める</h2>
+<p>「＝」が、4・5・＝ のどれをどれだけ見るかを決めます。まず、<math><mrow><msub><mi>x</mi><mn>3</mn></msub></mrow></math> に <math><mrow><mrow class="k"><mi>Q</mi></mrow></mrow></math> をかけます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><mrow class="k"><mi>Q</mi></mrow><msub><mi>x</mi><mn>3</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p>3つのベクトルには、<math><mrow><mrow class="k"><mi>K</mi></mrow></mrow></math> をかけます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><mrow class="k"><mi>K</mi></mrow><msub><mi>x</mi><mn>1</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow class="k"><mi>K</mi></mrow><msub><mi>x</mi><mn>2</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow class="k"><mi>K</mi></mrow><msub><mi>x</mi><mn>3</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p><math><mrow><mrow class="k"><mi>Q</mi></mrow><msub><mi>x</mi><mn>3</mn></msub></mrow></math> との内積が、それぞれの点数 <math><mrow><mi>q</mi></mrow></math> です。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><msub><mi>q</mi><mn>1</mn></msub></mtd><mtd><mo>=</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd><msub><mi>q</mi><mn>2</mn></msub></mtd><mtd><mo>=</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn></mtd></mtr><mtr><mtd><msub><mi>q</mi><mn>3</mn></msub></mtd><mtd><mo>=</mo><mn>1</mn><mo>×</mo><mo>(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>1</mn><mo>×</mo><mo>(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>0</mn><mo>×</mo><mn>1</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mtd></mtr></mtable></math></div>
+<p>点数を <math><mrow><mi>e</mi></mrow></math> の肩に乗せ、合計で割ると、足して1になる重み <math><mrow><mtext>α</mtext></mrow></math> になります。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><mtext>合計</mtext></mtd><mtd><mo>=</mo><msup><mi>e</mi><mn>2</mn></msup><mo>+</mo><msup><mi>e</mi><mn>2</mn></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><mn>7.39</mn><mo>+</mo><mn>7.39</mn><mo>+</mo><mn>0.14</mn><mo>=</mo><mn>14.91</mn></mtd></mtr><mtr><mtd><msub><mtext>α</mtext><mn>1</mn></msub></mtd><mtd><mo>=</mo><mn>7.39</mn><mo>/</mo><mn>14.91</mn><mo>=</mo><mn>0.495</mn></mtd></mtr><mtr><mtd><msub><mtext>α</mtext><mn>2</mn></msub></mtd><mtd><mo>=</mo><mn>7.39</mn><mo>/</mo><mn>14.91</mn><mo>=</mo><mn>0.495</mn></mtd></mtr><mtr><mtd><msub><mtext>α</mtext><mn>3</mn></msub></mtd><mtd><mo>=</mo><mn>0.14</mn><mo>/</mo><mn>14.91</mn><mo>=</mo><mn>0.01</mn></mtd></mtr></mtable></math></div>
+<p>4と5を半分ずつ見て、「＝」はほぼ見ない、という重みです。</p>
+
+<h2>3. 混ぜる</h2>
+<p>混ぜる前に、それぞれに <math><mrow><mrow class="k"><mi>V</mi></mrow></mrow></math> をかけます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><mrow class="k"><mi>V</mi></mrow><msub><mi>x</mi><mn>1</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow class="k"><mi>V</mi></mrow><msub><mi>x</mi><mn>2</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow class="k"><mi>V</mi></mrow><msub><mi>x</mi><mn>3</mn></msub></mtd><mtd><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p>重み <math><mrow><mtext>α</mtext></mrow></math> で平均します。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd></mtd><mtd><mn>0.495</mn><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mn>0.495</mn><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mn>0.01</mn><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>≈</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1.5</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3.5</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p><math><mrow><mrow class="k"><mi>O</mi></mrow></mrow></math> をかけて、最後に <math><mrow><msub><mi>x</mi><mn>3</mn></msub></mrow></math> を足します。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1.5</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>3.5</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd><mtd><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mi>r</mi><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd><mtd><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p><b>4と5の情報が、ここで初めて1本のベクトル <math><mrow><mi>r</mi></mrow></math> に入りました。</b></p>
+
+<h2>4. 曲げる</h2>
+<p><math><mrow><mrow class="k"><msub><mi>W</mi><mn>1</mn></msub></mrow></mrow></math> をかけて <math><mrow><mrow class="k"><msub><mi>b</mi><mn>1</mn></msub></mrow></mrow></math> を足します。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd></mtd><mtd><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p>マイナスの成分だけ、0にします。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>→</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+<p><math><mrow><mrow class="k"><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math> をかけて <math><mrow><mrow class="k"><msub><mi>b</mi><mn>2</mn></msub></mrow></mrow></math> を足します。</p>
+<div class="eq"><math display="block" displaystyle="true"><mtable class="al"><mtr><mtd></mtd><mtd><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd></mtr></mtable></math></div>
+<p>最後に <math><mrow><mi>r</mi></mrow></math> を足します。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mi>h</mi><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>6</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+
+<h2>5. 答え1〜6の確率を出す</h2>
+<p><math><mrow><mrow class="k"><mi>U</mi></mrow></mrow></math> は1行が1つの答えに対応します。<math><mrow><mi>h</mi></mrow></math> をかけると、答えごとの点数が出ます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mrow class="k"><mi>U</mi></mrow><mi>h</mi><mo>=</mo><mrow class="k"><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mn>5</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable class="mat"><mtr><mtd><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn></mtd></mtr><mtr><mtd><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+<p>確率への直し方は、手順2の重みと同じです。<math><mrow><mi>e</mi></mrow></math> の肩に乗せて、合計で割ります。</p>
+<div class="t"><table><thead><tr><th>答え</th><th>点数 s</th><th>e の s 乗</th><th>確率</th></tr></thead><tbody>
+<tr><td>1</td><td>−1</td><td>0.37</td><td>0.5%</td></tr>
+<tr><td>2</td><td>1</td><td>2.72</td><td>4.0%</td></tr>
+<tr class="hit"><td>3</td><td>4</td><td>54.60</td><td>80.4%</td></tr>
+<tr><td>4</td><td>−2</td><td>0.14</td><td>0.2%</td></tr>
+<tr><td>5</td><td>1</td><td>2.72</td><td>4.0%</td></tr>
+<tr><td>6</td><td>2</td><td>7.39</td><td>10.9%</td></tr>
+<tr><td>合計</td><td></td><td>67.93</td><td>100%</td></tr>
+</tbody></table></div>
+<p>いちばん確率が高い3が、ワカルの答えです。</p>
+
+<h2>6. 学習で動かすのは、青い数字</h2>
+<p>青い数字は、使わなかった1・2・3・6のベクトルも入れて、全部で108個。問題が変わっても、同じ108個を使います。</p>
+<div class="t"><table><thead><tr><th>パラメータ</th><th>形</th><th>個数</th></tr></thead><tbody>
+<tr><td><math><mrow><mrow class="k"><mi>E</mi></mrow></mrow></math></td><td><math><mrow><mn>7</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>21</td></tr>
+<tr><td><math><mrow><mrow class="k"><mi>P</mi></mrow></mrow></math></td><td><math><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>9</td></tr>
+<tr><td><math><mrow><mrow class="k"><mi>Q</mi></mrow><mo>,</mo><mrow class="k"><mi>K</mi></mrow><mo>,</mo><mrow class="k"><mi>V</mi></mrow><mo>,</mo><mrow class="k"><mi>O</mi></mrow></mrow></math></td><td><math><mrow><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>36</td></tr>
+<tr><td><math><mrow><mrow class="k"><msub><mi>W</mi><mn>1</mn></msub></mrow><mo>,</mo><mrow class="k"><msub><mi>W</mi><mn>2</mn></msub></mrow></mrow></math></td><td><math><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>18</td></tr>
+<tr><td><math><mrow><mrow class="k"><msub><mi>b</mi><mn>1</mn></msub></mrow><mo>,</mo><mrow class="k"><msub><mi>b</mi><mn>2</mn></msub></mrow></mrow></math></td><td><math><mrow><mn>2</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>6</td></tr>
+<tr><td><math><mrow><mrow class="k"><mi>U</mi></mrow></mrow></math></td><td><math><mrow><mn>6</mn><mo>×</mo><mn>3</mn></mrow></math></td><td>18</td></tr>
+<tr class="hit"><td>合計</td><td></td><td>108</td></tr>
+</tbody></table></div>
+<p>学習は、見せた問題で正解の確率（ここでは80.4%）が上がるように、この108個を少しずつ動かす作業です。</p>
+<p class="small">本物のワカルとの違いは4つ。ベクトルは128次元（手順4の途中だけ512次元）。手順2と3を、別々の行列で4組やって全部足す。手順2の点数を <math><mrow><msqrt><mrow><mn>32</mn></mrow></msqrt></mrow></math> で割る。数字は113個。文字式のままの説明は<a href="https://mushataku.github.io/pub/mini-llm-six-3c4733620f69.html">ワカルの定式化</a>にあります。</p>
+</main>
+</body>
+</html>
