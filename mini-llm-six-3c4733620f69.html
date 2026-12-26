@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>数字6個で見る、ワカルの数式</title>
+<!-- 元は note/six.html。直したら python note/six.py -->
+<style>
+:root{color-scheme:light;--bg:#f7f8f9;--card:#fff;--ink:#1d1f22;--sub:#50555c;--line:#d9dde2;--ctl:#757c86;--s1:#257de0;--s2:#f47230;--s3:#00b894;--btn:#165299;--onbtn:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121315;--card:#191919;--ink:#e6e6e6;--sub:#b3b8bf;--line:#34383e;--ctl:#8a919b;--s1:#338ced;--s2:#e76624;--s3:#00a888;--btn:#8cc0f7;--onbtn:#10151b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;font-size:.875rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:24px 16px 80px}
+h1,h2{line-height:1.4;word-break:keep-all;word-break:auto-phrase;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2){text-wrap:balance}}
+h1{font-size:1.75rem;margin:16px 0 16px}
+h2{font-size:1.375rem;margin:64px 0 12px;scroll-margin-top:56px}
+p{max-width:40em;margin:0 0 1.1em;text-wrap:pretty}
+figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+figcaption{font-size:.875rem;line-height:1.6;color:var(--sub);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;line-height:1.5;margin-bottom:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}
+svg{display:block;width:100%}
+svg text{font-size:12px;fill:var(--sub)}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ctl);border-radius:6px;padding:6px 10px;font-size:.875rem;line-height:1.5;white-space:nowrap;display:none}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:480px;margin:0 auto}.rings div:first-child{grid-column:1/-1}
+.rings div{min-width:0;text-align:center;font-size:.875rem;line-height:1.4;color:var(--sub)}
+canvas{width:100%;aspect-ratio:1;display:block}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:12px}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--btn)}
+button{font:inherit;line-height:1.4;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ctl);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.choices{display:grid;gap:8px;margin:16px 0}.choices button{text-align:left}
+.choices button[aria-pressed=true]{border:2px solid var(--btn);font-weight:700}
+.now{font-size:1rem;line-height:1.6;margin:0 0 8px;font-variant-numeric:tabular-nums}
+textarea{font:inherit;width:100%;min-height:72px;border:1px solid var(--ctl);border-radius:8px;padding:8px;background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+a{color:var(--btn)}
+.quote{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 16px}
+
+main{max-width:640px}
+h2{margin:48px 0 8px}
+math{font-size:1.15em}
+.eq{overflow-x:auto;overflow-y:hidden;margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.eq math{font-size:1.3em;display:block math;width:max-content;min-width:100%;margin:0}
+.eq mtd{padding:.35em 0;text-align:left}.eq mtd:first-child{text-align:right}
+.st{margin:0;padding:0;list-style:none}.st li{margin:0 0 28px}.st b{display:block}
+@media(max-width:374px){.eq{padding:14px 10px}.eq math{font-size:1.02em}}
+.k{color:var(--btn)}.k mi{font-weight:700}
+.small{font-size:.875rem;line-height:1.7;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="bar">数字6個で見る、ワカルの数式</div>
+<main>
+<h1>数字6個で見る、<wbr>ワカルの数式</h1>
+
+<h2>1. 解く問題</h2>
+<p>1周が6時間の時計で、<math><mrow><mi>a</mi></mrow></math> と <math><mrow><mi>b</mi></mrow></math> を足します。6をこえたら、6を引きます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mn>4</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>9</mn><mspace width="1.2em"></mspace><mo>→</mo><mspace width="1.2em"></mspace><mn>9</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>3</mn></mrow></math></div>
+<p>問題は全部で36問。11問だけ見せて、残りは隠します。</p>
+
+<h2>2. 最小にしたい物</h2>
+<p>つまみ全部をまとめて <math><mrow><mi>θ</mi></mrow></math> と書きます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mi>L</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>11</mn></mrow></mfrac><munder><mo movablelimits="false">∑</mo><mrow><mtext>見せた11問</mtext></mrow></munder><mtext>log</mtext><mi>p</mi><mo>(</mo><mtext>正解</mtext><mo>)</mo></mrow></math></div>
+<p><math><mrow><mi>p</mi><mo>(</mo><mtext>正解</mtext><mo>)</mo></mrow></math> は、ワカルが正解につけた確率。全問で1なら、<math><mrow><mi>L</mi><mo>=</mo><mn>0</mn></mrow></math>。</p>
+<p>これに「つまみを小さく保つ」を足して、最小にします。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mi>L</mi><mo>(</mo><mi>θ</mi><mo>)</mo><mo>+</mo><mfrac><mrow><mi>λ</mi></mrow><mrow><mn>2</mn></mrow></mfrac><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder><msubsup><mi>θ</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math></div>
+
+<h2>3. 確率の出し方</h2>
+<p><math><mrow><mi>a</mi></mrow></math> と <math><mrow><mi>b</mi></mrow></math> を入れてから、確率が出るまで。<b>青い文字が、つまみ</b>です。</p>
+<ol class="st">
+<li><b>① 数字を、点に置きかえる</b><div class="eq"><math display="block" displaystyle="true"><mrow><mi>a</mi><mo>→</mo><mrow class="k"><msub><mi>z</mi><mi>a</mi></msub></mrow><mspace width="1.2em"></mspace><mi>b</mi><mo>→</mo><mrow class="k"><msub><mi>z</mi><mi>b</mi></msub></mrow></mrow></math></div></li>
+<li><b>② 2つの点を混ぜる</b><div class="eq"><math display="block" displaystyle="true"><mrow><mi>r</mi><mo>=</mo><mrow class="k"><msub><mi>z</mi><mn>0</mn></msub></mrow><mo>+</mo><msub><mi>w</mi><mi>a</mi></msub><mrow class="k"><mi>A</mi></mrow><msub><mi>z</mi><mi>a</mi></msub><mo>+</mo><msub><mi>w</mi><mi>b</mi></msub><mrow class="k"><mi>A</mi></mrow><msub><mi>z</mi><mi>b</mi></msub></mrow></math></div><math><mrow><msub><mi>w</mi><mi>a</mi></msub></mrow></math> と <math><mrow><msub><mi>w</mi><mi>b</mi></msub></mrow></math> は、どちらをどれだけ見るかの割合。</li>
+<li><b>③ 曲げる</b><div class="eq"><math display="block" displaystyle="true"><mrow><mi>h</mi><mo>=</mo><mi>r</mi><mo>+</mo><mrow class="k"><mi>B</mi></mrow><mi>max</mi><mo>&#8289;</mo><mo>(</mo><mn>0</mn><mo>,</mo><mrow class="k"><mi>C</mi></mrow><mi>r</mi><mo>+</mo><mrow class="k"><msub><mi>d</mi><mn>1</mn></msub></mrow><mo>)</mo><mo>+</mo><mrow class="k"><msub><mi>d</mi><mn>2</mn></msub></mrow></mrow></math></div><math><mrow><mi>max</mi><mo>&#8289;</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>x</mi><mo>)</mo></mrow></math> は、<math><mrow><mi>x</mi></mrow></math> がマイナスなら0にする計算。</li>
+<li><b>④ 1〜6の答えに、点数をつける</b><div class="eq"><math display="block" displaystyle="true"><mrow><msub><mi>s</mi><mi>c</mi></msub><mo>=</mo><mrow class="k"><msub><mi>u</mi><mi>c</mi></msub></mrow><mo>·</mo><mi>h</mi></mrow></math></div></li>
+<li><b>⑤ 点数を、確率に直す</b><div class="eq"><math display="block" displaystyle="true"><mrow><mi>p</mi><mo>(</mo><mi>c</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>s</mi><mi>c</mi></msub></mrow></msup></mrow><mrow><msup><mi>e</mi><mrow><msub><mi>s</mi><mn>1</mn></msub></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><msub><mi>s</mi><mn>2</mn></msub></mrow></msup><mo>+</mo><mo>…</mo><mo>+</mo><msup><mi>e</mi><mrow><msub><mi>s</mi><mn>6</mn></msub></mrow></msup></mrow></mfrac></mrow></math></div></li>
+</ol>
+
+<h2>4. つまみの直し方</h2>
+<p><math><mrow><mi>g</mi></mrow></math> は、つまみを少し上げたときに <math><mrow><mi>L</mi></mrow></math> がどれだけ増えるか。増えるなら下げ、減るなら上げます。</p>
+<div class="eq"><math display="block" displaystyle="true"><mrow><mi>θ</mi><mo>←</mo><mi>θ</mi><mo>−</mo><mi>η</mi><mi>g</mi><mo>−</mo><mi>η</mi><mi>λ</mi><mi>θ</mi></mrow></math></div>
+<p>最後の <math><mrow><mi>η</mi><mi>λ</mi><mi>θ</mi></mrow></math> が、0へ引き戻す分。<b>学習は、この1行を1万回くり返すだけ</b>です。</p>
+
+<h2>5. おもしろい所</h2>
+<p>どの式にも「角度」や「輪」は出てきません。それなのに、数字113個の本物では、①の点 <math><mrow><mi>z</mi></mrow></math> に輪ができました。</p>
+<p class="small">本物も同じ形の式で、数字が113個、つまみが226,688個になります。見やすくするために省いた物: 何番目の数字かの印、②が4組あること、割合 <math><mrow><mi>w</mi></mrow></math> の出し方（これもつまみで決まる）、<math><mrow><mi>g</mi></mrow></math> の大きさをそろえる工夫。</p>
+</main>
+</body>
+</html>
