@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>明戸さん用：AIに覚えてもらう・LINE通話を残す</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f8f7;--card:#fff;--ink:#1b2420;--sub:#48554e;--line:#d5dcd8;--acc:#0b5a3c;--on:#fff;--soft:#e6f1eb;--warn:#fff3d6;--warnink:#4a3500}
+@media(prefers-color-scheme:dark){:root{--bg:#121715;--card:#1b2220;--ink:#eef3f0;--sub:#b9c5bf;--line:#38433e;--acc:#8fdcb6;--on:#0d2419;--soft:#203a2e;--warn:#3b2f12;--warnink:#ffe9b5}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:4px 8px}
+nav a{flex:1;max-width:180px;min-height:44px;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;border-radius:8px;text-align:center;line-height:1.3}
+nav a:hover{background:var(--soft)}
+main{max-width:42rem;margin:auto;padding:28px 16px 64px}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+h1{font-size:26px;margin:0 0 12px}
+h2{font-size:21px;margin:52px 0 12px;scroll-margin-top:68px}
+h3{font-size:17px;margin:24px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.card>:last-child{margin-bottom:0}.card h3:first-child{margin-top:0}
+.say{background:var(--soft);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-weight:600}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;margin:14px 0}
+ol,ul{padding-left:1.5em;margin:0 0 14px}li{margin:0 0 10px}
+.checks{list-style:none;padding:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.checks input{width:22px;height:22px;margin:4px 0 0;flex:none;accent-color:var(--acc)}
+textarea{width:100%;height:340px;font-family:inherit;font-size:16px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+button{min-height:48px;padding:8px 20px;border:0;border-radius:10px;background:var(--acc);color:var(--on);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+h1,h2,h3{word-break:auto-phrase}
+</style>
+</head>
+<body>
+<nav aria-label="目次"><a href="#ai">AIに共有</a><a href="#call">通話を残す</a><a href="#setup">最初の設定</a></nav>
+<main>
+<h1>明戸さん用<br>AIに覚えてもらう<wbr>・<wbr>LINE通話を残す</h1>
+<p>今日話した2つを、iPhoneだけで始められる形にまとめました。</p>
+<ul>
+<li><strong>どのAIにも自分のことを伝える</strong>：「自分メモ」を1枚作って、全部のAIに同じものを読ませる</li>
+<li><strong>電話の「何話したっけ」をなくす</strong>：ふだんは切ったあとに一言メモ、大事な電話だけ録音する</li>
+</ul>
+
+<h2 id="ai">1. いろんなAIに<wbr>自分のことを共有する</h2>
+<p>AIどうしは記憶を分け合えません。なので、自分の情報を1か所に置いて、それぞれに読んでもらいます。</p>
+<ol>
+<li>下のひな形をコピーして、Googleドキュメントに貼り、名前を「自分メモ」にする</li>
+<li>空いている所を埋める。ざっくりで大丈夫です</li>
+<li>ChatGPTなど、使うAIに読ませる。Googleドライブとつなげるならつなぐ。つなげなければ、中身をそのまま貼る</li>
+<li>何か変わったら「自分メモに足す文を作って」と頼み、見て良ければメモに貼る</li>
+</ol>
+<div class="card">
+<h3><label for="memo">自分メモのひな形</label></h3>
+<textarea id="memo" readonly># 自分メモ（最終更新：　月　日）
+
+## やっていること
+・仕事：
+・イベントや飲み会：
+
+## 今の目標
+・
+・
+
+## よく来てくれる人・来てほしい人のタイプ（名前は書かない）
+・
+
+## うまくいったこと／やらないと決めたこと
+・うまくいった：
+・やらない：
+
+## AIへのお願い
+・最初にこのメモを読んでから答えて
+・案は3つまで。いちばん良いと思うものを先に
+・メモを変えるときは、先に変更案を見せて</textarea>
+<button type="button" id="copy">ひな形をコピー</button> <span id="done" role="status"></span>
+</div>
+<p class="note">お客さんの名前や連絡先、パスワードは書かないでください。AIに見せる前提のメモです。</p>
+
+<h2 id="call">2. LINE通話の内容を<wbr>残す</h2>
+<h3>ふだんの電話：録音しないで、一言だけ残す</h3>
+<p>LUUPを降りた時や配達先に着いた時など、<strong>次に止まった時</strong>に、ChatGPTの音声でこう話します。</p>
+<p class="say">「通話メモ。〇〇さんと電話した。決まったのは△△。次は×日に連絡」</p>
+<p>思い出したい時は、こう聞きます。</p>
+<p class="say">「〇〇さんとの通話メモを出して。いつの会話か、元の言い方も一緒に」</p>
+<p>お金・日時・約束は、AIのまとめだけで決めず、元の会話も見てください。周りに人がいる所では、名前と金額は声に出さないほうが安心です。</p>
+
+<h3>条件を決める大事な電話：LINEで録音する</h3>
+<ol>
+<li>「忘れないように録るね」と一言伝える</li>
+<li>通話中にLINEの［レコーディング開始］を押す</li>
+<li>終わったら、Keepメモに録音が入っているか見る</li>
+</ol>
+<p>LINEの通話レコーディングには、文字起こしも付いています。スピーカーにする必要はありません。</p>
+<div class="card">
+<h3>先に知っておくこと</h3>
+<ul>
+<li><a href="https://guide.line.me/ja/services/linelabs-callrecording.html">録音の開始と終了は、相手にも音声と画面で伝わります</a>。消す設定は見つかりませんでした</li>
+<li><a href="https://guide.line.me/ja/services/linelabs-callrecording.html">使えるのは1対1の通話だけ</a>。グループ通話は録れません</li>
+<li><a href="https://guide.line.me/ja/services/linelabs-callrecording.html">約1時間で自動的に止まります</a></li>
+<li><a href="https://guide.line.me/ja/services/linelabs-callrecording.html">録音はKeepメモへ自動で送られます</a>が、文字起こしは自分で送る必要があります。機種変更やアプリの入れ直しで消えるので、大事なものは早めに移してください</li>
+<li>今は無料です。<a href="https://www.lycorp.co.jp/ja/news/release/020888/">今後は有料の<span lang="en">LYP</span>プレミアムの特典になる予定です</a></li>
+</ul>
+<p>出典：<a href="https://guide.line.me/ja/services/linelabs-callrecording.html">LINE公式ガイド「通話レコーディング」</a>／<a href="https://www.lycorp.co.jp/ja/news/release/020888/">LINEヤフーの発表</a></p>
+</div>
+<p>iPhoneの画面収録は、今日試したとおり、通話の声が入りませんでした。</p>
+
+<h2 id="setup">3. 最初にやる設定</h2>
+<p>押すとチェックが付き、このスマホに残ります。<span id="count" role="status"></span></p>
+<ul class="checks">
+<li><label><input type="checkbox"><span>LINEを最新にする（<a href="https://guide.line.me/ja/services/linelabs-callrecording.html">26.16.0以上</a>）</span></label></li>
+<li><label><input type="checkbox"><span>LINEの ホーム → 設定 → LINEラボ →「通話レコーディング」をオン</span></label></li>
+<li><label><input type="checkbox"><span>LINEの ホーム → 設定 → 通話 → 通話レコーディング →「通話文字起こし」をオン（電話の前に。初回はダウンロードがあります）</span></label></li>
+<li><label><input type="checkbox"><span>いつものイヤホンで、友達と1分だけ試す。両方の声と文字が残るかを見る</span></label></li>
+<li><label><input type="checkbox"><span>ChatGPTの設定で「保存されたメモリ」と「チャット履歴」の参照をオン</span></label></li>
+<li><label><input type="checkbox"><span>通話メモを1つ話し、明日、別の会話から聞いて出てくるか試す</span></label></li>
+</ul>
+<p>最後の項目で出てこなければ、ChatGPTに「通話メモ」というプロジェクトを作り、毎回その中で話してください。</p>
+<p class="note">この手順は公式の案内をもとに組んだもので、明戸さんのiPhoneではまだ試していません。画面の名前が少し違ったり、うまくいかない所があれば教えてください。</p>
+</main>
+<script>
+const memo=document.getElementById('memo'),done=document.getElementById('done');
+document.getElementById('copy').addEventListener('click',async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(memo.value);ok=true}catch(e){memo.focus();memo.setSelectionRange(0,memo.value.length);try{ok=document.execCommand('copy')}catch(_){}}
+  done.textContent=ok?'コピーしました':'文字を長押ししてコピーしてください';
+});
+const boxes=[...document.querySelectorAll('.checks input')],KEY='memo-call-setup';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const show=()=>{document.getElementById('count').textContent=`${boxes.length}個中 ${boxes.filter(b=>b.checked).length}個 済み`};
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{try{localStorage.setItem(KEY,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}show()})});
+show();
+</script>
+</body>
+</html>
