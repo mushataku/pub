@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>配達の1日｜3分の仕事体験｜Gooner 軽貨物</title>
+<style>
+:root{
+  --panel:#f7f8fc;--ink:#1d2233;--muted:#474e63;--line:#cdd2de;--card:#ffffff;
+  --key:#ff9466;--on-key:#24130c;--good:#0b5f4a;--bad:#9e2a12;--meter:#2b5fc0;
+  --s1:8px;--s2:14px;--s3:22px;--s4:34px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --panel:#151826;--ink:#eef0f8;--muted:#bac0d4;--line:#3b4158;--card:#20253a;
+  --good:#7fdcb4;--bad:#ffb09c;--meter:#8fb4ff;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--panel);color:var(--ink);font:17px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;touch-action:manipulation}
+h1,h2,h3{margin:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
+p{margin:0 0 var(--s2)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:360/240;overflow:hidden;background:#bfdcf2;flex:none}
+.stage svg{display:block;width:100%;height:100%}
+.clock{position:absolute;left:10px;top:10px;background:#24293d;color:#fff;font-size:22px;font-weight:700;line-height:1;padding:9px 12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.sound{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;background:#24293d;color:#fff;border:0;border-radius:6px;font-size:14px;padding:0 10px}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.meters b{display:block;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--meter);transform-origin:left;transition:transform .6s}
+.bar.low i{background:var(--bad)}
+.panel{padding:var(--s3) 18px var(--s4);flex:1}
+.panel h2{font-size:23px;margin-bottom:var(--s1)}
+.say{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 var(--s2)}
+.say b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.choices{display:grid;gap:10px;margin-top:var(--s2)}
+.choice{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:54px;line-height:1.55;font-weight:600}
+@media (hover:hover){.choice:hover{border-color:var(--key)}}
+.main{width:100%;background:var(--key);color:var(--on-key);border:0;border-radius:10px;padding:14px;min-height:54px;font-weight:700;font-size:18px;margin-top:var(--s2)}
+.main:disabled{opacity:.45;cursor:default}
+.sub{width:100%;background:none;border:2px solid var(--line);border-radius:10px;padding:12px;min-height:50px;font-weight:600;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s2);padding:0;list-style:none}
+.chips li{font-weight:700;font-size:16px;border:1.5px solid currentColor;border-radius:6px;padding:2px 9px}
+.up{color:var(--good)}.down{color:var(--bad)}
+.truth{border-top:1px solid var(--line);padding-top:var(--s2);margin-top:var(--s2)}
+.truth h3{font-size:16px;margin-bottom:4px}
+.note{font-size:16px;color:var(--muted)}
+
+.cover h1{font-size:clamp(38px,12vw,52px);margin-bottom:var(--s2)}
+.lead{font-size:19px;line-height:1.7}
+
+.boxes{display:grid;gap:8px;margin:0}
+.boxes button{display:flex;align-items:center;gap:10px;text-align:left;min-height:48px;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:700;line-height:1.4}
+.boxes i{flex:none;width:28px;height:28px;border-radius:6px;background:#dcae78;color:#24130c;font-style:normal;font-size:16px;display:grid;place-items:center}
+.boxes button[disabled]{cursor:default;border-style:dashed}
+.boxes button[disabled] i{background:var(--key)}
+.road{touch-action:manipulation;cursor:pointer}
+.say.tip{border-left:6px solid var(--key)}
+
+.out{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:0 0 var(--s2)}
+.out small{font-size:18px;font-weight:600}
+.type{background:var(--key);color:var(--on-key);border-radius:12px;padding:16px 18px;margin:0 0 var(--s3)}
+.type h3{font-size:26px}
+.type p{margin:6px 0 0}
+.avg{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 var(--s3)}
+.avg p{margin:0}
+.avg .bar{height:14px;border-radius:7px;margin:8px 0}
+.panel ul.real{padding-left:1.2em;margin:0 0 var(--s2)}
+.real li{margin-bottom:10px}
+.sec{margin:var(--s3) 0 var(--s1);font-size:19px}
+.words{font-size:23px;font-weight:800;line-height:1.5;text-align:center;margin:var(--s4) 0 var(--s2)}
+a{color:inherit;text-underline-offset:3px}
+
+@media (max-width:899px) and (max-height:700px){.stage{aspect-ratio:360/200}.panel{padding-top:14px}}
+@media (min-width:900px){
+  .app{max-width:1120px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:34px;padding:34px;align-items:start}
+  .stage{border-radius:14px;grid-column:1;grid-row:1}
+  .meters{grid-column:1;grid-row:2;border:0;padding:14px 4px}
+  .panel{grid-column:2;grid-row:1/3;padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="stage" id="stage"></div>
+  <div class="meters" id="meters" hidden></div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+/* ===== 話 ===== */
+const METERS = ['ていねい','体力','信頼'];
+const START = {ていねい:55, 体力:70, 信頼:50};
+/* n=配った数 o=帰りが延びる分 k=型 */
+const STORY = [
+ {t:'8:00', type:'load', who:'depot', h:'まずは積み込み',
+  q:'先に押した荷物が、いちばん奥に入る。後で配る物ほど、奥へ。',
+  real:'会社の一日は、宅配の施設で車に荷物を積むところから始まる。積み方で、午後の自分が助かったり困ったりする。'},
+
+ {t:'9:00', who:'senpai', h:'午前中指定が3つ、ばらばら',
+  say:['先輩','おはよう。合言葉は？ そう、「配送200アベレージ」。…まず今日は、午前中の指定を落とすなよ。'],
+  q:'指定の3軒は、北と南と西。どう回る？',
+  c:[
+   {a:'地図を開いて、回る順を先に決める', m:{信頼:8,ていねい:4}, n:22, k:'dan',
+    r:'5分かけて順番を決めた。指定の3軒を通り道にして、間の荷物も配れた。'},
+   {a:'近い家から全部配る。指定はそのうち通る', m:{信頼:-10}, n:30, k:'haya', o:10,
+    r:'数はぐんぐん増えた。でも最後の1軒は、12時7分。「午前中って言いましたよね」。'},
+   {a:'指定の3軒へ、先に一直線で走る', m:{信頼:6,体力:-8}, n:14, k:'kizu',
+    r:'3軒とも間に合った。ただ、行ったり来たりで、ほかの荷物は後ろに残った。'}],
+  real:'「午前中」「19時から21時」のように、時間の約束がついた荷物がある。速さより先に、順番を考える。'},
+
+ {t:'10:30', type:'run', h:'中野の路地を走れ',
+  q:'黄色い家の側に寄せると、配達できる。自転車やねこがいる側は、よける。',
+  real:'会社の配達エリアは中野区、杉並区、港区が拠点。細い道では、速さより「ぶつけない」が先。'},
+
+ {t:'11:40', who:'door', h:'ピンポン。出ない',
+  q:'置き配の指定は、ついていない。どうする？',
+  c:[
+   {a:'不在の連絡を残して、持ち帰る', m:{ていねい:6,信頼:2}, n:18, k:'tei', f:'re',
+    r:'荷物は車に戻した。後で「再配達」の連絡が来るかもしれない。'},
+   {a:'ドアの前に置いて、次へ行く', m:{ていねい:-15,信頼:-10}, n:20, k:'haya', f:'bad',
+    r:'早い。1個減った。…指定がないのに置いた荷物が、頭のすみに残る。'},
+   {a:'5分待って、もう一度鳴らす', m:{信頼:3}, n:12, k:'kizu', o:10,
+    r:'出なかった。5分は、荷物にすると何個か分。連絡を残して次へ。', f:'re'}],
+  real:'どこに置いてよいかは、指定と決まりしだい。勝手に置くと、なくなったときに大ごとになる。'},
+
+ {t:'12:30', who:'lunch', h:'おなかがすいた',
+  q:'まだ後ろに荷物がある。お昼はどうする？',
+  c:[
+   {a:'おにぎりをくわえて、配り続ける', m:{体力:-16,ていねい:-4}, n:18, k:'haya',
+    r:'数は稼げた。でも3時ごろ、足が急に重くなりそうな予感。'},
+   {a:'車を停めて、20分ちゃんと食べる', m:{体力:16}, n:10, k:'tei',
+    r:'頭がはっきりした。疲れた頭で運転するのが、いちばん危ない。'},
+   {a:'先輩に電話して、午後の回り方を聞く', m:{体力:4,信頼:4}, n:12, k:'dan', f:'hint',
+    r:'「2時から雨だぞ。先に袋とシートを手前に出しとけ。あと、半年後はビジネスマンだからな」'}],
+  real:'誰かに「休め」と言われないぶん、自分で休みを作る力がいる。'},
+
+ {t:'14:10', who:'rain', h:'いきなり、雨',
+  q:'段ボールがぬれる。どうする？',
+  c:[
+   {a:'シートをかけ、袋に入れてから運ぶ', m:{ていねい:10,信頼:4}, n:18, k:'tei', o:15,
+    r:'時間はかかった。受け取った人が「ぬれてない！」と言ってくれた。'},
+   {a:'走って、一気に配る', m:{ていねい:-12,体力:-8}, n:28, k:'haya',
+    r:'速い。段ボールの角は、しんなりしていた。自分の靴の中は池。'},
+   {a:'やむまで、車の中で待つ', m:{信頼:-8,体力:6}, n:6, k:'', o:30,
+    r:'やむまで30分。後ろの時間指定が、じわじわ近づく。'}],
+  real:'雨でも、暑くても、寒くても、荷物は届く日を待っている。ここは正直、しんどい。'},
+
+ {t:'15:30', who:'stairs', h:'5階、階段だけ。水が2ケース',
+  q:'エレベーターはない。1ケースは、2リットルが6本。',
+  c:[
+   {a:'1ケースずつ、2往復する', m:{体力:-10,ていねい:6}, n:12, k:'tei', o:8,
+    r:'太ももが笑っている。でも、箱もひざも無事。'},
+   {a:'2ケースまとめて、一気に上がる', m:{体力:-20,ていねい:-4}, n:14, k:'haya',
+    r:'3階で後悔した。5階で「ありがとう」と言われて、少し回復した気がした。'},
+   {a:'下から電話して、取りに来てもらえるか聞く', m:{信頼:-10,体力:4}, n:14, k:'',
+    r:'「…届けてもらうために、頼んだんですけど」。そのとおりだった。'}],
+  real:'水、米、ペット用の砂。重い物ほど、階段の上で待っている日がある。'},
+
+ {t:'16:40', who:'street', h:'家の前は、車1台ぶんの道',
+  q:'停めると、後ろの車が通れない。',
+  c:[
+   {a:'少し離れた停められる所から、台車で運ぶ', m:{信頼:8,体力:-4}, n:14, k:'kizu', o:8,
+    r:'誰も困らせずに届けた。歩いた分、時間はかかった。'},
+   {a:'ハザードをつけて、30秒だけ停める', m:{信頼:-10}, n:20, k:'haya',
+    r:'30秒のはずが2分。後ろから「プッ」。会社の名前を背負っていることを思い出した。'},
+   {a:'受け取る人に、電話で外まで出てもらう', m:{信頼:-6}, n:14, k:'',
+    r:'出てきてくれた。くつ下のままで、ちょっと不満そうだった。'}],
+  real:'車を停める場所を探すのは、配達の仕事の一部。先輩の口ぐせは「ただの運送マンではなく、一流のビジネスマンとして」。'},
+
+ {t:'18:00', who:'phone', h:'電話が鳴った',
+  q:'「昼にいなかった者です。今からもらえますか？」', k2:{q:'「ドアの前にあるはずの荷物が、ないんですけど」'},
+  c:[
+   {a:'回る順を組み直して、寄る', m:{信頼:10,体力:-6}, n:6, k:'dan', o:20,
+    r:'「助かりました、明日から旅行だったんです」。寄ってよかった。'},
+   {a:'行ける時間を正直に伝えて、約束し直す', m:{信頼:4}, n:2, k:'kizu', o:5,
+    r:'「じゃあ明日の午前で」。できない約束をしないのも、仕事。'},
+   {a:'「行きます」とだけ言って、後回しにする', m:{信頼:-12}, n:6, k:'',
+    r:'2回目の電話が鳴った。声が、さっきより低い。'}],
+  bad:[
+   {a:'すぐ先輩に報告して、現地へ戻る', m:{信頼:6,体力:-6}, n:0, k:'dan', o:40,
+    r:'荷物は植木の裏にあった。頭を下げた。指定がない所には置かない、と体で覚えた。'},
+   {a:'「置きましたよ」と言い返す', m:{信頼:-20}, n:0, k:'', o:30,
+    r:'話はこじれて、先輩が代わりに謝りに行った。'},
+   {a:'電話の人と一緒に、置いた場所を確かめる', m:{信頼:2}, n:0, k:'kizu', o:20,
+    r:'電話で「植木の裏です」と伝えると、見つかった。次は指定を確かめてから、と決めた。'}],
+  real:'約束の時間が変わると、組んだ順番が一度に崩れる。再配達は、配る側の時間も使う。'},
+
+ {t:'19:30', who:'night', h:'車を戻して、おつかれさま',
+  say:['先輩','日報と点呼が終わったら、歌舞伎町のBAR、顔出す？'],
+  q:'会社は歌舞伎町でBARもやっている。今夜はどうする？',
+  c:[
+   {a:'顔を出して、仲間の話を聞く（飲まない日もある）', m:{信頼:8,体力:-8}, n:0, k:'kizu', o:60,
+    r:'違う事業部の人とも話せた。「一生繋がれる仲間づくり」は、こういう夜のことらしい。'},
+   {a:'まっすぐ帰って、寝る', m:{体力:14}, n:0, k:'tei',
+    r:'風呂の中で、足がじんじんする。明日の自分は、今日より元気だ。'},
+   {a:'先輩に、積み込みのコツだけ聞いて帰る', m:{ていねい:6,信頼:4}, n:0, k:'dan', o:15,
+    r:'「箱に番号を書くより、置く場所を決めろ」。明日から試す。'}],
+  real:'仕事の始めと終わりには、点呼とアルコール検査がある。飲んだ次の日に運転できない量は、飲まない。'}
+];
+const BOXES = [
+ {l:'帰る直前に寄る家',o:6},{l:'19〜21時指定',o:5},{l:'14〜16時指定',o:4},
+ {l:'昼ごろ回る団地',o:3},{l:'午前中指定',o:2},{l:'出てすぐの家',o:1}
+];
+const TYPES = {
+ dan:{n:'段取り名人型', p:'走る前に、頭の中で1回配り終えている。',
+  good:'時間指定や再配達が重なる日ほど、強さが出そう。先の仕事にも生きる力。',
+  hard:'きれいに組んだ順番が、電話1本で崩れる。組み直しは何度でも。'},
+ tei:{n:'ていねい便型', p:'箱の角まで、気にする。',
+  good:'雨の日や重い荷物で、信頼を積めそう。長く続ける体の使い方も分かっている。',
+  hard:'ていねいなぶん、数が伸びない日がある。200に近づくには工夫がいる。'},
+ haya:{n:'爆走配達型', p:'とにかく手と足が早い。',
+  good:'数を追う楽しさを、まっすぐ味わえそう。200の背中がいちばん近い。',
+  hard:'急ぐほど、置き間違い、ぬれ、ぶつけが増える。速さは後からついてくる形にしたい。'},
+ kizu:{n:'気くばり型', p:'受け取る人と、道の人を見ている。',
+  good:'「またあの人がいい」と言われそう。ビジネスの土台になる力。',
+  hard:'全部に気をつかうと、帰りが遅くなる。どこで割り切るかを覚えること。'},
+ kore:{n:'これから型', p:'様子を見ながら、慎重に。',
+  good:'勢いで突っ走らないので、大きな失敗は少なそう。',
+  hard:'配達は時間が待ってくれない。「早めに聞く」を覚えると一気に楽になる。'}
+};
+
+/* ===== 動かす側 ===== */
+const $ = id => document.getElementById(id);
+const stage = $('stage'), panel = $('panel'), meters = $('meters');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, stop = () => {}, sound = true, ac, RUN = null;
+
+function beep(kind){
+  if(!sound) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended') ac.resume();
+    const notes = {tap:[520],good:[660,880],bad:[240,180],horn:[370,370],end:[523,659,784,1046]}[kind];
+    notes.forEach((f,i)=>{
+      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*.1;
+      o.type = kind==='bad'||kind==='horn'?'square':'triangle'; o.frequency.value=f;
+      g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.2);
+    });
+  }catch(e){ sound=false; }
+}
+const el = (tag,cls,text) => { const n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; };
+const btn = (cls,text,fn) => { const b=el('button',cls,text); b.type='button'; b.onclick=fn; return b; };
+const clamp = v => Math.max(0,Math.min(100,v));
+const link = (text,href) => { const a=el('a','',text); a.href=href; a.target='_blank'; a.rel='noopener'; return a; };
+
+/* --- 絵 --- */
+function man(x,y,s,o={}){
+  const cap = o.cap ? `<path d="M-14-31a14 13 0 0 1 28 0z" fill="${o.cap}"/><rect x="0" y="-33" width="22" height="4" rx="2" fill="${o.cap}"/>` :
+    `<path d="M-14-28a14 15 0 0 1 28 0l-4-4h-20z" fill="${o.hair||'#2b2320'}"/>`;
+  const mouth = o.sad ? '<path d="M-4-15q4-4 8 0"/>' : '<path d="M-4-18q4 5 8 0"/>';
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <path d="M-20 34v-24q0-14 14-14h12q14 0 14 14v24z" fill="${o.wear||'#2b4f9e'}"/>
+   ${o.stripe?'<path d="M-20 12h40" stroke="#ff9466" stroke-width="6"/>':''}
+   <circle cy="-24" r="13" fill="${o.skin||'#f0c39c'}"/>${cap}
+   <circle cx="-5" cy="-23" r="1.8" fill="#2b2320"/><circle cx="5" cy="-23" r="1.8" fill="#2b2320"/>
+   <g fill="none" stroke="#2b2320" stroke-width="1.8" stroke-linecap="round">${mouth}</g></g>`;
+}
+const me = (x,y,s,o={}) => man(x,y,s,{cap:'#ff9466',stripe:1,...o});
+/* 横から見た軽バン。前は右 */
+function van(x,y,s,extra=''){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <path d="M0 62V6q0-6 6-6h96q6 0 10 5l20 26q4 4 4 10v21z" fill="#fdfdfb" stroke="#3a3f55" stroke-width="2"/>
+   <path d="M100 8h4l19 26h-23z" fill="#a9d4ee"/><path d="M76 8h18v26H76z" fill="#a9d4ee"/>
+   <path d="M0 44h136" stroke="#ff9466" stroke-width="7"/>${extra}
+   <g fill="#1d2233"><circle cx="28" cy="62" r="13"/><circle cx="108" cy="62" r="13"/></g>
+   <g fill="#c6cad6"><circle cx="28" cy="62" r="5"/><circle cx="108" cy="62" r="5"/></g></g>`;
+}
+const box = (x,y,w,h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c8955c" stroke="#7a5430" stroke-width="1.5"/><path d="M${x+w/2} ${y}v${h}" stroke="#e6c08e" stroke-width="4"/>`;
+const SKY = {'8:00':['#ffd7b0','#cfe0f5',.12],'9:00':['#ffe6bf','#bcdcf5',.2],'10:30':['#ddf0fb','#92c8ee',.35],'11:40':['#e2f3fd','#7fbeec',.45],'12:30':['#e8f6fd','#72b6ea',.52],
+  '14:10':['#c3cbd6','#7d8799',.62],'15:30':['#e8eef2','#9ab8d8',.7],'16:40':['#ffd9a0','#8fb0dc',.78],'18:00':['#ff9f75','#5b5f9c',.9],'19:30':['#3a3566','#141733',1]};
+function sky(t){
+  const [lo,hi,p]=SKY[t]||SKY['8:00'], night=t==='19:30', x=20+p*300, y=92-Math.sin(Math.min(p,.95)*Math.PI)*64;
+  return `<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${lo}"/><stop offset="1" stop-color="${hi}"/></linearGradient></defs>
+   <rect width="360" height="240" fill="url(#g)"/>${t==='14:10'?'':`<circle cx="${x}" cy="${night?62:y}" r="${night?11:15}" fill="${night?'#f4f0d8':'#fff3c4'}"/>`}`;
+}
+const wrap = inner => `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+function houses(night){
+  const w = (x,y) => `<rect x="${x}" y="${y}" width="14" height="14" fill="${night?'#ffd873':'#6c7f95'}"/>`;
+  return `<g><rect x="8" y="112" width="66" height="60" fill="#e8d9c4"/><path d="M2 114l39-28 39 28z" fill="#8d5a4a"/>${w(20,124)}${w(48,124)}
+   <rect x="80" y="84" width="80" height="88" fill="#d5d8de"/><rect x="76" y="80" width="88" height="7" fill="#8b90a0"/>${[0,1,2].map(r=>[0,1,2].map(c=>w(90+c*24,94+r*24)).join('')).join('')}
+   <rect x="254" y="104" width="58" height="68" fill="#cfe0d4"/><path d="M248 106l35-24 35 24z" fill="#4d6b72"/>${w(264,118)}${w(288,118)}
+   <rect x="316" y="126" width="44" height="46" fill="#e6cfd2"/>${w(326,136)}</g>
+   <g stroke="#4a4f63" fill="none"><path d="M232 172V40M222 52h20M224 62h16" stroke-width="3"/><path d="M0 46q116 22 232 6q64 10 128-4M0 58q116 22 232 4q64 12 128 0" stroke-width="1"/></g>`;
+}
+function scene(who,t){
+  const night = t==='19:30';
+  let p='', back=houses(night), ground=`<rect y="170" width="360" height="70" fill="${night?'#2f3147':'#9aa0ae'}"/><path d="M0 222h360" stroke="#fff" stroke-width="3" stroke-dasharray="22 18" opacity=".7"/>`;
+  if(who==='cover') p=van(150,150,1.35)+box(112,206,32,24)+box(116,184,26,22)+me(70,190,1.6);
+  if(who==='senpai') p=van(196,146,1.2)+man(70,190,1.7,{cap:'#24293d',wear:'#474e63'})+me(152,194,1.45,{sad:1});
+  if(who==='depot'){ back='<rect width="360" height="240" fill="#d9d4ca"/><path d="M0 40h360M0 92h360M0 144h360" stroke="#8b8577" stroke-width="5"/>'+[0,1,2].map(r=>[0,1,2,3,4,5,6,7].map(c=>box(8+c*45,(r*52)+(c*7+r*11)%14+4,34,36-((c*7+r*11)%14)-4)).join('')).join(''); }
+  if(who==='door'){ back='<rect width="360" height="240" fill="#e3d8c8"/><rect x="128" y="34" width="104" height="170" fill="#6f4a3a"/><circle cx="214" cy="122" r="6" fill="#e8c66a"/><rect x="244" y="88" width="30" height="44" rx="4" fill="#3a3f55"/><circle cx="259" cy="100" r="6" fill="#9fd4ea"/><circle cx="259" cy="120" r="5" fill="#ff9466"/>';
+    p=me(78,190,1.7,{sad:1})+box(84,176,54,38); }
+  if(who==='lunch'){ back='<rect width="360" height="240" fill="#3a3f55"/><path d="M24 24h312l-20 112H44z" fill="#bfe0f5"/><path d="M60 136l10-34h40v-18h34v52M230 136V92h54v44" fill="#e8d9c4"/>';
+    ground='<rect y="170" width="360" height="70" fill="#24293d"/>';
+    p=me(120,188,2,{})+'<path d="M178 186l22-36 22 36z" fill="#fff" stroke="#3a3f55" stroke-width="2"/><rect x="190" y="170" width="20" height="16" fill="#24362c"/><rect x="262" y="140" width="22" height="50" rx="8" fill="#7fb6a0"/><circle cx="72" cy="214" r="46" fill="none" stroke="#14172a" stroke-width="12"/>'; }
+  if(who==='rain') p=van(190,146,1.2,'')+me(92,190,1.7,{sad:1})+box(98,184,50,34)+'<path d="M80 176q34-20 80 2l-8 8q-34-16-66 0z" fill="#5a8fd6"/>';
+  if(who==='stairs'){ back='<rect width="360" height="240" fill="#d5d8de"/>'+[0,1,2,3,4,5,6,7].map(n=>`<rect x="${110+n*30}" y="${178-n*22}" width="${250-n*30}" height="22" fill="${n%2?'#a7adbd':'#b9bfcd'}"/>`).join('')+'<path d="M112 130L342-38" stroke="#474e63" stroke-width="5" fill="none"/><text x="196" y="52" font-size="34" font-weight="700" fill="#1d2233">5F</text>';
+    p=me(78,184,1.6,{sad:1})+[0,1].map(n=>`<g transform="translate(62 ${168+n*26})"><rect width="72" height="25" rx="3" fill="#a9d4ee" stroke="#2b5f8a" stroke-width="1.5"/><path d="M12 4v17M24 4v17M36 4v17M48 4v17M60 4v17" stroke="#fff" stroke-width="4"/></g>`).join(''); }
+  if(who==='street') p=van(48,146,1.2)+'<g transform="translate(232 152)"><path d="M0 52V26l16-4 16-22h50l18 24 24 6v22z" fill="#5b6b8c"/><circle cx="26" cy="54" r="12" fill="#14172a"/><circle cx="98" cy="54" r="12" fill="#14172a"/></g><text x="222" y="140" font-size="24" font-weight="800" fill="#9e2a12" stroke="#fff" stroke-width="4" paint-order="stroke">プップー</text>';
+  if(who==='phone') p=van(188,146,1.2)+me(92,190,1.8,{sad:1})+'<rect x="118" y="134" width="18" height="32" rx="4" fill="#14172a"/><path d="M144 134q10 10 0 24M154 126q18 18 0 40" stroke="#24130c" stroke-width="3" fill="none"/>';
+  if(who==='night') p=van(196,150,1.15)+'<g transform="translate(108 92)"><rect width="66" height="34" rx="6" fill="#1a1c30" stroke="#ff6fae" stroke-width="3"/><text x="33" y="25" font-size="22" font-weight="800" text-anchor="middle" fill="#ffd1e6">BAR</text></g>'+man(58,192,1.5,{cap:'#24293d',wear:'#474e63'})+me(128,194,1.5);
+  const rain = who==='rain' ? '<g stroke="#fff" stroke-width="1.6" opacity=".85">'+Array.from({length:44},(_,n)=>`<path d="M${(n*47)%360} ${(n*31)%200}l-5 14"/>`).join('')+'</g>' : '';
+  return wrap(sky(t)+back+ground+p+rain);
+}
+/* 荷台を横から。左が奥、右が後ろの扉 */
+function cargo(load){
+  let b='';
+  for(let i=0;i<6;i++){ const x=44+i*42, bx=load[i];
+    b+= bx ? box(x,112,40,60)+`<text x="${x+20}" y="149" font-size="22" font-weight="800" text-anchor="middle" fill="#24130c">${bx.n}</text>` : `<rect x="${x+2}" y="114" width="36" height="56" fill="none" stroke="#8b90a0" stroke-dasharray="6 5" stroke-width="2"/>`; }
+  return wrap(`<rect width="360" height="240" fill="#d9d4ca"/><rect y="200" width="360" height="40" fill="#9aa0ae"/>
+   <path d="M34 184V66q0-8 8-8h262v126z" fill="#eef0f6" stroke="#3a3f55" stroke-width="3"/><path d="M304 58l40 12v12l-40-14z" fill="#fdfdfb" stroke="#3a3f55" stroke-width="2"/>
+   <path d="M34 184h270" stroke="#ff9466" stroke-width="10"/><g fill="#1d2233"><circle cx="86" cy="198" r="20"/><circle cx="262" cy="198" r="20"/></g>${b}
+   <g font-size="17" font-weight="700" fill="#1d2233"><text x="46" y="98">← 奥</text><text x="296" y="98" text-anchor="end">扉 →</text></g>`);
+}
+
+/* --- 画面の部品 --- */
+function paint(svg,time){
+  stage.className='stage'; stage.onpointerdown=null;
+  stage.innerHTML = svg;
+  if(time) stage.append(el('div','clock',time));
+  const b = btn('sound', sound?'音あり':'音なし', ()=>{ sound=!sound; b.textContent=sound?'音あり':'音なし'; b.setAttribute('aria-pressed',sound); beep('tap'); });
+  b.onpointerdown=e=>e.stopPropagation();
+  b.setAttribute('aria-pressed',sound); stage.append(b);
+}
+function drawMeters(){
+  meters.hidden=false; meters.innerHTML='';
+  const c=el('div'); c.append(el('span','','配った数'), el('b','',S.n+'個')); meters.append(c);
+  METERS.forEach(k=>{
+    const d=el('div'), bar=el('div','bar'+(S.m[k]<35?' low':'')), i=el('i');
+    i.style.transform=`scaleX(${S.m[k]/100})`; bar.append(i); d.append(el('span','',k),bar);
+    d.setAttribute('role','img'); d.setAttribute('aria-label',`${k} ${S.m[k]}`); meters.append(d);
+  });
+}
+function show(...nodes){
+  panel.replaceChildren(...nodes.filter(Boolean));
+  scrollTo(0,0);
+  const h=panel.querySelector('h1,h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); }
+}
+function gain(n,m){
+  const ul=el('ul','chips');
+  if(n){ S.n+=n; ul.append(el('li','up',`配った数 ＋${n}`)); }
+  Object.entries(m).forEach(([k,v])=>{ if(!v) return; S.m[k]=clamp(S.m[k]+v); ul.append(el('li',v>0?'up':'down',`${k} ${v>0?'＋':'−'}${Math.abs(v)}`)); });
+  drawMeters(); return ul;
+}
+function result(step,head,text,n,m,extra){
+  stop(); stop=()=>{}; RUN=null;
+  const good=Object.values(m).reduce((a,b)=>a+b,0)>=0; beep(good?'good':'bad');
+  const truth=el('div','truth'); truth.append(el('h3','','現場の本音'),el('p','',step.real));
+  show(el('h2','',head), gain(n,m), el('p','',text), extra, btn('main', S.i<STORY.length-1?'次へ':'退勤する', next), truth);
+}
+function next(){ beep('tap'); S.i++; S.i<STORY.length ? play() : ending(); }
+
+function cover(){
+  stop(); meters.hidden=true; paint(scene('cover','9:00'));
+  const h=el('h1'); h.append('配達の',document.createElement('wbr'),'1日');
+  const w=el('div','cover'); w.append(h,
+    el('p','lead','軽バンで中野を走る1日を、3分で。'),
+    el('p','','あなたは合同会社Gooner の運送に入ったばかりの新人。積み込みから帰りまで、自分で決めて配る。目指す数は、200個。'),
+    btn('main','出発する',()=>{ S={i:0,n:0,m:{...START},k:{dan:0,tei:0,haya:0,kizu:0},o:0,f:{}}; beep('good'); play(); }),
+    el('p','note','試作版。出てくる人と出来事、数は作り話です。')); w.lastChild.style.marginTop='14px';
+  show(w);
+}
+function play(){
+  const s=STORY[S.i]; drawMeters();
+  ({load,run}[s.type]||talk)(s);
+}
+function talk(s){
+  paint(scene(s.who,s.t),s.t);
+  const bad = s.bad && S.f.bad, list = bad?s.bad:s.c, q = bad?s.k2.q:s.q;
+  const cs=el('div','choices');
+  list.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>cs.append(btn('choice',c.a,()=>{
+    if(c.k) S.k[c.k]+=2; if(c.f) S.f[c.f]=1;
+    let o=c.o||0, extra;
+    if(s.who==='rain' && S.f.hint){ o=Math.max(0,o-10); extra=el('p','','昼に先輩に聞いて、袋とシートは手前に出してあった。少し早く済んだ。'); }
+    S.o+=o;
+    result(s,c.a,c.r,c.n,c.m,extra);
+  })));
+  let say; if(s.say){ say=el('div','say'); say.append(el('b','',s.say[0]),s.say[1]); }
+  show(el('h2','',s.h), say, el('p','',q), cs);
+}
+function load(s){
+  const list=BOXES.map(b=>[Math.random(),b]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  let loaded=[];
+  const wrapDiv=el('div','boxes');
+  const go=btn('main','これで出発',()=>{
+    let bad=0; for(let i=0;i<6;i++) for(let j=i+1;j<6;j++) if(loaded[i].o<loaded[j].o) bad++;
+    const r = bad===0 ? ['完ぺきな積み方','一度も荷物を探さずに済む。先輩が荷台をのぞいて「お、分かってるな」。',18,{ていねい:8},0]
+      : bad<=3 ? ['だいたい良し','何回か、奥の箱を引っぱり出した。そのたびに数分ずつ消えた。',12,{ていねい:-2},12]
+      : ['荷台が大混乱','「あれ、どこだ」を路上で6回やった。次の日から、積み方を考えるようになる。',6,{ていねい:-8,体力:-8},30];
+    if(bad===0) S.k.dan+=2; S.o+=r[4];
+    result(s,r[0],r[1],r[2],r[3],bad?el('p','','奥から「帰る直前・19〜21時・14〜16時・昼・午前中・出てすぐ」の順が正解。本当は100個以上あるので、もっと頭を使う。'):null);
+  });
+  const redo=btn('sub','積み直す',()=>{ loaded=[]; sync(); beep('tap'); });
+  const sync=()=>{
+    paint(cargo(loaded),s.t);
+    [...wrapDiv.children].forEach((b,k)=>{ const at=loaded.indexOf(list[k]); b.disabled=at>=0; b.firstChild.textContent=at>=0?at+1:'箱'; });
+    go.disabled=loaded.length<6; redo.hidden=!loaded.length;
+  };
+  list.forEach(bx=>{ const b=btn('', '', ()=>{ bx.n=loaded.length+1; loaded.push(bx); beep('tap'); sync(); if(loaded.length===6) go.focus(); }); b.append(el('i'),el('span','',bx.l)); wrapDiv.append(b); });
+  sync();
+  show(el('h2','',s.h), el('p','',s.q), wrapDiv, go, redo);
+}
+/* 上から見た路地。指1本で左右に寄せる */
+function run(s){
+  const VY=186, LANE=[146,214];
+  const houseSide=()=>{ const a=[0,0,0,1,1,1,0,1,0,1,0,1].map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]); return a; };
+  const hs=houseSide(), kinds=['h','h','x','h','h','x','h','h','x','h','h','x','h','h','x','h','h','x'];
+  let n=0, prev=0;
+  const items=kinds.map((k,i)=>{ const side = k==='h' ? hs[n++] : (prev=Math.random()<.5?0:1); return {k,side,y:-40-i*(120),done:false}; });
+  let deco='';
+  for(let y=-240;y<240;y+=60) deco+=`<g fill="#aeb4c2"><rect x="14" y="${y}" width="62" height="44" rx="4"/><rect x="284" y="${y+22}" width="62" height="44" rx="4"/></g><g fill="#6f8f6a"><circle cx="88" cy="${y+50}" r="9"/><circle cx="272" cy="${y+8}" r="9"/></g>`;
+  const house=(it,i)=>{ const x=it.side?262:24; return `<g class="it" data-i="${i}"><rect x="${x}" y="-26" width="74" height="52" rx="6" fill="#ffdf7a" stroke="#8d5a4a" stroke-width="4"/><path d="M${x+6} 0h62" stroke="#8d5a4a" stroke-width="3"/>${box(it.side?x-12:x+68,-10,20,20)}</g>`; };
+  const thing=(it,i)=>{ const x=LANE[it.side]; return `<g class="it" data-i="${i}">`+(i%2 ? `<g transform="translate(${x} 0)"><ellipse rx="12" ry="16" fill="#4b4b55"/><circle cy="-18" r="9" fill="#4b4b55"/><path d="M-8-24l1-10 8 7M8-24l-1-10-8 7M0 16q18 8 12 18" stroke="#4b4b55" stroke-width="4" fill="none"/></g>`
+    : `<g transform="translate(${x} 0)" stroke="#14172a" stroke-width="4" fill="none"><path d="M0-22v44"/><circle cy="-20" r="7"/><circle cy="20" r="7"/><path d="M-11-8h22"/><circle r="9" fill="#c4260c" stroke="none"/></g>`)+'</g>'; };
+  paint(wrap(`<rect width="360" height="240" fill="#d8d2c4"/><g id="deco">${deco}</g><rect x="106" width="148" height="240" fill="#6d7385"/><path id="mid" d="M180-40v320" stroke="#fff" stroke-width="3" stroke-dasharray="20 20" opacity=".6"/>
+   <g id="its">${items.map((it,i)=>it.k==='h'?house(it,i):thing(it,i)).join('')}</g>
+   <g id="van"><rect x="-22" y="-34" width="44" height="68" rx="10" fill="#fdfdfb" stroke="#24293d" stroke-width="3"/><rect x="-16" y="-24" width="32" height="14" rx="3" fill="#a9d4ee"/><rect x="-22" y="4" width="44" height="9" fill="#ff9466"/></g>`),s.t);
+  stage.classList.add('road');
+  const nodes=[...stage.querySelectorAll('.it')], van=stage.querySelector('#van'), deg=stage.querySelector('#deco'), mid=stage.querySelector('#mid');
+  let side=0, x=LANE[0], on=false, raf, last, dist=0, got=0, hit=0;
+  const total=hs.length, msg=el('p','say tip',`家は${total}軒。下の大きいボタンか、絵をタップで左右に寄せる。`);
+  const go=btn('main','走り出す',()=>{ if(!on){ on=true; go.textContent='← 左右を切り替える →'; beep('good'); RUN.on=true; } else flip(); });
+  function flip(){ if(!on) return; side=1-side; RUN.side=side; beep('tap'); }
+  stage.onpointerdown=e=>{ e.preventDefault(); flip(); };
+  const place=()=>{ items.forEach((it,i)=>nodes[i].setAttribute('transform',`translate(0 ${it.y.toFixed(1)})`)); van.setAttribute('transform',`translate(${x.toFixed(1)} ${VY})`); };
+  RUN={items,side,on:false,VY};
+  function loop(t){
+    const dt=Math.min(.05,(t-(last||t))/1000); last=t;
+    x+=(LANE[side]-x)*Math.min(1,dt*14);
+    if(on){
+      const v=(calm?70:105); dist+=v*dt; items.forEach(it=>it.y+=v*dt);
+      deg.setAttribute('transform',`translate(0 ${dist%60})`); mid.setAttribute('transform',`translate(0 ${dist%40})`);
+      items.forEach((it,i)=>{ if(it.done||it.y<VY) return; it.done=true;
+        if(it.k==='h'){ if(it.side===side){ got++; beep('good'); msg.textContent=`お届け！ ${got}軒目`; nodes[i].style.opacity=.35; } else { msg.textContent='通りすぎた。後で戻る…'; } }
+        else if(it.side===side){ hit++; beep('horn'); msg.textContent=(i%2?'ねこ！':'自転車！')+' 急ブレーキ。荷物がずれた'; } else { msg.textContent='よけた。その調子'; }
+      });
+    }
+    place();
+    if(items.every(it=>it.y>260)) return end();
+    raf=requestAnimationFrame(loop);
+  }
+  function end(){
+    stop(); const miss=total-got; S.o+=miss*3+hit*4; if(got>=11&&!hit) S.k.haya+=2;
+    stage.onpointerdown=null; stage.classList.remove('road');
+    result(s, `${total}軒中、${got}軒お届け`, (hit?`急ブレーキは${hit}回。ぶつけなくてよかった。`:'急ブレーキは0回。安全第一、合格。')+(miss?`通りすぎた${miss}軒は、ぐるっと回って戻る。`:'1軒も逃さなかった。'),
+      got*4, {ていねい:hit?-5*hit:8, 体力:-6, 信頼:miss>3?-6:4});
+  }
+  stop=()=>{ cancelAnimationFrame(raf); };
+  place(); raf=requestAnimationFrame(loop);
+  show(el('h2','',s.h), el('p','',s.q), go, msg);
+  msg.style.marginTop='14px';
+}
+function ending(){
+  beep('end'); drawMeters();
+  const min=Math.min(22*60, 19*60+S.o), out=`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`;
+  paint(scene('night','19:30'),out);
+  const k=Object.keys(S.k).reduce((a,b)=>S.k[b]>S.k[a]?b:a), T=TYPES[S.k[k]>=4 && !(k==='haya'&&S.n<140)?k:'kore'];
+  const o=el('p','out',out); o.append(el('small','',' に退勤'));
+  const ty=el('div','type'); ty.append(el('p','','あなたの配達は'),el('h3','',T.n),el('p','',T.p));
+  const avg=el('div','avg'), line=el('p'), bar=el('div','bar'), i=el('i');
+  i.style.transform=`scaleX(${Math.min(1,S.n/200)})`; bar.append(i);
+  const q=el('p'); q.append('HPには「',link('半年間は全力で配送200アベレージへ','https://gooner.co.jp/service/%e9%81%8b%e9%80%81%e4%ba%8b%e6%a5%ad/'),'」とある。');
+  line.append(el('strong','',`今日は${S.n}個。`), S.n>=200 ? (S.m.ていねい<70||S.m.信頼<60?'200に届いた。ただ、ていねいさや信頼は、まだ伸ばせる。次は全部持って帰ろう。':'200に届いた。しかも、ていねいさも信頼も残した。大物です。') : `あと${200-S.n}個。`);
+  avg.append(line,bar,q);
+  const real=el('ul','real');
+  const li1=el('li','','宅配便の約');
+  li1.append(link('7.6%が再配達','https://www.mlit.go.jp/report/press/tokatsu01_hh_001025.html'),'（国の調べ、2026年4月・大手3社）。');
+  const li2=el('li','','軽の運送でも、仕事の前後の点呼では');
+  li2.append(link('アルコール検知器を使う','https://www.mlit.go.jp/jidosha/anzen/03alcohol/'),'のが決まり。');
+  const li3=el('li','');
+  li3.append('会社の',link('採用ページ','https://gooner.co.jp/company/recruitment/'),'では、運送の時間は8:00〜21:00が目安、休みは週2日のシフト制。契約は業務委託。');
+  real.append(li1,li2,li3, el('li','','夏の荷台は暑く、冬は指がかじかむ。通販のセールの後は、荷物が増える。'));
+  const copy=btn('sub','結果をコピー',async()=>{
+    const t=`配達の1日（Gooner 軽貨物）を体験。${S.n}個配って${out}に退勤、「${T.n}」でした。\n${location.href.split('#')[0]}`;
+    try{ await navigator.clipboard.writeText(t); copy.textContent='コピーした'; }catch(e){ copy.textContent='コピーできなかった'; }
+  });
+  const ask=el('ul','real');
+  ['「最初の何日、横に先輩が乗ってくれますか？」','「業務委託だと、車・ガソリン・保険のお金は、誰が払いますか？」','「新人が200個に届くまで、どのくらいかかりましたか？」'].forEach(x=>ask.append(el('li','',x)));
+  const w=el('p','words','これから大物になる\nあなたへ'); w.style.whiteSpace='pre-line';
+  show(el('h2','','おつかれさまでした'), o, avg, ty,
+    el('h3','sec','向いていそうな所'), el('p','',T.good),
+    el('h3','sec','しんどいかもしれない所'), el('p','',T.hard),
+    el('h3','sec','ゲームに入りきらなかった話'), real,
+    el('h3','sec','面接で聞くといいこと'), ask,
+    el('p','','HPには、半年後からはビジネスマンとして様々な事業に携わる、ともある。'),
+    w,
+    btn('main','もう一度、配達する',cover), copy,
+    Object.assign(el('p','note','3分の遊びなので、向き不向きを決めるものではありません。'),{style:'margin-top:14px'}));
+}
+cover();
+</script>
+</body>
+</html>
