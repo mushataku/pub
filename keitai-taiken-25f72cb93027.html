@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>携帯ショップの1日｜3分の仕事体験</title>
+<style>
+:root{
+  --panel:#faf8fc;--ink:#211d3a;--muted:#4a4663;--line:#d6d2e2;--card:#ffffff;
+  --key:#ff8d6b;--on-key:#1d1933;--good:#0a5f48;--bad:#99260f;--meter:#5b4bb5;--top:#2b2552;
+  --s1:8px;--s2:14px;--s3:22px;--s4:34px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --panel:#171427;--ink:#f1eefa;--muted:#bcb6d6;--line:#423c60;--card:#221e38;
+  --good:#7fdcb4;--bad:#ffb09c;--meter:#a89af5;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--panel);color:var(--ink);font:17px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;touch-action:manipulation}
+h1,h2,h3{margin:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
+p{margin:0 0 var(--s2)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:360/240;overflow:hidden;background:#e9e2f4;flex:none}
+.stage svg{display:block;width:100%;height:100%}
+.clock{position:absolute;left:10px;top:10px;background:var(--top);color:#fff;font-size:22px;font-weight:700;line-height:1;padding:9px 12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.sound{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;background:#2b2552;color:#fff;border:0;border-radius:6px;font-size:14px;padding:0 10px}
+.app.pin .stage{position:sticky;top:0;z-index:2}
+.bubble{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;color:#1d1933;border:3px solid #2b2552;border-radius:14px;padding:6px 12px;font-weight:700;font-size:16px;line-height:1.5;text-align:center}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--meter);transform-origin:left;transition:transform .6s}
+.bar.low i{background:var(--bad)}
+.panel{padding:var(--s3) 18px var(--s4);flex:1}
+.panel h2{font-size:23px;margin-bottom:var(--s1)}
+.say{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 var(--s2)}
+.say b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.choices{display:grid;gap:10px;margin-top:var(--s2)}
+.choice{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:54px;line-height:1.55;font-weight:600}
+.choice:disabled{cursor:default;border-style:dashed;color:var(--muted)}
+@media (hover:hover){.choice:not(:disabled):hover{border-color:var(--key)}}
+.main{width:100%;background:var(--key);color:var(--on-key);border:0;border-radius:10px;padding:14px;min-height:54px;font-weight:700;font-size:18px;margin-top:var(--s2)}
+.main:disabled{opacity:.45;cursor:default}
+.sub{width:100%;background:none;border:2px solid var(--line);border-radius:10px;padding:12px;min-height:50px;font-weight:600;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s2);padding:0;list-style:none}
+.chips li{font-weight:700;font-size:16px;border:1.5px solid currentColor;border-radius:6px;padding:2px 9px}
+.up{color:var(--good)}.down{color:var(--bad)}
+.truth{border-top:1px solid var(--line);padding-top:var(--s2);margin-top:var(--s2)}
+.truth h3{font-size:16px;margin-bottom:4px}
+.note{font-size:16px;color:var(--muted)}
+
+.cover h1{font-size:clamp(32px,10vw,46px);margin-bottom:var(--s2)}
+.lead{font-size:19px;line-height:1.7}
+
+.gauge{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 var(--s1)}
+.gauge i{display:block;height:100%;background:var(--key);transform-origin:left}
+.row{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:16px}
+
+.who{border:0;padding:0;margin:0 0 var(--s3);min-width:0}
+.who legend{font-weight:700;padding:0}
+.who p{margin:0 0 8px;font-size:16px;line-height:1.65}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button,.opt{min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:8px;font-weight:700;padding:4px 0;line-height:1.35;font-size:16px}
+.opt{width:100%;margin-top:8px}
+.who button[aria-pressed=true]{background:var(--key);color:var(--on-key);border-color:var(--key)}
+.total{position:sticky;bottom:0;background:var(--panel);border-top:2px solid var(--line);padding:8px 0 10px}
+.total p{margin:0;font-weight:700}
+.total .main{margin-top:6px}
+
+.out{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:0 0 var(--s2)}
+.out small{font-size:18px;font-weight:600}
+.type{background:var(--key);color:var(--on-key);border-radius:12px;padding:16px 18px;margin:0 0 var(--s3)}
+.type h3{font-size:26px}
+.type p{margin:6px 0 0}
+.panel ul.real{padding-left:1.2em;margin:0 0 var(--s2)}
+.real li{margin-bottom:10px}
+.sec{margin:var(--s3) 0 var(--s1);font-size:19px}
+a{color:inherit;text-underline-offset:3px}
+
+@media (max-height:699px){.total{position:static}}
+@media (min-width:900px){
+  .app{max-width:1120px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:34px;padding:34px;align-items:start}
+  .stage{border-radius:14px;grid-column:1;grid-row:1}
+  .meters{grid-column:1;grid-row:2;border:0;padding:14px 4px}
+  .panel{grid-column:2;grid-row:1/3;padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="stage" id="stage"></div>
+  <div class="meters" id="meters" hidden></div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+/* ===== 話（職種を替えるときは、ここだけ差し替える） ===== */
+const METERS = ['信頼','目標','知識','元気'];
+const START = {信頼:50, 目標:25, 知識:40, 元気:80};
+const STORY = [
+ {t:'9:30', who:'tencho', h:'朝礼。今月の目標まで、あと8件',
+  say:['店長','今月もあと5日。回線の契約が、あと8件足りません。今日もよろしく！'],
+  q:'開店まで30分。何をする？',
+  c:[
+   {a:'今日から変わったキャンペーンを読み込む', m:{知識:15,元気:-4}, k:'kumi',
+    r:'紙にして12ページ。先月覚えた内容が、もう古くなっていた。'},
+   {a:'先輩をお客さん役にして、接客の練習をする', m:{知識:8,信頼:6,元気:-4}, k:'ma',
+    r:'先輩「説明、長いな。相手が何も言えてないぞ」。言われないと、自分では気づかない。'},
+   {a:'展示のスマホを磨いて、値札をそろえる', m:{目標:3,元気:-4}, k:'',
+    r:'店はきれいになった。開店してすぐ、新しい料金の質問が来て、先輩を呼んだ。'}],
+  real:'新しい機種も料金も、次々に変わる。研修が終わってからも、覚える日が続く。'},
+
+ {t:'10:20', type:'listen', h:'「大きい画面に、替えようかしら」',
+  q:'お客さんの本当の困りごとは何だろう。質問は2つまで。表情もよく見て。',
+  real:'お客さんが最初に言うことと、困っていることは、ちがう時がある。「何が欲しいか」より先に「何があったか」を聞く。'},
+
+ {t:'10:35', who:'granny', h:'さあ、何をおすすめする？',
+  say:['お客さん','あなたがいいと思うのに、するわ。'],
+  q:'目標まで、あと8件。どうする？',
+  c:[
+   {a:'いちばん高い機種と、使い放題の料金をすすめる', m:{目標:25,信頼:4}, k:'', flag:'push',
+    r:'「じゃあ、それで」。大きな契約が取れた。店長が、こっちを見て親指を立てた。'},
+   {a:'いまの携帯の写真を、一緒に整理する', m:{信頼:12,知識:4}, k:'sei', flag:'help', o:10,
+    r:'30分かけて、また撮れるようになった。お客さんは笑って帰った。売上は0円。'},
+   {a:'保存できる量が多い手ごろな機種を見せて、本人に決めてもらう', m:{目標:12,信頼:8}, k:'sei', flag:'fair',
+    r:'値段と月の料金を紙に書いた。お客さんは、少し考えてから「これにする」。'}],
+  real:'何も言われなければ、高い物も売れてしまう。だから、何を売るかには、その人の考えが出る。'},
+
+ {t:'11:40', type:'pace', h:'料金の説明。長いと、心が離れる',
+  q:'あなたが話すあいだ、お客さんの様子が変わる。困った様子が見えたら「ひと呼吸おく」を押す。うなずいている時は、そのまま話そう。',
+  real:'説明を飛ばすと、あとで「聞いてない」になる。全部を一気に話すと、聞いてもらえない。その間を、何度も練習する。'},
+
+ {t:'13:40', type:'plan', h:'家族3人の料金を組もう',
+  q:'「毎月、高い気がして」。いまは3人で月18,000円。話の中の手がかりから、合う料金を選ぼう。',
+  family:[
+   {n:'お父さん', d:'「仕事はほとんど家。家にはWi-Fiがある。外で見るのは、ニュースくらい」', data:0, call:false, why:'家にWi-Fiがあるので、少なくて足りる'},
+   {n:'お母さん', d:'「外回りで地図をよく見るの。お客様への電話が、毎日1時間くらい」', data:1, call:true, why:'地図なら中くらい。電話が長いので、かけ放題'},
+   {n:'高校生の娘', d:'「通学の電車でずっと動画。友だちとの通話は、アプリ」', data:2, call:false, why:'外で動画は、使い放題。通話はアプリなので、かけ放題はいらない'}],
+  plans:[['少なめ',2000],['中くらい',4000],['使い放題',7000]],
+  call:1800, now:18000,
+  real:'家族の人数、家のWi-Fi、電話の長さ。世間話のような一言が、料金の手がかりになる。'},
+
+ {t:'15:10', who:'angry', h:'「聞いてた料金と、ちがう！」',
+  say:['お客さん','先月、ここで替えたんだけど！ 請求が3,000円も高いじゃない！'],
+  q:'店中の人が、こっちを見た。担当したのは、休みの先輩。どうする？',
+  c:[
+   {a:'「担当が休みなので、分かりません」と伝える', m:{信頼:-10}, k:'',
+    r:'「じゃあ誰が分かるの！」。声は、もっと大きくなった。'},
+   {a:'まず話を最後まで聞いて、請求の中身を一緒に見る', m:{信頼:12,元気:-10}, k:'kiki', o:25,
+    r:'高い分は、最初の月だけの手数料だった。「先に言ってよ」と言いながら、声は小さくなった。40分かかった。'},
+   {a:'すぐに「申し訳ありません」と何度も謝る', m:{信頼:-2,元気:-12}, k:'',
+    r:'お客さん「謝ってほしいんじゃなくて、理由が知りたいの」。'}],
+  real:'強い言葉を、正面から受ける日がある。自分のミスでなくても、店の人は自分。引きずる人もいる。一人で抱えず、上の人を呼んでいい。'},
+
+ {t:'17:30', who:'crowd', h:'夕方の混雑。朝から、ほぼ立ちっぱなし',
+  q:'足が痛い。休憩は、まだ取れていない。待っているお客さんは4組。',
+  c:[
+   {a:'先輩に「10分だけ代わってください」と言う', m:{元気:18}, k:'sei', o:5,
+    r:'水を飲んで、座れた。戻ると、笑顔がちゃんと出た。'},
+   {a:'がまんして、次のお客さんを呼ぶ', m:{目標:8,元気:-25}, k:'',
+    r:'1件決まった。でも最後のほうは、お客さんの話が頭に入らなかった。'},
+   {a:'待っている人に声をかけ、用件を先に聞いておく', m:{信頼:8,元気:-12}, k:'kiki',
+    r:'2組は、すぐ終わる用事だった。先に案内したら、店の空気がゆるんだ。'}],
+  real:'立っている時間が長い。休憩が客の波でずれる日もある。'},
+
+ {t:'18:40', who:'tencho', h:'「あと2件、なんとかならない？」',
+  say:['店長','今日あと2件いけると、店の目標が見えてくるんだけどな。'],
+  q:'閉店まで、あと少し。どうする？',
+  c:[
+   {a:'友だちに電話して、契約を頼む', m:{目標:15,元気:-10,信頼:-4}, k:'',
+    r:'友だちは来てくれた。でも来月も、同じことは頼めない。'},
+   {a:'修理で来た人に、いまの料金の見直しを声かけする', m:{目標:10,信頼:4,知識:4}, k:'kumi', o:20,
+    r:'1組が「それなら聞きたい」。必要な人に届けば、喜ばれることもある。'},
+   {a:'「今日は難しいです。明日の予約を2件取ります」と言う', m:{信頼:6,目標:-4}, k:'sei',
+    r:'店長は少し困った顔。「分かった。予約、頼むな」。'}],
+  real:'「個人のノルマはない」という店でも、店の目標はあることが多い。数字の話は、毎日のように出る。'},
+
+ {t:'19:40', type:'back', h:'朝のお客さんが、戻ってきた'}
+];
+const BACK = {
+ push:{who:'angry', h:'朝のお客さんが、娘さんと来た', say:['娘さん','母に、何を売ったんですか。こんな料金、要らないですよね。'],
+  c:[
+   {a:'おわびして、本当に要る物を一緒に見直す', m:{信頼:-18,目標:-20}, k:'sei', o:45,
+    r:'契約は、ほぼ取り消しに。娘さんは「次は別の店にします」と言った。'},
+   {a:'「ご本人が、選ばれました」と説明する', m:{信頼:-30,目標:-20}, k:'', o:60,
+    r:'娘さんの声が大きくなった。店長が代わって頭を下げ、契約は取り消しになった。'}],
+  real:'その場の1件より、あとで返ってくる物がある。必要のない物を売ると、契約も信頼も、なくなることがある。'},
+ help:{who:'family', h:'朝のお客さんが、娘さんと来た', say:['お客さん','写真の人よ。この子の携帯も、あなたに見てほしくて。'],
+  c:[
+   {a:'娘さんの使い方を聞いてから、提案する', m:{信頼:14,目標:25}, k:'kiki', o:30,
+    r:'2台の機種変更が決まった。朝の30分が、夜に返ってきた。'},
+   {a:'閉店前なので、予約にして明日ゆっくり聞く', m:{信頼:8,目標:10}, k:'sei',
+    r:'「じゃあ明日ね」。あなたの名前を、メモして帰った。'}],
+  real:'いつも返ってくるわけではない。でも「あの人にまた」と言われるのは、この仕事のうれしい所。'},
+ fair:{who:'granny', h:'朝のお客さんが、戻ってきた', say:['お客さん','写真の送り方が、分からなくなっちゃって。'],
+  c:[
+   {a:'隣で、本人の指で一緒にやってみる', m:{信頼:14,元気:-4}, k:'kiki', o:15,
+    r:'「送れた！」。孫から、すぐ返事が来た。'},
+   {a:'代わりに操作して、送ってあげる', m:{信頼:4}, k:'',
+    r:'すぐ終わった。でも帰りぎわ「また来ちゃうかも」と言っていた。'}],
+  real:'売って終わりではない。使い方の相談も、店の仕事。'}
+};
+const LISTEN = {
+ open:'画面の大きいのに、替えようかしら…',
+ q:[
+  {a:'最近、携帯で困ったことはありましたか？', r:'このあいだ、孫の運動会でね…。ううん、何でもないの。', f:'sad'},
+  {a:'ふだん、何によく使いますか？', r:'写真よ。孫の。かわいくて、消せなくてねえ。', f:'smile'},
+  {a:'ご予算は、どのくらいですか？', r:'高いのはちょっと…。年金暮らしだから。', f:'worry'},
+  {a:'気になる機種は、ありますか？', r:'どれも同じに見えちゃって。', f:'blank'}],
+ guess:[
+  {a:'字が小さくて、読みにくい', ok:false},
+  {a:'写真がいっぱいで、もう撮れない', ok:true},
+  {a:'携帯が古くて、はずかしい', ok:false}],
+ truth:'運動会の途中で「これ以上撮れません」と出て、孫のゴールを撮れなかった。'
+};
+const PACE = {
+ lines:['こちらの料金は、基本の料金と…','使った量で変わる部分がありまして…','さらに、家族でご一緒だと割引が…','ただし、割引は光回線の条件が…','端末の代金は、分けてお支払いで…','2年後に返していただくと…','保証のサービスは、月ごとに…','お手続きには、本人確認の書類が…'],
+ bad:['時計を、ちらっと見た','目が、泳いでいる','何か言いかけて、やめた','首を、かしげた'],
+ ok:['うん、うんと、うなずいている','紙を、じっと見ている','「へえ」と身を乗り出した']
+};
+const TYPES = {
+ kiki:{n:'聞き出し型', p:'相手がまだ言っていない事に、気づく。',
+  good:'「何を買うか決まっていない人」の相手で、力が出そう。',
+  hard:'ゆっくり聞きたくても、後ろで次のお客さんが待っている。'},
+ ma:{n:'間合い型', p:'相手の顔を見て、話す速さを変えられる。',
+  good:'年配の人や、機械が苦手な人に、頼られそう。',
+  hard:'覚える事が増えると、つい全部話したくなる。'},
+ kumi:{n:'組み立て型', p:'条件を並べて、合う形を作る。',
+  good:'料金や割引の組み合わせを、パズルのように楽しめそう。',
+  hard:'せっかく覚えた料金が、何度も変わる。'},
+ sei:{n:'正直型', p:'要らない物を、要らないと言える。',
+  good:'「またあなたに」と言われる店員になれそう。',
+  hard:'目標の数字が足りない日に、気持ちがゆれる。'},
+ kore:{n:'これから型', p:'まずは言われた通りに、やってみる。',
+  good:'くせが少ないので、先輩のやり方を素直に吸収できそう。',
+  hard:'お客さんは待ってくれない。「少々お待ちください、確認します」を早く言えると楽になる。'}
+};
+
+/* ===== 動かす側 ===== */
+const $ = id => document.getElementById(id);
+const stage = $('stage'), panel = $('panel'), meters = $('meters');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, stop = () => {}, sound = true, ac;
+
+function beep(kind){
+  if(!sound) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended') ac.resume();
+    const notes = {tap:[520],good:[660,880],bad:[240,180],chime:[988,784],end:[523,659,784,1046]}[kind];
+    notes.forEach((f,i)=>{
+      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*.12;
+      o.type = kind==='bad'?'sawtooth':'triangle'; o.frequency.value=f;
+      g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.001,t+.2);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.22);
+    });
+  }catch(e){ sound=false; }
+}
+const el = (tag,cls,text) => { const n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; };
+const btn = (cls,text,fn) => { const b=el('button',cls,text); b.type='button'; b.onclick=fn; return b; };
+const clamp = v => Math.max(0,Math.min(100,v));
+const shuffle = a => a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const sayBox = (who,text) => { const d=el('div','say'); d.append(el('b','',who),text); return d; };
+
+/* --- 絵 --- */
+function man(x,y,s,o={}){
+  const f=o.face||'smile', ink='#2b2320';
+  const hair = o.bun ? `<circle cy="-40" r="7" fill="${o.hair}"/><path d="M-15-24a15 16 0 0 1 30 0l-5-7q-10 4-20 0z" fill="${o.hair}"/>`
+    : o.long ? `<path d="M-17-6q-4-33 17-33t17 33l-7 0v-23q-10 5-20 0v23z" fill="${o.hair}"/>`
+    : `<path d="M-14-27a14 15 0 0 1 28 0l-5-5q-9 4-18 0z" fill="${o.hair||ink}"/>`;
+  const brow = {angry:'M-9-30l6 3M9-30l-6 3', sad:'M-9-28l6-3M9-28l-6-3', worry:'M-9-29l6-2M9-29l-6-2'}[f]||'';
+  const mouth = {smile:'M-4-18q4 5 8 0', angry:'M-4-14q4-5 8 0', sad:'M-4-15q4-4 8 0', worry:'M-4-16q2-2 4 0t4 0', blank:'M-3-16h6', talk:'M-3-17q3 7 6 0z'}[f];
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <path d="M-22 34v-24q0-14 14-14h16q14 0 14 14v24z" fill="${o.wear||'#3a3270'}"/>
+   ${o.staff?'<path d="M-7-4L0 14L7-4" fill="none" stroke="#ff8d6b" stroke-width="3"/><rect x="-6" y="12" width="12" height="15" rx="2" fill="#fff"/>':''}
+   <circle cy="-24" r="13" fill="${o.skin||'#f0c39c'}"/>${hair}
+   <circle cx="-5" cy="-23" r="1.8" fill="${ink}"/><circle cx="5" cy="-23" r="1.8" fill="${ink}"/>
+   ${o.glass?'<g fill="none" stroke="#6b5a50" stroke-width="1.2"><circle cx="-5" cy="-23" r="4.5"/><circle cx="5" cy="-23" r="4.5"/></g>':''}
+   <g fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"><path d="${mouth}"/><path d="${brow}"/></g></g>`;
+}
+const GRANNY={bun:1,hair:'#c9c5cf',wear:'#8a5a86',glass:1};
+const STAFF={staff:1,hair:'#2b2320',wear:'#3a3270'};
+const SKY=[['#ffe1c4','#bfdcf2'],['#e6f4fd','#94ccee'],['#e6f4fd','#94ccee'],['#eef8ff','#7fc0ea'],['#eef8ff','#86c4ea'],['#ffe9c2','#9fc3e0'],['#ffc08a','#8b83b8'],['#e8846a','#453f78'],['#2f2d5c','#15142f'],['#232247','#0f0e24']];
+const WALKERS=[0,1,2,3,2,3,5,4,2,1];
+function shop(i,who,face){
+  const [lo,hi]=SKY[i], night=i>=7;
+  let out='';
+  for(let n=0;n<WALKERS[i];n++){ const x=34+((n*71+i*29)%270), c=['#6d5c9e','#b5654a','#3f7f7a','#8c4a6b','#5b6b86'][n%5];
+    out+=`<g transform="translate(${x} 112)"><circle cy="-20" r="7" fill="${night?'#1b1a36':'#5a4a55'}"/><path d="M-10 26v-28q0-10 10-10t10 10v28z" fill="${night?'#2a2850':c}"/></g>`; }
+  const orb = night ? '<circle cx="292" cy="40" r="10" fill="#f4f0d8"/>' : `<circle cx="${40+i*38}" cy="${66-Math.sin((i+.5)/8*Math.PI)*34}" r="12" fill="#fff6cf"/>`;
+  const lights = night ? Array.from({length:14},(_,n)=>`<rect x="${34+n*21}" y="${68+(n*13)%26}" width="5" height="6" fill="#ffd873"/>`).join('') : '';
+  let phones=''; for(let n=0;n<5;n++) phones+=`<g transform="translate(${196+n*25} 150)"><rect width="15" height="25" rx="3" fill="#1d1933"/><rect x="2" y="3" width="11" height="17" fill="${['#ff8d6b','#8fd3c8','#f7d36b','#a89af5','#9fd4ea','#f3a7c0'][n]}"/></g>`;
+  let p='';
+  if(who==='cover') p=man(94,196,1.9,STAFF);
+  if(who==='tencho') p=man(94,196,1.8,{staff:1,hair:'#4a3b33',wear:'#1d1933',face:'talk'});
+  if(who==='granny') p=man(96,196,1.9,{...GRANNY,face:face||'smile'});
+  if(who==='pace') p=man(96,196,1.9,{hair:'#5a3b2b',wear:'#2f6b62',face:face||'smile'});
+  if(who==='angry') p=man(96,196,1.9,{hair:'#4a3b33',long:1,wear:'#a63d3d',face:'angry'})+'<g transform="translate(0 40)" stroke="#c4260c" stroke-width="4" fill="none"><path d="M138 96l10-10M146 112l14-4M54 96l-10-10M46 112l-14-4"/></g>';
+  if(who==='plan') p=man(48,200,1.45,{hair:'#2b2320',wear:'#4d6a8a',glass:1})+man(110,200,1.4,{long:1,hair:'#4a3b33',wear:'#b5654a'})+man(166,205,1.2,{long:1,hair:'#2b2320',wear:'#3f7f7a'});
+  if(who==='family') p=man(66,198,1.75,GRANNY)+man(136,196,1.65,{long:1,hair:'#4a3b33',wear:'#3f7f7a'});
+  if(who==='crowd') p=man(150,188,1.15,{hair:'#777',wear:'#5b6b86',face:'blank'})+man(104,194,1.3,{long:1,hair:'#4a3b33',wear:'#8c4a6b',face:'worry'})+man(52,202,1.5,{hair:'#2b2320',wear:'#6b5b3a',face:'blank'});
+  const me = who==='cover' ? '' : man(320,170,1.3,{...STAFF,face:who==='angry'?'worry':who==='crowd'?'worry':'smile'});
+  return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${lo}"/><stop offset="1" stop-color="${hi}"/></linearGradient></defs>
+   <rect width="360" height="240" fill="${night?'#c9bfdd':'#efe9f7'}"/>
+   <rect x="20" y="16" width="320" height="122" fill="url(#g)"/>${orb}
+   <path d="M20 112V78h30V62h34v36h26V72h38v26h30V58h36v40h30V80h32v18h26V68h38v44z" fill="${night?'#35335f':'#b9c3da'}"/>${lights}
+   <rect x="20" y="112" width="320" height="26" fill="${night?'#3b3858':'#cfc9d8'}"/>${out}
+   <path d="M20 16h320v122H20zM127 16v122M234 16v122" fill="none" stroke="#2b2552" stroke-width="6"/>
+   <rect y="138" width="360" height="102" fill="#d9cfe6"/>
+   ${me}
+   <rect x="188" y="172" width="172" height="10" fill="#2b2552"/><rect x="194" y="182" width="160" height="58" fill="#8b7bbd"/>${phones}
+   ${p}</svg>`;
+}
+
+/* --- 画面の部品 --- */
+function paint(svg,time){
+  stage.innerHTML = svg;
+  if(time) stage.append(el('div','clock',time));
+  const b = btn('sound', sound?'音あり':'音なし', ()=>{ sound=!sound; b.textContent=sound?'音あり':'音なし'; b.setAttribute('aria-pressed',sound); beep('tap'); });
+  b.setAttribute('aria-pressed',sound); stage.append(b);
+}
+function drawMeters(){
+  meters.hidden=false; meters.innerHTML='';
+  METERS.forEach(k=>{
+    const d=el('div'), bar=el('div','bar'+(S.m[k]<35?' low':'')), i=el('i');
+    i.style.transform=`scaleX(${S.m[k]/100})`; bar.append(i); d.append(el('span','',k),bar);
+    d.setAttribute('role','img'); d.setAttribute('aria-label',`${k} ${S.m[k]}`); meters.append(d);
+  });
+}
+function show(...nodes){
+  panel.replaceChildren(...nodes.filter(Boolean));
+  scrollTo(0,0);
+  const h=panel.querySelector('h1,h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); }
+}
+function gain(m){
+  const ul=el('ul','chips');
+  Object.entries(m).forEach(([k,v])=>{ if(!v) return; S.m[k]=clamp(S.m[k]+v); ul.append(el('li',v>0?'up':'down',`${k} ${v>0?'＋':'−'}${Math.abs(v)}`)); });
+  drawMeters(); return ul;
+}
+function result(real,head,text,m,extra){
+  stop(); stop=()=>{};
+  document.querySelector('.app').classList.remove('pin');
+  const good=Object.values(m).reduce((a,b)=>a+b,0)>=0; beep(good?'good':'bad');
+  const truth=el('div','truth'); truth.append(el('h3','','現場の本音'),el('p','',real));
+  show(el('h2','',head), gain(m), el('p','',text), extra, truth, btn('main', S.i<STORY.length-1?'次へ':'退勤する', next));
+}
+function next(){ beep('tap'); S.i++; S.i<STORY.length ? play() : ending(); }
+
+function cover(){
+  stop(); meters.hidden=true; paint(shop(1,'cover'));
+  const h=el('h1'); h.append('携帯ショップの',document.createElement('wbr'),'1日');
+  const w=el('div','cover'); w.append(h,
+    el('p','lead','3分で、お店の1日をやってみよう。'),
+    el('p','','あなたは入社2か月の新人。お客さんの本当の困りごとを聞き出して、説明して、料金を組み立てる。'),
+    btn('main','出勤する',()=>{ S={i:0,m:{...START},k:{kiki:0,ma:0,kumi:0,sei:0},o:0,f:{}}; beep('chime'); play(); }),
+    el('p','note','試作版。出てくる店・お客さん・料金は作り話です。')); w.lastChild.style.marginTop='14px';
+  show(w);
+}
+function play(){
+  const s=STORY[S.i]; drawMeters();
+  ({listen,pace,plan,back}[s.type]||talk)(s);
+}
+function talk(s){
+  paint(shop(S.i,s.who),s.t);
+  const cs=el('div','choices');
+  shuffle([...s.c]).forEach(c=>cs.append(btn('choice',c.a,()=>{
+    if(c.k) S.k[c.k]+=2; S.o+=c.o||0; if(c.flag) S.f[c.flag]=1;
+    result(s.real,c.a,c.r,c.m);
+  })));
+  show(el('h2','',s.h), s.say?sayBox(...s.say):null, el('p','',s.q), cs);
+}
+function back(s){
+  const v = BACK[S.f.push?'push':S.f.help?'help':'fair'];
+  talk({...v, t:s.t, q:'どうする？'});
+}
+
+/* ① 聞き取り */
+function listen(s){
+  let asked=0;
+  document.querySelector('.app').classList.add('pin');
+  const draw=(face,text)=>{ paint(shop(S.i,'granny',face),s.t); stage.append(el('div','bubble',text)); };
+  draw('worry',LISTEN.open);
+  const left=el('p','row','質問は、あと2つ'), log=el('div'), cs=el('div','choices');
+  shuffle([...LISTEN.q]).forEach(q=>{ const b=btn('choice',q.a,()=>{
+    beep('tap'); asked++; b.disabled=true; draw(q.f,q.r); log.append(sayBox('お客さん',q.r));
+    left.textContent='質問は、あと'+(2-asked)+'つ';
+    if(asked===2) setTimeout(guess,calm?600:1400);
+    if(asked===2) cs.querySelectorAll('button').forEach(x=>x.disabled=true);
+  }); cs.append(b); });
+  function guess(){
+    if(S.i!==STORY.indexOf(s)) return;
+    const g=el('div','choices');
+    shuffle([...LISTEN.guess]).forEach(c=>g.append(btn('choice',c.a,()=>{
+      draw(c.ok?'smile':'blank', c.ok?'そうなの！ どうして分かったの？':'うーん…そうねえ…');
+      if(c.ok){ S.k.kiki+=3; }
+      result(s.real, c.ok?'当たり。お客さんの顔が変わった':'少し、ちがったみたい',
+        (c.ok?'':'先輩が横から聞き直してくれた。本当は、こうだった。')+LISTEN.truth,
+        c.ok?{信頼:12,知識:3}:{信頼:-5});
+    })));
+    show(el('h2','','本当の困りごとは？'), ...log.children, g);
+  }
+  show(el('h2','',s.h), el('p','',s.q), left, cs, log);
+}
+
+/* ② 説明の間 */
+function pace(s){
+  paint(shop(S.i,'pace','smile'),s.t);
+  show(el('h2','',s.h), el('p','',s.q), btn('main','説明をはじめる',run));
+  function run(){
+    const DUR=calm?30:24, WIN=calm?3.4:2.4;
+    const cues=shuffle([...PACE.bad]).slice(0,3).map(t=>({t,bad:1})).concat(shuffle([...PACE.ok]).slice(0,2).map(t=>({t,bad:0})));
+    let order=shuffle(cues); const first=order.findIndex(c=>c.bad); [order[0],order[first]]=[order[first],order[0]];
+    let now=0, interest=70, cur=null, k=0, caught=0, early=0, pause=0, line=-1, last=performance.now(), note='';
+    const bubble=el('div','bubble'), gauge=el('div','gauge'), bar=el('i'), pct=el('span'), msg=el('p','say'), head=el('div','row');
+    gauge.append(bar); head.append(el('span','','聞く気持ち'),pct);
+    const go=btn('main','ひと呼吸おく',()=>{
+      if(pause>0) return;
+      if(cur&&cur.bad){ caught++; interest=clamp(interest+18); note='「ここまでで、気になる所はありますか？」→ お客さんが話してくれた。'; beep('good'); cur=null; face('smile','あ、それ聞きたかったの。'); }
+      else { early++; interest=clamp(interest-8); note='話の途中で止まって、お客さんがきょとんとした。'; beep('bad'); cur=null; face('blank','…え？ つづきは？'); }
+      stage.dataset.cue=''; pause=1.6; msg.textContent=note; draw();
+    });
+    function face(f,text){ paint(shop(S.i,'pace',f),s.t); bubble.textContent=text; stage.append(bubble); }
+    function draw(){ bar.style.transform=`scaleX(${interest/100})`; pct.textContent=Math.round(interest)+'%'; }
+    face('smile','料金の相談なんですけど。'); msg.textContent='あなた「こちらの料金は…」';
+    show(el('h2','','説明中'), head, gauge, msg, go);
+    stage.dataset.cue='';
+    const id=setInterval(()=>{
+      const n=performance.now(), dt=Math.min(.3,(n-last)/1000); last=n;
+      if(pause>0){ pause-=dt; if(pause<=0){ face('smile','ふむふむ。'); line=-1; } return; }
+      now+=dt; interest=clamp(interest-dt*1.6);
+      const slot=DUR/(order.length+.5), start=slot*(k+.6);
+      const l=Math.floor(now/(DUR/PACE.lines.length));
+      if(!cur && l!==line && l<PACE.lines.length){ line=l; msg.textContent='あなた「'+PACE.lines[l]+'」'; }
+      if(!cur && k<order.length && now>=start){ cur={...order[k],until:now+WIN}; k++; face(cur.bad?(cur.t.startsWith('首')?'worry':'blank'):'smile','お客さんは'+cur.t); }
+      else if(cur && now>=cur.until){
+        if(cur.bad){ interest=clamp(interest-20); beep('bad'); msg.textContent='サインを見のがした。お客さんの心が、少し離れた。'; face('sad','……。'); }
+        else face('smile','ふむふむ。');
+        cur=null;
+      }
+      stage.dataset.cue = cur ? (cur.bad?'bad':'ok') : '';
+      draw();
+      if(now>=DUR) end();
+    },100);
+    draw();
+    stop=()=>{ clearInterval(id); stage.dataset.cue=''; };
+    function end(){
+      stop(); const good=caught>=2&&interest>=55;
+      if(good) S.k.ma+=caught===3&&!early?4:2;
+      face(good?'smile':'blank', good?'分かりやすかった。お願いします。':'ちょっと、家で考えます…');
+      result(s.real, good?'最後まで聞いてもらえた':'途中で、心が離れた',
+        `困ったサイン3回のうち、${caught}回気づいた。`+(early?`止めなくていい所で止めたのは${early}回。`:'')+(good?' 申し込みになった。':' パンフレットを持って帰っていった。'),
+        good?{目標:12,信頼:8,元気:-5}:{信頼:-6,元気:-8});
+    }
+  }
+}
+
+/* ③ 料金パズル */
+function plan(s){
+  paint(shop(S.i,'plan'),s.t);
+  const pick=s.family.map(()=>({data:null,call:false}));
+  const yen=n=>n.toLocaleString('ja-JP')+'円';
+  const sum=el('p'), go=btn('main','この組み合わせで出す',judge);
+  const price=p=>(p.data==null?0:s.plans[p.data][1])+(p.call?s.call:0);
+  const sync=()=>{ const t=pick.reduce((a,p)=>a+price(p),0), done=pick.every(p=>p.data!=null);
+    sum.textContent=done?`合計 ${yen(t)}（いまより${t<s.now?yen(s.now-t)+'安い':t>s.now?yen(t-s.now)+'高い':'±0'}）`:'3人分を選ぶと、合計が出ます'; go.disabled=!done; };
+  const sets=s.family.map((f,n)=>{
+    const fs=el('fieldset','who'), row=el('div','slots'); fs.append(el('legend','',f.n),el('p','',f.d));
+    const bs=s.plans.map((p,k)=>{ const b=btn('','',()=>{ beep('tap'); pick[n].data=k; bs.forEach((x,j)=>x.setAttribute('aria-pressed',j===k)); sync(); });
+      b.append(p[0],el('br'),yen(p[1])); b.setAttribute('aria-pressed','false'); row.append(b); return b; });
+    const c=btn('opt',`電話かけ放題を付ける ＋${yen(s.call)}`,()=>{ beep('tap'); pick[n].call=!pick[n].call; c.setAttribute('aria-pressed',pick[n].call); c.textContent=(pick[n].call?'電話かけ放題：付ける ＋':'電話かけ放題を付ける ＋')+yen(s.call); sync(); });
+    c.setAttribute('aria-pressed','false'); fs.append(row,c); return fs; });
+  const total=el('div','total'); total.append(sum,go); sync();
+  show(el('h2','',s.h), el('p','',s.q), ...sets, total);
+  function judge(){
+    const ul=el('ul','real'); let right=0, short=0;
+    s.family.forEach((f,n)=>{ const ok=pick[n].data===f.data&&pick[n].call===f.call; if(ok) right++; if(pick[n].data<f.data||(f.call&&!pick[n].call)) short++;
+      ul.append(el('li','',`${f.n}は${ok?'ぴったり':'ちがった'}。${s.plans[f.data][0]}${f.call?'＋かけ放題':''}。${f.why}。`)); });
+    if(right===3) S.k.kumi+=4; else if(right===2) S.k.kumi+=1;
+    const t=pick.reduce((a,p)=>a+price(p),0);
+    const [head,text,m] = right===3 ? ['ぴったり。家族が顔を見合わせた',`月${yen(s.now-t)}安くなった。「ここに来てよかった」。`,{信頼:12,目標:14,知識:6}]
+      : short ? ['足りない人が出た','翌週「すぐ遅くなる」「電話代が高い」と、また来店した。足りない料金は、あとで困らせる。',{信頼:-8,目標:5}]
+      : ['少し、盛りすぎた','要らない分まで入っていた。お母さんが「これ、本当に要る？」と首をかしげた。',{信頼:-6,目標:8}];
+    result(s.real,head,text,m,ul);
+  }
+}
+
+function ending(){
+  beep('end'); drawMeters();
+  const min=20*60+15+Math.max(0,S.o), out=`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`;
+  paint(shop(9,'cover'),out);
+  const k=Object.keys(S.k).reduce((a,b)=>S.k[b]>S.k[a]?b:a), T=TYPES[S.k[k]?k:'kore'];
+  const o=el('p','out',out); o.append(el('small','',' に退勤'));
+  const ty=el('div','type'); ty.append(el('p','','あなたは'),el('h3','',T.n),el('p','',T.p));
+  const link=(text,href)=>{ const a=el('a','',text); a.href=href; a.target='_blank'; a.rel='noopener'; return a; };
+  const li=(...n)=>{ const x=el('li'); x.append(...n); return x; };
+  const real=el('ul','real');
+  real.append(
+    li('求人票に書かれた月給の平均は',link('24.5万円','https://shigoto.mhlw.go.jp/User/Occupation/Detail/450'),'（携帯電話販売・ハローワーク・2024年度）。実際にもらう額とは、ちがうことがある。'),
+    li('携帯会社の看板の店は、約3年で',link('1,027店減った','https://www.mca.co.jp/info/careershop-2025-spring-press/'),'（2022年2月から2025年3月）。'),
+    li('土日や祝日は、出勤になる店が多い。開店前の準備と、閉店後の片付けもある。'),
+    li('目標、研修、休みの取り方は、会社と店でちがう。'));
+  const ask=el('ul','real'); ask.append(el('li','','「目標は、一人ずつに決まりますか。届かない時は、どうなりますか」'), el('li','','「入ってすぐの研修では、何をしますか。誰が教えてくれますか」'));
+  const copy=btn('sub','結果をコピー',async()=>{
+    const t=`携帯ショップの1日を体験。${out}に退勤、「${T.n}」でした。\n${METERS.map(m=>m+S.m[m]).join('・')}\n${location.href.split('#')[0]}`;
+    try{ await navigator.clipboard.writeText(t); copy.textContent='コピーした'; }catch(e){ copy.textContent='コピーできなかった'; }
+  });
+  const go=el('p'); go.style.marginTop='22px'; go.append('合同会社Goonerから：「',link('これから大物になるあなたへ','https://gooner.co.jp'),'」');
+  show(el('h2','','おつかれさま'), o, ty,
+    el('h3','sec','向いていそうな所'), el('p','',T.good),
+    el('h3','sec','しんどいかもしれない所'), el('p','',T.hard),
+    el('h3','sec','ゲームに入りきらなかった話'), real,
+    el('h3','sec','面接で聞くといいこと'), ask,
+    btn('main','もう一度、出勤する',cover), copy, go,
+    el('p','note','3分の遊びなので、向き不向きを決めるものではありません。'));
+}
+cover();
+</script>
+</body>
+</html>
