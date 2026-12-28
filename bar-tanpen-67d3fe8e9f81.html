@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>はじめまして、の席｜1杯ぶんの短編小説</title>
+<style>
+:root{--bg:#130e0c;--ink:#f3e7d6;--muted:#cbb9a3;--amber:#e9a64b;--line:#4a392c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;touch-action:manipulation}
+main{max-width:480px;margin:0 auto;height:100dvh;min-height:460px;display:flex;flex-direction:column}
+.art{flex:0 1 44%;min-height:150px;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,var(--bg))}
+.text{flex:1 0 auto;padding:8px 22px 8px;cursor:pointer}
+.text p{margin:0 0 .7em;animation:in .7s both}
+.text p:nth-child(2){animation-delay:.35s}
+.text p:nth-child(3){animation-delay:.7s}
+.text p:nth-child(4){animation-delay:1.05s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(28px,8.6vw,36px);line-height:1.4;margin:0 0 10px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){h1{word-break:auto-phrase}}
+.small{font-size:15px;color:var(--muted);font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.8}
+.last{font-size:24px;line-height:1.9;margin-top:1.2em!important}
+.last,.ask{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+@supports (word-break:auto-phrase){.last,.ask{word-break:auto-phrase}}
+.ask{font-size:22px;border-left:3px solid var(--amber);padding-left:14px}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg)}
+button{font:600 17px/1.4 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;border-radius:999px;min-height:50px;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#back{width:84px;flex:none}
+#next{flex:1;border-color:var(--amber)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="art" id="art"></div>
+  <div class="text" id="text" aria-live="polite"></div>
+  <div class="nav"><button type="button" id="back">戻る</button><button type="button" id="next">読む</button></div>
+</main>
+<noscript><p>この作品はJavaScriptを使います。</p></noscript>
+<script>
+/* [絵の名前, 段落...] */
+const PAGES = [
+ ['door'],
+ ['door','階段を下りて、ドアの前で一回、帰ろうかと思った。','知らない店に一人で入るのは、たぶん三年ぶりだ。'],
+ ['lamp','「いらっしゃい。はじめまして、だよね」','カウンターの中の人が言った。','「あ、はい。はじめまして」','声が裏返った。'],
+ ['coaster','空いていたのは、端から二番目の席。','座ると、丸いコースターが一枚出てきた。すみに小さいQRコードがある。','あとでいいや、と思って、その上にグラスを置いた。'],
+ ['glass','頼んだのはジンジャーエール。','「お酒じゃなくても、いいですか」','「もちろん。それしか飲まない人もいるよ」'],
+ ['book','隣は、緑のニットの人だった。','文庫本を開いているのに、さっきから一ページもめくっていない。','わたしはわたしで、スマホを見ているふりをした。通知は一件もない。'],
+ ['two','「それ、辛いほう？」','急に隣が言った。わたしのグラスを見ている。','「え、たぶん」','「ここ二種類あってね。黙ってると辛いのが来るの」'],
+ ['glass','飲んでみた。むせた。','隣の人が、笑いながら水をこっちに寄せてくれた。','カウンターの中の人は「ごめんごめん」と言った。全然悪いと思ってない顔だった。'],
+ ['two','そこから、なぜか話になった。','先月、こっちに引っ越してきたこと。','職場ではまだ、敬語でしかしゃべっていないこと。','帰ると、冷蔵庫の音がよく聞こえること。'],
+ ['two','「今日、仕事の話じゃないこと、誰かとしゃべった？」','少し考えた。','「コンビニで、袋いりません、って」','「それは数に入れないでおこう」'],
+ ['book','隣の人は、本を閉じた。しおりは、最初のほうに挟まったままだった。','「わたしも初めて来た日、これ持ってきたの。間がもたないと思って」'],
+ ['book','「読めました？」','「四ページ」','「何年で？」','「二年」'],
+ ['clock','気がつくと、終電の二十分前だった。','グラスは二杯目。二杯ともジンジャーエール。','名前は聞いたけど、仕事は聞かなかった。向こうも聞かなかった。'],
+ ['door','会計をして、上着を着た。','ドアに手をかけたら、後ろから声がした。','「またね」'],
+ ['door','「また来ます」と言いかけて、やめた。','それだと、お店の人にだけ言うみたいだから。','「……またね」'],
+ ['stairs','そういえば、コースターのQRコード、読まなかった。','次に来たときでいいか、と思った。','次があると思っている。','階段の途中で、そのことに気づいた。'],
+ ['seat','ドアが閉まると、カウンターの中の人は、あの席をふいた。','それから、新しいコースターを一枚置いた。'],
+ ['yours','そのコースターは、いま、あなたのグラスの下にある。'],
+ ['yours']
+];
+
+const glow = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g)"/>`;
+const lamp = x => `<path d="M${x} 0v62" stroke="#6b5440" stroke-width="2"/><path d="M${x-28} 88q28-46 56 0z" fill="#8a5a2c"/><ellipse cx="${x}" cy="89" rx="28" ry="5" fill="#ffd690"/>`;
+const shelf = () => { let s=''; const c=['#3f5a48','#6a3b2c','#57422a','#2f4656','#7a5a26'];
+  [96,158].forEach((y,r)=>{ for(let i=0;i<11;i++){ const x=18+i*31, h=30+((i*7+r*5)%4)*5, k=c[(i*3+r)%5];
+    s+=`<path d="M${x} ${y}v-${h-12}q0-5 5-7v-9h6v9q5 2 5 7v${h-12}z" fill="${k}"/><path d="M${x+3} ${y-6}v-${h-22}" stroke="#ffffff30" stroke-width="2"/>`; }
+    s+=`<rect x="8" y="${y}" width="344" height="5" fill="#4a3322"/>`; }); return s; };
+const counter = y => `<rect x="0" y="${y}" width="360" height="${270-y}" fill="#3b2416"/><rect x="0" y="${y}" width="360" height="7" fill="#8a5c34"/>`;
+const coaster = (x,y,rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.34}" fill="#e8dcc4"/><ellipse cx="${x}" cy="${y}" rx="${rx*.84}" ry="${rx*.28}" fill="none" stroke="#a9855a" stroke-width="1.5"/>`;
+const glass = (x,y) => `<path d="M${x-24} ${y-70}l5 68q19 8 38 0l5-68z" fill="#f4d79a22" stroke="#e9dcc4" stroke-width="2"/><path d="M${x-21} ${y-46}l3 42q18 7 36 0l3-42z" fill="#d99a3c" opacity=".85"/><rect x="${x-12}" y="${y-44}" width="15" height="14" rx="3" fill="#fff6" transform="rotate(14 ${x} ${y-36})"/><rect x="${x+1}" y="${y-32}" width="13" height="12" rx="3" fill="#fff4" transform="rotate(-12 ${x+6} ${y-26})"/><circle cx="${x-8}" cy="${y-16}" r="2" fill="#fff8"/><circle cx="${x+9}" cy="${y-12}" r="1.5" fill="#fff8"/>`;
+/* 後ろ姿の客 */
+const back = (x,c,hair,long) => `<path d="M${x-42} 214q2-58 42-60 40 2 42 60z" fill="${c}"/><rect x="${x-8}" y="140" width="16" height="18" fill="#a9775a"/>${long?`<path d="M${x-26} 150q-6-52 26-52t26 52q-26 10-52 0z" fill="${hair}"/>`:`<circle cx="${x}" cy="126" r="23" fill="${hair}"/>`}<path d="M${x-18} 112q14-14 32-4" stroke="#ffcd8a55" stroke-width="3" fill="none"/>`;
+const qr = (x,y,u) => { let s=''; const m=['1110111','1010101','1110111','0001000','1110101','1010010','1110111'];
+  m.forEach((r,j)=>[...r].forEach((v,i)=>{ if(v==='1') s+=`<rect x="${x+i*u}" y="${y+j*u}" width="${u}" height="${u}" fill="#3b2416"/>`; })); return s; };
+
+const ART = {
+ door: () => `${glow(180,70,150)}<rect x="112" y="40" width="136" height="230" rx="4" fill="#4b2b1a" stroke="#8a5c34" stroke-width="5"/><circle cx="180" cy="102" r="28" fill="#ffca74" opacity=".85"/><path d="M180 74v56M152 102h56" stroke="#4b2b1a" stroke-width="5"/><rect x="220" y="160" width="10" height="32" rx="5" fill="#d9ac62"/><path d="M0 222h112M248 222h112M0 248h112M248 248h112" stroke="#3a2a22" stroke-width="4"/>`,
+ lamp: () => `${glow(180,100,170)}${shelf()}${lamp(180)}<path d="M132 214q4-52 48-54 44 2 48 54z" fill="#20181a"/><circle cx="180" cy="134" r="25" fill="#20181a"/>${counter(204)}`,
+ coaster: () => `${glow(180,150,190)}<rect width="360" height="270" fill="#3b241699"/><ellipse cx="180" cy="152" rx="122" ry="86" fill="#e8dcc4"/><ellipse cx="180" cy="152" rx="106" ry="73" fill="none" stroke="#a9855a" stroke-width="3"/>${qr(224,156,6)}<path d="M108 128q50-30 110-14" stroke="#c6ad84" stroke-width="4" fill="none"/>`,
+ glass: () => `${glow(180,100,160)}${shelf()}<rect width="360" height="270" fill="#130e0c88"/>${counter(204)}${coaster(180,226,58)}<g transform="translate(180 224) scale(1.45) translate(-180 -224)">${glass(180,224)}</g>`,
+ book: () => `${glow(180,90,170)}${lamp(180)}${back(92,'#2f3a48','#1a1412')}${back(262,'#3f6a4a','#4a2c1c',true)}${counter(206)}${coaster(96,226,32)}${glass(96,224)}<path d="M232 200l30 8 30-8v22l-30 8-30-8z" fill="#efe4cf"/><path d="M262 208v22" stroke="#9a8462" stroke-width="2"/><rect x="238" y="190" width="6" height="18" fill="#c6503a"/>`,
+ two: () => `${glow(180,90,190)}${lamp(180)}${back(108,'#2f3a48','#1a1412')}${back(252,'#3f6a4a','#4a2c1c',true)}${counter(206)}${coaster(150,226,28)}${glass(150,224)}${coaster(214,228,28)}${glass(214,226)}`,
+ clock: () => `${glow(180,120,170)}<circle cx="180" cy="128" r="82" fill="#efe4cf" stroke="#8a5c34" stroke-width="10"/><path d="M180 58v12M180 186v12M110 128h12M238 128h12" stroke="#3b2416" stroke-width="5"/><path d="M180 128l-6-48" stroke="#3b2416" stroke-width="6" stroke-linecap="round"/><path d="M180 128l60-14" stroke="#c6503a" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="128" r="6" fill="#3b2416"/>`,
+ stairs: () => { let s=glow(180,50,180)+'<path d="M146 92V26q34-22 68 0v66z" fill="#ffca74"/>'; for(let i=0;i<8;i++){ const y=92+i*i*1.6+i*13, h=13+(2*i+1)*1.6, w=34+i*17; s+=`<rect x="${180-w}" y="${y}" width="${w*2}" height="${h}" fill="${i%2?'#2e211b':'#3a2921'}"/><rect x="${180-w}" y="${y}" width="${w*2}" height="${2+i*.6}" fill="#a06e40"/>`; } return s; },
+ seat: () => `${glow(180,100,170)}${lamp(180)}${counter(186)}${coaster(180,226,70)}`,
+ yours: () => `${glow(180,130,200)}${lamp(180)}${counter(170)}${coaster(180,226,88)}${glass(180,224)}${qr(228,220,2.5)}`
+};
+
+const $ = id => document.getElementById(id);
+let i = 0;
+function el(tag, cls, text){ const n=document.createElement(tag); if(cls) n.className=cls; n.textContent=text; return n; }
+function draw(){
+  const [art,...lines] = PAGES[i];
+  $('art').innerHTML = `<svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g"><stop offset="0" stop-color="#ffb45a" stop-opacity=".38"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="270" fill="#1c1411"/>${ART[art]()}</svg>`;
+  let nodes;
+  if(i===0) nodes=[el('h1','','はじめまして、の席'), el('p','','1杯ぶんの短編小説'), el('p','small','2分ほどで読めます。タップで進みます。この話は作り話です。')];
+  else if(i===PAGES.length-1) nodes=[el('p','','おしまい。'), el('p','','よかったら、隣の人に聞いてみてください。'), el('p','ask','「この人、また来たと思う？」'), el('p','small','この話は作り話です。')];
+  else nodes=lines.map(t=>el('p', i===PAGES.length-2?'last':'', t));
+  $('text').replaceChildren(...nodes);
+  $('back').hidden = i===0;
+  $('next').textContent = i===0?'読む' : i===PAGES.length-1?'最初から読む' : '次へ';
+  scrollTo(0,0);
+}
+let at = 0;
+function go(d){
+  const now = performance.now(); if(now-at<250) return; at = now;   /* 二度押しで1画面飛ばさない */
+  i = i+d<0 ? 0 : i+d>=PAGES.length ? 0 : i+d; draw();
+}
+$('next').onclick = () => go(1);
+$('back').onclick = () => go(-1);
+const tap = () => { if(i<PAGES.length-1) go(1); };
+$('text').onclick = tap;
+$('art').onclick = tap;
+addEventListener('keydown', e => { if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+draw();
+</script>
+</body>
+</html>
