@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>施工管理の1日｜3分の仕事体験</title>
+<style>
+:root{
+  --panel:#fbfaf6;--ink:#1b2a31;--muted:#46545b;--line:#cfd3cf;--card:#ffffff;
+  --key:#f5b81c;--on-key:#1b2a31;--good:#0b6245;--bad:#a02c14;--meter:#0b6245;
+  --s1:8px;--s2:14px;--s3:22px;--s4:34px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --panel:#141d21;--ink:#eef2ef;--muted:#b4c0c3;--line:#3a484e;--card:#1e2a2f;
+  --good:#7fdcb4;--bad:#ffb09c;--meter:#4fc394;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--panel);color:var(--ink);font:17px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;touch-action:manipulation}
+h1,h2,h3{margin:0;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
+p{margin:0 0 var(--s2)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
+
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.stage{position:relative;aspect-ratio:360/240;overflow:hidden;background:#bfe0ee;flex:none}
+.stage svg{display:block;width:100%;height:100%}
+.clock{position:absolute;left:10px;top:10px;background:#1b2a31;color:#fff;font-size:22px;font-weight:700;line-height:1;padding:9px 12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.sound{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;background:#1b2a31;color:#fff;border:0;border-radius:6px;font-size:14px;padding:0 10px}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--meter);transform-origin:left;transition:transform .6s}
+.bar.low i{background:var(--bad)}
+.panel{padding:var(--s3) 18px var(--s4);flex:1}
+.panel h2{font-size:23px;margin-bottom:var(--s1)}
+.say{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 var(--s2)}
+.say b{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.choices{display:grid;gap:10px;margin-top:var(--s2)}
+.choice{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px;min-height:54px;line-height:1.55;font-weight:600}
+@media (hover:hover){.choice:hover{border-color:var(--key)}}
+.main{width:100%;background:var(--key);color:var(--on-key);border:0;border-radius:10px;padding:14px;min-height:54px;font-weight:700;font-size:18px;margin-top:var(--s2)}
+.main:disabled{opacity:.45;cursor:default}
+.sub{width:100%;background:none;border:2px solid var(--line);border-radius:10px;padding:12px;min-height:50px;font-weight:600;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--s2);padding:0;list-style:none}
+.chips li{font-weight:700;font-size:16px;border:1.5px solid currentColor;border-radius:6px;padding:2px 9px}
+.up{color:var(--good)}.down{color:var(--bad)}
+.truth{border-top:1px solid var(--line);padding-top:var(--s2);margin-top:var(--s2)}
+.truth h3{font-size:16px;margin-bottom:4px}
+.note{font-size:16px;color:var(--muted)}
+
+.cover h1{font-size:clamp(34px,10vw,46px);margin-bottom:var(--s2)}
+.lead{font-size:19px;line-height:1.7}
+
+.hot{position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:transparent;border:0;padding:0}
+.hot.hit{border:4px solid #c4260c;background:#ffffff66}
+.hot.safe{border:3px dashed #1b2a31;background:#ffffff66}
+.hot.show{border:4px dashed #c4260c;background:#ffffff66}
+.time{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:var(--s1) 0 var(--s2)}
+.time i{display:block;height:100%;background:var(--key);transform-origin:left}
+
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:f .35s}
+@keyframes f{from{opacity:.95}to{opacity:0}}
+.shots{display:flex;gap:8px;margin:var(--s1) 0}
+.shots span{flex:1;text-align:center;border:2px solid var(--line);border-radius:8px;padding:6px;font-weight:700;font-size:16px}
+.shots .ok{border-color:var(--good);color:var(--good)}
+
+.truck{border:0;padding:0;margin:0 0 var(--s3);min-width:0}
+.truck legend{font-weight:700;padding:0}
+.truck p{margin:0 0 8px;font-size:16px;line-height:1.6}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button{min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:8px;font-weight:700;padding:0}
+.slots button[aria-pressed=true]{background:var(--key);color:var(--on-key);border-color:var(--key)}
+
+.out{font-size:44px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin:0 0 var(--s2)}
+.out small{font-size:18px;font-weight:600}
+.type{background:var(--key);color:var(--on-key);border-radius:12px;padding:16px 18px;margin:0 0 var(--s3)}
+.type h3{font-size:26px}
+.type p{margin:6px 0 0}
+.panel ul.real{padding-left:1.2em;margin:0 0 var(--s2)}
+.real li{margin-bottom:10px}
+.sec{margin:var(--s3) 0 var(--s1);font-size:19px}
+a{color:inherit;text-underline-offset:3px}
+
+@media (min-width:900px){
+  .app{max-width:1120px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:34px;padding:34px;align-items:start}
+  .stage{border-radius:14px;grid-column:1;grid-row:1}
+  .meters{grid-column:1;grid-row:2;border:0;padding:14px 4px}
+  .panel{grid-column:2;grid-row:1/3;padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="stage" id="stage"></div>
+  <div class="meters" id="meters" hidden></div>
+  <section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+/* ===== 話（職種を替えるときは、ここだけ差し替える） ===== */
+const METERS = ['工程','安全','品質','信頼'];
+const START = {工程:55, 安全:55, 品質:55, 信頼:50};
+const STORY = [
+ {t:'7:50', who:'senpai', h:'職人さんが、1人足りない',
+  say:['先輩','おはよう。鉄筋の職人さん、今日は5人のはずだよな。4人しかいないぞ。'],
+  q:'朝礼まであと10分。どうする？',
+  c:[
+   {a:'親方に事情を聞いて、先輩に報告する', m:{工程:8,信頼:6}, k:'dan',
+    r:'親方に聞くと「寝坊だ。9時には着く」。先輩はすぐ、その人の持ち場だけ後回しにした。作業は止まらなかった。'},
+   {a:'自分が代わりに鉄筋を運ぶ', m:{信頼:4,工程:-6}, k:'hito',
+    r:'親方は喜んでくれた。でもその間、現場全体を見ている人が1人減った。別の班が指示待ちで止まっていた。'},
+   {a:'そのうち来ると思って、様子を見る', m:{工程:-10}, k:'',
+    r:'9時になっても人が足りないまま。鉄筋の後に入る職人さんまで、手が空いてしまった。'}],
+  real:'施工管理は、自分で作る人ではなく、作る人が動けるようにする人。手を出したくなるけど、そこが違う。'},
+
+ {t:'8:00', type:'spot', h:'朝礼。危ない所を4つ探そう',
+  q:'今日の危険を、みんなの前で言うのがあなたの役目。絵の中の危ない所をタップ。',
+  real:'作業の前に危ない所を言い合うことを「KY（危険予知）」と呼ぶ。年上の職人さんたちの前で話すので、最初は緊張する。'},
+
+ {t:'10:00', type:'shot', h:'今しか撮れない写真を撮る',
+  q:'この鉄筋は、コンクリートを流すと二度と見えなくなる。黒板とものさしが枠に入った瞬間に、シャッター。3枚撮ろう。',
+  real:'「ちゃんと作りました」の証拠になるのが写真。新人が最初に任されることも多く、毎日撮って、毎日整理する。'},
+
+ {t:'11:00', who:'oyakata', h:'図面と、5センチ違う',
+  say:['親方','ああ、そこ？ それくらい平気だって。30年やってるんだから。'],
+  q:'図面では、鉄筋は20センチおき。測ると、1か所だけ25センチあいている。どうする？',
+  c:[
+   {a:'写真を撮って先輩に相談し、一緒に頼みに行く', m:{品質:10,信頼:4,工程:-2}, k:'kiti',
+    r:'先輩が図面を見せると、親方は「悪い、直すわ」。15分で終わった。'},
+   {a:'「図面と違います。直してください」と、その場で強く言う', m:{品質:8,信頼:-8}, k:'kiti',
+    r:'直してはくれた。でも親方は、昼まで口をきいてくれなかった。'},
+   {a:'ベテランが言うなら、と見なかったことにする', m:{品質:-15,信頼:2}, k:'', flag:'miss',
+    r:'親方は笑って作業に戻った。あなたの手元には、25センチの写真が残っている。'}],
+  real:'ずっと年上のベテランに「直してください」と言う仕事。気まずい。正しいことほど、言い方がいる。'},
+
+ {t:'12:00', who:'lunch', h:'やっと昼休み',
+  q:'1時間ある。どう過ごす？',
+  c:[
+   {a:'職人さんたちの輪に入って食べる', m:{信頼:10}, k:'hito', flag:'hint',
+    r:'「午後はトラックが3台来るだろ。廃材は最後にしてくれよ」。親方が、こっそり教えてくれた。'},
+   {a:'車で15分だけ寝る', m:{安全:6}, k:'',
+    r:'頭がすっきりした。眠いまま高い所を歩くのは、それだけで危ない。'},
+   {a:'食べながら、午前の写真を整理する', m:{品質:4}, k:'kiti', o:-20,
+    r:'40枚片付いた。夕方の自分が、少し楽になる。'}],
+  real:'どれも正解。ただ、昼に仲良くなった人が、夕方に助けてくれることがある。'},
+
+ {t:'13:00', type:'order', who:'truck', h:'トラック3台、置き場は1台分',
+  q:'3台が同時に来ると、道路がふさがる。順番を決めよう。',
+  trucks:[
+   {n:'鉄筋のトラック', d:'13時半から使う。無いと、職人さんの手が止まる。', ok:0},
+   {n:'断熱材のトラック', d:'ぬらせない荷物。15時ごろから雨の予報。', ok:1},
+   {n:'廃材の回収車', d:'午後の片付けが終わらないと、積む物がそろわない。', ok:2}],
+  slots:['13時','14時','15時'],
+  real:'何を、いつ、どの順番で。この「段取り」が、施工管理の仕事のまんなか。うまくいった日は、誰にも気づかれない。'},
+
+ {t:'15:00', who:'rain', h:'明日は、朝から雨らしい',
+  q:'明日は、コンクリートを流す日。もう大勢に頼んである。どうする？',
+  c:[
+   {a:'すぐ先輩に伝えて、関係する人に日程の相談を始める', m:{工程:6,信頼:8}, k:'dan', o:10,
+    r:'電話を8本かけた。「早く言ってくれて助かる」と言われた。予定は2日後に決まった。'},
+   {a:'小雨ならできるかも。明日の朝まで待つ', m:{工程:-12,信頼:-6}, k:'', o:30,
+    r:'夕方、電話が鳴りやまない。「で、明日は行くの？ 行かないの？」'},
+   {a:'自分で中止を決めて、みんなに連絡する', m:{工程:2,信頼:-6}, k:'dan',
+    r:'先輩「決める前に言って。時間をずらせば、できたかもしれないのに」。'}],
+  real:'天気は、誰のせいでもない。でも、予定を組み直すのは施工管理。'},
+
+ {t:'16:00', who:'neighbor', h:'近所の人が、怒っている',
+  say:['近所の人','毎日毎日うるさいの！ いつまで続くのよ、これ！'],
+  q:'門の前で呼び止められた。どうする？',
+  c:[
+   {a:'最後まで話を聞いて、音が出る日と時間を伝える', m:{信頼:10}, k:'hito', o:10,
+    r:'「それが分かってれば、出かけるのに」。来週の予定を紙で渡すと、少し笑ってくれた。'},
+   {a:'「決められた時間の中でやっています」と説明する', m:{信頼:-8}, k:'',
+    r:'間違ってはいない。でも、相手の顔はもっとこわくなった。'},
+   {a:'「上の者に伝えます」と言って戻る', m:{信頼:-2}, k:'',
+    r:'先輩には伝えた。でも、あの人が知りたかったのは「いつ終わるか」だった。'}],
+  real:'建物を建てるのに、近所の人と話す時間がある。ここは、始める前に想像していない人が多いかもしれない。'},
+
+ {t:'17:00', who:'office', h:'職人さんは帰った。あなたは？',
+  q:'机の上には、写真120枚の整理と、今日の日報。どうする？',
+  c:[
+   {a:'今日のうちに、全部片付ける', m:{品質:8}, k:'kiti', o:90,
+    r:'全部終わった。外はもう真っ暗。明日の朝も、7時台に集合だ。'},
+   {a:'「今日、必ず要るのはどれですか」と先輩に聞く', m:{信頼:4,工程:4}, k:'dan', o:40,
+    r:'「日報だけでいい。写真は明日の午前に一緒にやろう」。聞かなければ、全部やるところだった。'},
+   {a:'全部、明日に回す', m:{品質:-8}, k:'', o:5,
+    r:'今日は早く帰れた。でも明日は、明日の写真がまた増える。'}],
+  real:'現場が終わってから、机の仕事が始まる。帰る時間を決めるのは、体力よりも、この順番のつけ方かもしれない。'}
+];
+const TYPES = {
+ dan:{n:'段取り型', p:'先を読んで、人を動かすのが早い。',
+  good:'何人もの予定がからむ仕事を、パズルみたいに楽しめそう。',
+  hard:'天気や遅刻で、きれいに組んだ予定が毎日のように崩れる。'},
+ kiti:{n:'きっちり型', p:'小さなズレを、そのままにしない。',
+  good:'図面と実物を見比べる場面で頼られそう。写真や書類の多さも武器になる。',
+  hard:'「これくらい平気だよ」と言う人とも、うまくやらないといけない。'},
+ hito:{n:'聞き上手型', p:'相手の話を、先に受け止める。',
+  good:'職人さんにも近所の人にも、味方が増えそう。困った時に助けてもらえる。',
+  hard:'優しいだけでは進まない。言いにくいことを言う場面が必ず来る。'},
+ kore:{n:'これから型', p:'まずは様子を見て、慎重に動く。',
+  good:'勢いで動かないので、大きな失敗は少なそう。',
+  hard:'現場は待ってくれない。「早めに聞く」を覚えると、一気に楽になる。'},
+ anzen:{n:'安全番長型', p:'危ない所に、いちばん早く気づく。',
+  good:'全員が無事に帰る。それを支える目を持っていそう。',
+  hard:'同じ注意を何度もする。うるさがられても、言い続ける役になる。'}
+};
+const HOT = [
+ {x:86,y:36,bad:1,w:'足場の手すりが1本ない。落ちる'},
+ {x:24,y:56,bad:1,w:'ヘルメットをかぶっていない'},
+ {x:55,y:84,bad:1,w:'床に穴。ふたも囲いもない'},
+ {x:86,y:82,bad:1,w:'通り道に電気のコード。つまずく'},
+ {x:48,y:53,bad:0}, {x:11,y:83,bad:0}
+];
+
+/* ===== 動かす側 ===== */
+const $ = id => document.getElementById(id);
+const stage = $('stage'), panel = $('panel'), meters = $('meters');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, stop = () => {}, sound = true, ac;
+
+function beep(kind){
+  if(!sound) return;
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended') ac.resume();
+    const notes = {tap:[520],good:[660,880],bad:[240,180],shot:[1500,900],end:[523,659,784,1046]}[kind];
+    notes.forEach((f,i)=>{
+      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*.1;
+      o.type = kind==='bad'?'sawtooth':'triangle'; o.frequency.value=f;
+      g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.2);
+    });
+  }catch(e){ sound=false; }
+}
+const el = (tag,cls,text) => { const n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; };
+const btn = (cls,text,fn) => { const b=el('button',cls,text); b.type='button'; b.onclick=fn; return b; };
+const clamp = v => Math.max(0,Math.min(100,v));
+
+/* --- 絵 --- */
+function man(x,y,s,o={}){
+  const hat = o.hat ? `<path d="M-15-34a15 14 0 0 1 30 0z" fill="${o.hat}"/><rect x="-18" y="-35" width="36" height="4" rx="2" fill="${o.hat}"/>` :
+    `<path d="M-14-28a14 15 0 0 1 28 0l-4-4h-20z" fill="${o.hair||'#2b2320'}"/>`;
+  const eye = o.angry ? '<path d="M-9-29l6 3M9-29l-6 3" stroke="#2b2320" stroke-width="2"/>' : '';
+  const mouth = o.angry ? '<path d="M-4-15q4-4 8 0" />' : '<path d="M-4-17q4 4 8 0"/>';
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <path d="M-22 34v-24q0-14 14-14h16q14 0 14 14v24z" fill="${o.wear||'#35617a'}"/>
+   ${o.vest?`<path d="M-12-4l6 38M12-4l-6 38" stroke="${o.vest}" stroke-width="6"/>`:''}
+   <circle cy="-24" r="13" fill="${o.skin||'#f0c39c'}"/>${hat}${eye}
+   <circle cx="-5" cy="-23" r="1.8" fill="#2b2320"/><circle cx="5" cy="-23" r="1.8" fill="#2b2320"/>
+   <g fill="none" stroke="#2b2320" stroke-width="1.8" stroke-linecap="round">${mouth}</g>
+   ${o.beard?'<path d="M-9-15q9 10 18 0l-2 6q-7 5-14 0z" fill="#6b5a50"/>':''}</g>`;
+}
+const SKY = [['#ffd9a8','#cfe6ee'],['#ffe3b8','#c4e4f2'],['#d8effa','#8fcdea'],['#d8effa','#83c6e8'],['#e2f3fb','#7cc1e6'],['#e2f3fb','#86c4e2'],['#cdd6da','#8b9ba4'],['#e9cdb2','#93a3b0'],['#f2a06a','#4d5a86'],['#2c3558','#141b33']];
+function site(i,who){
+  const [lo,hi]=SKY[i], night=i>=8, sunx=40+i*34, suny=78-Math.sin(i/8*Math.PI)*48;
+  let b='';
+  for(let f=0;f<3;f++){ const y=168-f*36;
+    b+=`<rect x="196" y="${y-30}" width="140" height="30" fill="#cfcac0"/><rect x="190" y="${y-34}" width="152" height="6" fill="#a9a49a"/>`;
+    for(let w=0;w<4;w++) b+=`<rect x="${206+w*32}" y="${y-24}" width="20" height="18" fill="${night&&(w+f)%2?'#ffd873':'#6b7d86'}"/>`; }
+  for(let r=0;r<8;r++) b+=`<path d="M${202+r*18} 62v-18" stroke="#8a4b2c" stroke-width="3"/>`;
+  let sc=''; for(let x=186;x<=346;x+=32) sc+=`<path d="M${x} 170V52"/>`; for(let y=64;y<=160;y+=32) sc+=`<path d="M186 ${y}h160"/>`;
+  const rain = i===6||who==='rain' ? Array.from({length:26},(_,n)=>`<path d="M${(n*47)%360} ${(n*31)%150}l-5 14"/>`).join('') : '';
+  let p='';
+  if(who==='senpai') p=man(92,192,1.75,{hat:'#fff',wear:'#35617a',vest:'#f5b81c'});
+  if(who==='oyakata') p=man(92,192,1.75,{hat:'#f5b81c',wear:'#54463c',beard:1,skin:'#d99e73'});
+  if(who==='neighbor') p=man(92,192,1.75,{wear:'#8c4a6b',hair:'#777',angry:1});
+  if(who==='rain') p=man(92,192,1.75,{hat:'#fff',wear:'#35617a',vest:'#f5b81c'});
+  if(who==='lunch') p=man(52,196,1.35,{hat:'#f5b81c',wear:'#54463c',beard:1,skin:'#d99e73'})+man(112,196,1.35,{hat:'#f5b81c',wear:'#6b5b3a'})+man(168,198,1.35,{hat:'#fff',wear:'#35617a',vest:'#f5b81c'})+'<rect x="20" y="216" width="176" height="8" fill="#8a6a45"/><rect x="42" y="205" width="24" height="11" rx="2" fill="#c4260c"/><rect x="102" y="205" width="24" height="11" rx="2" fill="#0b6245"/>';
+  if(who==='office') p='<rect x="0" y="0" width="190" height="240" fill="#26323a"/><rect x="18" y="26" width="152" height="82" fill="#e9e6dd"/><path d="M30 44h90M30 60h120M30 76h70" stroke="#8a928f" stroke-width="4"/>'+man(66,190,1.6,{hat:'',wear:'#35617a',vest:'#f5b81c'})+'<rect x="0" y="208" width="190" height="32" fill="#7a5c3c"/><rect x="104" y="166" width="58" height="40" rx="3" fill="#11181c"/><rect x="109" y="171" width="48" height="30" fill="#9fd4ea"/><path d="M8 206v-34h34v34z" fill="#fff"/><path d="M8 198h34M8 190h34M8 182h34" stroke="#c9c4b8"/>';
+  if(who==='truck') p=['#35617a','#0b6245','#b5451f'].map((c,n)=>`<g transform="translate(${8+n*112} 190)"><rect x="30" width="70" height="26" fill="#e9e6dd"/>${['<path d="M34 6h62M34 13h62M34 20h62" stroke="#8a4b2c" stroke-width="4"/>','<rect x="36" y="-12" width="26" height="30" fill="#f3c9d0"/><rect x="66" y="-12" width="26" height="30" fill="#f3c9d0"/>','<path d="M32 2l12-14 14 10 12-12 16 16z" fill="#7a6a55"/>'][n]}<path d="M0 26V6l8-12h20v32z" fill="${c}"/><path d="M5 8l6-9h11v9z" fill="#cfe6ee"/><rect y="24" width="102" height="5" fill="#26323a"/><circle cx="16" cy="31" r="8" fill="#11181c"/><circle cx="80" cy="31" r="8" fill="#11181c"/><circle cx="16" cy="31" r="3" fill="#aaa"/><circle cx="80" cy="31" r="3" fill="#aaa"/></g>`).join('');
+  if(who==='cover') p=man(84,190,1.9,{hat:'#fff',wear:'#35617a',vest:'#f5b81c'});
+  return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${lo}"/><stop offset="1" stop-color="${hi}"/></linearGradient></defs>
+   <rect width="360" height="240" fill="url(#g)"/>
+   <circle cx="${sunx}" cy="${suny}" r="${i===9?11:15}" fill="${i===9?'#f4f0d8':'#fff3c4'}" opacity="${i===6||who==='rain'?0:1}"/>
+   <path d="M0 170V138h34v-22h30v30h28v-16h36v40zM128 170v-26h40v26z" fill="${night?'#38426b':'#a9bfc8'}"/>
+   <path d="M160 170V22M154 26h132M160 22l-14 10v10M160 12l90 14M160 12l-14 20" stroke="#b5451f" stroke-width="4" fill="none"/><path d="M262 28v${20+i*2}" stroke="#444" stroke-width="1.5"/><rect x="250" y="${48+i*2}" width="24" height="5" fill="#8a4b2c"/>
+   ${b}<g stroke="#5f6b70" stroke-width="2" opacity=".75">${sc}</g>
+   <rect y="168" width="360" height="72" fill="${night?'#4a4238':'#b59f7e'}"/>
+   <g stroke="#fff" stroke-width="1.6" opacity=".8">${rain}</g>${p}</svg>`;
+}
+function spotArt(){
+  let fl=''; for(let y=70;y<=130;y+=30) fl+=`<path d="M0 ${y}h360"/>`;
+  return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <rect width="360" height="240" fill="#cfe6ee"/><rect y="150" width="360" height="90" fill="#c9c4b8"/>
+   <rect x="0" y="0" width="150" height="150" fill="#dcd7cc"/><rect x="58" y="40" width="46" height="46" fill="#9ccbe0"/>
+   <g stroke="#5f6b70" stroke-width="5"><path d="M222 152V20M286 152V20M350 152V20"/><path d="M216 118h144" stroke="#8a6a45" stroke-width="8"/></g>
+   <g stroke="#f5b81c" stroke-width="5"><path d="M222 92h64M222 74h64"/><path d="M286 60v32"/><path d="M350 60v32"/><path d="M222 60v32"/></g>
+   <path d="M290 78l10 4M346 78l-10-4" stroke="#f5b81c" stroke-width="5"/>
+   ${man(316,96,.7,{hat:'#f5b81c',wear:'#54463c'})}
+   ${man(86,170,1.15,{wear:'#6b5b3a',hair:'#2b2320'})}
+   ${man(172,160,1.15,{hat:'#f5b81c',wear:'#35617a',vest:'#f5b81c'})}
+   <ellipse cx="198" cy="202" rx="36" ry="13" fill="#1a1512"/><ellipse cx="198" cy="199" rx="36" ry="13" fill="none" stroke="#8b867b" stroke-width="3"/>
+   <path d="M360 176q-34 4-30 20t-34 4 12 24 52 6" fill="none" stroke="#c4260c" stroke-width="5"/>
+   <rect x="18" y="186" width="44" height="26" fill="#a2744a"/><path d="M18 199h44M40 186v26" stroke="#7a5430" stroke-width="2"/><rect x="22" y="176" width="36" height="10" fill="#b98655"/>
+  </svg>`;
+}
+function shotArt(){
+  let r=''; for(let x=-200;x<560;x+=26) r+=`<path d="M${x} 20v210"/>`; for(let y=34;y<230;y+=26) r+=`<path d="M-200 ${y}h760"/>`;
+  return `<svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <rect width="360" height="240" fill="#b9b2a4"/>
+   <g id="pan"><g stroke="#8a4b2c" stroke-width="6">${r}</g>
+    <rect x="118" y="78" width="72" height="56" fill="#1f5a41" stroke="#d9c8a0" stroke-width="4"/>
+    <g fill="#fff" font-size="11" font-family="sans-serif"><text x="126" y="98">3階 床</text><text x="126" y="113">鉄筋 20cm</text><text x="126" y="127">検査前</text></g>
+    <rect x="120" y="148" width="124" height="13" fill="#fff"/><path d="M120 148h124M132 148v8M144 148v8M156 148v8M168 148v8M180 148v8M192 148v8M204 148v8M216 148v8M228 148v8" stroke="#c4260c" stroke-width="2"/></g>
+   <path d="M0 0h360v240H0zM92 54v132h176V54z" fill="#0b1215" fill-opacity=".55" fill-rule="evenodd"/>
+   <path id="frame" d="M92 80V54h26M242 54h26v26M268 160v26h-26M118 186H92v-26" fill="none" stroke="#fff" stroke-width="5"/>
+  </svg>`;
+}
+
+/* --- 画面の部品 --- */
+function paint(svg,time){
+  stage.innerHTML = svg;
+  if(time) stage.append(el('div','clock',time));
+  const b = btn('sound', sound?'音あり':'音なし', ()=>{ sound=!sound; b.textContent=sound?'音あり':'音なし'; b.setAttribute('aria-pressed',sound); beep('tap'); });
+  b.setAttribute('aria-pressed',sound); stage.append(b);
+}
+function drawMeters(){
+  meters.hidden=false; meters.innerHTML='';
+  METERS.forEach(k=>{
+    const d=el('div'), bar=el('div','bar'+(S.m[k]<35?' low':'')), i=el('i');
+    i.style.transform=`scaleX(${S.m[k]/100})`; bar.append(i); d.append(el('span','',k),bar);
+    d.setAttribute('role','img'); d.setAttribute('aria-label',`${k} ${S.m[k]}`); meters.append(d);
+  });
+}
+function show(...nodes){
+  panel.replaceChildren(...nodes.filter(Boolean));
+  scrollTo(0,0);
+  const h=panel.querySelector('h1,h2'); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); }
+}
+function gain(m){
+  const ul=el('ul','chips');
+  Object.entries(m).forEach(([k,v])=>{ if(!v) return; S.m[k]=clamp(S.m[k]+v); ul.append(el('li',v>0?'up':'down',`${k} ${v>0?'＋':'−'}${Math.abs(v)}`)); });
+  drawMeters(); return ul;
+}
+function result(step,head,text,m,extra){
+  stop(); stop=()=>{};
+  const good=Object.values(m).reduce((a,b)=>a+b,0)>=0; beep(good?'good':'bad');
+  const truth=el('div','truth'); truth.append(el('h3','','現場の本音'),el('p','',step.real));
+  show(el('h2','',head), gain(m), el('p','',text), extra, truth, btn('main', S.i<STORY.length-1?'次へ':'退勤する', next));
+}
+function next(){ beep('tap'); S.i++; S.i<STORY.length ? play() : ending(); }
+
+function cover(){
+  stop(); meters.hidden=true; paint(site(1,'cover'));
+  const h=el('h1'); h.append('施工管理の',document.createElement('wbr'),'1日');
+  const w=el('div','cover'); w.append(h,
+    el('p','lead','3分で、現場の1日をやってみよう。'),
+    el('p','','あなたは入社3か月の見習い。5階建てマンションの現場で、朝から夕方まで、起きることを自分で決めていく。'),
+    btn('main','出勤する',()=>{ S={i:0,m:{...START},k:{dan:0,kiti:0,hito:0,anzen:0},o:0,f:{}}; beep('good'); play(); }),
+    el('p','note','試作版。出てくる現場と人は作り話です。')); w.lastChild.style.marginTop='14px';
+  show(w);
+}
+function play(){
+  const s=STORY[S.i]; drawMeters();
+  ({spot,shot,order}[s.type]||talk)(s);
+}
+function talk(s){
+  paint(site(S.i,s.who),s.t);
+  const cs=el('div','choices');
+  s.c.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>cs.append(btn('choice',c.a,()=>{
+    if(c.k) S.k[c.k]+=2; S.o+=c.o||0; if(c.flag) S.f[c.flag]=1;
+    let extra, m={...c.m};
+    if(s.who==='office' && S.f.miss){ S.o+=40; m.信頼=(m.信頼||0)-6; extra=el('p','','帰りぎわ、先輩が午前の写真に気づいた。「ここ、25センチあいてない？」。明日の朝いちばんで、やり直しを頼むことになった。'); }
+    result(s,c.a,c.r,m,extra);
+  })));
+  let say; if(s.say){ say=el('div','say'); say.append(el('b','',s.say[0]),s.say[1]); }
+  show(el('h2','',s.h), say, el('p','',s.q), cs);
+}
+function spot(s){
+  paint(spotArt(),s.t);
+  let found=0, left=25, done=false;
+  const msg=el('p','','あと4つ'), time=el('div','time'), bar=el('i'); time.append(bar);
+  const spots=HOT.map((h,n)=>{ const b=btn('hot','',()=>{
+      if(done||b.classList.contains('hit')||b.classList.contains('safe')) return;
+      if(h.bad){ found++; b.classList.add('hit'); beep('good'); msg.textContent=`${h.w}。`+(found<4?`あと${4-found}つ`:''); if(found===4) setTimeout(end,900); }
+      else { b.classList.add('safe'); beep('bad'); left-=2; msg.textContent='そこは大丈夫。'+`あと${4-found}つ`; }
+    }); b.setAttribute('aria-label','気になる所'+(n+1)); b.style.left=h.x+'%'; b.style.top=h.y+'%'; stage.append(b); return b; });
+  const last=performance.now(); let used=last;
+  const id=setInterval(()=>{ const n=performance.now(); left-=Math.min(.5,(n-used)/1000); used=n; bar.style.transform=`scaleX(${Math.max(0,left/25)})`; if(left<=0) end(); },100);
+  stop=()=>{ clearInterval(id); done=true; };
+  function end(){
+    if(done) return; stop();
+    spots.forEach((b,n)=>{ if(HOT[n].bad&&!b.classList.contains('hit')) b.classList.add('show'); b.disabled=true; });
+    S.k.anzen += found===4?3:found===3?1:0;
+    const ul=el('ul','real'); HOT.filter(h=>h.bad).forEach(h=>ul.append(el('li','',h.w)));
+    result(s,found?`${found}つ見つけた`:'1つも見つからなかった', found===4?'全部言えた。親方が小さくうなずいた。':'足りない分は先輩が言ってくれた。危ない所は、この4つ。', {安全:found*5-6}, ul);
+  }
+  show(el('h2','',s.h), el('p','',s.q), time, msg);
+}
+function shot(s){
+  paint(shotArt(),s.t);
+  const fl=el('div','flash'); stage.append(fl);
+  const pan=stage.querySelector('#pan'), fr=stage.querySelector('#frame');
+  let ok=0, miss=0, x=0, raf, done=false, t0=performance.now(), ph=1.2;
+  const sp=[1.1,1.5,1.9], boxes=el('div','shots'), msg=el('p','','枠が黄色になったら、シャッター。');
+  for(let n=1;n<=3;n++) boxes.append(el('span','',n+'枚目'));
+  const inside=()=>Math.abs(x)<24;
+  (function loop(n){ const dt=Math.min(.05,Math.max(0,((n||t0)-t0)/1000)); t0=n||t0; ph+=dt*sp[Math.min(ok,2)]*(calm?.5:1); x=Math.sin(ph)*125;
+    pan.setAttribute('transform',`translate(${x.toFixed(1)} 0)`); fr.setAttribute('stroke',inside()?'#f5b81c':'#fff'); raf=requestAnimationFrame(loop); })();
+  stop=()=>{ cancelAnimationFrame(raf); done=true; };
+  const b=btn('main','シャッター',()=>{
+    if(done) return; beep('shot'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+    if(inside()){ boxes.children[ok].className='ok'; boxes.children[ok].textContent='撮れた'; ok++; msg.textContent=ok<3?'いい写真。次は少し速い。':'3枚そろった。'; }
+    else { miss++; S.o+=5; msg.textContent='黒板が切れた。撮り直し（帰りが5分おそくなる）。'; }
+    if(ok===3||miss>=6){ done=true; cancelAnimationFrame(raf); setTimeout(()=>{ S.k.kiti+=ok===3&&miss<2?1:0;
+      result(s, ok===3?'3枚そろった':ok?`${ok}枚は撮れた`:'1枚も撮れなかった', miss===0?'一発で3枚。先輩が「うまいな」と笑った。':ok===3?`撮り直しは${miss}回。でも、必要な写真は全部残せた。`:'足りない分は先輩が撮ってくれた。最初はみんな、こんなものだ。', {品質:ok*4-Math.min(miss,4)}); },700); }
+  });
+  show(el('h2','',s.h), el('p','',s.q), boxes, msg, b);
+}
+function order(s){
+  paint(site(S.i,s.who),s.t);
+  const pick=[null,null,null], all=[];
+  const go=btn('main','この順番でいく',()=>{
+    const right=s.trucks.filter((t,n)=>t.ok===pick[n]).length; S.k.dan+=right===3?2:0; S.o+=right===3?0:15;
+    const text = right===3 ? '3台とも、待たせずに入って出ていった。誰も何も言わない。それが、うまくいった合図。'
+      : pick[0]!==0 ? '鉄筋が届かず、職人さんの手が止まった。親方が時計を見ている。'
+      : '断熱材が雨にぬれかけて、全員で走って運んだ。回収車は、積む物がそろわず待っていた。';
+    result(s, right===3?'段取り、ばっちり':'順番が、かみ合わなかった', text, right===3?{工程:12,信頼:3}:{工程:-8,信頼:-2});
+  });
+  go.disabled=true;
+  const sync=()=>{ all.forEach((bs,n)=>bs.forEach((b,k)=>b.setAttribute('aria-pressed',pick[n]===k))); go.disabled=pick.includes(null); };
+  const sets=s.trucks.map((t,n)=>{
+    const f=el('fieldset','truck'), row=el('div','slots'); f.append(el('legend','',t.n),el('p','',t.d));
+    all[n]=s.slots.map((l,k)=>{ const b=btn('',l,()=>{ beep('tap'); const o=pick.indexOf(k); if(o>=0&&o!==n) pick[o]=pick[n]; pick[n]=k; sync(); }); row.append(b); return b; });
+    f.append(row); return f; });
+  sync();
+  show(el('h2','',s.h), el('p','',s.q), S.f.hint?el('p','say','昼に親方が言っていた。「廃材は最後にしてくれよ」'):null, ...sets, go);
+}
+function ending(){
+  beep('end'); drawMeters();
+  const min=17*60+30+Math.max(0,S.o), out=`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`;
+  paint(site(9,'cover'),out);
+  const k=Object.keys(S.k).reduce((a,b)=>S.k[b]>S.k[a]?b:a), T=TYPES[S.k[k]?k:'kore'];
+  const o=el('p','out',out); o.append(el('small','',' に退勤'));
+  const ty=el('div','type'); ty.append(el('p','','あなたは'),el('h3','',T.n),el('p','',T.p));
+  const real=el('ul','real');
+  const li=el('li','','残業は、会社と現場で大きく違う。大手中心の労働組合の調査では、現場で働く建築の人は');
+  const a=el('a','','月平均41時間'); a.href='http://nikkenkyo.jp/downL/jitan_digest/2025jitan_digest.pdf'; a.target='_blank'; a.rel='noopener'; li.append(a,'（2025年11月）。');
+  real.append(li, el('li','','写真と書類が中心の現場もあれば、体を動かすことが多い現場もある。同じ会社でも、配属先で変わる。'), el('li','','自分が関わった建物は、何十年も街に残る。'));
+  const copy=btn('sub','結果をコピー',async()=>{
+    const t=`施工管理の1日を体験。${out}に退勤、「${T.n}」でした。\n${METERS.map(m=>m+S.m[m]).join('・')}\n${location.href.split('#')[0]}`;
+    try{ await navigator.clipboard.writeText(t); copy.textContent='コピーした'; }catch(e){ copy.textContent='コピーできなかった'; }
+  });
+  show(el('h2','','おつかれさま'), o, ty,
+    el('h3','sec','向いていそうな所'), el('p','',T.good),
+    el('h3','sec','しんどいかもしれない所'), el('p','',T.hard),
+    el('h3','sec','ゲームに入りきらなかった話'), real,
+    el('h3','sec','面接で聞くといいこと'), el('p','','「未経験で入った人は、最初の3か月、実際に何をしていますか？」'),
+    btn('main','もう一度、出勤する',cover), copy,
+    Object.assign(el('p','note','3分の遊びなので、向き不向きを決めるものではありません。'),{style:'margin-top:14px'}));
+}
+cover();
+</script>
+</body>
+</html>
