@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>水辺に花おいて</title><meta name="description" content="QRコードから音が聴こえる短編小説"><style>
+:root{color-scheme:light;--paper:#f3f6f6;--ink:#182226;--sub:#435258;--line:#77888e;--accent:#0f5663;--on:#fff;--water:#d5e5e8;--panel:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10171a;--ink:#e3e9ea;--sub:#b0bec2;--line:#74868c;--accent:#92cfdb;--on:#0d1a1e;--water:#152b32;--panel:#192327}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#10171a;--ink:#e3e9ea;--sub:#b0bec2;--line:#74868c;--accent:#92cfdb;--on:#0d1a1e;--water:#152b32;--panel:#192327}
+*{box-sizing:border-box}
+h1,h2,h3{word-break:auto-phrase}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP","MS PMincho",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+html,body{height:100%;overflow:hidden}
+body{--fs:18px;--lh:36px;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+#water{position:fixed;inset:auto 0 0 0;height:0;background:var(--water);border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent);z-index:-1;transition:height .8s ease}
+header,footer{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:14px;color:var(--ink)}
+header b{font-weight:600;margin-right:auto;white-space:nowrap}
+header button,footer button{min-width:44px;min-height:44px;background:none;border:1px solid transparent;border-radius:4px;padding:0 6px;white-space:nowrap}
+header button:hover,footer button:hover{border-color:var(--line)}
+footer{justify-content:space-between}
+#stage{min-height:0;display:grid;place-items:center;padding:4px 0;touch-action:pan-y}
+#book{writing-mode:vertical-rl;overflow:hidden;padding-bottom:10px;font-size:var(--fs);line-height:var(--lh);outline-offset:4px}
+#book p{margin:0;text-indent:1em;text-align:start;line-break:strict}
+#book p.talk{text-indent:0}
+#book ruby rt{font-size:.5em;line-height:1}
+#book h2{margin:0;font-size:1.2em;font-weight:600;line-height:var(--lh);padding-block:var(--lh) var(--lh);padding-inline-start:3em}
+#book h2:not(:first-of-type){padding-block-start:calc(var(--lh)*2)}
+.stele{padding-block:var(--lh);padding-inline-start:2em}
+#book .stele p{text-indent:0}
+#book p.end{text-indent:0;text-align:end;padding-block:var(--lh)}
+.cover{height:100%;display:flex;flex-direction:column;justify-content:center;position:relative}
+.cover h1{margin:0;font-weight:600;font-size:calc(var(--fs)*2);line-height:calc(var(--lh)*2);padding-inline-start:1em}
+#book .cover p{text-indent:0;padding-inline-start:2em}
+.cover p.sub{color:var(--sub);font-size:16px}
+.card{writing-mode:horizontal-tb;margin:0;height:100%;display:grid;place-items:center;line-height:1.5}
+.in{width:100%;max-width:260px;padding:0 8px;display:grid;gap:10px;text-align:center}
+.qr{cursor:pointer;background:#fff;border:1px solid var(--line);width:min(190px,34vh);margin:auto}
+.qr svg{display:block;width:100%;height:auto}
+figcaption b{display:block;font-size:16px;font-weight:600}
+figcaption span{font-size:14px;color:var(--sub)}
+.play,.solid{min-height:48px;border:0;border-radius:4px;background:var(--accent);color:var(--on);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.play i{width:0;height:0;border:7px solid transparent;border-left:12px solid;border-right:0}
+.play.on i{width:12px;height:14px;border:solid;border-width:0 4px}
+.play::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0)*100%);background:var(--on)}
+.read{min-height:44px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.colophon{padding-block-start:calc(var(--lh)*2)}
+#book .colophon p{text-indent:0;font-size:16px}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:min(92vw,520px);max-height:84dvh;padding:24px;line-height:1.8;font-size:16px}
+dialog::backdrop{background:rgba(8,20,24,.6)}
+dialog h2{margin:0 0 12px;font-size:18px}dialog p{margin:0 0 8px}dialog .solid{width:100%;margin-top:16px}
+body.yoko #stage{display:block;padding:0;touch-action:auto}
+body.yoko #book{writing-mode:horizontal-tb;overflow-y:auto;height:100%!important;width:100%!important;padding:16px max(20px,calc(50vw - 17em))}
+body.yoko #book p{max-width:36em;margin-bottom:.4em}
+body.yoko .cover{height:auto;padding:12vh 0}body.yoko .card{height:auto;width:auto!important;margin:32px 0!important}
+body.yoko #book h2{padding:64px 0 24px}
+body.yoko .cover h1,body.yoko #book .cover p,body.yoko .stele{padding-inline-start:0}
+body.yoko #prev,body.yoko #next{visibility:hidden}
+@media(max-width:480px){body{--fs:17px;--lh:34px}header{padding:4px 8px;gap:2px}}
+@media(prefers-reduced-motion:reduce){#water{transition:none}}
+</style></head><body>
+<div id="water" aria-hidden="true"></div>
+<header><b>水辺に花おいて</b><button id="dir" type="button">横書き</button><button id="size" type="button" aria-label="文字の大きさを変える">文字</button><button id="theme" type="button" aria-label="明るさを切り替える">明暗</button></header>
+<main id="stage"><article id="book" tabindex="0" aria-label="本文">
+<section class="cover"><h1>水辺に<wbr>花おいて</h1><p>音の出る短編小説</p><p class="sub">QRコードは、スマホで読むか、その場で押すと鳴ります。</p><p class="sub">イヤホンをおすすめします。</p></section>
+<h2>一</h2>
+<p>古い録音を直すとき、わたしは言葉を聴かない。</p>
+<p>聴くのは、テープが擦れる音と、針のように飛び出す傷と、部屋の唸りだ。それを一つずつ取り除いていくと、最後に人の声が残る。声が残ったところで仕事は終わる。何を言っているかは、依頼した人が聴けばいい。</p>
+<p>九月の終わりに、<ruby>戸渡<rp>（</rp><rt>とわたり</rt><rp>）</rp></ruby>ダムの資料館から電話があった。水に沈んだ村の民謡を録ったテープが一本、傷んで再生できないという。郵送でもよかったのだが、館長の<ruby>蓑田<rp>（</rp><rt>みのだ</rt><rp>）</rp></ruby>さんは「湿気に弱いものですから」と言い、わたしは車で取りに行った。</p>
+<p>資料館は湖のふちに建っていた。平日の客はわたし一人で、展示室の床がよく鳴った。</p>
+<p class=talk>「前に立つと、鳴ります」</p>
+<p>蓑田さんが壁の一角を指した。ガラスの中に渡し舟の<ruby>櫂<rp>（</rp><rt>かい</rt><rp>）</rp></ruby>が一本。その横に、歌詞を彫った石碑の写真が掛かっている。</p>
+<div class="stele"><p>ひとつ　日暮れの　渡し舟</p><p>ふたつ　ふもとの　鐘が鳴る</p><p>みっつ　水辺に　花おいて</p><p>よっつ　呼ばれて　帰りゃんせ</p></div>
+<p class=talk>「一度目は子どもの歌が入ります。もう一度立つと、今度は<ruby>琴<rp>（</rp><rt>こと</rt><rp>）</rp></ruby>だけ。どうぞご一緒に、というわけです。だれも歌いませんがね」</p>
+<p>展示札の隅に、小さな四角い模様が刷ってあった。持ち帰って聴けるようにしたのだと、蓑田さんは少し得意そうだった。</p>
+<figure class="card" data-n="1"><div class="in">
+<div class="qr" role="img" aria-label="展示札　戸渡のわらべ唄のQRコード"><svg viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#14252b" d="M3 3.5h7m2 0h1m1 0h1m1 0h1m4 0h1m2 0h1m4 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h1m13 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m4 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m4 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m-21 1h1m5 0h1m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h3m2 0h3m-32 1h3m1 0h2m3 0h2m1 0h4m1 0h1m1 0h1m1 0h3m4 0h3m-30 1h1m3 0h2m3 0h2m1 0h4m3 0h3m1 0h3m1 0h1m1 0h2m-32 1h3m4 0h1m1 0h1m3 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h5m-28 1h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m7 0h2m-28 1h2m1 0h1m1 0h1m1 0h3m2 0h2m5 0h2m2 0h1m2 0h1m4 0h2m-33 1h1m1 0h1m3 0h4m3 0h3m5 0h1m3 0h2m2 0h3m-32 1h1m2 0h1m3 0h1m1 0h1m2 0h1m3 0h1m3 0h1m4 0h1m1 0h4m1 0h1m-33 1h2m1 0h2m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m2 0h2m3 0h2m3 0h3m1 0h5m1 0h1m2 0h1m2 0h2m1 0h1m-32 1h2m1 0h3m1 0h1m2 0h1m3 0h1m3 0h1m3 0h1m3 0h1m1 0h2m1 0h1m-31 1h1m1 0h2m1 0h7m1 0h2m2 0h2m1 0h3m1 0h1m1 0h5m-33 1h1m1 0h2m2 0h1m4 0h2m4 0h1m4 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m3 0h2m4 0h4m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m-29 1h1m2 0h5m1 0h4m1 0h5m6 0h4m2 0h1m-32 1h1m2 0h1m1 0h1m1 0h1m5 0h2m3 0h3m1 0h1m2 0h1m3 0h2m1 0h1m-33 1h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m3 0h5m2 0h1m-24 1h6m1 0h6m1 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m2 0h6m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h3m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h4m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m2 0h5m1 0h1m1 0h1m1 0h1m3 0h3m1 0h6m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m1 0h1m2 0h1m2 0h2m1 0h3m-33 1h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1m2 0h6m-31 1h7m1 0h2m2 0h1m4 0h1m1 0h1m4 0h4m3 0h1"/></svg></div>
+<figcaption><b>展示札　戸渡のわらべ唄</b><span>資料館の展示室で流れる歌</span></figcaption>
+<button class="play" type="button" data-n="1" aria-label="展示札　戸渡のわらべ唄を再生"><i aria-hidden="true"></i><span>ここで聴く</span></button>
+<button class="read" type="button" data-n="1">文字で読む</button>
+</div></figure>
+<p class=talk>「村の人は、みんなこの歌を？」</p>
+<p class=talk>「歌えた人は、もう残っていません。今の子どもは、うちの展示で覚えるんです」</p>
+<p class=talk>「わたしもですよ」</p>
+<p>脚立の上で電球を替えていた男の人が、こちらを見ずに言った。副館長の<ruby>岩瀬<rp>（</rp><rt>いわせ</rt><rp>）</rp></ruby>さんだった。五十九歳、来年で定年だという。</p>
+<p class=talk>「下の町の生まれですから。村には一度も行ったことがない。気がついたときには、もう湖でした」</p>
+<h2>二</h2>
+<p>テープの箱には、鉛筆でこう書いてあった。</p>
+<div class="stele"><p>昭和四十九年十一月二日</p><p>戸渡村　トメさん宅にて　わらべ唄</p></div>
+<p>水が入りはじめたのは、その九日後だそうだ。</p>
+<p>直すのに三週間かかった。いちばんひどいのは三番のあたりで、磁気の粉がほとんど落ちていた。残った音を拾い、隙間を埋め、うしろで鳴り続けている低い音を削ろうとして、やめた。川の音だった。</p>
+<p>歌のあとに、話し声が十秒ほど入っていた。子どもと、お年寄り。頼まれたのは歌だけだったので、わたしはそこを切り分けて別のファイルにした。</p>
+<p>十月二十三日、金曜日の夕方五時に、二つのファイルを送った。</p>
+<p class=talk>「末尾に会話が残っています。ご不要でしたら消してください」</p>
+<p>受け取りの記録は、六時二十分。開いたのは一度きりで、館長室のパソコンからだった。</p>
+<p>その晩、わたしは早く寝た。電話には朝まで気がつかなかった。</p>
+<figure class="card" data-n="2"><div class="in">
+<div class="qr" role="img" aria-label="留守番電話　二十一時四分のQRコード"><svg viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#14252b" d="M3 3.5h7m2 0h2m3 0h1m1 0h8m2 0h7m-33 1h1m5 0h1m5 0h1m2 0h1m5 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h2m4 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m2 0h1m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m2 0h1m1 0h1m1 0h1m1 0h2m-22 1h1m1 0h5m5 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h5m-30 1h1m1 0h3m2 0h1m3 0h2m2 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-28 1h2m4 0h1m1 0h4m3 0h3m1 0h3m1 0h1m1 0h2m-32 1h4m1 0h1m1 0h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h4m-32 1h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3m1 0h2m-33 1h3m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m3 0h3m1 0h1m2 0h2m3 0h2m-33 1h1m1 0h2m2 0h4m1 0h5m5 0h1m3 0h2m2 0h3m-32 1h1m3 0h1m2 0h2m1 0h2m2 0h2m5 0h2m2 0h2m2 0h2m-31 1h5m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-25 1h1m5 0h1m2 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m2 0h4m1 0h1m3 0h5m2 0h1m1 0h1m2 0h4m1 0h2m-32 1h5m2 0h2m1 0h4m2 0h1m2 0h6m1 0h7m-33 1h7m1 0h5m4 0h1m4 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m2 0h1m1 0h1m1 0h7m1 0h1m2 0h3m1 0h2m2 0h1m5 0h1m-33 1h1m3 0h8m2 0h2m1 0h2m6 0h4m2 0h1m-32 1h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h2m3 0h5m2 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m1 0h5m1 0h3m2 0h8m2 0h1m-25 1h1m1 0h3m3 0h9m3 0h1m1 0h1m1 0h1m-33 1h7m5 0h6m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h4m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h4m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h6m1 0h3m2 0h8m1 0h2m-31 1h1m5 0h1m5 0h1m2 0h2m1 0h5m2 0h2m1 0h3m-31 1h7m1 0h2m1 0h2m4 0h1m1 0h1m4 0h4m3 0h1"/></svg></div>
+<figcaption><b>留守番電話　二十一時四分</b><span>蓑田館長からの伝言</span></figcaption>
+<button class="play" type="button" data-n="2" aria-label="留守番電話　二十一時四分を再生"><i aria-hidden="true"></i><span>ここで聴く</span></button>
+<button class="read" type="button" data-n="2">文字で読む</button>
+</div></figure>
+<p>折り返したが、蓑田さんは出なかった。</p>
+<p>昼前に、資料館の<ruby>水野<rp>（</rp><rt>みずの</rt><rp>）</rp></ruby>さんという若い学芸員から電話が来た。蓑田さんは今朝、館の裏の石段の下で見つかったという。昔の渡し場へ降りる石段で、下の方はそのまま湖に沈んでいる。夜露で滑ったのだろうと、警察は言っている。</p>
+<p class=talk>「手に、花を持っていたんです」と水野さんは言った。「野菊でした」</p>
+<h2>三</h2>
+<p>留守番電話を、何度も聴いた。</p>
+<p>悲しかったから、というのは半分しか本当ではない。気持ちが悪かったのだ。</p>
+<p>うまく直せた録音は、耳に引っかからない。あの録音には、どこか引っかかるところがあった。蓑田さんの声ではない。雑音でもない。いつもの癖で、わたしは傷を探していた。傷はどこにもなかった。</p>
+<p>三日目の夜、皿を洗いながら、自分が歌っていることに気がついた。</p>
+<p>ひとつ、日暮れの渡し舟。</p>
+<p>ふたつ、ふもとの鐘が鳴る。</p>
+<p>みっつ――</p>
+<p>水を止めた。</p>
+<p>わたしは言葉を聴かない。だから、三週間もそばに置いていて、わからなかったのだ。</p>
+<p>歌碑の写真を開いた。みっつ、水辺に、花おいて。展示の歌も同じだ。</p>
+<p>それからトメさんのテープを再生した。</p>
+<p>みっつ、<ruby>水底<rp>（</rp><rt>みずぞこ</rt><rp>）</rp></ruby>、花おいて。</p>
+<p>もう一度、留守番電話を聴いた。蓑田さんが受話器を置く。床が鳴る。琴が鳴りだす。二度目の客のための、だれも歌わないはずの伴奏に合わせて、男の人が歌っている。</p>
+<p>みっつ、水底、花おいて。</p>
+<h2>四</h2>
+<p class=talk>「水辺、です」</p>
+<p>水野さんは電話口で紙をめくりながら言った。</p>
+<p class=talk>「学校の歌集も、別の人の聞き書きも、残っているものは全部、水辺です。水底なんて、見たことがありません」</p>
+<p class=talk>「トメさんの録音は」</p>
+<p class=talk>「あれは傷んでいて、だれも聴けませんでした。篠原さんが直すまでは」</p>
+<p>直した音を開いたのは、館長室のパソコンだけだ。あの晩、そこにはヘッドホンがつないだままになっていたという。</p>
+<p>では、展示室で歌っていた人は、どこで覚えたのか。</p>
+<p>五十二年前のその夜、その部屋で、トメさんが歌うのを聴いた。それしかない。</p>
+<p>わたしは、切り分けておいたもう一つのファイルを開いた。歌のあとの、十秒。蓑田さんが確かめたいと言ったのは、たぶんこちらのほうだった。</p>
+<p>一度だけ聴いて、車の鍵を取った。</p>
+<h2>五</h2>
+<p>閉館まぎわの展示室に、岩瀬さんは一人でいた。</p>
+<p>わたしが前に立つと、子どもたちの声が流れた。最後まで聴いて、一歩さがり、もう一度立った。琴が鳴りだした。</p>
+<p class=talk>「どうぞご一緒に、だそうです」</p>
+<p>岩瀬さんは笑った。「この歳で、ですか」</p>
+<p class=talk>「歌えますよね。ここの展示で覚えたんですから」</p>
+<p class=talk>「ええ、まあ」</p>
+<p>琴が三番にさしかかった。岩瀬さんの唇が動き、み、の形になって、そこで止まった。</p>
+<p>次の言葉が、出てこないようだった。二つあって、選べないという顔だった。</p>
+<p>琴だけが、おしまいまで鳴った。</p>
+<p class=talk>「あの晩、歌っていましたね」と、わたしは言った。「留守番電話に入っていました」</p>
+<p>岩瀬さんは長いこと、ガラスの中の櫂を見ていた。</p>
+<p class=talk>「七つでした」</p>
+<p>やがて、そう言った。</p>
+<p class=talk>「<ruby>沙代<rp>（</rp><rt>さよ</rt><rp>）</rp></ruby>ちゃんは六つ。トメさんの孫です。二人で、渡し舟にこっそり乗った。綱がほどけましてね。わたしは飛び降りた。沙代ちゃんは、降りられなかった」</p>
+<p>わたしは黙っていた。</p>
+<p class=talk>「わたしの名前を呼んだんです。何度も。わたしは家へ走って帰って、布団をかぶりました。大人に聞かれて、山のほうへ行ったと言った。みんな、山を捜しました。見つからないまま、水が来た」</p>
+<p class=talk>「トメさんは」</p>
+<p class=talk>「知っていたんでしょう。だから、わたしの前で、ああ歌ったんです。あれから、あの歌は、ああとしか歌えない」</p>
+<p class=talk>「蓑田さんは、それを」</p>
+<p class=talk>「責めませんでしたよ。二人で花を供えに行こうと言って、裏で野菊を摘んで、先に立って石段を降りた。それで、足を滑らせて」</p>
+<p>岩瀬さんは、自分の右手を見た。</p>
+<p class=talk>「手を伸ばせば、届いたんです。蓑田さんも、わたしの名前を呼びました」</p>
+<p>琴の余韻はとうに消えていて、床も鳴らなかった。</p>
+<p class=talk>「二度目です」</p>
+<h2>六</h2>
+<p>岩瀬さんは次の朝、自分で警察へ行った。</p>
+<p>二月に雨が降らず、湖の水が下がった。渡し場の石段は十一段あらわれ、その先は、まだ水の中だった。水野さんが石段のいちばん下まで降りて、花をおいた。</p>
+<p>水辺に、と言っていいのか、わたしにはわからない。</p>
+<p>テープは資料館に返した。展示の歌は、水辺のままにするそうだ。ただ、ガラスの中に札が一枚増えた。四角い模様が刷ってある。歌だけでなく、終わりの十秒も入れてほしいと頼んだのは、岩瀬さんだと聞いた。</p>
+<p>わたしは、あの十秒を直していない。傷も、川の音も、そのままにしてある。</p>
+<p>言葉を聴いてもらえれば、それでいい。</p>
+<figure class="card" data-n="3"><div class="in">
+<div class="qr" role="img" aria-label="昭和四十九年十一月二日　トメさん宅のQRコード"><svg viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#14252b" d="M3 3.5h7m2 0h2m3 0h1m1 0h8m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m2 0h1m5 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h2m4 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m3 0h1m1 0h1m1 0h1m1 0h2m-22 1h1m1 0h5m4 0h4m1 0h2m2 0h1m1 0h1m1 0h1m1 0h5m-30 1h1m1 0h1m1 0h1m2 0h1m3 0h2m2 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m3 0h2m2 0h1m1 0h1m1 0h4m3 0h3m1 0h3m1 0h1m1 0h2m-32 1h4m1 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h4m-30 1h1m1 0h5m3 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3m1 0h2m-33 1h2m1 0h1m3 0h2m4 0h1m1 0h1m3 0h3m1 0h1m2 0h2m3 0h2m-33 1h1m2 0h1m2 0h1m2 0h1m3 0h3m5 0h1m3 0h2m2 0h3m-32 1h1m1 0h3m5 0h3m1 0h2m5 0h2m2 0h2m2 0h2m-31 1h5m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-25 1h2m4 0h1m2 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m3 0h1m1 0h2m1 0h2m4 0h3m2 0h1m1 0h1m2 0h4m1 0h2m-32 1h1m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m2 0h6m1 0h7m-33 1h1m1 0h2m1 0h2m4 0h1m1 0h2m2 0h1m4 0h1m2 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m2 0h1m1 0h4m1 0h4m2 0h3m1 0h2m2 0h1m5 0h1m-33 1h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h5m6 0h4m2 0h1m-32 1h1m2 0h1m1 0h1m2 0h2m1 0h4m3 0h5m2 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m2 0h4m1 0h3m2 0h8m2 0h1m-25 1h1m1 0h3m3 0h9m3 0h1m1 0h1m1 0h1m-33 1h7m5 0h1m2 0h3m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m1 0h2m2 0h2m2 0h4m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h4m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h4m3 0h1m1 0h1m1 0h1m1 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m2 0h8m1 0h2m-31 1h1m5 0h1m5 0h1m2 0h2m1 0h5m2 0h2m1 0h3m-31 1h7m1 0h2m2 0h1m4 0h1m1 0h1m4 0h4m3 0h1"/></svg></div>
+<figcaption><b>昭和四十九年十一月二日　トメさん宅</b><span>歌と、終わりの十秒</span></figcaption>
+<button class="play" type="button" data-n="3" aria-label="昭和四十九年十一月二日　トメさん宅を再生"><i aria-hidden="true"></i><span>ここで聴く</span></button>
+<button class="read" type="button" data-n="3">文字で読む</button>
+</div></figure>
+<p class="end">了</p>
+<figure class="card" data-n="4"><div class="in">
+<div class="qr" role="img" aria-label="終曲のQRコード"><svg viewBox="0 0 39 39" class="segno"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#14252b" d="M3 3.5h7m3 0h1m3 0h1m1 0h8m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h1m5 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h2m4 0h3m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h8m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m1 0h1m1 0h1m1 0h1m1 0h2m-22 1h1m1 0h5m4 0h4m1 0h2m2 0h1m1 0h1m1 0h1m1 0h5m-31 1h2m1 0h3m2 0h2m2 0h2m2 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-29 1h3m4 0h1m1 0h4m3 0h3m1 0h3m1 0h1m1 0h2m-32 1h1m1 0h2m3 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h2m2 0h4m-32 1h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3m1 0h2m-33 1h1m1 0h1m4 0h2m1 0h4m1 0h1m3 0h3m1 0h1m2 0h2m3 0h2m-33 1h1m5 0h2m1 0h1m1 0h1m1 0h3m5 0h1m3 0h2m2 0h3m-32 1h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h2m5 0h2m2 0h2m2 0h2m-31 1h5m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h1m-33 1h1m3 0h1m3 0h2m4 0h1m2 0h4m2 0h1m2 0h2m1 0h2m1 0h1m-27 1h2m1 0h2m2 0h5m2 0h1m1 0h1m2 0h4m1 0h2m-32 1h6m1 0h6m1 0h1m1 0h1m2 0h6m1 0h7m-33 1h1m1 0h1m1 0h3m4 0h4m2 0h1m4 0h1m2 0h1m1 0h3m1 0h2m-33 1h2m1 0h1m4 0h8m2 0h3m1 0h2m2 0h1m5 0h1m-33 1h1m1 0h5m2 0h3m2 0h2m1 0h2m6 0h4m2 0h1m-32 1h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h4m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h1m2 0h2m1 0h2m1 0h5m1 0h3m2 0h8m2 0h1m-25 1h1m1 0h3m3 0h9m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h2m1 0h6m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m1 0h1m3 0h1m2 0h4m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m4 0h4m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m1 0h3m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h6m1 0h3m2 0h8m1 0h2m-31 1h1m5 0h1m5 0h1m2 0h2m1 0h5m2 0h2m1 0h3m-31 1h7m1 0h2m1 0h2m4 0h1m1 0h1m4 0h4m3 0h1"/></svg></div>
+<figcaption><b>終曲</b><span>琴とハミング</span></figcaption>
+<button class="play" type="button" data-n="4" aria-label="終曲を再生"><i aria-hidden="true"></i><span>ここで聴く</span></button>
+<button class="read" type="button" data-n="4">文字で読む</button>
+</div></figure>
+<section class="colophon"><p>文・作曲・音の加工　<span lang="en">Claude</span></p>
+<p>歌と声　<span lang="en">VOICEVOX</span>:四国めたん、<span lang="en">VOICEVOX</span>:ずんだもん、<span lang="en">VOICEVOX</span>:春日部つむぎ、<span lang="en">VOICEVOX</span>:麒ヶ島宗麟、<span lang="en">VOICEVOX</span>:玄野武宏、<span lang="en">VOICEVOX</span>:九州そら、<span lang="en">VOICEVOX</span>:満別花丸、<span lang="en">VOICEVOX</span>:冥鳴ひまり、<span lang="en">VOICEVOX</span>:波音リツ</p>
+<p>この物語はフィクションです。わらべ唄も、この作品のために作りました。</p></section><div id="pad"></div>
+</article></main>
+<footer><button id="next" type="button">← 次へ</button><span id="num" aria-live="polite"></span><button id="prev" type="button">前へ →</button></footer>
+<dialog aria-labelledby="dt"><h2 id="dt"></h2><div id="words"></div><button id="close" class="solid" type="button">とじる</button></dialog>
+<script>const T={"1": ["展示札　戸渡のわらべ唄", "資料館の展示室で流れる歌", ["（琴の前奏）", "ひとつ　日暮れの　渡し舟", "ふたつ　ふもとの　鐘が鳴る", "みっつ　水辺に　花おいて", "よっつ　呼ばれて　帰りゃんせ"]], "2": ["留守番電話　二十一時四分", "蓑田館長からの伝言", ["篠原さん。蓑田です。夜分にすみません。", "いただいた音、聴きました。歌のことで、どうしても確かめたいことがありまして。", "あ……、すみません。少々お待ちください。", "（遠くで琴の伴奏。男の人が歌う）", "ふたつ　ふもとの　鐘が鳴る", "みっつ　水底　花おいて", "お待たせしました。人が来ましたので、明日、またかけます。"]], "3": ["昭和四十九年十一月二日　トメさん宅", "歌と、終わりの十秒", ["ひとつ　日暮れの　渡し舟", "ふたつ　ふもとの　鐘が鳴る", "みっつ　水底　花おいて", "よっつ　呼ばれて　帰りゃせぬ", "男の子「おばあちゃん、そこ、ちがうよ。水辺に、だよ」", "トメ「ちがわん。おまえが、いちばん、知っとるじゃろ」", "（川の音。停止ボタン）"]], "4": ["終曲", "琴とハミング", ["（琴の独奏に、途中から女の人のハミングが重なる）"]]};
+const $=s=>document.querySelector(s),book=$('#book'),stage=$('#stage'),root=document.documentElement;
+const store={get(k){try{return localStorage.getItem('mizube.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('mizube.'+k,v)}catch(e){}}};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,pages=1,page=0,size=+(store.get('size')||0);
+const yoko=()=>document.body.classList.contains('yoko');
+// 1ページの幅は行送りの整数倍。行が途中で切れない。QR の札はページをまたがせない
+function layout(){
+  const f=yoko()?ratio():pages>1?page/(pages-1):0;
+  document.body.style.cssText='';
+  if(size){const c=getComputedStyle(document.body),a=parseFloat(c.getPropertyValue('--fs'))+size*2;document.body.style.setProperty('--fs',a+'px');document.body.style.setProperty('--lh',a*2+'px')}
+  const lh=parseFloat(getComputedStyle(document.body).getPropertyValue('--lh'));
+  document.querySelectorAll('.card,#book h2').forEach(c=>{c.style.cssText=''});$('#pad').style.width='0';
+  if(yoko()){book.style.cssText='';book.scrollTop=f*(book.scrollHeight-book.clientHeight);return show()}
+  W=Math.max(6,Math.floor(Math.min(stage.clientWidth-32,960)/lh))*lh;
+  book.style.width=W+'px';book.style.height=Math.min(stage.clientHeight-8,680)+'px';
+  $('.cover').style.width=W+'px';book.scrollLeft=0;
+  const right=book.getBoundingClientRect().right,cw=Math.min(W,Math.ceil(288/lh)*lh);
+  document.querySelectorAll('.card,#book h2').forEach(c=>{
+    const isCard=c.matches('.card');if(isCard)c.style.width=cw+'px';
+    const b=c.getBoundingClientRect(),need=isCard?cw:b.width+lh*2,at=Math.round(right-b.right),rest=W-at%W;
+    if(rest<need&&rest<W)c.style.marginRight=rest+'px';   // 見出しだけがページの端に残るのも防ぐ
+  });
+  const last=$('#pad').getBoundingClientRect().right,len=Math.round(right-last);
+  pages=Math.ceil(len/W);$('#pad').style.width=pages*W-len+'px';
+  go(Math.round(f*(pages-1)),true);
+}
+const ratio=()=>book.scrollHeight>book.clientHeight?book.scrollTop/(book.scrollHeight-book.clientHeight):0;
+function show(){
+  const f=yoko()?ratio():pages>1?page/(pages-1):0;
+  $('#water').style.height=f*100+'%';
+  $('#num').textContent=yoko()?Math.round(f*100)+'%':(page+1)+' / '+pages;
+  $('#prev').disabled=!page;$('#next').disabled=page>=pages-1;store.set('pos',f);
+}
+function go(n,quick){page=Math.max(0,Math.min(pages-1,n));book.scrollTo({left:-page*W,behavior:quick||still.matches?'instant':'smooth'});show()}
+$('#next').onclick=()=>go(page+1);$('#prev').onclick=()=>go(page-1);
+addEventListener('keydown',e=>{
+  if(yoko()||$('dialog').open)return;
+  const d={ArrowLeft:1,PageDown:1,ArrowDown:1,ArrowRight:-1,PageUp:-1,ArrowUp:-1}[e.key]||(e.key===' '&&e.target.tagName!=='BUTTON'?1:0);
+  if(d){e.preventDefault();go(page+d)}else if(e.key==='Home')go(0);else if(e.key==='End')go(pages-1);
+});
+let sx=null,sy=0;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+stage.addEventListener('pointercancel',()=>{sx=null});
+stage.addEventListener('pointerup',e=>{
+  if(sx===null||yoko())return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))return go(page+(dx>0?1:-1));   // 右へ払うと次（縦書き）
+  if(Math.abs(dx)<8&&Math.abs(dy)<8&&!e.target.closest('.qr,button,a')&&!String(getSelection())){
+    const x=e.clientX/innerWidth;if(x<.35)go(page+1);else if(x>.65)go(page-1)}
+});
+let wheel=0;stage.addEventListener('wheel',e=>{if(yoko())return;const now=Date.now();if(now-wheel<350)return;const d=e.deltaY||-e.deltaX;if(Math.abs(d)>8){wheel=now;go(page+(d>0?1:-1))}},{passive:true});
+book.addEventListener('scroll',()=>{if(yoko())show()});
+// キーボードで札のボタンへ移ったら、そのページを開く
+book.addEventListener('focusin',e=>{if(yoko()||e.target===book)return;const r=book.getBoundingClientRect(),b=e.target.getBoundingClientRect(),n=Math.floor((r.right-b.right-book.scrollLeft)/W+.01);if(n!==page)go(n,true)});
+$('#dir').onclick=()=>{const y=document.body.classList.toggle('yoko');$('#dir').textContent=y?'縦書き':'横書き';store.set('yoko',y?1:'');
+  const f=+store.get('pos')||0;if(y){book.scrollLeft=0;pages=1;layout();book.scrollTop=f*(book.scrollHeight-book.clientHeight);show()}else{pages=1001;page=Math.round(f*1000);layout0(f)}};
+function layout0(f){pages=1001;page=Math.round(f*1000);layout()}
+$('#size').onclick=()=>{size=(size+1)%3;store.set('size',size);layout()};
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('theme',root.dataset.theme)};
+const au=new Audio();let cur=null;au.preload='none';
+function mark(){document.querySelectorAll('.play').forEach(b=>{const on=b===cur&&!au.paused;b.classList.toggle('on',on);b.lastElementChild.textContent=on?'とめる':b===cur&&au.currentTime&&!au.ended?'つづきを聴く':'ここで聴く'})}
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{
+  if(cur!==b){if(cur)cur.style.setProperty('--p',0);cur=b;au.src='mizube-no-uta-'+b.dataset.n+'.mp3'}
+  if(au.paused)au.play().catch(e=>{if(e.name!=='AbortError')b.lastElementChild.textContent='再生できませんでした'});else au.pause()});
+document.querySelectorAll('.qr').forEach(q=>q.onclick=()=>q.parentElement.querySelector('.play').click());
+['play','pause','ended'].forEach(k=>au.addEventListener(k,mark));
+au.addEventListener('timeupdate',()=>cur&&cur.style.setProperty('--p',au.duration?au.currentTime/au.duration:0));
+document.querySelectorAll('.read').forEach(b=>b.onclick=()=>{const t=T[b.dataset.n];$('dialog h2').textContent=t[0];$('#words').replaceChildren(...t[2].map(x=>Object.assign(document.createElement('p'),{textContent:x})));$('dialog').showModal()});
+$('#close').onclick=()=>$('dialog').close();
+if(store.get('theme'))root.dataset.theme=store.get('theme');
+const f0=+store.get('pos')||0;
+if(store.get('yoko')){document.body.classList.add('yoko');$('#dir').textContent='縦書き';layout();book.scrollTop=f0*(book.scrollHeight-book.clientHeight)}else layout0(f0);
+let timer;addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(layout,120)});
+</script></body></html>
