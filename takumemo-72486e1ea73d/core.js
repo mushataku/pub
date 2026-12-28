@@ -2,7 +2,10 @@
 import { combosOf, RANKS, SUITS } from './made.js';
 
 export { SUITS };
-export const SEAT_COUNTS = [6, 8, 9, 10];
+export const SEAT_COUNTS = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+// GTO の基準は、2人・6人・9人の卓で解いてある。3〜5人は6人卓、7人以上は9人卓の表を、後ろに残る人数が同じ席で読む
+export const TABLE_SIZES = [2, 6, 9];
+export const tableSizeOf = (n) => TABLE_SIZES.find((size) => n <= size) ?? 9;
 export const GAMES = ['cash', 'mtt'];
 // トーナメントのスタックの深さの帯（BB）。app/baseline-mtt.js にある深さと同じ
 export const DEPTHS = [10, 15, 20, 30, 50, 100];
@@ -351,22 +354,23 @@ export function undo(s) {
 }
 
 export const handsOf = (hands, game) => hands.filter((h) => h.setup.game === game);
+export const isDuel = (n) => n === 2;
 
 const depthOf = ({ depth, depths }, id) => depths[id] ?? depth;
 
 // 最初にレイズした人のオールインを受ける側か。打ち返しても、受けた（コール）と数える。基準にも、受けるか降りるかしか無い
 const facesJam = (h, id) => id !== h.raises[0] && h.jams.includes(h.raises[0]);
 
-// その人が最初に選んだ場面。first=まだ誰も入っていない / face=1人のレイズだけに直面 / other=リンプや複数人が絡む / null=選ぶ機会なし。
-// トーナメントには、場面の深さ（レイズに直面したら2人の短いほう）と、直面したのがオールインかを足す
+// その人が最初に選んだ場面。first=まだ誰も入っていない / face=1人のレイズだけに直面 /
+// limped=2人の卓で、BTN のリンプに直面した BB（act は raise か call＝チェック） / other=ほかのリンプや複数人が絡む / null=選ぶ機会なし。
+// トーナメントには、場面の深さ（1人の相手に直面したら2人の短いほう）と、直面したのがオールインかを足す
 export function sceneOf(h, id) {
   const scene = choiceOf(h, id);
   if (!scene || h.setup.game === 'cash') return scene;
   const own = depthOf(h.setup, id);
-  if (scene.kind !== 'face') return { ...scene, depth: own, isJam: false };
-  const [opener] = h.raises;
-  const isJam = facesJam(h, id);
-  return { ...scene, depth: Math.min(own, depthOf(h.setup, opener)), isJam, act: isJam && scene.act === 'raise' ? 'call' : scene.act };
+  if (scene.opener === undefined) return { ...scene, depth: own, isJam: false };
+  const isJam = scene.kind === 'face' && facesJam(h, id);
+  return { ...scene, depth: Math.min(own, depthOf(h.setup, h.order.at(-1 - scene.opener))), isJam, act: isJam && scene.act === 'raise' ? 'call' : scene.act };
 }
 
 function choiceOf(h, id) {
@@ -384,6 +388,7 @@ function choiceOf(h, id) {
   const entered = [...h.calls, ...h.raises].map(place).filter((p) => p < at);
   if (!entered.length) return behind ? { kind: 'first', n, behind, act } : h.calls.length || h.raises.length ? { kind: 'other', n, behind, act } : null;
   if (entered.length === 1 && entered[0] === openAt) return { kind: 'face', n, behind, opener: n - 1 - openAt, act };
+  if (isDuel(n)) return { kind: 'limped', n, behind, opener: n - 1, act: act === 'raise' ? 'raise' : 'call' };
   return { kind: 'other', n, behind, act };
 }
 

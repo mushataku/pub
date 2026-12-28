@@ -1,5 +1,5 @@
 // 相手のレンジの推定と、GTO の基準との比べ（画面・保存・時刻には触らない）
-import { DEPTHS, positionName, sceneOf } from './core.js';
+import { DEPTHS, isDuel, positionName, sceneOf, tableSizeOf } from './core.js';
 
 // 相手3人がランダムな手のときに勝つ割合の高い順。作り直しは tools/hand-order.js
 export const HAND_ORDER = `
@@ -17,7 +17,7 @@ const COMBOS = 1326;
 const combos = (hand) => (hand.length === 2 ? 6 : hand[2] === 's' ? 4 : 12);
 
 // ゆるさ（参加）と攻め（参加したうちのレイズの割合）は、土台からのロジットのずれで表す。
-// offset はレイズに直面した場面だけに足すずれ。根拠は README「推定」
+// offset は、相手が先に入った場面だけに足すずれ。根拠は README「推定」
 export const PRIOR = {
   enter: { mean: 0.5, sd: 0.7, offsetSd: 0.5 },
   share: { mean: -1.2, sd: 0.9, offsetSd: 0.6 },
@@ -34,16 +34,14 @@ const sigmoid = (x) => 1 / (1 + Math.exp(-x));
 const logit = (p) => Math.log(p / (1 - p));
 const clamp = (p, lo, hi) => Math.min(hi, Math.max(lo, p));
 
-// 7人以上の卓は9人卓の表を、後ろに残る人数が同じ席どうしで読む
-export function baselineTable(baseline, n) {
-  return n > 2 ? baseline.tables[n <= 6 ? 6 : 9] : null;
-}
+export const baselineTable = (baseline, n) => baseline.tables[tableSizeOf(n)] ?? null;
 
 function cellOf(table, scene) {
   if (!table) return null;
-  const name = (behind) => positionName(scene.n <= 6 ? 6 : 9, behind);
-  if (scene.kind !== 'face') return table.rfi[name(scene.behind)];
-  return (scene.isJam ? table.vsJam : table.vsOpen)[name(scene.behind)]?.[name(scene.opener)];
+  const name = (behind) => positionName(tableSizeOf(scene.n), behind);
+  if (scene.kind === 'first') return table.rfi[name(scene.behind)];
+  const answers = scene.kind === 'limped' ? table.vsLimp : scene.isJam ? table.vsJam : table.vsOpen;
+  return answers?.[name(scene.behind)]?.[name(scene.opener)];
 }
 
 // その場面の基準。無ければ null。low・high は「少なすぎる」「多すぎる」と言うときに比べる値で、null は基準が弱くて言えない所。
@@ -56,8 +54,10 @@ export function gtoOf(baseline, scene) {
   return { ...gto, hands, ...(scene.depth ? edgesAtDepth(baseline, scene, cell) : edgesOf(gto, scene, cell)) };
 }
 
+// 2人の卓の表は、言ってよい幅を自分で持つ。
 // BB 以外のコールは基準が低すぎ、BB の参加は卓のオープンの大きさとレーキで下がる（tools/baseline/README.md「外れた所」「前提を変えると」）
 function edgesOf(gto, scene, cell) {
+  if (cell.high) return { low: cell.low, high: cell.high };
   const { raise } = gto;
   const isBb = scene.behind === 0;
   return {
@@ -78,15 +78,20 @@ function edgesAtDepth(baseline, scene, cell) {
   return { low: edge('low', Math.min), high: edge('high', Math.max) };
 }
 
+// リンプされた BB はもう参加しているので、選ぶのはレイズかチェックだけ。参加（enter）とレイズを同じ物として扱う
+const isLimped = (scene) => scene.kind === 'limped';
+const isAnswer = (scene) => scene.kind !== 'first';
+
 // 基準が無い場面の仮の土台: 後ろの誰も自分より上の手を持たない確率が五分になる広さ。レイズにはその半分で応じる
 // 100BB の話なので、深さのある場面には使わず null を返す
 const assumedOpen = (behind) => 1 - 0.5 ** (1 / behind);
+const WIDEST = 0.95; // 参加の土台の上限。100% のままだと、1回降りただけで計算できなくなる
 function baseOf(baseline, scene) {
   const gto = gtoOf(baseline, scene);
   if (!gto && scene.depth) return null;
   const enter = gto ? gto.enter : scene.kind === 'first' ? assumedOpen(scene.behind) : assumedOpen(scene.opener) / 2;
-  const share = gto ? gto.raise / (gto.enter || 1) : scene.kind === 'first' ? 0.9 : 0.5;
-  return { enter: logit(clamp(enter, 0.01, 0.95)), share: logit(clamp(share, 0.05, 0.9)) };
+  const share = gto ? gto.raise / (isLimped(scene) ? 1 : gto.enter || 1) : scene.kind === 'first' ? 0.9 : 0.5;
+  return { enter: logit(clamp(enter, 0.01, WIDEST)), share: logit(clamp(share, 0.05, 0.9)) };
 }
 
 function rng(seed) {
@@ -179,7 +184,7 @@ export function scenesOf(hands, id) {
   return { scenes: [...map.values()], seen, other, icm };
 }
 
-// その人の記録がいちばん多い { game, depth }。同じ数なら新しいほう、記録が無ければ null
+// その人の記録がいちばん多い { game, size, depth }。size は読む表の人数。同じ数なら新しいほう、記録が無ければ null
 export function mostPlayed(hands, id) {
   const top = (list) => {
     const count = new Map();
@@ -188,7 +193,8 @@ export function mostPlayed(hands, id) {
   };
   const met = hands.map((h) => ({ game: h.setup.game, scene: sceneOf(h, id) })).filter((x) => x.scene);
   const game = top(met.map((x) => x.game));
-  return game ? { game, depth: top(met.filter((x) => x.game === game).map((x) => x.scene.depth)) } : null;
+  const usual = (of) => top(met.filter((x) => x.game === game).map((x) => of(x.scene)));
+  return game ? { game, size: usual((s) => tableSizeOf(s.n)), depth: usual((s) => s.depth) } : null;
 }
 
 // 参加の多い・少ないのどちらも言えない基準（SB が最初に入る場面など）からのずれは、ほかの席の推定まで引っぱるので、混ぜない
@@ -198,20 +204,30 @@ function isSound(baseline, scene) {
   return low.enter !== null || high.enter !== null;
 }
 
+// 攻めの推定を分ける組。2人の卓の BTN のリンプとレイズは、同じくらいよい打ち方の間で動き、リンプにレイズするかは
+// 3ベットするかと別の癖なので、互いの手がかりにしない（混ぜると外れる証拠は tests/short-handed.test.js）
+const SPLITS = ['ring', 'first', 'face', 'limped'];
+const splitOf = (scene) => (isDuel(scene.n) ? scene.kind : 'ring');
+
 export function fit(record, baseline) {
-  const parts = record.scenes.map((s) => ({ ...s, base: baseOf(baseline, s), face: s.kind === 'face' })).filter((s) => s.base && isSound(baseline, s));
-  const enter = parts.map((s) => ({ base: s.base.enter, face: s.face, k: s.call + s.raise, n: s.call + s.raise + s.fold }));
-  const share = parts.filter((s) => !s.isJam).map((s) => ({ base: s.base.share, face: s.face, k: s.raise, n: s.call + s.raise }));
-  return { ...record, baseline, enter: posterior(enter, PRIOR.enter, 1), share: posterior(share, PRIOR.share, 2) };
+  const parts = record.scenes.map((s) => ({ ...s, base: baseOf(baseline, s), face: isAnswer(s) })).filter((s) => s.base && isSound(baseline, s));
+  const enter = parts.filter((s) => !isLimped(s)).map((s) => ({ base: s.base.enter, face: s.face, k: s.call + s.raise, n: s.call + s.raise + s.fold }));
+  const share = (split) => parts.filter((s) => !s.isJam && splitOf(s) === split).map((s) => ({ base: s.base.share, face: s.face, k: s.raise, n: s.call + s.raise }));
+  return { ...record, baseline, enter: posterior(enter, PRIOR.enter, 1), share: Object.fromEntries(SPLITS.map((split) => [split, posterior(share(split), PRIOR.share, 2)])) };
 }
 
 // 引いた1組ずつの { enter, raise, call }。レイズは参加の一部として作るので、参加を超えない。土台の無い場面は null
 function draws(model, scene) {
   const base = baseOf(model.baseline, scene);
   if (!base) return null;
-  const face = scene.kind === 'face' ? 1 : 0;
+  const face = isAnswer(scene) ? 1 : 0;
+  const share = model.share[splitOf(scene)];
   return model.enter.map((e, i) => {
-    const s = model.share[i];
+    const s = share[i];
+    if (isLimped(scene)) {
+      const raise = sigmoid(base.share + s.x + s.o);
+      return { enter: raise, raise, call: 0 };
+    }
     const enter = sigmoid(base.enter + e.x + face * e.o);
     const raise = scene.isJam ? 0 : enter * sigmoid(base.share + s.x + face * s.o);
     return { enter, raise, call: enter - raise };
@@ -254,18 +270,21 @@ export function chart(rate) {
   });
 }
 
-// 見えた手が、その場面で「あり得る」より外か
+// 見えた手が、その場面で「あり得る」より外か。
+// 2人の卓には GTO が全部の手で入る場面がある。推定が土台の上限を超えうる人の、GTO で入る手は、上限で切ったせいで外に見えるだけなので、外と言わない
 export function isOutside(model, scene, hand) {
   const rate = sceneRate(model, scene);
-  return Boolean(rate) && chart(rate).find((c) => c.hand === hand).kind === '';
+  if (!rate || (isDuel(scene.n) && rate.gto && entersInGto(rate.gto, hand) && rate.enter.hi >= WIDEST)) return false;
+  return chart(rate).find((c) => c.hand === hand).kind === '';
 }
 
 // of: 場面ごとの3つの量（enter・raise・call）のどれを見るか。オールインされた後に3ベットは無い
 const METRICS = {
-  enter: { isIn: () => true, of: 'enter' },
+  enter: { isIn: (s) => !isLimped(s), of: 'enter' },
   open: { isIn: (s) => s.kind === 'first', of: 'raise' },
   threeBet: { isIn: (s) => s.kind === 'face' && !s.isJam, of: 'raise' },
   coldCall: { isIn: (s) => s.kind === 'face', of: 'call' },
+  iso: { isIn: isLimped, of: 'raise' },
 };
 
 function everyScene(n, depth) {
@@ -274,13 +293,14 @@ function everyScene(n, depth) {
     if (behind) out.push({ kind: 'first', n, behind });
     for (let opener = n - 1; opener > behind; opener--) out.push({ kind: 'face', n, behind, opener });
   }
+  if (isDuel(n)) out.push({ kind: 'limped', n, behind: 0, opener: 1 });
   return out.map((s) => ({ ...s, depth, fold: 0, call: 0, raise: 0 }));
 }
 
 // その人が実際に出会った場面の重みで、推定・GTO・実測を同じ分母でそろえる。その種類の場面に出会っていない数字は、全場面の平均。
 // sides は「多すぎる」「少なすぎる」と言ってよいかの材料で、そちら側の基準が弱い場面を除いて数え直した物。
 // isEdge は基準の値でなく幅の端と比べた印、weak は「多すぎる」と言えない場面が混ざる印。
-// 全場面の平均は、depth の深さで出す（キャッシュには無い）。推定できる場面が1つも無い数字は mid が null
+// その人数に無い場面の数字（リンプへのレイズは2人の卓だけ）は、行ごと無い。全場面の平均は、depth の深さで出す（キャッシュには無い）。推定できる場面が1つも無い数字は mid が null
 export function metrics(model, tableSize, depth) {
   const size = (s) => s.fold + s.call + s.raise;
   const count = (s, of) => (of === 'enter' ? s.call + s.raise : s[of]);
@@ -298,9 +318,10 @@ export function metrics(model, tableSize, depth) {
     }
     return { ...band(mean), gto, k: sum(list, (x) => count(x.scene, of)), n: played };
   };
-  return Object.entries(METRICS).map(([key, { isIn, of }]) => {
+  return Object.entries(METRICS).flatMap(([key, { isIn, of }]) => {
     const mine = met.filter((x) => isIn(x.scene));
     const own = mine.length ? mine : ready(everyScene(tableSize, depth).filter(isIn));
+    if (!own.length) return [];
     const covered = own.filter((x) => x.gto);
     if (!covered.length) {
       const row = own.every((x) => x.draws) ? pool(own, of, () => 0) : { mid: null, k: sum(own, (x) => count(x.scene, of)), n: sum(own, (x) => size(x.scene)) };
