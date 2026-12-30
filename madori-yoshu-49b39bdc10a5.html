@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>図面が間取り図になるAIを予習してきました</title>
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--fg:#1d1d1f;--sub:#45474b;--line:#d8d8d4;--accent:#0b4a8f;--visited:#6a2c70;
+--r1:#fbf0d4;--r2:#dcedd9;--r3:#d9e9f6;--r4:#ecece8;--mark:#b3261e;--bar:#2f6db5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121314;--surface:#1b1d1f;--fg:#e8e8e6;--sub:#c2c4c7;--line:#3b3e42;--accent:#9cc7ff;--visited:#d9aef0;
+--r1:#4a3f22;--r2:#24432c;--r3:#1f3a55;--r4:#34363a;--mark:#ff8a80;--bar:#6fa8ea;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121314;--surface:#1b1d1f;--fg:#e8e8e6;--sub:#c2c4c7;--line:#3b3e42;--accent:#9cc7ff;--visited:#d9aef0;--r1:#4a3f22;--r2:#24432c;--r3:#1f3a55;--r4:#34363a;--mark:#ff8a80;--bar:#6fa8ea;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.band{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);padding:4px max(16px,env(safe-area-inset-left));font-size:14px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:44rem;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;scroll-margin-top:44px}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}}
+h1{font-size:1.45rem;margin:0 0 4px}
+h2{font-size:1.2rem;margin:40px 0 8px}
+h3{font-size:1.05rem;margin:24px 0 4px}
+p,li,dd{max-width:40em;overflow-wrap:anywhere;text-wrap:pretty}
+p{margin:8px 0}
+.nw{white-space:nowrap}
+.by{color:var(--sub);font-size:14px;margin:0}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 14px 8px;margin-top:8px}
+.sum h2{margin:6px 0 2px;font-size:1.05rem}
+.sum ol{margin:0;padding-left:1.4em;line-height:1.6}
+.qlist{font-weight:700}
+.qlist li{padding:2px 0}
+a{color:var(--accent);text-underline-offset:2px}
+a:visited{color:var(--visited)}
+.tag{display:inline-block;font-size:14px;line-height:1.4;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;background:var(--r3);color:var(--fg)}
+.tag.t2{background:var(--r1)}
+.tag.t3{background:var(--r2)}
+.note{font-size:14px;color:var(--sub)}
+figure{margin:12px 0}
+figure.narrow{max-width:360px}
+figcaption{font-size:14px;line-height:1.6;margin-top:4px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px}
+.pair figure{max-width:400px;min-width:0}
+svg{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+dt{font-weight:700;margin-top:8px}
+dd{margin:0}
+details{margin:12px 0;border:1px solid var(--line);border-radius:6px;padding:4px 12px;background:var(--surface)}
+summary{cursor:pointer;padding:8px 0;font-weight:700}
+.formula{font-weight:700;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:8px;word-break:keep-all;overflow-wrap:anywhere}
+h3#two{scroll-margin-top:44px}
+.view{border:2px solid var(--line);border-radius:8px;padding:4px 14px;background:var(--surface)}
+.view ul{padding-left:1.3em}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+thead th{background:var(--r4)}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{width:36%}
+.what{display:block;font-weight:400;color:var(--sub)}
+.r1{fill:var(--r1)}.r2{fill:var(--r2)}.r3{fill:var(--r3)}.r4{fill:var(--r4)}
+.wall{stroke:var(--fg);stroke-width:6;stroke-linecap:square}
+.ghost{stroke:var(--surface);stroke-width:2.5;stroke-dasharray:5 4}
+.gap{stroke:var(--surface);stroke-width:8}
+.door{stroke:var(--fg);stroke-width:1.6;fill:none}
+.win{fill:var(--surface);stroke:var(--fg);stroke-width:1.2}
+.thin{stroke:var(--fg);stroke-width:1}
+.thinp{stroke:var(--fg);stroke-width:1;fill:none}
+.thinc{stroke:var(--fg);stroke-width:1;fill:none}
+.axis{stroke:var(--sub);stroke-width:.8;stroke-dasharray:10 3 2 3}
+.dim{stroke:var(--sub);stroke-width:.8}
+.hatch{stroke:var(--sub);stroke-width:.8}
+.lb,.lbb,.sm,.bn{fill:var(--fg);font-size:14px}
+.lbb{font-weight:700;font-size:15px}
+.sm{font-size:13px}
+.mark{fill:none;stroke:var(--mark);stroke-width:3;stroke-dasharray:5 3}
+.badge{fill:var(--mark)}
+.bn{fill:var(--surface);font-weight:700;font-size:13px}
+.bar{fill:var(--bar)}.bar.over{fill:var(--mark)}
+.limit{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 3}
+.box{stroke:var(--line)}
+.arrow{stroke:var(--fg);stroke-width:2;fill:none}
+</style>
+</head>
+<body>
+<div class="band" data-chrome>図面→間取り図の予習</div>
+<main>
+<header class="top">
+<h1>「図面が<wbr><span class="nw">間取り図になるAI」を</span><wbr>予習してきました</h1>
+<p class="by">武者野　2026年12月31日</p>
+<p class="lead">1月2日（土）を絶対に良い時間にしたくて、予習しました。お聞きした話を僕なりに「<strong>図面を入れると間取り図になるアプリを時間をかけて作ったけれど、まだ満足できる出来ではない</strong>」と理解しています。違っていたら教えてください。</p>
+</header>
+
+<section class="sum" aria-labelledby="s0">
+<h2 id="s0">分かったこと3つ</h2>
+<ol class="points">
+<li>大手の試作でも、AIは<strong>人の確認が前提</strong>でした（2024年12月の記事）。</li>
+<li>代行の相場は<strong>1枚数百円</strong>。AIの既製品もあります。</li>
+<li>ドアと窓を88%当てても、<strong>直し不要の図面は4枚に1枚</strong>ほど（<a href="#math">仮定の計算</a>）。</li>
+</ol>
+<h2 id="s0q">当日、議論したいこと</h2>
+<ol class="qlist">
+<li><a href="#q1">広告に載せるまで、どこに時間がかかる？</a></li>
+<li><a href="#q2">AIの図、直すのに何分？</a></li>
+<li><a href="#q3">困っている会社の顔は浮かぶ？</a></li>
+<li><a href="#q4">どこまでAI、どこから人？</a></li>
+<li><a href="#q5">図面の描き方と、困る間違いは？</a></li>
+</ol>
+</section>
+
+<section aria-labelledby="s1">
+<h2 id="s1">当日、議論したいこと（くわしく）</h2>
+<h3 id="q1">1. 物件を1件、<wbr>広告に載せるまで、<wbr>どこに一番時間がかかる？</h3>
+<p><span class="tag">調べたら</span>大手のアットホームでは、間取り図の作成に1件平均<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">約30分</a>かかっていました。</p>
+<p><span class="tag t2">だから気になる</span>僕は「図を作る所」が一番重いと見ていますが、実際はどうですか。ご自身で使う話なのか、ほかの会社向けの話なのかも知りたいです。月の枚数と、1枚の費用も聞けたら、浮く額を一緒に計算できます。（<a href="#money">試算へ</a>）</p>
+<h3 id="q2">2. AIが出した図を、<wbr>使える所まで直すのに<wbr>何分？</h3>
+<p><span class="tag">調べたら</span>アットホームの試作でも、<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">人の確認</a>は必要とされていました。仮定の計算では、ドア・窓の正解率88%だと<a href="#math">直し不要は4枚に1枚ほど</a>です。</p>
+<p><span class="tag t2">だから気になる</span>一から描くより速いでしょうか。<strong>僕の見立て</strong>では、自分で描いた図は怪しい所が分かるけれど、AIの図は全体を疑って見るので、確認が長くなることもありそうです。直しやすい画面があれば短くできるかもしれません（<a href="#two">考え方へ</a>）。</p>
+<h3 id="q3">3. 間取り図で困っていると、<wbr>具体的に顔が浮かぶ会社は<wbr>ありますか？</h3>
+<p>もしあれば、どんな会社で、月に何枚くらいかも聞きたいです。まだ無ければ、それも含めて一緒に考えたいです。</p>
+<p><span class="tag">調べたら</span>道具を売る会社、代行する会社、掲載の手伝いまでまとめる会社がありました。</p>
+<p><span class="tag t2">だから気になる</span>会社の大きさと枚数で、合う形（道具として売る・代行する・掲載までまとめて手伝う）が変わるのかな、と思っています。（<a href="#view">僕の見立てへ</a>）</p>
+<h3 id="q4">4. どこまでをAIに任せて、<wbr>どこからを人がやると<wbr>割り切る？</h3>
+<p><span class="tag">調べたら</span>既製品にも、AIは候補を出して人が選ぶ、という形がありました（<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">不動産業務エクスプレス</a>）。</p>
+<p><span class="tag t2">だから気になる</span>どこで線を引くかは、いちばん聞きたい所です。（<a href="#share">僕の分担案へ</a>）</p>
+<h3 id="q5">5. 元の図面の描き方と、<wbr>いちばん困る間違いは？</h3>
+<p><span class="tag">調べたら</span>部屋は読めても、ドアや窓で間違える例がありました。清書（図をきれいに描き直すこと）の既製品もすでにあります。</p>
+<p><span class="tag t2">だから気になる</span>図面の描き方がそろっていれば、読み取りも確認も楽になりそうです。既製品を試したことがあれば、何が足りなかったかも聞きたいです。（<a href="#rivals">ほかの会社へ</a>）</p>
+</section>
+
+<section aria-labelledby="hard">
+<h2 id="hard">調べたこと1｜<wbr>どこが<wbr>難しいのか</h2>
+<p>図面は<strong>工事する人</strong>向け、間取り図は<strong>部屋を探す人</strong>向け。写すのではなく、要る所だけ読み取って描き直す仕事です。</p>
+<div class="pair">
+<figure><svg viewBox="0 0 300 210" role="img" aria-label="寸法線や記号が書き込まれた図面の見本"><line x1="36" y1="30" x2="36" y2="204" class="axis"/><circle cx="36" cy="20" r="10" class="thinc"/><text x="36" y="24" class="sm" text-anchor="middle">X1</text><line x1="180" y1="30" x2="180" y2="204" class="axis"/><circle cx="180" cy="20" r="10" class="thinc"/><text x="180" y="24" class="sm" text-anchor="middle">X2</text><line x1="274" y1="30" x2="274" y2="204" class="axis"/><circle cx="274" cy="20" r="10" class="thinc"/><text x="274" y="24" class="sm" text-anchor="middle">X3</text><line x1="36" y1="55.5" x2="274" y2="55.5" class="thin"/><line x1="36" y1="60.5" x2="274" y2="60.5" class="thin"/><line x1="271.5" y1="58" x2="271.5" y2="196" class="thin"/><line x1="276.5" y1="58" x2="276.5" y2="196" class="thin"/><line x1="274" y1="193.5" x2="36" y2="193.5" class="thin"/><line x1="274" y1="198.5" x2="36" y2="198.5" class="thin"/><line x1="33.5" y1="196" x2="33.5" y2="58" class="thin"/><line x1="38.5" y1="196" x2="38.5" y2="58" class="thin"/><line x1="177.5" y1="58" x2="177.5" y2="112" class="thin"/><line x1="182.5" y1="58" x2="182.5" y2="112" class="thin"/><line x1="177.5" y1="140" x2="177.5" y2="196" class="thin"/><line x1="182.5" y1="140" x2="182.5" y2="196" class="thin"/><line x1="180" y1="131.5" x2="274" y2="131.5" class="thin"/><line x1="180" y1="136.5" x2="274" y2="136.5" class="thin"/><path class="thinp" d="M180 112 L152 112 A28 28 0 0 0 180 140"/><rect x="70" y="54" width="70" height="8" class="win"/><line x1="70" y1="58" x2="140" y2="58" class="thin"/><rect x="206" y="54" width="44" height="8" class="win"/><line x1="206" y1="58" x2="250" y2="58" class="thin"/><line x1="188" y1="188" x2="204" y2="142" class="hatch"/><line x1="200" y1="188" x2="216" y2="142" class="hatch"/><line x1="212" y1="188" x2="228" y2="142" class="hatch"/><line x1="224" y1="188" x2="240" y2="142" class="hatch"/><line x1="236" y1="188" x2="252" y2="142" class="hatch"/><line x1="248" y1="188" x2="264" y2="142" class="hatch"/><line x1="260" y1="188" x2="276" y2="142" class="hatch"/><line x1="36" y1="44" x2="274" y2="44" class="dim"/><line x1="32" y1="48" x2="40" y2="40" class="dim"/><line x1="176" y1="48" x2="184" y2="40" class="dim"/><line x1="270" y1="48" x2="278" y2="40" class="dim"/><text x="108" y="40" class="sm" text-anchor="middle">5,460</text><text x="227" y="40" class="sm" text-anchor="middle">3,640</text><line x1="16" y1="58" x2="16" y2="196" class="dim"/><line x1="12" y1="62" x2="20" y2="54" class="dim"/><line x1="12" y1="200" x2="20" y2="192" class="dim"/><text class="sm" text-anchor="middle" transform="translate(11,127) rotate(-90)">5,005</text><rect x="52" y="156" width="60" height="28" class="thinc"/><rect x="190" y="70" width="40" height="56" class="thinc"/><text x="108" y="100" class="sm" text-anchor="middle">LD・K</text><text x="108" y="118" class="sm" text-anchor="middle">FL+0 CH2400</text><text x="250" y="100" class="sm" text-anchor="middle">洋室</text></svg><figcaption>図面：線と数字と記号がぎっしり</figcaption></figure>
+<figure><svg viewBox="0 0 300 210" role="img" aria-label="部屋の形と広さだけを色で示した間取り図の見本"><rect x="12" y="12" width="166" height="186" class="r1"/><rect x="178" y="12" width="110" height="110" class="r2"/><rect x="178" y="122" width="110" height="76" class="r3"/><line x1="12" y1="12" x2="288" y2="12" class="wall"/><line x1="288" y1="12" x2="288" y2="198" class="wall"/><line x1="288" y1="198" x2="12" y2="198" class="wall"/><line x1="12" y1="198" x2="12" y2="12" class="wall"/><line x1="178" y1="12" x2="178" y2="80" class="wall"/><line x1="178" y1="112" x2="178" y2="198" class="wall"/><line x1="178" y1="122" x2="288" y2="122" class="wall"/><path class="door" d="M178 80 L146 80 A32 32 0 0 0 178 112"/><rect x="60" y="8" width="70" height="8" class="win"/><line x1="60" y1="12" x2="130" y2="12" class="thin"/><rect x="210" y="8" width="52" height="8" class="win"/><line x1="210" y1="12" x2="262" y2="12" class="thin"/><text x="95" y="110" class="lb" text-anchor="middle">LDK 12帖</text><text x="233" y="72" class="lb" text-anchor="middle">洋室 6帖</text><text x="233" y="165" class="lb" text-anchor="middle">水まわり</text></svg><figcaption>間取り図：部屋の形と広さがひと目で分かる</figcaption></figure>
+</div>
+<p>怖いのは、AIの絵が<strong>きれいなまま間違う</strong>ことです。下の2枚は3か所違いますが、印が無ければ僕は見落としそうです。</p>
+<div class="pair">
+<figure><svg viewBox="0 0 300 222" role="img" aria-label="正しい間取り図の見本"><rect x="12" y="22" width="166" height="188" class="r1"/><rect x="178" y="22" width="110" height="108" class="r2"/><rect x="178" y="130" width="58" height="80" class="r3"/><rect x="236" y="130" width="52" height="80" class="r4"/><line x1="12" y1="22" x2="288" y2="22" class="wall"/><line x1="288" y1="22" x2="288" y2="210" class="wall"/><line x1="288" y1="210" x2="12" y2="210" class="wall"/><line x1="12" y1="210" x2="12" y2="22" class="wall"/><line x1="178" y1="22" x2="178" y2="88" class="wall"/><line x1="178" y1="120" x2="178" y2="210" class="wall"/><line x1="178" y1="130" x2="236" y2="130" class="wall"/><line x1="262" y1="130" x2="288" y2="130" class="wall"/><line x1="236" y1="130" x2="236" y2="154" class="wall"/><line x1="236" y1="182" x2="236" y2="210" class="wall"/><path class="door" d="M178 88 L146 88 A32 32 0 0 0 178 120"/><path class="door" d="M262 130 L262 156 A26 26 0 0 1 236 130"/><path class="door" d="M236 154 L208 154 A28 28 0 0 0 236 182"/><rect x="50" y="18" width="80" height="8" class="win"/><line x1="50" y1="22" x2="130" y2="22" class="thin"/><rect x="210" y="18" width="52" height="8" class="win"/><line x1="210" y1="22" x2="262" y2="22" class="thin"/><rect x="8" y="80" width="8" height="70" class="win"/><line x1="12" y1="80" x2="12" y2="150" class="thin"/><line x1="248" y1="210" x2="280" y2="210" class="gap"/><text x="95" y="118" class="lb" text-anchor="middle">LDK 12帖</text><text x="233" y="70" class="lb" text-anchor="middle">洋室</text><text x="233" y="90" class="lb" text-anchor="middle">6帖</text><text x="207" y="176" class="lb" text-anchor="middle">浴室</text><text x="262" y="196" class="lb" text-anchor="middle">玄関</text></svg><figcaption><strong>正しい</strong>間取り図</figcaption></figure>
+<figure><svg viewBox="0 0 300 222" role="img" aria-label="間違いが3か所ある間取り図の見本"><rect x="12" y="22" width="166" height="188" class="r1"/><rect x="178" y="22" width="110" height="108" class="r2"/><rect x="178" y="130" width="58" height="80" class="r3"/><rect x="236" y="130" width="52" height="80" class="r4"/><line x1="12" y1="22" x2="288" y2="22" class="wall"/><line x1="288" y1="22" x2="288" y2="210" class="wall"/><line x1="288" y1="210" x2="12" y2="210" class="wall"/><line x1="12" y1="210" x2="12" y2="22" class="wall"/><line x1="178" y1="22" x2="178" y2="88" class="wall"/><line x1="178" y1="120" x2="178" y2="210" class="wall"/><line x1="178" y1="130" x2="236" y2="130" class="wall"/><line x1="262" y1="130" x2="288" y2="130" class="wall"/><line x1="236" y1="130" x2="236" y2="154" class="wall"/><line x1="236" y1="182" x2="236" y2="210" class="wall"/><line x1="178" y1="88" x2="178" y2="120" class="wall"/><path class="door" d="M262 130 L262 156 A26 26 0 0 1 236 130"/><path class="door" d="M236 154 L208 154 A28 28 0 0 0 236 182"/><rect x="50" y="18" width="80" height="8" class="win"/><line x1="50" y1="22" x2="130" y2="22" class="thin"/><rect x="284" y="50" width="8" height="50" class="win"/><line x1="288" y1="50" x2="288" y2="100" class="thin"/><rect x="8" y="80" width="8" height="70" class="win"/><line x1="12" y1="80" x2="12" y2="150" class="thin"/><line x1="248" y1="210" x2="280" y2="210" class="gap"/><text x="95" y="118" class="lb" text-anchor="middle">LDK 12帖</text><text x="233" y="70" class="lb" text-anchor="middle">洋室</text><text x="233" y="90" class="lb" text-anchor="middle">8帖</text><text x="207" y="176" class="lb" text-anchor="middle">浴室</text><text x="262" y="196" class="lb" text-anchor="middle">玄関</text><circle cx="178" cy="104" r="15" class="mark"/><circle cx="278" cy="50" r="13" class="mark"/><circle cx="233" cy="85" r="20" class="mark"/><circle cx="156" cy="104" r="10" class="badge"/><text x="156" y="108.5" class="bn" text-anchor="middle">1</text><circle cx="260" cy="38" r="10" class="badge"/><text x="260" y="42.5" class="bn" text-anchor="middle">2</text><circle cx="201" cy="85" r="10" class="badge"/><text x="201" y="89.5" class="bn" text-anchor="middle">3</text></svg><figcaption><strong>間違っている</strong>間取り図：①ドアが壁になった　②窓の位置が違う　③6帖が8帖に</figcaption></figure>
+</div>
+<p class="note">※図はどれも説明用の見本です（実在の物件ではありません）。</p>
+<h3>つまずく所</h3>
+<p class="note">引き戸の話のほかは、僕の整理です。</p>
+<dl>
+<dt>線の意味の見分け</dt><dd>壁も寸法の線も家具も、同じような黒い線です。</dd>
+<dt>ドアと窓</dt><dd>記号が小さく、描き方もいろいろ。引き戸は見落としやすいそうです（<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">作り手の説明</a>）。</dd>
+<dt>寸法と広さ</dt><dd>どの数字がどの部屋のことか、読み違えると広さが変わります。</dd>
+<dt>気づきにくさ</dt><dd>見た目が整っているので、元の図面と見比べないと分かりません。</dd>
+<dt>描き方がばらばら</dt><dd>会社ごとの描き方、写真の傾き、FAXのかすれ。</dd>
+</dl>
+<h3>公表されている数字</h3>
+<ul>
+<li><strong>アットホーム</strong>：壁・ドア・窓を置く試作で精度<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">約80%</a>。将来の目標は<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">95%以上</a>で、人の確認は必要としています（2024年12月の記事）。</li>
+<li><strong>不動産業務エクスプレス</strong>：自社の試験で部屋は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">402/402</a>、ドア・窓は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">486/552</a>（約88%）。</li>
+<li><strong>大学と企業の研究</strong>（2026年1月の論文）：汎用のAIに<a href="https://arxiv.org/pdf/2601.04819" target="_blank" rel="noopener">図面120枚</a>のドアと窓を数えさせると、数がぴったり合ったのは、いちばん良いもので<a href="https://arxiv.org/pdf/2601.04819" target="_blank" rel="noopener">ドア39%、窓34%</a>。当時の世代のAIで、作図の精度ではありません。</li>
+</ul>
+<p class="note">測り方がそれぞれ違うので、数字どうしは比べられません。</p>
+<h3 id="math">「88%」でも、<wbr>直し不要の図面は<wbr>4枚に1枚ほど？</h3>
+<p><span class="tag t3">仮定の計算</span>公表されている試験では、ドアと窓は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">552か所中486か所</a>が正解で約88%。図面は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">48枚</a>なので、1枚あたり約11.5か所です。</p>
+<figure class="narrow"><svg viewBox="0 0 300 96" role="img" aria-label="4枚の図面のうち、ドアと窓に直しが要らないのは1枚ほど"><rect x="8" y="8" width="62" height="80" rx="4" class="r2 box"/><line x1="18" y1="20" x2="60" y2="20" class="thin"/><line x1="60" y1="20" x2="60" y2="56" class="thin"/><line x1="60" y1="56" x2="18" y2="56" class="thin"/><line x1="18" y1="56" x2="18" y2="20" class="thin"/><line x1="42" y1="20" x2="42" y2="56" class="thin"/><text x="39" y="79" class="sm" text-anchor="middle">直し不要</text><rect x="82" y="8" width="62" height="80" rx="4" class="r4 box"/><line x1="92" y1="20" x2="134" y2="20" class="thin"/><line x1="134" y1="20" x2="134" y2="56" class="thin"/><line x1="134" y1="56" x2="92" y2="56" class="thin"/><line x1="92" y1="56" x2="92" y2="20" class="thin"/><line x1="116" y1="20" x2="116" y2="56" class="thin"/><text x="113" y="79" class="sm" text-anchor="middle">要直し</text><rect x="156" y="8" width="62" height="80" rx="4" class="r4 box"/><line x1="166" y1="20" x2="208" y2="20" class="thin"/><line x1="208" y1="20" x2="208" y2="56" class="thin"/><line x1="208" y1="56" x2="166" y2="56" class="thin"/><line x1="166" y1="56" x2="166" y2="20" class="thin"/><line x1="190" y1="20" x2="190" y2="56" class="thin"/><text x="187" y="79" class="sm" text-anchor="middle">要直し</text><rect x="230" y="8" width="62" height="80" rx="4" class="r4 box"/><line x1="240" y1="20" x2="282" y2="20" class="thin"/><line x1="282" y1="20" x2="282" y2="56" class="thin"/><line x1="282" y1="56" x2="240" y2="56" class="thin"/><line x1="240" y1="56" x2="240" y2="20" class="thin"/><line x1="264" y1="20" x2="264" y2="56" class="thin"/><text x="261" y="79" class="sm" text-anchor="middle">要直し</text></svg><figcaption>ドアと窓に直しが要らない図面は、約23%という計算</figcaption></figure>
+<p>1枚の中の全部が合って、初めて「直し不要」になるからです。1か所ずつは高い点でも、一見よくできているのにそのままは使えない、が起こりそうです。</p>
+<div class="tw" tabindex="0" role="region" aria-label="1か所の正解率と、1枚まるごと正しい割合"><table><thead><tr><th scope="col">1か所の正解率</th><th scope="col">1枚まるごと正しい割合</th></tr></thead><tbody><tr><th scope="row">88%</th><td>約23%</td></tr><tr><th scope="row">95%</th><td>約55%</td></tr><tr><th scope="row">99%</th><td>約89%</td></tr></tbody></table></div>
+<p class="note">正解率を11.5回かけ合わせた値（ドアと窓だけ）。間違いが互いに無関係に起きると仮定した計算で、どなたかのアプリの成績ではありません。間違いが難しい図面に固まるなら、直し不要はこれより多くなります。</p>
+<details>
+<summary>2回読ませて、食い違いだけ人が見たら？</summary>
+<p><span class="tag t3">仮定の計算</span>1回の見落としを12%と置きます。2回とも間違えた所は食い違いが出ず、気づけないとします。</p>
+<div class="tw" tabindex="0" role="region" aria-label="2回読ませる場合の仮定の計算"><table><thead><tr><th scope="col">2回の間違い方</th><th scope="col">気づけない間違いが無い図面</th></tr></thead><tbody><tr><th scope="row">互いに無関係</th><td>約85%<span class='what'>人が見るのは1枚約2.4か所</span></td></tr><tr><th scope="row">似ている</th><td>約45%</td></tr></tbody></table></div>
+<p class="note">「似ている」は、片方が間違えた所をもう片方も半分強の割合で間違える想定（相関0.5）。両方が間違える所は、無関係なら1.44%、似ていれば約6.7%です。</p>
+<p>AIを賢くするより、<strong>違う間違い方をする2つの読み方</strong>を組み合わせる方が役に立つかもしれません。</p>
+</details>
+<h3>決まりで分かる間違い、<wbr>分からない間違い</h3>
+<figure class="narrow"><svg viewBox="0 0 300 168" role="img" aria-label="左は壁が開いていて決まりで気づける。右は窓が2つあるはずの部屋で1つ抜けていて、どの決まりにも引っかからない"><rect x="4" y="20" width="120" height="90" class="r2"/><line x1="4" y1="20" x2="124" y2="20" class="wall"/><line x1="124" y1="20" x2="124" y2="110" class="wall"/><line x1="4" y1="110" x2="4" y2="20" class="wall"/><line x1="4" y1="110" x2="44" y2="110" class="wall"/><line x1="74" y1="110" x2="124" y2="110" class="wall"/><path class="door" d="M44 110 L44 80 A30 30 0 0 1 74 110"/><rect x="34" y="16" width="60" height="8" class="win"/><line x1="34" y1="20" x2="94" y2="20" class="thin"/><line x1="124" y1="45" x2="124" y2="80" class="gap"/><circle cx="121" cy="62" r="20" class="mark"/><rect x="176" y="20" width="120" height="90" class="r2"/><line x1="176" y1="20" x2="296" y2="20" class="wall"/><line x1="296" y1="20" x2="296" y2="110" class="wall"/><line x1="176" y1="110" x2="176" y2="20" class="wall"/><line x1="176" y1="110" x2="216" y2="110" class="wall"/><line x1="246" y1="110" x2="296" y2="110" class="wall"/><path class="door" d="M216 110 L216 80 A30 30 0 0 1 246 110"/><rect x="206" y="16" width="60" height="8" class="win"/><line x1="206" y1="20" x2="266" y2="20" class="thin"/><line x1="176" y1="44" x2="176" y2="86" class="ghost"/><circle cx="176" cy="65" r="22" class="mark"/><text x="64" y="136" class="lb" text-anchor="middle">壁が開いている</text><text x="64" y="158" class="lbb" text-anchor="middle">→ 気づける</text><text x="236" y="136" class="lb" text-anchor="middle">窓が1つ抜けた</text><text x="236" y="158" class="lbb" text-anchor="middle">→ 気づけない</text></svg><figcaption>説明用の見本。右は、本当は丸の中（点線の所）にも窓がある部屋です</figcaption></figure>
+<p>機械でも確かめられそうな決まりを、僕なりに並べてみました。</p>
+<ul>
+<li>部屋は閉じている</li>
+<li>寸法を足すと全体に合う</li>
+<li>書かれた帖数と、図の広さが合う</li>
+<li>玄関からどの部屋にも行ける</li>
+<li>人が過ごす部屋には、ふつう窓がある</li>
+</ul>
+<p>答えを知らなくても、破れていれば機械が「怪しい」と気づけます。気づきにくいのは<strong>決まりを破らない間違い</strong>です。窓が2つある部屋で1つだけ抜ける、ドアの開く向きが逆、窓の幅が少し違う、など。ここが最後まで残りそうな難所だと見ています。</p>
+
+</section>
+
+<section aria-labelledby="rivals">
+<h2 id="rivals">調べたこと2｜<wbr>ほかの会社は<wbr>どうしているか</h2>
+<p>大きく3つに分かれていました。料金や件数は各社の公表値で、青い数字から元のページが開きます。</p>
+<h3>(a) 作図の代行会社：人の手が主役</h3>
+<div class="tw" tabindex="0" role="region" aria-label="作図の代行会社の比較"><table><thead><tr><th scope="col">会社</th><th scope="col">料金（1枚）</th><th scope="col">公表している実績</th></tr></thead><tbody><tr><th scope="row">グッドモーニング<wbr>コミュニケーション<span class="what">作図の代行</span></th><td>記載を確認できず</td><td>年<a href="https://www.hillston.co.jp/news/%E3%80%8C%E9%96%93%E5%8F%96%E3%82%8A%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BB%A3%E8%A1%8C%E3%80%8D%E3%81%AE%E5%B9%B4%E9%96%93%E7%B4%8D%E5%93%81%E6%95%B0%E3%81%AF481097%E7%82%B9%E3%80%81%E5%B9%B4%E9%96%9348/" target="_blank" rel="noopener">481,097点</a>を納品（2025年10月〜2026年9月）</td></tr><tr><th scope="row">ソナー<span class="what">国内の人が作図し二重に確認</span></th><td><a href="https://www.snr.jp/lp/bpo/" target="_blank" rel="noopener">400円〜</a>（月5万円〜の専属プラン）</td><td>累計<a href="https://www.snr.jp/lp/bpo/" target="_blank" rel="noopener">185万件</a></td></tr><tr><th scope="row">A-LEADS（たのも！）<span class="what">海外の拠点でなぞって作図</span></th><td><a href="https://tanomo.asia/" target="_blank" rel="noopener">150〜900円</a>（税別）</td><td>累計<a href="https://tanomo.asia/" target="_blank" rel="noopener">100万件以上</a></td></tr><tr><th scope="row">プロキシー（まどりマン）<span class="what">作図の代行</span></th><td><a href="https://www.madoriman.jp/features" target="_blank" rel="noopener">330円〜</a>（税込）</td><td>年<a href="https://www.madoriman.jp/features" target="_blank" rel="noopener">12万件以上</a>（会社全体）</td></tr><tr><th scope="row">スカイヤーズ<span class="what">作図の代行</span></th><td><a href="https://www.madorizusakusei.com/outsource/" target="_blank" rel="noopener">120〜360円</a>（税別）</td><td>累計<a href="https://www.madorizusakusei.com/outsource/" target="_blank" rel="noopener">10万件以上</a></td></tr><tr><th scope="row">チルダ<span class="what">作図の代行</span></th><td><a href="https://tilde.jp/m/" target="_blank" rel="noopener">280円〜</a>（税抜）</td><td>件数の記載なし</td></tr></tbody></table></div>
+<h3>(b) AIの既製品：すぐ試せる</h3>
+<div class="tw" tabindex="0" role="region" aria-label="AIの既製品の比較"><table><thead><tr><th scope="col">製品</th><th scope="col">料金</th><th scope="col">公表している内容</th></tr></thead><tbody><tr><th scope="row">Mules<span class="what">画像をAIで清書。人の手作業も選べる</span></th><td>AIは<a href="https://studio.mules.jp/madori-trace1" target="_blank" rel="noopener">1回200円</a>、手作業は<a href="https://studio.mules.jp/madori-trace1" target="_blank" rel="noopener">290円〜</a>（税別）</td><td>AIは細かい部分に差が出ることがある、と明記</td></tr><tr><th scope="row">Ret HUB<span class="what">手書き図などをAIが作画し、画面で直す</span></th><td><a href="https://www.atpress.ne.jp/news/646336" target="_blank" rel="noopener">月2,500円</a>（税抜）。AIで作れる回数は別</td><td>AIの作画は<a href="https://www.atpress.ne.jp/news/646336" target="_blank" rel="noopener">約1分</a>（確認・直しの時間は別）</td></tr><tr><th scope="row">ぶるぷりくん<span class="what">図面の清書から社内の確認まで</span></th><td><a href="https://binxai.co.jp/blog/hanbai-zumen-ai-sakusei-tejun" target="_blank" rel="noopener">月5,000円〜</a></td><td>原図と見比べる前提。読み取り精度の記載なし</td></tr><tr><th scope="row">不動産業務エクスプレス<span class="what">AIは候補を出し、人が選んで採用</span></th><td>今回は未確認</td><td>自社の試験<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">48図面</a>で部屋<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">402/402</a>、ドア・窓<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">486/552</a></td></tr><tr><th scope="row">いえらぶ AI間取り<span class="what">画像を取り込んで自動で作成</span></th><td>記載を確認できず</td><td><a href="https://www.ielove-group.jp/news/detail-984" target="_blank" rel="noopener">最短1分</a>で作成</td></tr></tbody></table></div>
+<h3>(c) AI化を進める大手など</h3>
+<div class="tw" tabindex="0" role="region" aria-label="AI化を進める大手の比較"><table><thead><tr><th scope="col">会社</th><th scope="col">何をしているか</th><th scope="col">公表している内容</th></tr></thead><tbody><tr><th scope="row">アットホーム<span class="what">約100人で作図</span></th><td>AI化を試作中（2024年12月の記事）</td><td>年<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068.html" target="_blank" rel="noopener">約5万件</a>、精度<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">約80%</a>、目標<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">95%以上</a></td></tr><tr><th scope="row">日本情報クリエイト<span class="what">物件登録の代行</span></th><td>AIの間取り図変換を代行業務で使用（<a href="https://prtimes.com/main/html/rd/p/000000163.000015053.html" target="_blank" rel="noopener">2025年3月発表</a>）</td><td>登録作業の時間を<a href="https://prtimes.com/main/html/rd/p/000000163.000015053.html" target="_blank" rel="noopener">最大80%削減</a></td></tr><tr><th scope="row">カナリー<span class="what">不動産会社向けのサービス</span></th><td>建築図面からAIで作る代行を予告（<a href="https://prtimes.com/main/html/rd/p/000000055.000046040.html" target="_blank" rel="noopener">2026年10月16日発表</a>）</td><td>開始の発表は、見つけた範囲ではまだ</td></tr></tbody></table></div>
+<p class="note">見つけた範囲の一覧で、全部ではありません。条件や税の扱いは会社ごとに違います（2026年12月31日に確認）。</p>
+</section>
+
+<section aria-labelledby="money">
+<h2 id="money">調べたこと3｜<wbr>お金の面は<wbr>どうなりそうか</h2>
+<p><span class="tag">調べたこと</span>代行は1枚数百円の市場です。なので「月の枚数 × 1枚あたり浮く額」で考えてみました。</p>
+<p><span class="tag t3">仮の試算</span>1枚300円浮くと<strong>仮に</strong>置いた場合です（代行に300円払っていた分がまるごと浮く、いちばん良い場合）。枚数も金額も仮の数字で、実際の値ではありません。</p>
+<div class="tw" tabindex="0" role="region" aria-label="仮の試算"><table><thead><tr><th scope="col">月の枚数</th><th scope="col">月に浮く額</th><th scope="col">年に直すと</th></tr></thead><tbody><tr><th scope="row">20枚（小さな会社の想定）</th><td>6,000円</td><td>7万2,000円</td></tr><tr><th scope="row">100枚（小さな会社の想定）</th><td>3万円</td><td>36万円</td></tr><tr><th scope="row">1,000枚</th><td>30万円</td><td>360万円</td></tr><tr><th scope="row">1万枚</th><td>300万円</td><td>3,600万円</td></tr></tbody></table></div>
+<p class="note">AIの利用料や、作る・保つための費用は引いていません。</p>
+<p>ただし、浮くかどうかは時間で決まります。<strong>今は作る時間が長く、AIに替えると確認と直しの時間が残ります。</strong></p>
+<figure class="narrow"><svg viewBox="0 0 300 224" role="img" aria-label="今は一から描くのに30分で750円。AIに替えると直しの時間が残り、30分なら750円のまま、10分なら250円、2分なら50円。12分が300円の線"><text x="10" y="20" class="lb" text-anchor="start">今：一から描く　30分</text><rect x="10" y="26" width="210" height="18" class="bar"/><text x="228" y="40" class="lb" text-anchor="start">750円</text><line x1="94" y1="23" x2="94" y2="48" class="limit"/><text x="10" y="68" class="lb" text-anchor="start">AI：直しに30分かかると</text><rect x="10" y="74" width="210" height="18" class="bar"/><text x="228" y="88" class="lb" text-anchor="start">750円</text><line x1="94" y1="71" x2="94" y2="96" class="limit"/><text x="10" y="116" class="lb" text-anchor="start">AI：直しが10分なら</text><rect x="10" y="122" width="70" height="18" class="bar"/><text x="102" y="136" class="lb" text-anchor="start">250円</text><line x1="94" y1="119" x2="94" y2="144" class="limit"/><text x="10" y="164" class="lb" text-anchor="start">AI：直しが2分なら</text><rect x="10" y="170" width="14" height="18" class="bar"/><text x="102" y="184" class="lb" text-anchor="start">50円</text><line x1="94" y1="167" x2="94" y2="192" class="limit"/><text x="94" y="214" class="sm" text-anchor="middle">点線＝代行300円（12分ぶん）</text></svg><figcaption><span class="tag t3">仮の試算</span>時給1,500円と置いた、1枚あたりの人件費。30分はアットホームの<a href="https://www.itmedia.co.jp/business/articles/2412/10/news068_2.html" target="_blank" rel="noopener">平均</a>を借りた値で、直しの分数は仮です。代行会社の所要時間は分かりませんでした。AIの利用料は入れていません</figcaption></figure>
+<p>直しが30分かかれば、今と変わりません。12分を超えると、人件費だけで300円の代行を上回ります。</p>
+<h3 id="two">近道は2本ありそう</h3>
+<figure class="narrow"><svg viewBox="0 0 300 152" role="img" aria-label="使えるようになる近道は、間違いを減らすことと、直すのを楽にすることの2本"><rect x="6" y="8" width="140" height="58" rx="8" class="r3 box"/><text x="76" y="33" class="lbb" text-anchor="middle">間違いを</text><text x="76" y="54" class="lbb" text-anchor="middle">減らす</text><path class="arrow" d="M76 70 L136 100"/><rect x="154" y="8" width="140" height="58" rx="8" class="r2 box"/><text x="224" y="33" class="lbb" text-anchor="middle">直すのを</text><text x="224" y="54" class="lbb" text-anchor="middle">楽にする</text><path class="arrow" d="M224 70 L164 100"/><rect x="60" y="104" width="180" height="40" rx="8" class="r1 box"/><text x="150" y="130" class="lbb" text-anchor="middle">実際に使える</text></svg><figcaption>AIを良くするだけが道ではなさそうです</figcaption></figure>
+<p>2本目は、図の上でおかしい所を<strong>直接押して直せて</strong>、怪しい所を<strong>順に回れる</strong>画面のことです。1枚の手間を、僕はこう分けて考えてみました。</p>
+<p class="formula">怪しい所の数<wbr>×<wbr>1か所を直す時間<br>＋全体をざっと見る時間</p>
+<p><span class="tag t3">仮の試算</span>怪しい所が3か所、ざっと見るのに1分と置くと、1か所3分なら合計10分、20秒なら合計2分です。直す時間が短ければ、AIが完璧でなくても使えるかもしれません。ただ、印の付かない間違いもあるので、ざっと見る時間が本当に1分で済むかは、僕には分かりません。</p>
+<h3 id="view">僕の見立て</h3>
+<div class="view">
+<p>調べた範囲では、こう見えました。違っていたら教えてください。</p>
+<ul>
+<li>「誰でも使えるAI清書」として値段だけで勝つのは、難しそうだと感じました。</li>
+<li>可能性がありそうなのは、<strong>枚数が多くて、図面の描き方がそろっている所</strong>に絞り、確認と直しを速くする形です。</li>
+<li>「全部AI」より「AIが下書き、人が確認」が近道に見えます。</li>
+</ul>
+<p>実際の枚数・単価・描き方が分かれば、この見立ては変わります。現場を知っているのは僕ではないので。</p>
+</div>
+<h3 id="share">機械・AI・人の<wbr>分担（僕の案）</h3>
+<p>僕はこの3つの問いで分けてみました。違う所は教えてください。</p>
+<ul>
+<li>計算や決まりで答えが出る → <strong>機械</strong>（ふつうのプログラム）</li>
+<li>図面を見れば分かるが、読み取りが要る → <strong>AI</strong></li>
+<li>図面に書いていない、責任を持って決める → <strong>人</strong></li>
+</ul>
+<div class="tw" tabindex="0" role="region" aria-label="機械・AI・人の分担"><table><thead><tr><th scope="col">やること</th><th scope="col">担当</th><th scope="col">僕ならこう割り切る</th></tr></thead><tbody><tr><th scope="row">線の位置と長さを測る</th><td>機械（写真やFAXはAIの助けも）</td><td>家具や細かい設備は、最初は描かない</td></tr><tr><th scope="row">線が壁か、寸法線か、家具かを見分ける</th><td>AI</td><td>自信が無い所は色を付けて知らせる</td></tr><tr><th scope="row">部屋の名前を読む</th><td>AI（迷ったら人）</td><td>迷った名前はAIに決めさせず、人に聞く</td></tr><tr><th scope="row">部屋が閉じているか、寸法が合うかを確かめる</th><td>機械</td><td>合わない所は「怪しい」と出すまで</td></tr><tr><th scope="row">間取り図として描く</th><td>機械</td><td>見た目は決まった型にする</td></tr><tr><th scope="row">実際の部屋が、図面と違っていないか</th><td>人</td><td>図面に無いことは推測させない</td></tr><tr><th scope="row">広告に何を載せるか、最後のOK</th><td>人</td><td>最後のOKは自動にしない</td></tr></tbody></table></div>
+<p>ひとことで言うと、AIが「読む」、機械が「描く」、人が「直して決める」です。もうこうしているかもしれないので、いまの分け方も聞かせてください。</p>
+</section>
+
+<section aria-labelledby="bring">
+<h2 id="bring">もしあれば、<wbr>当日見たい物</h2>
+<p><strong>元の図面と、こうなってほしい完成図を1組。</strong>住所や名前は隠してもらって大丈夫です。</p>
+<p>無くても全然困りません。話を聞かせてもらえるだけで十分楽しみです。1月2日（土）、よろしくお願いします！</p>
+<p class="by">武者野</p>
+</section>
+</main>
+<script>
+(function(){var b=document.querySelector('.band'),h=[].slice.call(document.querySelectorAll('main h2')),base='図面→間取り図の予習';
+function u(){var c='';h.forEach(function(e){if(e.getBoundingClientRect().top<80)c=e.textContent});b.textContent=c?base+'｜'+c:base}
+addEventListener('scroll',u,{passive:true});u()})();
+</script>
+</body>
+</html>
