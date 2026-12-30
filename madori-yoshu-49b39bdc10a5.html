@@ -132,7 +132,7 @@ tbody th{width:36%}
 <h2>分かったこと</h2>
 <ul>
 <li><a href="#trial-bad">試すと、印の付かない間違いが残った</a></li>
-<li><a href="#trial-rule">読み違い40か所のうち27か所は、先に決まりを決めるべき物だった</a></li>
+<li><a href="#trial-rule">読み違いの約7割は、3つの決め事が原因だった</a></li>
 <li><a href="#fix">AIが描くのは、もう1分前後（公表値）</a></li>
 </ul>
 <h2>まだ分からないこと</h2>
@@ -263,24 +263,24 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 <p class="note">どちらも海外の研究です。1つ目（2026年8月）はCADの図面にする作業で、うまく変換できなかった物は除かれています。2つ目（2026年10月）は5件試したうちの1件で、人が26か所を直しました。</p>
 
 <h3 id="math">間違いは、<wbr>荒い画像に<wbr>固まっていた</h3>
-<p>ある会社が自社で作った試験では、ドアと窓の間違いの<strong>約7割</strong>が、ごく小さく荒い画像のものでした。それを除いても、1枚まるごと正しいのは<strong>6割ほど</strong>です（僕の仮定の計算）。人が見て直す時間は残ります。</p>
+<p>ある会社が自社で作った試験では、ドアと窓の間違いの<strong>約7割</strong>が、ごく小さく荒い画像のものでした。それを除いても、約4%は間違いです。1枚にドアと窓は11か所ほどあるので、ならすと<strong>2枚に1か所</strong>。人が見て直す時間は残ります。</p>
 <details>
-<summary>試験の数字と、計算の仮定</summary>
+<summary>試験の数字</summary>
 <p>不動産業務エクスプレスが、自社で作った試験用の図面<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">48枚</a>の結果を公表していました。部屋は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">402のうち402</a>、ドアと窓は<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">552のうち486</a>（約88%）が正解です。ごく小さく荒い画像を除くと<a href="https://maisoku-maker.jp/madorizu-sakusei" target="_blank" rel="noopener">460のうち441</a>（約96%）でした。</p>
 <p>引き算すると、ドアと窓の間違い66か所のうち47か所が、ごく小さく荒い画像のものです。</p>
-<p><span class="tag t3">仮定の計算</span>ドアと窓は1枚に平均11.5か所あります。1か所ずつ96%で当たり、間違いがばらばらに起きるとすると、1枚まるごと正しいのは6割ほどです。11.5か所は48枚全部の平均、96%は荒い画像を除いた値で、元がそろっていないので、目安です。</p>
+<p>残りの間違いは460か所のうち19か所。1枚あたりの11か所は、荒い画像も入れた48枚全部の平均（11.5か所）なので、目安です。</p>
 </details>
 
 <h3 id="twice">1回で信じず、<wbr>何回か読ませて<wbr>突き合わせる</h3>
 <p>同じ図を何回も読ませ、多数決で1枚にまとめると、ドアの点数が上がったという研究がありました（アメリカの大学、2026年11月）。</p>
 <div class="tw" tabindex="0" role="region" aria-label="読ませた回数と、ドアの点数"><table><thead><tr><th scope="col">AIに読ませた回数</th><th scope="col">ドアの点数（100点満点）</th></tr></thead><tbody><tr><th scope="row">1回だけ</th><td><a href="https://escholarship.org/uc/item/13c513j2" target="_blank" rel="noopener">70.1</a></td></tr><tr><th scope="row">3回の多数決</th><td><a href="https://escholarship.org/uc/item/13c513j2" target="_blank" rel="noopener">80.8</a></td></tr><tr><th scope="row">24回の多数決</th><td><a href="https://escholarship.org/uc/item/13c513j2" target="_blank" rel="noopener">95.9</a></td></tr></tbody></table></div>
 <p class="note">間取り図<a href="https://escholarship.org/uc/item/13c513j2" target="_blank" rel="noopener">100枚</a>の試験です。見落としても、無いドアを描いても減点されます。元は建築の図面ではなく間取り図です。</p>
-<p>僕の試作では、文字の多い図面1枚で試して、<a href="#trial-bad">減りませんでした</a>。</p>
+<p>ただ、毎回同じ所を読み違えると、多数決でも消えません。<a href="#trial-bad">僕の試作では、それが残りました</a>。</p>
 <p>手書きの図面を描き直す仕組みでも、<a href="https://jinbay.co.jp/services/drawing/paper-to-cad" target="_blank" rel="noopener">2回読んで、食い違えば人が確かめる</a>形を案内している会社がありました。</p>
 <details>
 <summary>決まりで分かる間違い、分からない間違い</summary>
 <figure class="narrow"><svg viewBox="0 0 300 168" role="img" aria-label="左は壁が開いていて決まりで気づける。右は窓が2つあるはずの部屋で1つ抜けていて、どの決まりにも引っかからない"><rect x="4" y="20" width="120" height="90" class="r2"/><line x1="4" y1="20" x2="124" y2="20" class="wall"/><line x1="124" y1="20" x2="124" y2="110" class="wall"/><line x1="4" y1="110" x2="4" y2="20" class="wall"/><line x1="4" y1="110" x2="44" y2="110" class="wall"/><line x1="74" y1="110" x2="124" y2="110" class="wall"/><path class="door" d="M44 110 L44 80 A30 30 0 0 1 74 110"/><rect x="34" y="16" width="60" height="8" class="win"/><line x1="34" y1="20" x2="94" y2="20" class="thin"/><line x1="124" y1="45" x2="124" y2="80" class="gap"/><circle cx="121" cy="62" r="20" class="mark"/><rect x="176" y="20" width="120" height="90" class="r2"/><line x1="176" y1="20" x2="296" y2="20" class="wall"/><line x1="296" y1="20" x2="296" y2="110" class="wall"/><line x1="176" y1="110" x2="176" y2="20" class="wall"/><line x1="176" y1="110" x2="216" y2="110" class="wall"/><line x1="246" y1="110" x2="296" y2="110" class="wall"/><path class="door" d="M216 110 L216 80 A30 30 0 0 1 246 110"/><rect x="206" y="16" width="60" height="8" class="win"/><line x1="206" y1="20" x2="266" y2="20" class="thin"/><line x1="176" y1="44" x2="176" y2="86" class="ghost"/><circle cx="176" cy="65" r="22" class="mark"/><text x="64" y="136" class="lb" text-anchor="middle">壁が開いている</text><text x="64" y="158" class="lbb" text-anchor="middle">→ 気づける</text><text x="236" y="136" class="lb" text-anchor="middle">窓が1つ抜けた</text><text x="236" y="158" class="lbb" text-anchor="middle">→ 気づけない</text></svg><figcaption>右は、本当は丸の中（点線の所）にも窓がある部屋です</figcaption></figure>
-<p>「部屋は閉じている」「寸法を足すと全体に合う」「帖数と広さが合う」。こういう決まりが破れていれば、プログラムが気づけます。残るのは<strong>決まりを破らない間違い</strong>です。試作で窓をわざと1つ消すと、23回のうち14回しか気づけませんでした。</p>
+<p>「部屋は閉じている」「寸法を足すと全体に合う」「帖数と広さが合う」。こういう決まりが破れていれば、プログラムが気づけます。残るのは<strong>決まりを破らない間違い</strong>です。試作で窓をわざと1つずつ消すと、23回のうち14回しか気づけませんでした。</p>
 </details>
 
 </div>
@@ -312,11 +312,11 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 </div>
 <div class="panel" data-tab="trial" data-name="試作">
 <h2 id="trial">小さい道具を作って、<wbr>試してみました</h2>
-<p class="ketsu">図面をAIに読ませ、プログラムが検算して、怪しい所に印を付ける道具です。公開されている図面6枚を、のべ36回読ませて分かったのは、この3つです。</p>
+<p class="ketsu">図面をAIに2回読ませ、答えの食い違いとプログラムの検算で、怪しい所に印を付ける道具です。公開されている図面6枚を、のべ36回読ませて分かったのは、この3つです。</p>
 <ul>
-<li><strong>印の付かない間違いが残る。</strong>読み違い40か所のうち、14か所には印が付きませんでした。</li>
-<li><strong>AIの前に、決まりが要る。</strong>40か所のうち27か所は、先に決めておくべき物でした。</li>
-<li><strong>印が多すぎる。</strong>合っている所にも、1回読むごとに約8か所付きました。</li>
+<li><strong>印の付かない間違いが残る。</strong>読み違いは、のべ40回（場所では15か所ほど）。そのうち14回は、印が付きませんでした。</li>
+<li><strong>AIの前に、決まりが要る。</strong>40回のうち27回は、3つの決め事が原因でした。</li>
+<li><strong>印が多すぎる。</strong>1回読むごとに、合っている所にも約8か所付きました。印のほとんどが、これです。</li>
 </ul>
 <p>この6枚は、<strong>正解もAIに作らせた物で、人がまだ確かめていません</strong>。同じ勘違いをした所は、数に入っていません。（<a href="#trial-bad">くわしく</a>）</p>
 <h3>道具の流れ</h3>
@@ -395,9 +395,9 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 <g data-id="d7" class="door"><rect x="445" y="3583" width="1841" height="118" fill="#f8e3cf"/><g fill="none" stroke="#2b2926"><path d="M445 3642L905 3849L1366 3642L1826 3849L2286 3642" stroke-width="26"/></g></g>
 <g data-id="d8" class="door"><rect x="4488" y="3124" width="1589" height="118" fill="#f8e3cf"/><g fill="none" stroke="#2b2926"><path d="M4488 3183L4885 3362L5283 3183L5680 3362L6077 3183" stroke-width="26"/></g></g>
 <g data-id="d9" class="door"><rect x="4588" y="5318" width="747" height="118" fill="#dcecf5"/><g fill="none" stroke="#2b2926"><path d="M4588 5377L4962 5545L5335 5377" stroke-width="26"/></g></g>
-<g data-id="d10" class="door"><rect x="4055" y="4304" width="118" height="716" fill="#f7f4ee"/><g fill="none" stroke="#2b2926"><path d="M4114 4304L4114 5020" stroke-width="34"/></g></g>
-<g data-id="d11" class="door"><rect x="104" y="7119" width="2587" height="118" fill="#eeeae3"/><g fill="none" stroke="#2b2926"><path d="M104 7204L1438 7204" stroke-width="30"/><path d="M1358 7152L2691 7152" stroke-width="30"/></g></g>
-<g data-id="d12" class="door"><rect x="2728" y="8092" width="118" height="1850" fill="#e6efcf"/><g fill="none" stroke="#2b2926"><path d="M2813 8092L2813 9057" stroke-width="30"/><path d="M2761 8977L2761 9942" stroke-width="30"/></g></g>
+<g data-id="d10" class="door"><rect x="4055" y="4304" width="118" height="716" fill="#f7f4ee"/><g fill="none" stroke="#2b2926"><path d="M4019 4304L4209 4304" stroke-width="20"/><path d="M4019 5020L4209 5020" stroke-width="20"/><path d="M4148 4304L4148 4748" stroke-width="42"/><path d="M4080 4576L4080 5020" stroke-width="42"/></g></g>
+<g data-id="d11" class="door"><rect x="104" y="7119" width="2587" height="118" fill="#eeeae3"/><g fill="none" stroke="#2b2926"><path d="M104 7083L104 7273" stroke-width="20"/><path d="M2691 7083L2691 7273" stroke-width="20"/><path d="M104 7212L1438 7212" stroke-width="42"/><path d="M1358 7144L2691 7144" stroke-width="42"/></g></g>
+<g data-id="d12" class="door"><rect x="2728" y="8092" width="118" height="1850" fill="#e6efcf"/><g fill="none" stroke="#2b2926"><path d="M2692 8092L2882 8092" stroke-width="20"/><path d="M2692 9942L2882 9942" stroke-width="20"/><path d="M2821 8092L2821 9057" stroke-width="42"/><path d="M2753 8977L2753 9942" stroke-width="42"/></g></g>
 <g data-id="d13" class="door"><rect x="2791" y="1216" width="1325" height="118" fill="#e3e1dc"/><g fill="none" stroke="#2b2926"><path d="M2791 1275L4116 1275" stroke-width="10" stroke-dasharray="60 50"/></g></g>
 <g data-id="w1" class="win"><rect x="621" y="-94" width="1473" height="188" fill="#fff"/><g fill="none" stroke="#2b2926"><path d="M621 80L2094 80" stroke-width="12"/><path d="M621 -80L2094 -80" stroke-width="12"/><path d="M621 22L1397.5 22" stroke-width="26"/><path d="M1317.5 -22L2094 -22" stroke-width="26"/></g></g>
 <g data-id="w2" class="win"><rect x="4577" y="-94" width="1410" height="188" fill="#fff"/><g fill="none" stroke="#2b2926"><path d="M4577 80L5987 80" stroke-width="12"/><path d="M4577 -80L5987 -80" stroke-width="12"/><path d="M4577 22L5322 22" stroke-width="26"/><path d="M5242 -22L5987 -22" stroke-width="26"/></g></g>
@@ -411,7 +411,7 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 <g class="label" data-id="r6" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="1393.5" y="6771.5" font-size="190" font-weight="600">押入</text></g>
 <g class="label" data-id="r7" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="1393.5" y="9123" font-size="270" font-weight="600">和室</text><text x="1393.5" y="9420" font-size="202.5">10.28㎡</text></g>
 <g class="label" data-id="r8" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="3450.5" y="704" font-size="190" font-weight="600">玄関</text></g>
-<g class="label" data-id="r9" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="3450.5" y="3848" font-size="270" font-weight="600">廊下</text></g>
+<g class="label" data-id="r9" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="3450.5" y="3848" font-size="270" font-weight="600">廊下</text><text x="3450.5" y="4145" font-size="202.5">6.62㎡</text></g>
 <g class="label" data-id="r10" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="5281.5" y="1367.7" font-size="270" font-weight="600">洋室2</text><text x="5281.5" y="1664.7" font-size="202.5">7.43㎡</text></g>
 <g class="label" data-id="r11" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="5281.5" y="3696.5" font-size="190" font-weight="600">CL</text></g>
 <g class="label" data-id="r12" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="5281.5" y="5118.5" font-size="190" font-weight="600">洗面脱衣室</text></g>
@@ -438,17 +438,17 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 
 <h3 id="trial-bad">うまくいかなかった所</h3>
 <ul>
-<li><strong>印の付かない間違いが残る。</strong>正しい図から窓をわざと1つ消して試すと、公開されている図面では、プログラムの検算だけだと23回のうち14回しか気づけませんでした。ドアの種類を変えたときは17回のうち4回です。</li>
+<li><strong>印の付かない間違いが残る。</strong>正しい図から窓をわざと1つずつ消して試すと、公開されている図面では、プログラムの検算だけだと23回のうち14回しか気づけませんでした。ドアの種類を変えたときは17回のうち4回です。</li>
 <li><strong>寸法の数字の読み落としには、印が1つも付かない。</strong>公開されている図面6枚で、合計55個。全部、文字の混んだ1枚で出ました。</li>
 <li><strong>印が多すぎる。</strong>印の付け方を直したあとで初めて見せた2枚だけだと、合っている所にも、1回読むごとに約12か所付きました。全部を見て回るなら、あまり楽になりません。</li>
-<li><strong>何回読ませても、減らないことがある。</strong>文字の多い図面1枚で試すと、読み違いは1回だけなら平均2.2か所、5回の多数決で3か所でした。<a href="#twice">研究の例</a>では上がっています。</li>
-<li id="trial-rule"><strong>決まりが無いと、答えが揺れる。</strong>公開されている図面の読み違い40か所のうち27か所は、先に決めておくべき物でした。カーテンの仕切りを戸と数えるか（13か所）、扉の無いくぼみを収納と数えるか（8か所）、引っ込んだ玄関の壁をどこに取るか（6か所）です。</li>
+<li><strong>毎回同じ読み違いは、多数決でも消えない。</strong>文字の多い図面1枚を5回読ませると、3か所が、5回中3〜4回、同じ形で出ました。読むたびに変わる間違いには、<a href="#twice">効きそうです</a>。</li>
+<li id="trial-rule"><strong>決まりが無いと、答えが揺れる。</strong>公開されている図面の読み違い、のべ40回のうち27回は、先に決めておくべき物でした。カーテンの仕切りを戸と数えるか（13回）、扉の無いくぼみを収納と数えるか（8回）、引っ込んだ玄関の壁をどこに取るか（6回）です。</li>
 <li><strong>人が直すのに何分かかるかは、まだ計っていません。</strong></li>
 </ul>
 <p>印の付かない間違いにどう気づくか。余計な印をどこまで許せるか。数え方の決まりを誰が決めるか。<strong>ここを一緒に考えたいです</strong>（<a href="#q4">議論の4つ目</a>）。</p>
 
 <h3 id="trial-num">試した結果</h3>
-<div class="tw" tabindex="0" role="region" aria-label="試した結果"><table><thead><tr><th scope="col">図面</th><th scope="col">読み違い</th><th scope="col">そのうち印が付いた</th><th scope="col">合っているのに印が付いた</th></tr></thead><tbody><tr><th scope="row">自作の見本5枚<span class='what'>のべ22回読ませた</span></th><td><span class='nw'>6か所</span></td><td>4か所</td><td>1回読むごとに<span class='nw'>平均1.5か所</span></td></tr><tr><th scope="row">公開されている図面6枚<span class='what'>のべ36回読ませた</span></th><td><span class='nw'>40か所</span></td><td>26か所</td><td>1回読むごとに<span class='nw'>平均7.7か所</span></td></tr></tbody></table></div>
+<div class="tw" tabindex="0" role="region" aria-label="試した結果"><table><thead><tr><th scope="col">図面</th><th scope="col">読み違い</th><th scope="col">そのうち印が付いた</th><th scope="col">合っているのに印が付いた</th></tr></thead><tbody><tr><th scope="row">自作の見本5枚<span class='what'>のべ22回読ませた</span></th><td><span class='nw'>のべ6回</span></td><td>4回</td><td>1回読むごとに<span class='nw'>平均1.5か所</span></td></tr><tr><th scope="row">公開されている図面6枚<span class='what'>のべ36回読ませた</span></th><td><span class='nw'>のべ40回</span></td><td>26回</td><td>1回読むごとに<span class='nw'>平均7.7か所</span></td></tr></tbody></table></div>
 <p>図面の難しさが違うので、2つの行は比べられません。</p>
 <details>
 <summary>数え方と条件</summary>
@@ -456,11 +456,11 @@ d.querySelector('button').addEventListener('click',()=>d.close())})();</script>
 </details>
 
 <h3 id="two">試して見えた近道</h3>
-<p><strong>怪しい所だけ、読み直させる。</strong>そこだけを切り出して読み直させると、公開されている図面6枚の合計で、直す操作が16回分から4回分に減りました。ただ、間違いの多かった読みを選び、途中で決まりも足したので、初めての図面でも同じだけ減るとは言えません。</p>
-<p><strong>数え方を、先に決める。</strong>読み違いの27か所は、読ませる前に、人が決めて渡せる所でした。</p>
+<p><strong>怪しい所だけ、読み直させる。</strong>そこだけを切り出して読み直させると、公開されている図面6枚の合計で、直す操作が16回分から4回分に減りました。ただ、減ったうちの9回分は、途中で決まりも足した1枚です。間違いの多かった読みを選んでもいるので、初めての図面でも同じだけ減るとは言えません。</p>
+<p><strong>数え方を、先に決める。</strong>読み違いの27回分は、読ませる前に、人が決めて渡せる所でした。</p>
 <h3 id="share"><span id="view"></span>AI・プログラム・人の<wbr>分担（僕の案）</h3>
 <p>試した結果から引いた案です。<strong>違うと思う行を、番号で教えてください。</strong></p>
-<div class="tw" tabindex="0" role="region" aria-label="AI・プログラム・人の分担"><table><thead><tr><th scope="col">やること</th><th scope="col">担当</th><th scope="col">試して分かったこと</th></tr></thead><tbody><tr><th scope="row">1. 数え方の決まりを作る</th><td>人（読ませる前に）</td><td>読み違い40か所のうち27か所が、これだった</td></tr><tr><th scope="row">2. 壁・ドア・窓・部屋名を読む</th><td>AI（2回読んで比べる）</td><td>多数決で回数を増やしても、減らなかった</td></tr><tr><th scope="row">3. 寸法の足し算が合うか</th><td>プログラム</td><td>数字の1桁をわざと変えると、135回のうち125回気づけた</td></tr><tr><th scope="row">4. 窓が抜けていないか</th><td>人（窓だけを見て回る）</td><td>試した図面では抜けなかった。ただ、わざと消すと、検算は23回のうち9回見逃した</td></tr><tr><th scope="row">5. ドアの種類が合っているか</th><td>人（ドアだけを見て回る）</td><td>わざと変えると、検算は17回のうち13回見逃した</td></tr><tr><th scope="row">6. 印の付いた所を直す</th><td>AIが読み直し、残りを人</td><td>直す操作が16回分から4回分に減った</td></tr><tr><th scope="row">7. 間取り図として描く</th><td>プログラム</td><td>読めた所は、いつも同じ見た目で描けた</td></tr><tr><th scope="row">8. 実際の部屋との違いと、最後のOK</th><td>人</td><td>図面に無いことなので、試していない</td></tr></tbody></table></div>
+<div class="tw" tabindex="0" role="region" aria-label="AI・プログラム・人の分担"><table><thead><tr><th scope="col">やること</th><th scope="col">担当</th><th scope="col">試して分かったこと</th></tr></thead><tbody><tr><th scope="row">1. 数え方の決まりを作る</th><td>人（読ませる前に）</td><td>読み違い、のべ40回のうち27回が、これだった</td></tr><tr><th scope="row">2. 壁・ドア・窓・部屋名を読む</th><td>AI（2回読んで比べる）</td><td>印が付いた読み違い26回のうち18回は、2回の読みの食い違いで見つかった</td></tr><tr><th scope="row">3. 寸法の足し算が合うか</th><td>プログラム</td><td>数字をわざと書き換えると、135回のうち125回気づけた。ただ、実際に出た55個の読み落としには、気づけなかった</td></tr><tr><th scope="row">4. 窓が抜けていないか</th><td>人（窓だけを見て回る）</td><td>試した図面では抜けなかった。ただ、わざと消すと、検算は23回のうち9回見逃した</td></tr><tr><th scope="row">5. ドアの種類が合っているか</th><td>人（ドアだけを見て回る）</td><td>わざと変えると、検算は17回のうち13回見逃した</td></tr><tr><th scope="row">6. 印の付いた所を直す</th><td>AIが読み直し、残りを人</td><td>直す操作が16回分から4回分に減った。うち9回分は、決まりも足した1枚</td></tr><tr><th scope="row">7. 間取り図として描く</th><td>プログラム</td><td>読めた所は、いつも同じ見た目で描けた</td></tr><tr><th scope="row">8. 実際の部屋との違いと、最後のOK</th><td>人</td><td>図面に無いことなので、試していない</td></tr></tbody></table></div>
 
 </div>
 </main>
@@ -509,7 +509,7 @@ f.addEventListener('reset',function(){setTimeout(u)});u()})();
 /* 間取りの構造データ（plan）の形・直す操作・描画。画面（ブラウザ）と測定（node）の両方がこれを使う。
    座標は mm、x 右・y 下、壁は水平か垂直だけ。壁は持たず、部屋の境目から導く（だから壁を動かすと隣の部屋も一緒に変わる）。
    plan = {H: mm→元画像の画素 の射影 3x3, rooms:[{id,name,polygon,size_text}], doors:[{id,kind,p1,p2,hinge,swing}], windows:[{id,p1,p2}],
-           fixtures:[{id,type,polygon}], dims:[{id,value,axis,a,b,off}]} */
+           fixtures:[{id,type,polygon,up?:階段を上る向き n|s|e|w}], dims:[{id,value,axis,a,b,off}]} */
 (function (root) {
 const E = 1.5;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -601,8 +601,11 @@ function dedupe(p) { const q = p.filter((a, i) => { const b = p[(i + 1) % p.leng
 const COLOR = [[/LDK|DK|リビング|ダイニング|キッチン|居間|食堂|台所/, '#fdf0d5'], [/和室|畳/, '#e6efcf'], [/洋室|寝室|子供|書斎|部屋/, '#f8e3cf'], [/浴|洗面|トイレ|便所|脱衣|WC|UB/i, '#dcecf5'], [/玄関|土間|ポーチ/, '#e3e1dc'], [/CL|収納|押入|物入|納戸|WIC|SCL|SIC|クロ|パントリー|物置|床の間|PS|MB/i, '#eeeae3']];
 const colorOf = n => (COLOR.find(c => c[0].test(n || '')) || [0, '#f7f4ee'])[1];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* 開き戸の扉と弧の形。戸先の円の中心 H・開いた扉の先 T・閉まる端 O */
+function leaf(d) { const s = span(d), k = s.o === 'v' ? 0 : 1, L = s.b - s.a, h = d[d.hinge || 'p1'][1 - k], o = d[d.hinge === 'p2' ? 'p1' : 'p2'][1 - k], sg = Math.sign(d.swing[k] - s.c) || 1; return { L, H: pt(s.o, s.c, h), T: pt(s.o, s.c + sg * L, h), O: pt(s.o, s.c, o) }; }
+const swingBox = d => { const { H, T, O } = leaf(d); return bbox([H, T, O]); };
 function labelAt(plan, r) {                 // 壁・設備・扉の回転域から一番遠い点
-  const b = bbox(r.polygon), obs = [...plan.fixtures.map(f => bbox(f.polygon)), ...plan.doors.filter(d => d.kind === 'hinged' && d.swing).map(d => { const s = span(d), L = s.b - s.a, k = s.o === 'v' ? 0 : 1, sg = Math.sign(d.swing[k] - s.c) || 1; return s.o === 'v' ? [Math.min(s.c, s.c + sg * L), s.a, Math.max(s.c, s.c + sg * L), s.b] : [s.a, Math.min(s.c, s.c + sg * L), s.b, Math.max(s.c, s.c + sg * L)]; })];
+  const b = bbox(r.polygon), obs = [...plan.fixtures.map(f => bbox(f.polygon)), ...plan.doors.filter(d => d.kind === 'hinged' && d.swing).map(swingBox)];
   let best = [-1e9, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
   for (let i = 1; i < 20; i++) for (let j = 1; j < 20; j++) { const x = b[0] + (b[2] - b[0]) * i / 20, y = b[1] + (b[3] - b[1]) * j / 20; if (!inside(r.polygon, x, y)) continue; let d = 1e9; r.polygon.forEach((A, n) => { const B = r.polygon[(n + 1) % r.polygon.length]; const dx = Math.max(Math.min(A[0], B[0]) - x, x - Math.max(A[0], B[0]), 0), dy = Math.max(Math.min(A[1], B[1]) - y, y - Math.max(A[1], B[1]), 0); d = Math.min(d, Math.hypot(dx * .6, dy)); });
     for (const q of obs) { const dx = Math.max(q[0] - x, x - q[2], 0), dy = Math.max(q[1] - y, y - q[3], 0); d = Math.min(d, Math.hypot(dx * .6, dy) + (dx || dy ? 0 : -300)); } d -= Math.hypot(x - (b[0] + b[2]) / 2, y - (b[1] + b[3]) / 2) * .08; if (d > best[0]) best = [d, x, y]; }
@@ -610,9 +613,9 @@ function labelAt(plan, r) {                 // 壁・設備・扉の回転域か
 const jo = r => area(r.polygon) / 1e6 / 1.62;
 function doorSvg(d) {
   const s = span(d), L = s.b - s.a, P = (t, n) => pt(s.o, s.c + n, t).map(v => v.toFixed(0)).join(' '), ln = (a, b, w) => `<path d="M${P(...a)}L${P(...b)}" stroke-width="${w}"/>`; const m = (s.a + s.b) / 2;
-  if (d.kind === 'hinged' && d.swing) { const k = s.o === 'v' ? 0 : 1, h = d[d.hinge || 'p1'][1 - k], o = d[d.hinge === 'p2' ? 'p1' : 'p2'][1 - k], sg = Math.sign(d.swing[k] - s.c) || 1; const H = pt(s.o, s.c, h), T = pt(s.o, s.c + sg * L, h), O = pt(s.o, s.c, o), cr = (T[0] - H[0]) * (O[1] - H[1]) - (T[1] - H[1]) * (O[0] - H[0]);
+  if (d.kind === 'hinged' && d.swing) { const { H, T, O } = leaf(d), cr = (T[0] - H[0]) * (O[1] - H[1]) - (T[1] - H[1]) * (O[0] - H[0]);
     return `<path d="M${H}L${T}" stroke-width="34"/><path d="M${T}A${L} ${L} 0 0 ${cr > 0 ? 1 : 0} ${O}" stroke-width="14"/>`; }
-  if (d.kind === 'sliding') return L > 1150 ? ln([s.a, 26], [m + 40, 26], 30) + ln([m - 40, -26], [s.b, -26], 30) : ln([s.a, 0], [s.b, 0], 34);
+  if (d.kind === 'sliding') { const jamb = t => ln([t, -95], [t, 95], 20), [p, q] = L > 1150 ? [m + 40, m - 40] : [s.a + L * .62, s.a + L * .38]; return jamb(s.a) + jamb(s.b) + ln([s.a, 34], [p, 34], 42) + ln([q, -34], [s.b, -34], 42); }   // 壁の線と見まちがえないよう、2枚に見せて両端を区切る
   if (d.kind === 'folding') { const n = L > 1000 ? 4 : 2; let q = 'M' + P(s.a, 0); for (let i = 1; i <= n; i++) q += 'L' + P(s.a + L * i / n, i % 2 ? L / n * .45 : 0); return `<path d="${q}" stroke-width="26"/>`; }
   return `<path d="M${P(s.a, 0)}L${P(s.b, 0)}" stroke-width="10" stroke-dasharray="60 50"/>`; }
 function winSvg(w) { const s = span(w), m = (s.a + s.b) / 2, P = (t, n) => pt(s.o, s.c + n, t).join(' '), l = (a, b, n, wd) => `<path d="M${P(a, n)}L${P(b, n)}" stroke-width="${wd}"/>`; return l(s.a, s.b, 80, 12) + l(s.a, s.b, -80, 12) + l(s.a, m + 40, 22, 26) + l(m - 40, s.b, -22, 26); }
@@ -622,8 +625,16 @@ function fixSvg(f) { const [x0, y0, x1, y1] = bbox(f.polygon), w = x1 - x0, h = 
   if (f.type === 'washbasin') return R(x0, y0, w, h, 30) + `<ellipse cx="${cx}" cy="${cy}" rx="${w * .3}" ry="${h * .3}"/>`;
   if (f.type === 'washer') return R(x0, y0, w, h, 30) + `<circle cx="${cx}" cy="${cy}" r="${Math.min(w, h) * .33}"/>`;
   if (f.type === 'kitchen') { const d = Math.min(w, h), at = t => hz ? [x0 + w * t, cy] : [cx, y0 + h * t], a = at(.22), b = at(.74), c = at(.87); return R(x0, y0, w, h) + R(a[0] - d * .3, a[1] - d * .3, d * .6, d * .6, 50) + `<circle cx="${b[0]}" cy="${b[1]}" r="${d * .16}"/><circle cx="${c[0]}" cy="${c[1]}" r="${d * .16}"/>`; }
-  if (f.type === 'stairs') { let q = R(x0, y0, w, h); for (let i = 1; i < 8; i++) q += hz ? `<path d="M${x0 + w * i / 8} ${y0}V${y1}"/>` : `<path d="M${x0} ${y0 + h * i / 8}H${x1}"/>`; return q; }
+  if (f.type === 'stairs') { let q = R(x0, y0, w, h); for (let i = 1; i < 8; i++) q += hz ? `<path d="M${x0 + w * i / 8} ${y0}V${y1}"/>` : `<path d="M${x0} ${y0 + h * i / 8}H${x1}"/>`; return q + (f.up ? upArrow(f.up, x0, y0, x1, y1) : ''); }
   return R(x0, y0, w, h); }
+function upArrow(up, x0, y0, x1, y1) {       // 階段の下の端から上の端への矢印と「UP」
+  const [dx, dy] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[up], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, n = (dx ? x1 - x0 : y1 - y0) * .4, A = [cx - dx * n, cy - dy * n], B = [cx + dx * n, cy + dy * n], h = Math.min(130, n * .5), wing = g => [B[0] - dx * h + dy * h * .6 * g, B[1] - dy * h + dx * h * .6 * g];
+  return `<g class="up" fill="none" stroke="#2b2926" stroke-width="26"><path d="M${A}L${B}M${wing(1)}L${B}L${wing(-1)}"/><text x="${A[0]}" y="${A[1] + 60}" text-anchor="middle" font-size="190" font-weight="700" font-family="sans-serif" fill="#2b2926" stroke="#fff" stroke-width="60" paint-order="stroke">UP</text></g>`; }
+/* 部屋の字。書いてある広さはそのまま出し、図から計算した広さは括弧に入れる。actual=書いてある広さにも、いまの図の広さを添える */
+function labels(plan, actual) { return plan.rooms.map(r => { const [x, y] = labelAt(plan, r), b = bbox(r.polygon), a = jo(r), wd = Math.min(b[2] - b[0], 5000), n = r.name || '（名前なし）', wide = t => [...t].reduce((s, c) => s + (c < '\x7f' ? .6 : 1), 0), fs = Math.min(a > 3 ? 270 : 190, wd * .82 / Math.max(2, n.length)), big = a > 3 && !/廊下|ホール|玄関|階段|バルコニー/.test(n);
+  const rows = [{ t: n, fs, y: y + fs * .35, bold: true }], add = (t, k) => rows.push({ t, fs: Math.min(fs * k, wd * .85 / wide(t)), y: rows[rows.length - 1].y + fs * (k + .35) }), calc = `約${a.toFixed(1)}帖`;
+  if (r.size_text) add(r.size_text, .75); if (big && !r.size_text) add(`（${calc}）`, .75); if (big && r.size_text && actual) add(`（図では${calc}）`, .55);
+  const w = Math.max(...rows.map(q => wide(q.t) * q.fs)) / 2; return { id: r.id, x, rows, box: [x - w, y - fs * .55, x + w, rows[rows.length - 1].y + fs * .2] }; }); }
 function svgBody(plan, opt) {
   opt = opt || {}; const ws = walls(plan), S = [];
   for (const r of plan.rooms) S.push(`<path data-id="${r.id}" class="room" d="M${r.polygon.map(p => p.join(' ')).join('L')}Z" fill="${colorOf(r.name)}"/>`);
@@ -633,12 +644,14 @@ function svgBody(plan, opt) {
   S.push('</g>');
   for (const o of [...plan.doors, ...plan.windows]) { const w = wallOf(ws, o), s = span(o), t = (w ? T(w) : 90) + 4, win = o.id[0] === 'w'; const [x, y, W, H] = s.o === 'v' ? [s.c - t, s.a, 2 * t, s.b - s.a] : [s.a, s.c - t, s.b - s.a, 2 * t]; const rm = w && plan.rooms.find(r => r.id === (w.rooms[0] || w.rooms[1]));
     S.push(`<g data-id="${o.id}" class="${win ? 'win' : 'door'}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${win ? '#fff' : rm ? colorOf(rm.name) : '#fff'}"/><g fill="none" stroke="#2b2926">${win ? winSvg(o) : doorSvg(o)}</g></g>`); }
-  for (const r of plan.rooms) { const [x, y] = labelAt(plan, r), b = bbox(r.polygon), a = jo(r), wd = Math.min(b[2] - b[0], 5000), n = r.name || '（名前なし）', fs = Math.min(a > 3 ? 270 : 190, wd * .82 / Math.max(2, n.length)), big = a > 3 && !/廊下|ホール|玄関|階段|バルコニー/.test(n);
-    S.push(`<g class="label" data-id="${r.id}" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif"><text x="${x}" y="${y + fs * .35}" font-size="${fs}" font-weight="600">${esc(n)}</text>${big ? `<text x="${x}" y="${y + fs * 1.45}" font-size="${fs * .75}">${esc(r.size_text && !opt.computed ? r.size_text : '約' + a.toFixed(1) + '帖')}</text>` : ''}</g>`); }
+  for (const l of labels(plan, opt.actual)) S.push(`<g class="label" data-id="${l.id}" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif">${l.rows.map(q => `<text x="${l.x}" y="${q.y}" font-size="${q.fs}"${q.bold ? ' font-weight="600"' : ''}>${esc(q.t)}</text>`).join('')}</g>`);
   return S.join('\n'); }
-function svg(plan) { const b = bbox(plan.rooms.flatMap(r => r.polygon)), m = 1100; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b[0] - m} ${b[1] - m} ${b[2] - b[0] + 2 * m} ${b[3] - b[1] + 2 * m}" width="${((b[2] - b[0] + 2 * m) / 10).toFixed(0)}"><rect x="${b[0] - m}" y="${b[1] - m}" width="100%" height="100%" fill="#fff"/>${svgBody(plan)}</svg>`; }
+/* 1枚の図。unchecked=人が確かめていない印の数。あれば図の下の隅に書く */
+function svg(plan, unchecked) {
+  const b = bbox(plan.rooms.flatMap(r => r.polygon)), m = 1100, foot = unchecked ? 400 : 0, x = b[0] - m, y = b[1] - m, w = b[2] - b[0] + 2 * m, h = b[3] - b[1] + 2 * m + foot;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${(w / 10).toFixed(0)}"><rect x="${x}" y="${y}" width="100%" height="100%" fill="#fff"/>${svgBody(plan)}${unchecked ? `<text class="unchecked" x="${x + 200}" y="${y + h - 200}" font-size="300" font-weight="700" fill="#b71c1c" font-family="'Yu Gothic','Meiryo',sans-serif">未確認${unchecked}か所</text>` : ''}</svg>`; }
 
-const api = { E, clone, uniq, inside, area, bbox, mid, len, isV, span, pt, grid, walls, wallOf, cellsOf, comps, trace, ops, svg, svgBody, colorOf, jo, newId };
+const api = { E, clone, uniq, inside, area, bbox, mid, len, isV, span, pt, grid, walls, wallOf, cellsOf, comps, trace, ops, svg, svgBody, labels, leaf, swingBox, colorOf, jo, newId };
 if (typeof module !== 'undefined') module.exports = api; else root.Plan = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -678,8 +691,18 @@ const wallDist = (w, x, y) => { const [c, t] = w.o === 'v' ? [x, y] : [y, x]; re
 const nearestWall = (ws, x, y, max) => ws.map(w => [wallDist(w, x, y), w]).filter(e => e[0] <= max).sort((a, b) => a[0] - b[0]).map(e => e[1])[0] || null;
 function moveWall(plan, w, nc) {
   nc = Math.round(nc); if (Math.abs(nc - w.c) < 1) return ok(plan, { same: true });
-  const p = P.ops.moveWall(plan, w, nc), why = p ? broken(plan, p, true) : '部屋がつぶれるか、となりの部屋に重なってしまいます';
+  const p = P.ops.moveWall(plan, w, nc), why = p ? broken(plan, p, true) || carry(plan, p) : '部屋がつぶれるか、となりの部屋に重なってしまいます';
   return why ? no(why) : ok(p); }
+/* 動いた壁に突き当たる壁の長さが変わったとき、その上のドア・窓を壁の中へ収める。端から端までの開口は壁と一緒に伸び縮みする。after を書き換え、入らなければ理由を返す */
+function carry(before, after) {
+  const was = P.walls(before), now = P.walls(after), rows = new Map(), fits = (s, w) => s.a >= w.a - 1 && s.b <= w.b + 1, twin = w => now.filter(q => q.o === w.o && Math.abs(q.c - w.c) < P.E && q.rooms.join() === w.rooms.join()).sort((q, r) => Math.min(r.b, w.b) - Math.max(r.a, w.a) - Math.min(q.b, w.b) + Math.max(q.a, w.a))[0];
+  for (const o of openings(after)) { const s = P.span(opening(before, o.id)), t = P.span(o), w = P.wallOf(was, opening(before, o.id)); if (!w || !fits(s, w) || Math.abs(s.c - t.c) > P.E) continue; if (!rows.has(w)) rows.set(w, []); rows.get(w).push({ o, a: s.a, b: s.b }); }
+  for (const [w, L] of rows) { const n = twin(w); if (!n) return 'ドアや窓の付く壁がなくなります'; if (Math.abs(n.a - w.a) < 1 && Math.abs(n.b - w.b) < 1) continue; L.sort((p, q) => p.a - q.a);
+    const lo = n.a + Math.min(EDGE, L[0].a - w.a), hi = n.b - Math.min(EDGE, w.b - L[L.length - 1].b), whole = L.length === 1 && L[0].o.kind !== 'hinged' && L[0].a - w.a < 60 && w.b - L[0].b < 60, sum = L.reduce((t, q) => t + q.b - q.a, 0), k = whole ? (hi - lo) / sum : Math.min(1, (hi - lo) / sum); if (!whole && k === 1 && L.every(q => q.a >= lo && q.b <= hi)) continue;
+    let end = hi; for (const q of L.slice().reverse()) { const v = (q.b - q.a) * k; q.b = Math.min(q.b, end); q.a = q.b - v; end = q.a; }
+    end = lo; for (const q of L) { const v = q.b - q.a; q.a = whole ? lo : Math.max(q.a, end); q.b = q.a + v; end = q.b; }
+    for (const q of L) { if (q.b - q.a < MIN_OPEN) return 'ドアや窓が壁に入らなくなります'; const p = P.ops.setOpening(after, q.o.id, P.span(q.o).c, Math.round(q.a), Math.round(q.b)); Object.assign(q.o, opening(p, q.o.id)); } }
+  return null; }
 function moveWallUpTo(plan, w, nc) {         // 行ける所まで動かす。途中で止まったら note を付ける
   const r = moveWall(plan, w, nc); if (!r.no) return Object.assign({ c: Math.round(nc) }, r);
   let good = w.c, bad = nc, best = ok(plan, { same: true });
@@ -738,6 +761,8 @@ function removeRoom(plan, id) { return plan.rooms.length < 2 ? no('最後の1部
 function rename(plan, id, name) { name = String(name || '').trim(); if (!name) return no('名前が空です。部屋の名前を入れてください'); return plan.rooms.find(r => r.id === id).name === name ? ok(plan, { same: true }) : ok(P.ops.rename(plan, id, name)); }
 function setSizeText(plan, id, s) { s = String(s || '').trim() || null; const p = P.clone(plan), r = p.rooms.find(e => e.id === id); if ((r.size_text || null) === s) return ok(plan, { same: true }); r.size_text = s; return ok(p); }
 function setDim(plan, id, v) { v = Number(String(v).normalize('NFKC').replace(/[,\s]|mm/gi, '')); if (!(v > 0)) return no('寸法は数字で入れてください（例 1820）'); const p = P.clone(plan), d = p.dims.find(e => e.id === id); if (d.value === v) return ok(plan, { same: true }); d.value = v; return ok(p); }
+const UP = { n: '上', s: '下', w: '左', e: '右' };                                   // 階段を上る向き（図の上での向き）
+function setUp(plan, id, up) { const p = P.clone(plan), f = p.fixtures.find(e => e.id === id); if ((f.up || '') === (up || '')) return ok(plan, { same: true }); if (up) f.up = up; else delete f.up; return ok(p); }
 function remove(plan, id) { const p = P.ops.remove(plan, id); p.dims = p.dims.filter(d => d.id !== id); return ok(p); }
 
 /* ---- 人が読む名前 ---- */
@@ -755,12 +780,12 @@ function readPlan(o, base) {
   const p = { ...P.clone(o), doors: list('doors'), windows: list('windows'), fixtures: list('fixtures'), dims: list('dims'), H: base.H, meta: { ...(base.meta || {}), ...(o.meta || {}) } };
   for (const k of ['doors', 'windows', 'fixtures', 'dims']) if (!Array.isArray(p[k])) return no(`${k} の形が違います`);
   const all = [...p.rooms, ...p.doors, ...p.windows, ...p.fixtures, ...p.dims]; if (!all.every(idOk)) return no('id の無い部品があります'); if (new Set(all.map(e => e.id)).size !== all.length) return no('同じ id の部品が2つあります');
-  if (![...p.rooms, ...p.fixtures].every(r => Array.isArray(r.polygon) && r.polygon.length >= 4 && r.polygon.every(pt))) return no('部屋の形が読めません');
+  if (![...p.rooms, ...p.fixtures].every(r => Array.isArray(r.polygon) && r.polygon.length >= 4 && r.polygon.every(pt))) return no('部屋の形が読めません'); if (!p.fixtures.every(f => f.up === undefined || UP[f.up])) return no('階段の上る向きが読めません');
   if (!p.doors.every(d => pt(d.p1) && pt(d.p2) && KIND[d.kind] && d.kind !== 'window' && (!d.hinge || ['p1', 'p2'].includes(d.hinge)) && (!d.swing || pt(d.swing))) || !p.windows.every(d => pt(d.p1) && pt(d.p2) && d.id[0] === 'w')) return no('ドアか窓の形が読めません');
   if (!p.dims.every(d => num(d.value) && num(d.a) && num(d.b) && (d.axis === 'x' || d.axis === 'y'))) return no('寸法の形が読めません');
   if (!Array.isArray(p.meta.ok) || !p.meta.ok.every(k => typeof k === 'string' && k.split('|').length === 3)) delete p.meta.ok; return ok(swings(p)); }
 
-root.EditOps = { KIND, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, remove, describe, between, readPlan };
+root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, remove, describe, between, readPlan };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 (function(){
