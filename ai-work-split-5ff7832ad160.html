@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIに仕事を任せるなら、「立ち止まる」を足す</title>
+<meta name="claude:search" content="人に任せると心地よいのは、怪しい所で立ち止まってくれるから。丸投げのAIに抜けている「立ち止まる」を、機械・AI・人の3者で作る考え方を、図で説明する日本語の資料。間取り図、請求書、問い合わせの返事の例と、自分の仕事で試す記入欄が付いている。業務のAI化の進め方、役割分担のガイド。">
+<style>
+:root{--bg:#fff;--soft:#f4f5f6;--fg:#1c1d20;--sub:#46494f;--line:#cfd2d6;--accent:#0b4a8f;--visited:#6a2c70;
+--m:#d6e6f5;--a:#fbe7b0;--h:#f6d3cb;--bar:#2f6db5;--st:#a11d16;--sf:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131416;--soft:#1d1f22;--fg:#e8e8e6;--sub:#c3c6ca;--line:#43474d;--accent:#9cc7ff;--visited:#d9aef0;
+--m:#1f3f5e;--a:#55430f;--h:#61302a;--bar:#8dbdf2;--st:#f2a79d;--sf:#2a0906;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#131416;--soft:#1d1f22;--fg:#e8e8e6;--sub:#c3c6ca;--line:#43474d;--accent:#9cc7ff;--visited:#d9aef0;
+--m:#1f3f5e;--a:#55430f;--h:#61302a;--bar:#8dbdf2;--st:#f2a79d;--sf:#2a0906;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+.band{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46rem) minmax(0,1fr);padding:16px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+main>*{grid-column:2;min-width:0}
+main>.wide{grid-column:1/-1;width:100%;max-width:64rem;justify-self:center}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;scroll-margin-top:48px}
+@supports (word-break:auto-phrase){main :is(h1,h2,h3){word-break:auto-phrase;text-wrap:balance}.x,.two,.hit,.bars,.v td,.core{word-break:auto-phrase}}
+h1{font-size:1.65rem;margin:8px 0 4px}
+h2{font-size:1.4rem;margin:56px 0 8px;padding-top:16px;border-top:2px solid var(--fg)}
+h3{font-size:1.15rem;margin:32px 0 4px}
+p,li{max-width:40em;overflow-wrap:anywhere;text-wrap:pretty}
+p{margin:12px 0}
+a{color:var(--accent);text-underline-offset:3px}
+a:visited{color:var(--visited)}
+small,.by,.note{color:var(--sub);font-size:14px;line-height:1.6}
+.by{margin:0}
+.nw{white-space:nowrap}
+.sum{background:var(--soft);border-radius:8px;padding:12px 16px;margin:12px 0}
+.sum ol{margin:0;padding-left:1.4em;line-height:1.65}
+.sum li+li{margin-top:6px}
+.sum p{margin:8px 0 0}
+figure{margin:16px 0;line-height:1.55}
+figcaption{margin-top:12px;max-width:40em;line-height:1.8}
+.t{display:inline-block;border-radius:4px;padding:0 8px;font-size:14px;line-height:1.7;font-weight:700;white-space:nowrap;color:var(--fg)}
+.m{background:var(--m)}.a{background:var(--a)}.h{background:var(--h)}
+summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:700}
+.toc{columns:2;column-gap:24px;margin:8px 0;padding-left:1.6em;line-height:1.5}
+.toc li{padding:5px 0;break-inside:avoid}
+.ic{width:44px;height:44px;flex:none;fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.oc{width:40px;height:40px;flex:none}.oc path{fill:var(--st)}.oc text{fill:var(--sf);font-size:20px;font-weight:700;text-anchor:middle}
+.x{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.x>b{display:block}
+.pp{border-color:var(--fg);background:var(--h)}
+.io{display:grid;justify-items:stretch;align-items:center;gap:6px;text-align:center}
+.io .ic{display:block;margin:0 auto 4px}
+.ar{font-weight:700;text-align:center;font-size:1.35rem;line-height:1.2}.ar::before{content:"↓"}
+.why{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.why li{max-width:none;display:flex;gap:10px;align-items:baseline;border-left:4px solid var(--bar);padding:4px 12px;background:var(--soft)}
+.why li.no{border-color:var(--line)}.why .no s{color:var(--sub)}
+.big{border:2px solid var(--fg);border-radius:12px;padding:12px}
+.big>header{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:10px}
+.chain{display:grid;gap:4px;align-items:center;text-align:center}
+.stop{border:3px solid var(--st);border-radius:10px;padding:10px 12px;background:var(--bg);text-align:left}
+.stop header{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.stop p{margin:4px 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;text-align:center;max-width:34rem}
+.pair{word-break:keep-all}
+.pair .x{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.pair .hd{font-weight:700;align-self:end}.pair .hd .t{display:table;margin:0 auto 2px}
+.pair .st{border:3px solid var(--st);font-weight:700;gap:4px}
+.pair .none{border:2px dashed var(--sub);color:var(--sub);background:none}
+.d2{font-weight:700;font-size:1.35rem;line-height:1.2}
+.lp{display:grid;gap:20px;align-items:center}
+.ring{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px 8px;align-items:center;text-align:center}
+.ring>span{font-weight:700;font-size:1.35rem;line-height:1.2}
+.dg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
+.dg text{fill:var(--fg);font-size:15px;text-anchor:middle}
+.dg .k{stroke:var(--fg);stroke-width:1.6;fill:none}
+.dg .cv{stroke:var(--bar);stroke-width:4;fill:none;stroke-linecap:round}
+.dg .ds{stroke:var(--fg);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.dg .w{stroke:var(--fg);stroke-width:7;stroke-linecap:square;fill:none}
+.dg .w2{stroke:var(--sub);stroke-width:2.5;fill:none}
+.dg .bad{stroke:var(--st);stroke-width:4;stroke-dasharray:6 6;fill:none}
+.dg .r1{stroke:var(--bar);stroke-width:2.5;fill:none}
+.dg .r2{stroke:var(--st);stroke-width:2.5;stroke-dasharray:5 4;fill:none}
+.dg .fl circle{fill:var(--st)}.dg .fl text{fill:var(--sf);font-weight:700}
+.core{border:3px solid var(--st);border-radius:12px;padding:12px}
+.core>header{display:flex;gap:10px;align-items:center;font-size:1.25rem;font-weight:700;margin-bottom:10px}
+.core .g{display:grid;gap:6px;align-items:center}
+.core .x{height:100%}
+.core .x>b{font-size:1.1rem;margin-bottom:6px}
+.core .x p{margin:6px 0 0;line-height:1.55}
+.core .x .t{font-size:16px}
+.core>footer{margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line);font-weight:700}
+.two{display:grid;grid-template-columns:3.1em minmax(0,1fr) minmax(0,1fr);gap:6px}
+.two>*{padding:8px;border-radius:8px}
+.two .hd{font-size:14px;font-weight:700;padding:4px 2px;align-self:center}
+.two>div{border:1.5px solid var(--line)}
+.two .rd{border:3px solid var(--st)}
+.two b{display:block}
+.bars{word-break:keep-all;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 12px;align-items:center;line-height:1.4}
+.bars .o{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.bars i{background:var(--bar);border-radius:0 4px 4px 0;height:32px}
+.fp{display:grid;gap:6px;align-items:center;text-align:center}
+.hit{display:grid;gap:10px;margin-top:16px}
+.hit>div{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.hit .q{font-weight:700;display:flex;gap:8px;align-items:baseline}
+.no1{flex:none;display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:var(--st);color:var(--sf);text-align:center;font-weight:700}
+.hit .f{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:6px}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--fg);font-size:14px}
+.j th:first-child{width:24%}.j th:nth-child(2){width:5em}.j th:nth-child(3){width:6.5em}.j th:nth-child(4){width:27%}
+.v th:first-child{width:9em}.v th:nth-child(3){width:45%}.v td:nth-child(3){background:var(--soft)}.s th:first-child{width:28%}
+.c{display:inline-block;word-break:keep-all}.c::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.35em;border:2px solid var(--st);border-radius:2px}
+.c.all::before{background:var(--st)}.c.sus::before{background:linear-gradient(90deg,var(--st) 50%,transparent 50%)}.c.ok::before,.c.smp::before{border-color:var(--sub)}.c.smp::before{background:linear-gradient(90deg,var(--sub) 25%,transparent 25%)}
+.st8{list-style:none;counter-reset:n;margin:16px 0;padding:0;display:grid;gap:8px}
+.st8 li{counter-increment:n;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px 10px 3em;position:relative;line-height:1.6}
+.st8 li::before{content:counter(n);position:absolute;left:.7em;top:8px;width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--fg);color:var(--bg);text-align:center;font-weight:700}
+.st8 b{display:block}
+.st8 .gate{border:3px solid var(--st)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.fm{border:0;margin:0;padding:0}
+.fm fieldset{border:1.5px solid var(--line);border-radius:8px;margin:0 0 12px;padding:8px 12px 12px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.fm .w3,.fm .w2,.fm output{grid-column:1/-1}
+.fm legend{font-weight:700;padding:0 6px}
+.fm label{display:block;font-size:14px;line-height:1.6;min-width:0}
+input,select{display:block;width:100%;min-width:0;font:inherit;font-size:16px;line-height:1.4;min-height:44px;padding:8px;background:var(--bg);color:var(--fg);border:1px solid var(--sub);border-radius:6px}
+input::placeholder{color:var(--sub);opacity:1}
+output{display:block;background:var(--soft);border-radius:6px;padding:8px 10px;line-height:1.5}
+button{font:inherit;font-weight:700;line-height:1.25;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+:is(button,a,.tw,input,select):focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+textarea{width:100%;height:9em;font-size:16px;margin-top:8px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+@media (min-width:640px){
+.ar::before{content:"→"}
+.io{grid-template-columns:1fr auto 1.4fr auto 1fr}
+.chain{grid-template-columns:auto auto auto auto minmax(0,1fr) auto auto}
+.lp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.core .g{grid-template-columns:minmax(0,1.35fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+.fp{grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr)}
+.st8{grid-template-columns:1fr 1fr}
+.fm fieldset{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fm label{grid-column:span 2}.fm .w3{grid-column:span 4}.fm .w2{grid-column:span 2}
+}
+@media (max-width:700px){
+table,tbody,th,td{display:block;width:auto!important}
+table{font-size:16px}
+thead{display:none}
+th,td{border:0;padding:2px 0}
+.v tr,.j tr{display:grid;border-bottom:2px solid var(--line);padding:12px 0}
+.v tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px}
+.v th{grid-column:1/-1}
+.v td{border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.v td::before,.s td::before,.j td:nth-child(4)::before{display:block;font-size:14px;color:var(--sub)}
+.v td:nth-child(2)::before{content:"よくある形"}.v td:nth-child(3)::before{content:"あるべき形"}
+.j tr{grid-template-columns:auto 1fr;gap:2px 10px}
+.j th,.j td:nth-child(n+4){grid-column:1/-1}
+.j td:nth-child(3)::before{content:"困る度合い ";font-size:14px;color:var(--sub)}
+.j td:nth-child(4)::before{content:"怪しいと分かる印："!important;display:inline!important}
+.s tr{display:block;border-bottom:2px solid var(--line);padding:12px 0}
+.s td:nth-child(2)::before{content:"同じ所"}.s td:nth-child(3)::before{content:"違う所"}
+}
+@media (max-width:360px){.two .c{font-size:15px}}
+@media (max-width:420px){.toc{columns:1}.bars{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}}
+@media print{.band,.cp{display:none}tr,figure,fieldset{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="band" data-chrome><b>「立ち止まる」を足す</b>｜<span id="now">はじめに</span></div>
+<main>
+<h1>AIに仕事を任せるなら、<wbr>「立ち止まる」を<wbr>足す</h1>
+<p class="by">機械とAIと人の3者で、人だけの頃より良いやり方を作る考え方<br>武者野　2026年12月31日（初稿）</p>
+
+<div class="sum">
+<ol>
+<li><b>人に任せて心地よいのは、間違えないからではありません。</b>怪しい所で立ち止まってくれるからです。</li>
+<li><b>AIに丸投げしても、必ず立ち止まる仕組みは付いてきません。</b>指示文を磨き続けても、そこは埋まりきりません。</li>
+<li><b>だから「立ち止まる」を、3者で作ります。</b>機械とAIが気づき、機械が止め、人が決めます。</li>
+</ol>
+<p><a href="#core">いちばん大事な図へ</a>　<a href="#fill">自分の仕事で試す記入欄へ</a></p>
+</div>
+
+<p>ここで言う<span class="t m">機械</span>は、決まりどおりに動くソフトのこと。エクセルの計算式や、いまの会計ソフトも入ります。<span class="t a">AI</span>は、文章や画像を読んで答えるもの。<span class="t h">人</span>は、その仕事を知る社員の方です。</p>
+
+<details data-chrome><summary>目次</summary>
+<ol class="toc">
+<li><a href="#ease">なぜ、心地よかったのか</a></li>
+<li><a href="#open">箱の中身を開ける</a></li>
+<li><a href="#throw">丸投げのAIに無い物</a></li>
+<li><a href="#loop">磨き続けると頭打ちになる</a></li>
+<li><a href="#core">「立ち止まる」を3者で作る</a></li>
+<li><a href="#really">人の見直しと、突き合わせ</a></li>
+<li><a href="#where">どこで止まるかを選ぶ</a></li>
+<li><a href="#plan">例1 間取り図</a></li>
+<li><a href="#ex1">例2 請求書</a></li>
+<li><a href="#ex2">例3 問い合わせの返事</a></li>
+<li><a href="#shape">よくある形と、あるべき形</a></li>
+<li><a href="#steps">進め方の8つの手順</a></li>
+<li><a href="#fill">自分の仕事で試す記入欄</a></li>
+<li><a href="#same">世の中の同じ考え</a></li>
+</ol></details>
+
+<h2 id="ease">「これ、お願い」で済んだ。<wbr>なぜ、<wbr>心地よかったのか</h2>
+<figure>
+<div class="io">
+<div class="x"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 2H32V38H8ZM13 12H27M13 19H27M13 26H21"/></svg><b>請求書を渡す</b>「これ、お願い」</div><span class="ar" aria-hidden="true"></span>
+<div class="x pp"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="8"/><path d="M4 38C4 20 36 20 36 38Z"/></svg><b>いい感じに<br>やってくれる人</b>中で何をしているかは、見えない</div><span class="ar" aria-hidden="true"></span>
+<div class="x"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 2H32V38H8ZM13 21L18 27L28 13"/></svg><b>支払いが済む</b>「やっておきました」</div>
+</div>
+<ul class="why">
+<li class="no"><span>✕</span><span><s>間違いが1つも無いから</s></span></li>
+<li><span>○</span><span><b>怪しいと、気づいて止まってくれるから</b></span></li>
+<li><span>○</span><span><b>誰の責任かが、はっきりしているから</b></span></li>
+</ul>
+<figcaption>その人も、たまには間違えます。それでも安心して渡せたのは、おかしければ気づいて、誰かが引き受けてくれたからです。</figcaption>
+</figure>
+
+<h2 id="open">箱を開けると、<wbr>「立ち止まる」が<wbr>入っている</h2>
+<figure>
+<div class="big">
+<header><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="8"/><path d="M4 38C4 20 36 20 36 38Z"/></svg><span>いい感じにやってくれる人の中身</span></header>
+<div class="chain">
+<div class="x">読む</div><span class="ar" aria-hidden="true"></span><div class="x">計算する</div><span class="ar" aria-hidden="true"></span>
+<div class="stop"><header><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる</header>
+<p>「振込先が、前と違うな」</p><p>「倉庫さん、これ届いてる？」</p><p>「部長に聞いてから払おう」</p></div><span class="ar" aria-hidden="true"></span>
+<div class="x">払う</div>
+</div>
+</div>
+<figcaption>「人ができている」とは、間違えないことではなく、怪しい所で止まれることです。本人も、止まっていることをいちいち意識していないはずです。</figcaption>
+</figure>
+
+<h2 id="throw">丸投げのAIには、<wbr>「立ち止まる」が<wbr>無い</h2>
+<figure>
+<div class="pair">
+<div class="hd"><span class="t h">人</span>いい感じに<wbr>やってくれる人</div><div class="hd"><span class="t a">AI</span>丸投げしたAI</div>
+<div class="x">読む</div><div class="x">読む</div>
+<span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
+<div class="x">計算する</div><div class="x">計算する</div>
+<span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
+<div class="x st"><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる<small>「まだ<wbr>届いていない」</small></div><div class="x none">必ず止まる<wbr>仕組みが無い</div>
+<span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
+<div class="x"><b>届いてから<wbr>払う</b></div><div class="x"><b>「支払って<wbr>よし」</b><small>届いて<wbr>いないのに</small></div>
+</div>
+<figcaption>AIが聞き返してくることもあります。でも、怪しければ必ず止まる、とは限りません。</figcaption>
+</figure>
+
+<h2 id="loop">指示文を磨き続けても、<wbr>途中で<wbr>頭打ちになる</h2>
+<figure>
+<div class="lp">
+<div class="ring">
+<div class="x">間違いが出る</div><span>→</span><div class="x">指示文を直す</div>
+<span>↑</span><span></span><span>↓</span>
+<div class="x">別の間違いが出る</div><span>←</span><div class="x">少し良くなる</div>
+</div>
+<div><svg class="dg" viewBox="0 0 288 204" role="img" aria-label="考え方の図。指示文を直すと最初は良くなるが、安心して任せられる所の手前で平らになる。残った差は、立ち止まるが無い分">
+<path class="k" d="M42 14V172H284"/>
+<text x="17" y="28">出来</text><text x="163" y="194">指示文を直した回数</text>
+<path class="ds" d="M42 46H284"/><text x="163" y="36">安心して任せられる所</text>
+<path class="cv" d="M44 168C66 118 104 107 152 105S246 103 280 103"/>
+<path class="k" d="M272 54V94M267 61L272 54L277 61M267 87L272 94L277 87"/>
+<text x="172" y="80">「立ち止まる」が無い分</text>
+</svg>
+<p class="note">考え方を描いた図です。測った数字ではありません。</p></div>
+</div>
+<figcaption>丸投げそのものが失敗なのではありません。「指示文を磨けば良くなる」と信じて使い続けると、失敗になります。最初の数件だけ丸投げして人の結果と比べれば、ずれた所が、人の立ち止まっていた所を教えてくれます。</figcaption>
+</figure>
+
+<h2 id="core">「立ち止まる」を、<wbr>3者で<wbr>分け合って作る</h2>
+<figure>
+<div class="core">
+<header><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる</header>
+<div class="g">
+<div class="x"><b>怪しいと気づく</b>
+<p><span class="t m">機械</span> 決まりに反した所<br><small>足し算が合わない、前回と違う</small></p>
+<p><span class="t a">AI</span> 2回読んで、食い違った所<br><small>同じ書類を2回読ませ、答えが違えば怪しい</small></p></div><span class="ar" aria-hidden="true"></span>
+<div class="x"><b>必ず止まる</b>
+<p><span class="t m">機械</span> 止めると決めた印が出たら、先へ進めない<br><small>AIに任せると、怪しくてもそのまま進むことがある</small></p></div><span class="ar" aria-hidden="true"></span>
+<div class="x"><b>決めて、責任を持つ</b>
+<p><span class="t h">人</span> 聞いて、確かめて、決める<br><small>誰が決めるかを、先に1人決めておく</small></p></div>
+</div>
+<footer>止まりすぎも、心地よくない。どこで止まるかを選ぶのが、設計です。</footer>
+</div>
+<figcaption>決まりどおりに毎回止まるのは、機械の得意な仕事です。ただし機械は、決まりに書いていない間違いを見つけられません。そこはAIに2回読ませて補います。2回とも同じ読み違いをすることもあるので、取り返せない所は人が見ます（<a href="#where">止まる所の選び方</a>）。</figcaption>
+</figure>
+
+<h2 id="really">人も、<wbr>目で見直すだけでは<wbr>見逃す</h2>
+<figure><div class="bars">
+<span>打ち込んで、<wbr>目で見直す</span><span class="o"><i style="width:72%"></i>約30倍</span>
+<span>2回打って、<wbr>突き合わせる</span><span class="o"><i style="width:2.4%"></i>1</span>
+</div><p class="note">残った間違いの数を比べた図。学生195人の<a href="https://doi.org/10.1016/j.chb.2011.04.004">打ち込みの実験</a>（2011年）</p>
+<figcaption>「もう一度よく見る」より、「2回やって突き合わせる」。人でもこれだけ差が出ました。人だけの頃も100点ではなかったはずなので、いまの間違いも数えておきます。</figcaption></figure>
+
+<h2 id="where">どこで<wbr>止まるかを選ぶ</h2>
+<figure><div class="two">
+<span></span><span class="hd">怪しい印 あり</span><span class="hd">怪しい印 なし</span>
+<span class="hd">困る<br>度合い<br>小</span><div><b class="c ok">任せる</b>止めずに進め、メモだけ残す<br><small>例：部屋の名前</small></div><div><b class="c smp">抜き取って<wbr>見る</b>止めずに進め、ときどき何件か見る<br><small>例：返事の言葉づかい</small></div>
+<span class="hd">困る<br>度合い<br>大</span><div class="rd"><b class="c sus">怪しい物だけ<wbr>止める</b>印が出たら、人が決める<br><small>例：振込先が前回と違う</small></div><div class="rd"><b class="c all">毎回止める</b>1件ずつ、人が決める<br><small>例：頼んだ物は届いたか</small></div>
+</div><p class="note">怪しい印は、「前回と違う」「足し算が合わない」「2回の読みが食い違う」など。困る度合いは、間違ったまま通ると、お金・品物・約束が外へ出て戻せないなら「大」、後で直せば済むなら「小」。</p>
+<figcaption>全部で止めると、人が全部やるのと変わりません。ほとんど何も起きない物を人が集中して見張れるのは<a href="https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf">30分ほど</a>だと、1983年の論文にもあります。止めるのは、取り返せない所だけにします。</figcaption></figure>
+
+<h2 id="plan">例1　図面から<wbr>間取り図を描く</h2>
+<figure>
+<div class="fp">
+<div><svg class="dg" viewBox="0 0 288 184" role="img" aria-label="元の図面。線が細く、上の壁の一部がかすれている"><g transform="rotate(-1.5 144 92)">
+<path class="w2" d="M46 12H12V172H276V12H84M170 12V100M170 144V172M170 76H276"/><path class="w2" d="M170 144H126" style="stroke-width:1.5"/><path class="w2" d="M126 144A44 44 0 0 1 170 100" stroke-dasharray="3 5"/><path class="w2" d="M50 12H82" stroke-dasharray="1 9"/>
+<text x="70" y="98">LDK</text><text x="224" y="50">洗面</text><text x="236" y="126">洋室</text></g></svg><small>元の図面（紙の写し）</small></div><span class="ar" aria-hidden="true"></span>
+<div><svg class="dg" viewBox="0 0 288 184" role="img" aria-label="AIが描いた間取り図。1は上の壁が途切れた所、2はドアの向きが2通りに読めた所、3は図面からは分からない壁の変更">
+<path class="w" d="M44 8H8V176H280V8H84M170 8V100M170 144V176M170 76H280"/><path class="bad" d="M52 8H78"/>
+<path class="r1" d="M170 144H126A44 44 0 0 1 170 100"/><path class="r2" d="M170 144H214A44 44 0 0 0 170 100"/>
+<text x="62" y="98">LDK</text><text x="225" y="46">洗面</text><text x="248" y="122">洋室</text>
+<text x="138" y="163">1回目</text><text x="202" y="163">2回目</text>
+<g class="fl"><circle cx="64" cy="34" r="12"/><text x="64" y="39.5">1</text><circle cx="106" cy="124" r="12"/><text x="106" y="129.5">2</text><circle cx="225" cy="76" r="12"/><text x="225" y="81.5">3</text></g></svg><small>AIが描いた間取り図</small></div>
+</div>
+<div class="hit">
+<div><div class="q"><span class="no1">1</span>壁が途切れて、部屋が閉じない</div><div class="f"><span><span class="t m">機械</span> が気づく</span><span>→ <span class="t m">機械</span> が止める</span><span>→ <span class="t h">人</span> が元の図面を見て、壁を足す</span></div></div>
+<div><div class="q"><span class="no1">2</span>ドアの向きが、1回目と2回目で違う</div><div class="f"><span><span class="t a">AI</span> の2回の読みが食い違う</span><span>→ <span class="t m">機械</span> が止める</span><span>→ <span class="t h">人</span> が向きを決める</span></div></div>
+<div><div class="q"><span class="no1">3</span>去年の工事で、この壁は無くなった</div><div class="f"><span>図面には印が無い</span><span>→ <span class="t m">機械</span> が毎回止める</span><span>→ <span class="t h">人</span> が現地を知る人に聞く</span></div></div>
+</div>
+<figcaption>同じ「間違い」でも、気づける相手が違います。3のように図面に書いていないことは、どれだけ賢いAIでも、図面を読むだけでは分かりません。</figcaption>
+</figure>
+
+<h2 id="ex1">例2　請求書を<wbr>受け取って払う</h2>
+<p>仕事を小さな問いに割り、問いごとに止める所を決めた表です。担当は、その問いに答えを出す役です。3つの例はどれも机の上で当てはめた見本で、現場ではまだ試していません。</p>
+<div class="tw wide" tabindex="0" role="region" aria-labelledby="ex1">
+<table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>怪しいと分かる印</th><th>どこで止めるか</th></tr></thead><tbody>
+<tr><th>これは請求書か、見積書か</th><td><span class="t a">AI</span></td><td>小</td><td>支払期限の欄が無い</td><td><b class="c ok">任せる</b><br>メモを付けて進める</td></tr>
+<tr><th>合計はいくらか</th><td><span class="t a">AI</span></td><td>大</td><td>明細を足した額と違う</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br>1円の差は、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">消費税の端数の扱い</a>で出ることがある</td></tr>
+<tr><th>振込先は前回と同じか</th><td><span class="t m">機械</span></td><td>大</td><td>前回の記録と違う。初めての相手</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br><a href="https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html">手元の名刺などの番号に電話する</a></td></tr>
+<tr><th>初めての相手の科目は何か</th><td><span class="t a">AI</span></td><td>小</td><td>無い</td><td><b class="c smp">抜き取って<wbr>見る</b><br>月の締めに何件か見る</td></tr>
+<tr><th>頼んだ物は届いたか</th><td><span class="t h">人</span></td><td>大</td><td>無い（納品の記録が残っていない）</td><td><b class="c all">毎回止める</b><br>倉庫に聞く</td></tr>
+<tr><th>払ってよいか</th><td><span class="t h">人</span></td><td>大</td><td>無い（計算では決まらない）</td><td><b class="c all">毎回止める</b><br>払う人が決める</td></tr>
+</tbody></table></div>
+<p><b>人に残るのは。</b>毎回止まるのは最後の2つです。人は、照らし合わせの済んだ1枚を見て「届いたか」「払ってよいか」を決めるだけ。打ち込みと照合の手間が減ります。納品の記録を残し始めれば、「届いたか」も怪しい物だけになります。</p>
+
+<h2 id="ex2">例3　通販の<span class="nw">問い合わせに</span><wbr>返事をする</h2>
+<div class="tw wide" tabindex="0" role="region" aria-labelledby="ex2">
+<table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>怪しいと分かる印</th><th>どこで止めるか</th></tr></thead><tbody>
+<tr><th>店の決まりに答えがあるか</th><td><span class="t a">AI</span></td><td>大</td><td>根拠の行が、決まりの中に見つからない</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br>答えを作らせず、人へ</td></tr>
+<tr><th>言葉づかいは自然か</th><td><span class="t a">AI</span></td><td>小</td><td>無い</td><td><b class="c smp">抜き取って<wbr>見る</b><br>週に何通か、人が読む</td></tr>
+<tr><th>怒っている人か</th><td><span class="t h">人</span></td><td>大</td><td>無い（丁寧な文だと、怒りが表に出ない）</td><td><b class="c all">毎回止める</b><br>人が読む</td></tr>
+<tr><th>期限を過ぎた返品を受けるか</th><td><span class="t h">人</span></td><td>大</td><td>無い（決まりの外の頼み）</td><td><b class="c all">毎回止める</b><br>理由を書き残し、次からの決まりにする</td></tr>
+</tbody></table></div>
+<p><b>人に残るのは。</b>「怒っている人か」に印が無いので、はじめは人が全部の文を読みます。減るのは、決まりを探して下書きする手間です。慣れたら「荷物の場所を聞く文だけは止めない」と、種類ごとにゆるめます。請求書と同じ勢いで任せると、危ないと思います。</p>
+
+<h2 id="shape">よくある形と、<wbr>あるべき形</h2>
+<p>「よくある形」は、調査の結果ではなく、僕の印象です。</p>
+<div class="tw" tabindex="0" role="region" aria-labelledby="shape">
+<table class="v"><thead><tr><th>何の話か</th><th>よくある形</th><th>あるべき形</th></tr></thead><tbody>
+<tr><th>出発点</th><td>AIで何ができるかを探す</td><td>人が何をしているかを分解する</td></tr>
+<tr><th>最初の問い</th><td>どの作業をAIに置き換えるか</td><td>その作業は、無くせないか</td></tr>
+<tr><th>うまくいかないとき</th><td>指示文を磨き続ける</td><td>抜けている「立ち止まる」を足す</td></tr>
+<tr><th>作る順番</th><td>AIに作らせてから、確認を足す</td><td>止める所を決めてから、AIに作らせる</td></tr>
+<tr><th>目標</th><td>正解率を100%に近づける</td><td>手間と損の合計を、人だけの頃より下げる</td></tr>
+<tr><th>人の役目</th><td>AIの答えを全部見張る</td><td>止まった所を見て、決める</td></tr>
+<tr><th>導入のあと</th><td>そのまま使う</td><td>止める所を動かしていく</td></tr>
+</tbody></table></div>
+
+<h2 id="steps">進め方の<wbr>8つの手順</h2>
+<figure>
+<ol class="st8">
+<li><b>無くせないか考える</b>元のデータをもらえれば、読み取る作業ごと消えます。改善の定番でも、<a href="https://asana.com/ja/resources/what-is-ecrs">最初は「無くす」</a>です。</li>
+<li><b>いまの間違いを数える</b>1週間だけ、直した件数とかかった時間を、紙に付けます。</li>
+<li><b>小さな問いに割る</b>「何を見て、そう決めましたか」と本人に聞きます。最初の数件の丸投げで出たずれも使います。</li>
+<li><b>担当を仮に置く</b>決めることは人。計算で出るなら機械。読めば分かるならAI。書いていないことは、知っている人。</li>
+<li><b>怪しいと分かる印を探す</b>前回の記録、足し算、2回の読み取り。何と違えば怪しいかを書きます。</li>
+<li class="gate"><b>止める所と、決める人を選ぶ</b>4つのマスに当てはめ、決める人の名前を1人書きます。本番でAIを使うのは、ここが済んでから。</li>
+<li><b>同じ物差しで比べる</b>「作る＋見つける＋直す手間＋見逃した損」の合計を、人だけの頃と20件ほどで比べます。</li>
+<li><b>止める所を動かす</b>止まりすぎる所はゆるめ、見逃した所には印を足します。</li>
+</ol>
+<figcaption>月に数件しかない仕事や、良し悪しが人によって割れる仕事は、人が続ける方がよいと思います。それでも3までの書き出しは、引き継ぎに使えます。</figcaption>
+</figure>
+
+<h2 id="fill">自分の仕事で試す<wbr>記入欄</h2>
+<p>作業を1つ選び、小さな問いを5つ書いてみてください。「困る度合い」と「印」を選ぶと、どこで止めるかが出ます。書いた内容はどこにも送られず、ページを閉じると消えます。</p>
+<form class="fm" id="form" autocomplete="off">
+<fieldset><legend>作業</legend><label class="w3">どの作業か<input id="job" placeholder="例：FAXの注文を受ける"></label><label class="w2">止まったとき決める人<input id="who" placeholder="例：受注の担当"></label></fieldset>
+<div id="rows"></div>
+<noscript><p>この欄は、いまの設定では動きません。例2の表をまねて、紙に書いてください。</p></noscript>
+</form>
+<template id="tpl"><fieldset><legend></legend>
+<label class="w3">小さな問い<input data-k="q"></label>
+<label>担当（答える役）<select data-k="w"><option value="">選ぶ</option><option>機械</option><option>AI</option><option>人</option></select></label>
+<label>困る度合い<select data-k="g"><option value="">選ぶ</option><option value="大">大：外へ出て戻せない</option><option value="小">小：後で直せば済む</option></select></label>
+<label>怪しいと分かる印<select data-k="h"><option value="">選ぶ</option><option>ある</option><option>無い</option></select></label>
+<label>どんな印か<input data-k="s"></label>
+<output></output>
+</fieldset></template>
+<div class="cp">
+<button type="button" id="copy">書いた表をコピーする</button>
+<p class="note" id="msg" role="status">エクセルやスプレッドシートに貼り付けられます。</p>
+</div>
+<p>「毎回止める」が並んだら、AIを探すより先に、記録を残して印を増やす方が早いかもしれません。書いた表は、ソフトやAIを誰かに頼むときの説明書にもなります。</p>
+
+<h2 id="same">世の中の<wbr>同じ考え</h2>
+<p>ここまでの話の多くは、すでに名前の付いた考え方と重なります。古い資料は考え方の出どころで、いまのAIの実力を示すものではありません。</p>
+<div class="tw" tabindex="0" role="region" aria-labelledby="same">
+<table class="s"><thead><tr><th>考え方</th><th>同じ所</th><th>違う所</th></tr></thead><tbody>
+<tr><th>トヨタの<a href="https://global.toyota/jp/company/vision-and-philosophy/production-system/">「ニンベンのついた自働化」</a></th><td>機械が異常で自分から止まり、「人を機械の番人にしない」</td><td>書類や文章では、異常を決まりで書き切れない。AIの2回読みと、人への質問で補う</td></tr>
+<tr><th><a href="https://biz.moneyforward.com/work-efficiency/basic/29793/">業務の棚卸し</a>と<a href="https://asana.com/ja/resources/what-is-ecrs">改善の4原則</a></th><td>仕事を書き出し、まず無くすことを考える</td><td>書き出すのは作業まで。ここでは、その中の小さな問いまで割る</td></tr>
+<tr><th>ものづくりの<a href="https://ibm.com/think/topics/fmea">故障の洗い出し（FMEA）</a></th><td>困る度合いと気づきやすさで、手を打つ所を決める</td><td>従来のやり方は、起きやすさも入れて点数を掛け合わせる。ここでは大と小だけ</td></tr>
+<tr><th><a href="https://doi.org/10.1109/3468.844354">自動化の度合いの分け方</a>（2000年の論文）</th><td>全部か無しかでなく、部分ごとに任せ方を決める</td><td>あちらは「集める・読み解く・決める・動かす」の4つに分ける</td></tr>
+<tr><th><a href="https://doi.org/10.21203/rs.3.rs-11312211/v1">判定を機械・AI・人に割り振る研究</a>（2026年10月・専門家の点検前）</th><td>訓練用に作った場面の試験で、AIに丸ごと任せると67.2%、割り振ると89.6%の判定が正しかった</td><td>会社の仕事で確かめたものではない。割り振った側には、台本どおりに答える人の役も入っている</td></tr>
+<tr><th>国の<a href="https://www.soumu.go.jp/main_content/001099163.pdf">AI事業者ガイドライン</a>（2026年3月）</th><td>人がAIを信じすぎる危険に、対策を求めている</td><td>あちらの例は、訓練や、承認する人が自分で理由を考えること。ここでは、止まる所を先に決める</td></tr>
+</tbody></table></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),now=$('now'),hs=[...document.querySelectorAll('h2,h3')];
+const upd=()=>{const h=hs.filter(x=>x.getBoundingClientRect().top<90).pop();now.textContent=h?h.textContent:'はじめに'};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+// スマホ幅では display を変えるので、読み上げが表として読めるように役割を付け直す
+const R={TABLE:'table',THEAD:'rowgroup',TBODY:'rowgroup',TR:'row',TD:'cell'};
+document.querySelectorAll('table,thead,tbody,tr,td,th').forEach(e=>e.setAttribute('role',R[e.tagName]||(e.closest('thead')?'columnheader':'rowheader')));
+const where=v=>!v.g||!v.h?'':v.g=='大'?(v.h=='ある'?'怪しい物だけ止める':'毎回止める'):(v.h=='ある'?'任せる':'抜き取って見る');
+for(let i=1;i<6;i++){const f=$('tpl').content.cloneNode(true);f.querySelector('legend').textContent=i;if(i==1){f.querySelector('[data-k=q]').placeholder='例：注文の数はいくつか';f.querySelector('[data-k=s]').placeholder='例：いつもの2倍'}$('rows').append(f)}
+const val=f=>Object.fromEntries([...f.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e.value.trim()]));
+const sets=[...$('rows').children];
+const show=()=>sets.forEach(f=>{const v=val(f),r=where(v),o=f.querySelector('output');o.textContent=r?'→ '+r:'度合いと印を選ぶと出ます';o.style.fontWeight=r?700:400});
+$('form').addEventListener('input',show);$('form').addEventListener('submit',e=>e.preventDefault());show();
+const msg=$('msg');
+$('copy').addEventListener('click',async()=>{
+ const rows=sets.map(val).filter(v=>v.q||v.w||v.g||v.h||v.s).map(v=>[v.q,v.w,v.g,[v.h,v.s].filter(Boolean).join('：'),where(v)]);
+ if(!rows.length){msg.textContent='まだ何も書かれていません。小さな問いを1つ書いてから押してください。';return}
+ const tsv=[['作業',$('job').value.trim()],['止まったとき決める人',$('who').value.trim()],['小さな問い','担当','困る度合い','怪しいと分かる印','どこで止めるか'],...rows].map(r=>r.join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(tsv);msg.textContent='コピーしました。エクセルやスプレッドシートに貼り付けてください。';$('raw')?.remove()}
+ catch{msg.textContent='自動でコピーできませんでした。下の文字を選んでコピーしてください。';
+  let t=$('raw');if(!t){t=document.createElement('textarea');t.id='raw';t.readOnly=true;t.setAttribute('aria-label','表の中身');msg.after(t)}
+  t.value=tsv;t.select()}
+});
+}
+</script>
+</body>
+</html>
