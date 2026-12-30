@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AIに仕事を任せるなら、「立ち止まる」を足す</title>
-<meta name="claude:search" content="人に任せると心地よいのは、怪しい所で立ち止まってくれるから。丸投げのAIに抜けている「立ち止まる」を、エクセルの式のような機械と、AIと、人で分け合って作る考え方を、図で説明する日本語の資料。請求書、問い合わせの返事、間取り図の例と、エクセルの式1つで始める振込先の照合、自分の仕事で試す記入欄が付いている。業務のAI化の進め方、役割分担のガイド。">
+<meta name="claude:search" content="人に任せると心地よいのは、怪しい所で立ち止まってくれるから。丸投げのAIに付いているとは限らない「立ち止まる」を、機械と、AIと、人で分け合って作る考え方を、図で説明する日本語の資料。請求書、問い合わせの返事、間取り図の例と、エクセルの式1つで印を出す振込先の照合、自分の仕事で試す記入欄が付いている。業務のAI化の進め方、役割分担のガイド。">
 <style>
 :root{--bg:#fff;--soft:#f4f5f6;--fg:#1c1d20;--sub:#46494f;--line:#cfd2d6;--accent:#0b4a8f;--visited:#6a2c70;
 --m:#d6e6f5;--a:#fbe7b0;--h:#cfe8cf;--stb:#fbe3df;--bar:#2f6db5;--st:#a11d16;--sf:#fff;color-scheme:light}
@@ -74,7 +74,7 @@ summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:700}#reall
 .core>header{display:flex;gap:10px;align-items:center;font-size:1.25rem;font-weight:700;margin-bottom:10px}
 .core .g{display:grid;gap:4px;align-items:stretch}.core .ar{align-self:center}
 .core .x{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between}
-.core .x>b{font-size:1.1rem}.core .x .t{font-size:16px}.core .x>span{display:flex;gap:6px}
+.core .x>b{font-size:1.1rem}.core .x .t{font-size:16px}.core .x>span{display:flex;gap:6px}.core .x>small{width:100%;margin:0}
 .two{display:grid;grid-template-columns:3.1em minmax(0,1fr) minmax(0,1fr);gap:6px}
 .two>*{padding:8px;border-radius:8px}
 .two .hd{font-size:14px;font-weight:700;padding:4px 2px;align-self:center}
@@ -168,14 +168,14 @@ table:not(.xl){font-size:16px}
 <div class="x none">止まる所が無い</div><span class="ar" aria-hidden="true"></span>
 <div class="x end"><span>そのまま支払い</span><small>品物はまだ</small></div>
 </div>
-<figcaption>いつもの経理の人なら「これ、もう届いてる？」と聞いたはずです。AIには、この<b>「立ち止まる」</b>が足りないのかなと、僕は考えています。</figcaption>
+<figcaption>いつもの経理の人なら「もう届いてる？」と聞いたはずです。AIに入荷の記録を渡しても、合わないときに<b>必ず「立ち止まる」</b>かは、別の話です。</figcaption>
 </figure>
 
 <div class="sum">
 <ol>
 <li><b>人に任せて心地よいのは、間違えないからではありません。</b>怪しい所で立ち止まってくれて、誰の責任かもはっきりしているからです。</li>
-<li><b>AIに丸投げしても、必ず立ち止まる仕組みは付いてきません。</b>指示文（AIへの頼み方を書いた文章）を磨き続けても、そこは埋まりきりません。</li>
-<li><b>だから「立ち止まる」を、別に足します。</b>一番小さい形は、<a href="#small">エクセルの式1つ</a>。</li>
+<li><b>丸投げのAIに、必ず立ち止まる仕組みが付いているとは限りません。</b>指示文（AIへの頼み方を書いた文章）を磨いても、そこは出てきません。</li>
+<li><b>だから「立ち止まる」を、別に足します。</b>手始めの印は、<a href="#small">エクセルの式1つ</a>。</li>
 </ol>
 <p>試したのは、間取り図だけです。ほかの例は、机の上で当てはめた物です。</p>
 <p><a href="#core">いちばん大事な図</a>　<a href="#plan">間取り図の例</a>　<a href="#fill">記入欄</a></p>
@@ -184,13 +184,13 @@ table:not(.xl){font-size:16px}
 <details data-chrome><summary>目次</summary>
 <ol class="toc">
 <li><a href="#ease">なぜ、心地よかったのか</a></li>
-<li><a href="#open">丸投げのAIに無い物</a></li>
+<li><a href="#open">丸投げのAIには、付いているとは限らない</a></li>
 <li><a href="#loop">磨き続けると頭打ちになる</a></li>
 <li><a href="#core">「立ち止まる」を分け合って作る</a></li>
 <li><a href="#where">どこで止まるかを選ぶ</a></li>
 <li><a href="#tried">のべ40回のうち14回は素通り</a></li>
 <li><a href="#ex1">例1 請求書</a></li>
-<li><a href="#small">エクセルの式1つで始める</a></li>
+<li><a href="#small">エクセルの式1つで印を出す</a></li>
 <li><a href="#ex2">例2 問い合わせの返事</a></li>
 <li><a href="#plan">例3 間取り図</a></li>
 <li><a href="#steps">進め方の8つの手順</a></li>
@@ -212,7 +212,7 @@ table:not(.xl){font-size:16px}
 </ul>
 </figure>
 
-<h2 id="open">箱を開けると、<wbr>「立ち止まる」が<wbr>入っている。<wbr>丸投げのAIには<wbr>無い</h2>
+<h2 id="open">箱を開けると、<wbr>「立ち止まる」が<wbr>入っている。<wbr>丸投げのAIには、<wbr>付いているとは<wbr>限らない</h2>
 <figure id="throw">
 <div class="pair">
 <div class="hd"><span class="t h">人</span>いい感じに<wbr>やってくれる人</div><div class="hd"><span class="t a">AI</span>丸投げしたAI</div>
@@ -220,43 +220,43 @@ table:not(.xl){font-size:16px}
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
 <div class="x">計算する</div><div class="x">計算する</div>
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
-<div class="x st"><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる<small>「これ、<wbr>届いてる？」</small></div><div class="x none">必ず止まる<wbr>仕組みが無い</div>
+<div class="x st"><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる<small>「これ、<wbr>届いてる？」</small></div><div class="x none">必ず止まる<wbr>仕組み<small>付いているとは限らない<br>無ければ、素通り</small></div>
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
 <div class="x"><b>届いてから<wbr>払う</b></div><div class="x"><b>「支払って<wbr>よし」</b><small>届いて<wbr>いないのに</small></div>
 </div>
-<figcaption>AIが聞き返してくることもあります。でも、怪しければ必ず止まる、とは限りません。</figcaption>
+<figcaption>AIが聞き返すこともありますが、必ずではありません。承認の画面が付いた製品もあるので、<b>買う前に、止まる所が付いているかを見ます。</b></figcaption>
 </figure>
 
 <h2 id="loop">指示文を磨き続けても、<wbr>途中で<wbr>頭打ちになる</h2>
 <figure>
-<div><svg class="dg" viewBox="0 0 288 204" role="img" aria-label="考え方の図。指示文を直すと最初は良くなるが、安心して任せられる所の手前で平らになる。残った差は、立ち止まるが無い分">
+<div><svg class="dg" viewBox="0 0 288 204" role="img" aria-label="考え方の図。指示文を直すと最初は良くなるが、安心して任せられる所の手前で平らになる。残った差は、渡していない情報と、止まる所の分">
 <path class="k" d="M42 14V172H284"/>
 <text x="17" y="28">出来</text><text x="163" y="194">指示文を直した回数</text>
 <path class="k" d="M42 46H284"/><text x="163" y="36">安心して任せられる所</text>
 <path class="cv" d="M44 168C66 118 104 107 152 105S246 103 280 103"/>
 <path class="no" d="M272 56V92"/><path class="k" d="M267 61L272 54L277 61M267 87L272 94L277 87"/>
-<text x="172" y="80">「立ち止まる」が無い分</text>
+<text x="180" y="70">渡していない情報と、</text><text x="180" y="90">止まる所の分</text>
 </svg>
 <p class="note">考え方を描いた図です。測った数字ではありません。</p></div>
-<figcaption>丸投げを試すのは、よいと思います。失敗するのは、「磨けば良くなる」と信じて使い続けたときです。一度間違えて、全部見直すようになり、二度手間でやめた、という終わり方もあります。最初の数件だけ丸投げして人の結果と比べれば、人が立ち止まっていた所が分かります。</figcaption>
+<figcaption>渡していない情報と、止まる所は、指示文を磨いても出てきません。丸投げを試すのは、よいと思います。最初の数件だけ丸投げして人の結果と比べれば、人が立ち止まっていた所が分かります。</figcaption>
 </figure>
 
 <h2 id="core">「立ち止まる」を、<wbr>機械とAIと人で<wbr>分け合って作る</h2>
-<p><span class="t m">機械</span>は、決まりどおりに動くもの（エクセルの式も）。<span class="t a">AI</span>は、文章や画像を読んで答えるもの。<span class="t h">人</span>は、仕事を知る社員の方です。</p>
+<p><span class="t m">機械</span>は、決まりどおりに動くもの（エクセルの式や、会計ソフトの設定も）。<span class="t a">AI</span>は、文章や画像を読むもの。<span class="t h">人</span>は、仕事を知る社員です。</p>
 <figure>
 <div class="core">
 <header><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる</header>
 <div class="g">
 <div class="x"><b>怪しいと気づく</b><span><span class="t m">機械</span><span class="t a">AI</span></span></div><span class="ar" aria-hidden="true"></span>
-<div class="x"><b>必ず止まる</b><span><span class="t m">機械</span></span></div><span class="ar" aria-hidden="true"></span>
+<div class="x"><b>必ず止まる</b><span><span class="t m">機械</span></span><small>例：承認するまで払えない設定</small></div><span class="ar" aria-hidden="true"></span>
 <div class="x"><b>決めて、責任を持つ</b><span><span class="t h">人</span></span></div>
 </div>
 </div>
 </figure>
 <ul>
-<li><b>気づく</b>：機械は、足し算が合わない、前回と違うなどを見つけます。決まりに書けない間違いは、AIに2回読ませ、食い違いを探します（ここは外に頼む所です）。</li>
-<li><b>必ず止まる</b>：AIは、怪しくてもそのまま進むことがあります。だから、止めるのは機械です。<a href="#small">エクセルの式1つ</a>でも作れます。</li>
-<li><b>決めて、責任を持つ</b>：誰が決めるかを、先に1人決めておきます。</li>
+<li><b>気づく</b>：機械は、計算違いや、前回との違いを見つけます。決まりに書けない間違いは、AIに2回読ませ、食い違いを探します。</li>
+<li><b>必ず止まる</b>：AIは、怪しくてもそのまま進むことがあるので、機械で止めます。<a href="#small">エクセルの式</a>は、必ず印を出すまでです。</li>
+<li><b>決めて、責任を持つ</b>：先に1人選びます。</li>
 </ul>
 
 <details id="really"><summary>人も、目で見直すだけでは見逃す</summary>
@@ -278,21 +278,21 @@ table:not(.xl){font-size:16px}
 <p class="dk"><span><i class="no"></i>素通りした <b>14回</b></span><span><i></i>印が付いた 26回</span></p>
 <figcaption class="note"><a href="#plan">間取り図の試作</a>で、公開の図面6枚を、AIに6回ずつ読ませた結果。読み違いは、のべ40回（同じ図を何回も読ませた合計。場所では15か所ほど）。条件：読んだのも正解を作ったのも、同じ種類のAIです。正解が合っているかを、人は確かめていません。</figcaption>
 </figure>
-<p>だから「大」は、まず人が全部見て、<b>見逃し（印が無いのに間違っていた数）</b>を数えます。</p>
-<p id="zero"><b>見逃しが0件でも、本当に0とは限りません。</b>100件見て0件でも、多ければ約3%を見逃しているかもしれません。1000件なら、約0.3%です。<a href="https://www.jstage.jst.go.jp/article/jjb/26/2/26_2_53/_article/-char/ja">「3の法則」</a>という統計の目安で、3を件数で割ります（95%の見込みの上限。同じ種類の物で、間違いが1件ずつ別々に起きるとき）。</p>
+<p>だから「大」は、まず人が全部見て、<b>見逃し（印が無いのに間違っていた数）</b>を数えます。目で見つけた数だと、<a href="#really">人の見落とし</a>まで0件に混ざります。<b>2人がAIの答えを見ずに別々に答えを出し、突き合わせた数</b>か、<b>後で分かった実績</b>（返金・差し戻し・問い合わせ）で数えます。</p>
+<p id="zero"><b>見逃しが0件でも、本当に0とは限りません。</b>100件見て0件でも、多ければ約3%を見逃しているかもしれません。300件なら、約1%です。<a href="https://www.jstage.jst.go.jp/article/jjb/26/2/26_2_53/_article/-char/ja">「3の法則」</a>という統計の目安で、3を件数で割ります（95%の見込みの上限。同じ種類の物で、間違いが1件ずつ別々に起きるとき）。</p>
 <ul>
-<li><b>減らしてよい目安</b>：許せる割合を先に決めます。1%なら、300件続けて0件になるまで、全部見ます。</li>
-<li><b>0件でも緩めない物</b>：取り返せない物です。<a href="#plan">例3の寸法</a>のように、印が1つも付かない種類の間違いもあるからです。</li>
+<li><b>先に、件数が足りるかを見る</b>：1%まで許すなら、目安は300件続けて0件。月300件の仕事で1か月、月100件で3か月、月30件で10か月です。<b>届かない仕事は、緩めません。</b>人が続けるか、「気づく」所だけ足します。</li>
+<li><b>0から数え直すとき</b>：AI・書式・取引先のどれかが変わったときです。</li>
 </ul>
 <details><summary>数え方の続きと、易しい図面の結果</summary>
 <p class="note">印は、機械の計算、2回の読みの食い違い、AI自身の「自信が無い」の3つから付けました。付いた26回のうち18回は、2回の読みの食い違いで見つかった物です。同じ勘違いを、読んだAIと正解を作ったAIの両方がしていれば、間違いに数えられていません。自分たちで描いた易しい図面5枚（のべ22回の読み）は別に数え、読み違いのべ6回のうち、印が付いたのは4回、正しい所の印は1回に約1.5個でした。毎回同じ読み違いは、多数決でも消えませんでした（1枚を5回読ませ、3か所が5回中3〜4回、同じ形で出ました）。</p></details>
 
 <h2 id="ex1">例1　請求書を<wbr>受け取って払う</h2>
-<p>この例と次の例は、机の上で当てはめた見本で、現場ではまだ試していません。</p>
+<p>この例と次の例は、まだ試していない見本です。</p>
 <div class="tw" tabindex="0" role="region" aria-labelledby="ex1">
 <table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>見分ける印</th><th>どこで止めるか</th></tr></thead><tbody>
 <tr><th>頼んだ物は届いたか</th><td><span class="t m">機械</span></td><td>大</td><td>発注・入荷・請求で、品番・数・金額のどれかが合わない。入荷の記録が無い</td><td><b class="c st">はじめは<wbr>毎回止める</b><br>合わなければ倉庫に聞く</td></tr>
-<tr><th>振込先は前回と同じか</th><td><span class="t m">機械</span></td><td>大</td><td>前回の記録と違う。初めての相手</td><td><b class="c st">毎回止める</b><br>0件でも緩めない。<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html">手元の名刺などの番号に電話する</a>。この行は<a href="#small">エクセルで作れます</a></td></tr>
+<tr><th>振込先は前回と同じか</th><td><span class="t m">機械</span></td><td>大</td><td>前回の記録と違う。初めての相手</td><td><b class="c st">毎回止める</b><br>0件でも緩めない。<a href="https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html">手元の名刺などの番号に電話する</a>。この印は<a href="#small">エクセルで出せます</a></td></tr>
 <tr><th>払ってよいか</th><td><span class="t h">人</span></td><td>大</td><td>作れない（計算では決まらない）</td><td><b class="c st">毎回止める</b><br>決める人と、払う人を分ける</td></tr>
 </tbody></table></div>
 <details><summary>残りの3つの問いを開く</summary>
@@ -302,13 +302,16 @@ table:not(.xl){font-size:16px}
 <tr><th>合計はいくらか</th><td><span class="t a">AI</span>が読み、<wbr><span class="t m">機械</span>が足す</td><td>大</td><td>読んだ合計と、明細を足した額が違う</td><td><b class="c st">はじめは<wbr>毎回止める</b><br>何円の差まで許すかを、先に決める（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">消費税の端数の扱い</a>で差が出ることがある）</td></tr>
 <tr><th>同じ請求を、もう払っていないか</th><td><span class="t m">機械</span></td><td>大</td><td>払った記録に、同じ取引先で、請求書の番号か金額が同じ物がある</td><td><b class="c st">毎回止める</b><br>0件でも緩めない。同じ請求の出し直しか、別の請求かを、相手に聞く</td></tr>
 </tbody></table></div></details>
-<p><b>人に残るのは。</b>「振込先」「二重の請求」「払ってよいか」は、ずっと人が見ます。減らせるのは、「届いたか」と「合計」です。はじめは全部見るので、手間はすぐには減りません。</p>
+<p><b>人に残るのは。</b>「振込先」「二重の請求」「払ってよいか」は、ずっと人が見ます。件数が目安に届けば、「届いたか」と「合計」は減らせます。全部見るうちは、手間は減りません。</p>
 
-<h2 id="small">止める機械は、<wbr>エクセルの式<wbr>1つから</h2>
-<p>一番小さい例が、<b>振込先の照合</b>です。</p>
+<h2 id="small">振込先の照合は、<wbr>エクセルの式1つで<wbr>印を出せる</h2>
+<ol>
+<li><b>払えなくする設定を、先に探す。</b>いまの会計ソフトや銀行に、別の人が承認するまで払えない設定があるか。止めるのはこれです。</li>
+<li><b>無い・使えないうちは、式で印を出し、「残っていたら払わない」と決める。</b></li>
+</ol>
 <div class="who2">
-<div class="x"><b>社員だけで、明日から始められる</b>口座番号は、人が打つ。式が「前回」と照らして「止まる」を出す。コードは、いまある取引先の番号。</div>
-<div class="x"><b>外に頼む（後からでよい）</b>AIに番号を読ませ、シートへ入れる。2回読ませて比べる。頼むときは、<a href="#fill">記入欄</a>の表を渡す。</div>
+<div class="x"><b>社員だけで、明日から始められる</b>口座番号は、人が打つ。式が「前回」と照らして「止まる」を出す。</div>
+<div class="x"><b>外に頼む（後からでよい）</b>AIに番号を読ませ、シートへ入れる。2回読ませて比べる。<a href="#fill">記入欄</a>の表も渡す。</div>
 </div>
 <figure>
 <div class="xs">
@@ -327,7 +330,7 @@ table:not(.xl){font-size:16px}
 </div>
 <p class="note">名前と番号は架空です。「前回と違う」「初めて」は説明で、実際のマスに出るのは「止まる」だけです。</p>
 </figure>
-<div class="warn"><p><b>式だけでは、支払いは止まらない。</b>エクセルは、文字で知らせるだけです。</p>
+<div class="warn"><p><b>式だけでは、支払いは止まらない。</b>C列に手で「同じ」と打てば、払えてしまいます。</p>
 <p>「止まる」か空欄が1行でも残れば払わない、と決めます。担当が、手元の名刺などの番号に電話して確かめ、「前回」は別の人が書き直します。「同じ」の行も、人が請求書と見比べます（見逃しが0件でも）。</p></div>
 <details><summary>式と、表を作るときのこつを開く</summary>
 <p class="fl0"><b>「今回」のC2に入れて、下の行へ写す式</b></p>
@@ -341,8 +344,7 @@ table:not(.xl){font-size:16px}
 <li><b>コードは、いま会計ソフトや台帳で使っている取引先の番号です。</b>無ければ、経理の担当が、相手ごとに1つ付けます。口座が2つある相手は、101Aと101Bのように、口座ごとに分けます。</li>
 <li><b>A列とB列は、書く前に書式を「文字列」にします。</b>そうしないと、口座番号の先頭の0が消えます。</li>
 <li><b>外に頼んでAIに読ませるなら、渡すのはコードと会社名の一覧だけにします。</b>「前回」の口座番号も見せると、読めない字をそれに合わせて書くおそれがあります。</li>
-</ul>
-<p>人の決めごとでは心もとなくなったら、別の人が承認するまで払えない設定があるかを、いまの会計ソフトや銀行に聞きます。</p></details>
+</ul></details>
 
 <h2 id="ex2">例2　通販の<span class="nw">問い合わせに</span><wbr>返事をする</h2>
 <details><summary>4つの問いに割った表を開く</summary>
@@ -350,7 +352,7 @@ table:not(.xl){font-size:16px}
 <table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>見分ける印</th><th>どこで止めるか</th></tr></thead><tbody>
 <tr><th>店の決まりに答えがあるか</th><td><span class="t a">AI</span></td><td>大</td><td>根拠の行が、決まりの中に見つからない</td><td><b class="c st">はじめは<wbr>毎回止める</b><br>見つからなければ、答えを作らせず、人へ</td></tr>
 <tr><th>言葉づかいは自然か</th><td><span class="t a">AI</span></td><td>小</td><td>作れない</td><td><b class="c">抜き取って<wbr>見る</b><br>週に何通か、人が読む</td></tr>
-<tr><th>怒っている人か</th><td><span class="t h">人</span></td><td>大</td><td>作れない（丁寧な文だと、怒りが表に出ない）</td><td><b class="c st">毎回止める</b><br>人が読む</td></tr>
+<tr><th>怒っている人か</th><td><span class="t h">人</span></td><td>大</td><td>作れない（丁寧な文だと、怒りが表に出ない）</td><td><b class="c st">毎回止める</b><br>人が読む。「怒っていそうな文を多めに拾う」AIの判定を、印にする道もある</td></tr>
 <tr><th>期限を過ぎた返品を受けるか</th><td><span class="t h">人</span></td><td>大</td><td>作れない（決まりの外の頼み）</td><td><b class="c st">毎回止める</b><br>理由を書き残し、次からの決まりにする</td></tr>
 </tbody></table></div></details>
 <p><b>人に残るのは。</b>はじめは、人が全部の文を読みます。減るのは、下書きの手間です。<a href="#zero">目安</a>を満たした種類の文から、緩めます。</p>
@@ -390,28 +392,27 @@ table:not(.xl){font-size:16px}
 <p class="grp">決める</p>
 <ol class="st8" start="3">
 <li><b>小さな問いに割る</b>何を見て決めたかを聞きます。</li>
-<li><b>担当を仮に置く</b>読むのはAI、足す・照らすのは機械、決めるのは人。外のAI（社外の会社が動かすAI）に書類を渡すなら、先に利用条件と自社の決まりを確かめます。</li>
+<li><b>担当を仮に置く</b>読むのはAI、足す・照らすのは機械、決めるのは人。社外のAIに書類を渡すなら、先に利用条件と自社の決まりを確認。</li>
 <li><b>見分ける印を作れるか考える</b>前回の記録、足し算、2回の読み取り。何と違えば怪しいかを書きます。</li>
 <li class="gate"><b>止める所と、決める人を選ぶ</b>「大」は、まず全部止めます。決める人を1人書き、払う操作は別の人に。AIを本番で使うのは、この後です。</li>
 </ol>
 <span class="ar" aria-hidden="true"></span>
 <p class="grp">回す</p>
 <ol class="st8 rd8" start="7">
-<li><b>見逃しを数えて、比べる</b>締めのたびに、見た件数と見逃しの数を書きます。手間も比べ、やめる線に届いたら作業を替えます。</li>
-<li><b>止める所を動かす</b>見逃し0件が<a href="#zero">目安の件数</a>まで続けば、印が出た物だけに減らします。見逃したら、印を足して数え直し。<b>取り返せない物は、0件でも緩めません。</b></li>
+<li><b>見逃しを数えて、比べる</b>締めのたびに、見た件数と、<a href="#zero">突き合わせか実績で数えた見逃し</a>を書きます。手間も比べ、やめる線に届いたら作業を替えます。</li>
+<li><b>止める所を動かす</b>見逃し0件が<a href="#zero">目安の件数</a>まで続けば、印が出た物だけに減らします。見逃したら、印を足して0から。<b>取り返せない物は、0件でも緩めません。</b></li>
 </ol>
 <p class="again">8が済んだら、7へ戻ってまた数える</p>
 </div>
-<figcaption>月に数件の仕事や、良し悪しが人によって割れる仕事は、人が続ける方がよいと思います。</figcaption>
+<figcaption>目安の件数に届かない仕事や、良し悪しが人で割れる仕事は、人が続ける方がよいと思います。</figcaption>
 </figure>
 
 <h2 id="fill">自分の仕事で試す<wbr>記入欄</h2>
 <p>作業を1つ選び、小さな問いを3つ書いてください。どこにも送られず、閉じると消えます。</p>
 <div class="smp0"><p><b>書き方の見本</b>　作業：FAXの注文を受ける／決める人：受注の担当</p>
 <dl><div><dt>小さな問い</dt><dd>品番・数・単位は合っているか</dd></div><div><dt>答える役</dt><dd>人</dd></div><div><dt>困る度合い</dt><dd>大</dd></div><div><dt>見分ける印</dt><dd>作れない</dd></div></dl>
-<p><b>→ 毎回止める</b>　読んだ内容を注文した人へ返し、返事をもらってから出荷する。</p>
-<p class="note">例1は発注した側なので、控えとの突き合わせで品番違いに気づけます。受ける側には控えが無いので、相手に返して確かめます。</p></div>
-<p><b>困る度合い</b>は、お金・品物・約束が外へ出るなら大、社内で直せば済むなら小。印も選ぶと、<b>どこで止めるか</b>が出ます。<b>答える役</b>を書くと、誰の仕事が残るかが表で分かります。</p>
+<p><b>→ 毎回止める</b>　読んだ内容を注文した人へ返し、返事をもらってから出荷する。</p></div>
+<p><a href="#where">困る度合いと印</a>で、<b>どこで止めるか</b>が出ます。</p>
 <noscript><p>この欄は、いまの設定では動きません。上の見本をまねて、紙に書いてください。</p></noscript>
 <form class="fm js" id="form" autocomplete="off">
 <fieldset><legend>作業</legend><label class="w5">どの作業か<input id="job"></label><label class="w5">決める人<input id="who"></label></fieldset>
@@ -430,7 +431,6 @@ table:not(.xl){font-size:16px}
 <button type="button" id="copy">書いた表をコピーする</button>
 <p class="note" id="msg" role="status">エクセルやスプレッドシートに貼り付けられます。書きかけの問いは入りません。</p>
 </div>
-<p>書いた表は、外に頼むときに渡せます。</p>
 
 <h2 id="same">世の中の<wbr>同じ考え</h2>
 <details><summary>6つの考え方と比べた表を開く</summary>
