@@ -40,7 +40,7 @@ figure{margin:16px 0;line-height:1.55}
 figcaption{margin-top:12px;max-width:40em;line-height:1.8}
 .t{display:inline-block;border-radius:4px;padding:0 8px;font-size:14px;line-height:1.7;font-weight:700;white-space:nowrap;color:var(--fg)}
 .m{background:var(--m)}.a{background:var(--a)}.h{background:var(--h)}
-summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:700}#really{scroll-margin-top:48px}
+summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:700}#really,#throw{scroll-margin-top:48px}
 .toc{columns:2;column-gap:24px;margin:8px 0;padding-left:1.6em;line-height:1.5}
 .toc li{padding:5px 0;break-inside:avoid}
 .ic{width:44px;height:44px;flex:none;fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
@@ -54,9 +54,6 @@ summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:700}#reall
 .why{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
 .why li{max-width:none;display:flex;gap:10px;align-items:baseline;border-left:4px solid var(--bar);padding:4px 12px;background:var(--soft)}
 .why li.no{border-color:var(--line)}.why .no s{color:var(--sub)}
-.big{border:2px solid var(--fg);border-radius:12px;padding:12px}
-.big>header{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:10px}
-.chain{display:grid;gap:4px;align-items:center;text-align:center}
 .stop{border:3px solid var(--st);border-radius:10px;padding:10px 12px;background:var(--bg);text-align:left}
 .stop header{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.15rem;margin-bottom:6px}
 .stop p{margin:4px 0}
@@ -105,7 +102,7 @@ thead th{border-bottom:2px solid var(--fg);font-size:14px}
 .st8{list-style:none;counter-reset:n;margin:12px 0;padding:0;display:grid;gap:5px}
 .st8 li{counter-increment:n;border:1.5px solid var(--line);border-radius:8px;padding:6px 12px 6px 3em;position:relative;line-height:1.5}
 .st8 li::before{content:counter(n);position:absolute;left:.7em;top:8px;width:1.7em;height:1.7em;line-height:1.7em;border-radius:50%;background:var(--fg);color:var(--bg);text-align:center;font-weight:700}
-.st8 b{display:block}
+.st8 li>b:first-child{display:block}
 .st8 .gate{border:3px solid var(--st)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
 .fm{border:0;margin:0;padding:0}
@@ -115,7 +112,7 @@ thead th{border-bottom:2px solid var(--fg);font-size:14px}
 .fm label:not([hidden]){display:block;font-size:14px;line-height:1.6;min-width:0}
 input,select{display:block;width:100%;min-width:0;font:inherit;font-size:16px;line-height:1.4;min-height:44px;padding:8px;background:var(--bg);color:var(--fg);border:1px solid var(--sub);border-radius:6px}
 input::placeholder{color:var(--sub);opacity:1}
-output{display:block;background:var(--soft);border-radius:6px;padding:8px 10px;line-height:1.5}
+output:empty{display:none}output:not(:empty){display:block;font-weight:700;background:var(--soft);border-radius:6px;padding:8px 10px;line-height:1.5}
 button{font:inherit;font-weight:700;line-height:1.25;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
 :is(button,a,.tw,input,select):focus-visible{outline:3px solid var(--bar);outline-offset:2px}
 textarea{width:100%;height:9em;font-size:16px;margin-top:8px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
@@ -126,7 +123,7 @@ textarea{width:100%;height:9em;font-size:16px;margin-top:8px;background:var(--bg
 .key span{white-space:nowrap;margin-right:.6em}
 .xs{display:grid;gap:8px;align-items:center}.tab{margin:0 0 4px;font-weight:700;line-height:1.5}.tab small{font-weight:400;margin-left:.6em}
 .xl{line-height:1.45}.xl :is(th,td){border:1px solid var(--line);padding:5px 6px}.xl thead :is(th,td),.xl td:first-child{background:var(--soft);text-align:center;font-weight:400;font-size:14px;color:var(--sub);width:1.8em}.xl thead th{width:auto}
-.xl .ng{background:var(--h)}.xl .ng small{display:block;color:var(--fg)}.xl td:nth-child(2),.xl td:nth-child(4),.xl th{word-break:keep-all}
+.xl .ng{background:var(--h)}.xl .ng small{display:block;color:var(--fg)}.xl th{word-break:keep-all}
 .fl0{margin-bottom:4px}.fx{margin:0 0 12px;padding:10px 12px;border:1px solid var(--sub);border-radius:6px;background:var(--soft);font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .fx code{font-family:Consolas,Menlo,"Hiragino Sans","Noto Sans JP",monospace}
 main>:is(ul,ol),.pt,.stop ol{padding-left:1.4em;margin:12px 0;line-height:1.7}main>:is(ul,ol)>li+li,.pt li+li{margin-top:6px}.stop ol{margin:4px 0}
@@ -134,13 +131,12 @@ main>:is(ul,ol),.pt,.stop ol{padding-left:1.4em;margin:12px 0;line-height:1.7}ma
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}.dots i{aspect-ratio:1}
 .dots .no{border-width:2px!important}.dots i,.dk i{background:var(--bar);border-radius:3px}.dots .no,.dk .no{background:none;border:2.5px solid var(--st)}
 .dk{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0}.dk i{display:inline-block;width:.95em;height:.95em;margin-right:.4em;vertical-align:-.1em}
-.smp0{border:1.5px dashed var(--sub);border-radius:8px;padding:10px 12px;line-height:1.6}.smp0 p{margin:0}.smp0 dl{display:grid;grid-template-columns:auto auto;gap:2px 16px;margin:6px 0}.smp0 dt{font-size:14px;color:var(--sub);line-height:1.5}.smp0 dd{margin:0}
+.smp0{border:1.5px dashed var(--sub);border-radius:8px;padding:10px 12px;line-height:1.6}.smp0 p{margin:0}.smp0 .note{margin-top:6px}.smp0 dl{display:grid;grid-template-columns:auto auto;gap:2px 16px;margin:6px 0}.smp0 dt{font-size:14px;color:var(--sub);line-height:1.5}.smp0 dd{margin:0}
 .sub{background:var(--bg);color:var(--accent);margin-bottom:12px}
 @media (min-width:640px){
-.xs{grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr)}.pl{grid-template-columns:1fr 1fr;align-items:center}.smp0 dl{grid-template-columns:repeat(4,auto)}
+.xs{grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr)}.pl{grid-template-columns:1fr 1fr;align-items:center}.smp0 dl{grid-template-columns:repeat(4,auto)}
 .ar::before{content:"→"}
 .io{grid-template-columns:1fr auto 1.4fr auto 1fr}
-.chain{grid-template-columns:auto auto auto auto minmax(0,1fr) auto auto}
 .lp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .core .g{grid-template-columns:minmax(0,1.35fr) auto minmax(0,1fr) auto minmax(0,1fr)}
 .st8{grid-template-columns:1fr 1fr}
@@ -156,7 +152,7 @@ table:not(.xl){font-size:16px}
 .v th{grid-column:1/-1}
 .v td{padding:0 8px;border-left:3px solid var(--line)}.v td:nth-child(3){border-color:var(--bar)}
 .v td::before,.s td::before,.j td:nth-child(4)::before{display:block;font-size:14px;color:var(--sub)}
-.v td:nth-child(2)::before{content:"よくある形"}.v td:nth-child(3)::before{content:"あるべき形"}
+.v td:nth-child(2)::before{content:"よくある形"}.v td:nth-child(3)::before{content:"僕がよいと思う形"}
 .j tr{grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0}.j td br{display:none}.j td .c{margin-right:.8em}
 .j th,.j td:nth-child(n+4){grid-column:1/-1}
 .j td:nth-child(3)::before{content:"困る度合い ";font-size:14px;color:var(--sub)}
@@ -166,9 +162,8 @@ table:not(.xl){font-size:16px}
 }
 @media (max-width:639px){
 .io .x{text-align:left;display:grid;grid-template-columns:44px 1fr;gap:0 12px;align-items:center}.io .ic{margin:0;grid-row:span 2}.io b br{display:none}.io{gap:2px}
-.chain{grid-template-columns:1fr auto 1fr}.chain>:is(.stop,.ar:not(.rt)),.chain>.x:last-child{grid-column:1/-1}.rt::before{content:"→"}
 }
-@media (max-width:360px){.two .c{font-size:15px}}
+@media (max-width:360px){.xl{font-size:14px}.xl :is(th,td){padding:5px 3px}.two .c{font-size:15px}}
 @media (max-width:420px){.toc{columns:1}}
 @media print{.band,.cp{display:none}tr,figure,fieldset{break-inside:avoid}}
 </style>
@@ -187,7 +182,7 @@ table:not(.xl){font-size:16px}
 <div class="x">AIが読み、<wbr>きれいに<wbr>処理<small>計算も<wbr>合っている</small></div><span aria-hidden="true">→</span>
 <div class="x ng">そのまま<wbr>支払い<small>誰も<wbr>止めない</small></div>
 </div>
-<figcaption>いつもの経理の人なら、払う前に「これ、もう届いてる？」と聞いたはずです。AIに足りないのは、賢さよりも、この<b>「立ち止まる」</b>だと考えています。</figcaption>
+<figcaption>いつもの経理の人なら、払う前に「これ、もう届いてる？」と聞いたはずです。AIには、この<b>「立ち止まる」</b>が足りないのかなと、僕は考えています。</figcaption>
 </figure>
 
 <div class="sum">
@@ -197,13 +192,13 @@ table:not(.xl){font-size:16px}
 <li><b>だから「立ち止まる」を、別に足します。</b>一番小さい形は、<a href="#small">エクセルの式1つ</a>です。</li>
 </ol>
 <p><a href="#core">いちばん大事な図へ</a>　<a href="#fill">自分の仕事で試す記入欄へ</a></p>
+<p class="note">間取り図の例は、<a href="#plan">例3へ</a></p>
 </div>
 
 <details data-chrome><summary>目次</summary>
 <ol class="toc">
 <li><a href="#ease">なぜ、心地よかったのか</a></li>
-<li><a href="#open">箱の中身を開ける</a></li>
-<li><a href="#throw">丸投げのAIに無い物</a></li>
+<li><a href="#open">丸投げのAIに無い物</a></li>
 <li><a href="#loop">磨き続けると頭打ちになる</a></li>
 <li><a href="#core">「立ち止まる」を分け合って作る</a></li>
 <li><a href="#where">どこで止まるかを選ぶ</a></li>
@@ -212,7 +207,7 @@ table:not(.xl){font-size:16px}
 <li><a href="#ex2">例2 問い合わせの返事</a></li>
 <li><a href="#plan">例3 間取り図</a></li>
 <li><a href="#tried">試して分かったこと</a></li>
-<li><a href="#shape">よくある形と、あるべき形</a></li>
+<li><a href="#shape">よくある形と、僕がよいと思う形</a></li>
 <li><a href="#steps">進め方の8つの手順</a></li>
 <li><a href="#fill">自分の仕事で試す記入欄</a></li>
 <li><a href="#same">世の中の同じ考え</a></li>
@@ -230,32 +225,18 @@ table:not(.xl){font-size:16px}
 <li><span>○</span><span><b>怪しいと、気づいて止まってくれるから</b></span></li>
 <li><span>○</span><span><b>誰の責任かが、はっきりしているから</b></span></li>
 </ul>
-<figcaption>その人も、たまには間違えます。それでも、おかしければ気づいて、誰かが引き受けてくれました。</figcaption>
+<figcaption>その人も、たまには間違えます。それでも、おかしければ気づいてくれました。</figcaption>
 </figure>
 
-<h2 id="open">箱を開けると、<wbr>「立ち止まる」が<wbr>入っている</h2>
-<figure>
-<div class="big">
-<header><svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="8"/><path d="M4 38C4 20 36 20 36 38Z"/></svg><span>いい感じにやってくれる人の中身</span></header>
-<div class="chain">
-<div class="x">読む</div><span class="ar rt" aria-hidden="true"></span><div class="x">計算する</div><span class="ar" aria-hidden="true"></span>
-<div class="stop"><header><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる</header>
-<p>「振込先が、前と違うな」</p><p>「倉庫さん、これ届いてる？」</p><p>「部長に聞いてから払おう」</p></div><span class="ar" aria-hidden="true"></span>
-<div class="x">払う</div>
-</div>
-</div>
-<figcaption>「人ができている」とは、間違えないことではなく、怪しい所で止まれることです。</figcaption>
-</figure>
-
-<h2 id="throw">丸投げのAIには、<wbr>「立ち止まる」が<wbr>無い</h2>
-<figure>
+<h2 id="open">箱を開けると、<wbr>「立ち止まる」が<wbr>入っている。<wbr>丸投げのAIには<wbr>無い</h2>
+<figure id="throw">
 <div class="pair">
 <div class="hd"><span class="t h">人</span>いい感じに<wbr>やってくれる人</div><div class="hd"><span class="t a">AI</span>丸投げしたAI</div>
 <div class="x">読む</div><div class="x">読む</div>
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
 <div class="x">計算する</div><div class="x">計算する</div>
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
-<div class="x st"><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる<small>「まだ<wbr>届いていない」</small></div><div class="x none">必ず止まる<wbr>仕組みが無い</div>
+<div class="x st"><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg>立ち止まる<small>「これ、<wbr>届いてる？」</small></div><div class="x none">必ず止まる<wbr>仕組みが無い</div>
 <span class="d2" aria-hidden="true">↓</span><span class="d2" aria-hidden="true">↓</span>
 <div class="x"><b>届いてから<wbr>払う</b></div><div class="x"><b>「支払って<wbr>よし」</b><small>届いて<wbr>いないのに</small></div>
 </div>
@@ -280,7 +261,7 @@ table:not(.xl){font-size:16px}
 </svg>
 <p class="note">考え方を描いた図です。測った数字ではありません。</p></div>
 </div>
-<figcaption>丸投げそのものが失敗なのではありません。「指示文を磨けば良くなる」と信じて使い続けると、失敗になります。最初の数件だけ丸投げして人の結果と比べれば、ずれた所が、人の立ち止まっていた所を教えてくれます。</figcaption>
+<figcaption>丸投げを試すのは、よいと思います。失敗するのは、「指示文を磨けば良くなる」と信じて使い続けたときです。最初の数件だけ丸投げして人の結果と比べれば、ずれた所が、人の立ち止まっていた所を教えてくれます。</figcaption>
 </figure>
 
 <h2 id="core">「立ち止まる」を、<wbr>機械とAIと人で<wbr>分け合って作る</h2>
@@ -297,9 +278,9 @@ table:not(.xl){font-size:16px}
 <div class="x"><b>決めて、責任を持つ</b>
 <p><span class="t h">人</span> 聞いて、確かめて、決める<br><small>誰が決めるかを、先に1人決めておく</small></p></div>
 </div>
-<footer>止まりすぎも、心地よくない。どこで止まるかを選ぶのが、設計です。</footer>
+<footer>止まりすぎても困るので、どこで止まるかは選びます。</footer>
 </div>
-<figcaption>機械は、決まりに書いていない間違いを見つけられません。そこはAIに2回読ませて補います。2回とも同じ読み違いをすることもあるので、取り返せない所は人が見ます（<a href="#where">止まる所の選び方</a>）。止める機械は、<a href="#small">エクセルの式1つ</a>から作れます。</figcaption>
+<figcaption>機械は、決まりに書いていない間違いを見つけられません。そこはAIに2回読ませて補います。それでも見逃しは残るので、取り返せない所は、見逃しが少ないと分かるまで人が全部見ます（<a href="#where">止まる所の選び方</a>）。止める機械は、<a href="#small">エクセルの式1つ</a>から作れます。</figcaption>
 </figure>
 
 <details id="really"><summary>人も、目で見直すだけでは見逃す（学生の打ち込みの実験）</summary>
@@ -310,65 +291,78 @@ table:not(.xl){font-size:16px}
 <figure><div class="two">
 <span></span><span class="hd">怪しい印 あり</span><span class="hd">怪しい印 なし</span>
 <span class="hd">困る<br>度合い<br>小</span><div><b class="c ok">任せる</b>止めずに進め、メモだけ残す<br><small>例：請求書か、見積書か</small></div><div><b class="c smp">抜き取って<wbr>見る</b>止めずに進め、ときどき何件か見る<br><small>例：返事の言葉づかい</small></div>
-<span class="hd">困る<br>度合い<br>大</span><div class="rd"><b class="c sus">怪しい物だけ<wbr>止める</b>印が出たら、人が決める<br><small>例：振込先が前回と違う</small></div><div class="rd"><b class="c all">毎回止める</b>1件ずつ、人が決める<br><small>例：頼んだ物は届いたか</small></div>
-</div><p class="note key">見出しの四角は、人が見る量です。<span><b class="c all">全部</b></span> <span><b class="c sus">印が出た物だけ</b></span> <span><b class="c smp">ときどき何件か</b></span> <span><b class="c ok">見ない</b></span></p><p class="note">怪しい印は、「前回と違う」「足し算が合わない」「2回の読みが食い違う」など。困る度合いは、間違ったまま通ると、お金・品物・約束が外へ出て戻せないなら「大」、後で直せば済むなら「小」。</p>
-<figcaption>全部で止めると、人が全部やるのと変わりません。止めるのは、取り返せない所だけにします。</figcaption></figure>
+<span class="hd">困る<br>度合い<br>大</span><div class="rd"><b class="c sus">はじめは<wbr>毎回止める</b>見逃しが少なければ、怪しい物だけに<br><small>例：振込先は前回と同じか</small></div><div class="rd"><b class="c all">毎回止める</b>1件ずつ、人が決める<br><small>例：払ってよいか</small></div>
+</div><p class="note key">見出しの四角は、人が見る量です。<span><b class="c all">全部</b></span> <span><b class="c sus">全部から、印が出た物だけへ</b></span> <span><b class="c smp">ときどき何件か</b></span> <span><b class="c ok">見ない</b></span></p><p class="note">怪しい印は、「前回と違う」「足し算が合わない」「2回の読みが食い違う」など。困る度合いは、間違ったまま通ると、お金・品物・約束が外へ出て戻せないなら「大」、後で直せば済むなら「小」。</p>
+<figcaption>印は、付くはずの所に付かないことがあります。だから「大」は、まず人が全部見て、<b>印が無いのに間違っていた数（見逃し）</b>を数えます。いくつまで許すかを先に決め、それより少なければ、怪しい物だけに減らします。</figcaption></figure>
 
 <h2 id="ex1">例1　請求書を<wbr>受け取って払う</h2>
 <p>仕事を小さな問いに割り、問いごとに止める所を決めました。この例と次の例は、机の上で当てはめた見本で、現場ではまだ試していません。</p>
 <div class="tw wide" tabindex="0" role="region" aria-labelledby="ex1">
 <table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>怪しいと分かる印</th><th>どこで止めるか</th></tr></thead><tbody>
-<tr><th>これは請求書か、見積書か</th><td><span class="t a">AI</span></td><td>小</td><td>支払期限の欄が無い</td><td><b class="c ok">任せる</b><br>メモを付けて進める</td></tr>
-<tr><th>合計はいくらか</th><td><span class="t a">AI</span>が読み、<wbr><span class="t m">機械</span>が足す</td><td>大</td><td>読んだ合計と、明細を足した額が違う</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br>1円の差は、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">消費税の端数の扱い</a>で出ることがある</td></tr>
-<tr><th>振込先は前回と同じか</th><td><span class="t m">機械</span></td><td>大</td><td>前回の記録と違う。初めての相手</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br><a href="https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html">手元の名刺などの番号に電話する</a>。この行は<a href="#small">エクセルで作れます</a></td></tr>
-<tr><th>頼んだ物は届いたか</th><td><span class="t h">人</span></td><td>大</td><td>無い（納品の記録が残っていない）</td><td><b class="c all">毎回止める</b><br>倉庫に聞く</td></tr>
-<tr><th>払ってよいか</th><td><span class="t h">人</span></td><td>大</td><td>無い（計算では決まらない）</td><td><b class="c all">毎回止める</b><br>払う人が決める</td></tr>
+<tr><th>頼んだ物は届いたか</th><td><span class="t m">機械</span></td><td>大</td><td>発注・入荷・請求の3つで、品番・数・金額のどれかが合わない</td><td><b class="c sus">はじめは<wbr>毎回止める</b><br>合わない物は、人が倉庫に聞く。入荷の記録が無いうちは、人が毎回聞く</td></tr>
+<tr><th>振込先は前回と同じか</th><td><span class="t m">機械</span></td><td>大</td><td>前回の記録と違う。初めての相手</td><td><b class="c sus">はじめは<wbr>毎回止める</b><br><a href="https://www.npa.go.jp/bureau/cyber/countermeasures/bec.html">手元の名刺などの番号に電話する</a>。この行は<a href="#small">エクセルで作れます</a></td></tr>
+<tr><th>払ってよいか</th><td><span class="t h">人</span></td><td>大</td><td>無い（計算では決まらない）</td><td><b class="c all">毎回止める</b><br>決める人と、払う操作をする人を分ける</td></tr>
 </tbody></table></div>
-<p><b>人に残るのは。</b>毎回止まるのは最後の2つです。人は、照らし合わせの済んだ1枚を見て「届いたか」「払ってよいか」を決めるだけ。打ち込みと照合の手間が減ります。納品の記録を残し始めれば、「届いたか」も怪しい物だけになります。</p>
+<details><summary>残りの3つの問い（書類の種類・合計・二重の請求）</summary>
+<div class="tw" tabindex="0" role="region" aria-label="例1の残りの3つの問い">
+<table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>怪しいと分かる印</th><th>どこで止めるか</th></tr></thead><tbody>
+<tr><th>これは請求書か、見積書か</th><td><span class="t a">AI</span></td><td>小</td><td>支払期限の欄が無い</td><td><b class="c ok">任せる</b><br>メモを付けて進める</td></tr>
+<tr><th>合計はいくらか</th><td><span class="t a">AI</span>が読み、<wbr><span class="t m">機械</span>が足す</td><td>大</td><td>読んだ合計と、明細を足した額が違う</td><td><b class="c sus">はじめは<wbr>毎回止める</b><br>何円の差まで許すかを、先に決める（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">消費税の端数の扱い</a>で差が出ることがある）</td></tr>
+<tr><th>同じ請求を、もう払っていないか</th><td><span class="t m">機械</span></td><td>大</td><td>払った記録に、同じ取引先で、請求書の番号か金額が同じ物がある</td><td><b class="c sus">はじめは<wbr>毎回止める</b><br>同じ請求の出し直しか、別の請求かを、相手に聞く</td></tr>
+</tbody></table></div></details>
+<p><b>人に残るのは。</b>見逃しが少ないと分かれば、毎回止まるのは「払ってよいか」だけです。人は、照らし合わせの済んだ1枚を見て決めます。はじめは全部見るので、手間はすぐには減りません。</p>
 
 <h2 id="small">止める機械は、<wbr>エクセルの式<wbr>1つから</h2>
-<p>「必ず止める機械」を、いきなり作り込む必要はありません。エクセルの式を書ける社員が1人いれば作れる、<b>振込先の照合</b>が一番小さい例です。</p>
+<p>「必ず止める機械」は、小さく始められます。エクセルの式を書ける社員が1人いれば作れる、<b>振込先の照合</b>が一番小さい例です。請求書の口座番号はAIが読んで写し、式が照らします。</p>
 <figure>
 <div class="xs">
-<div><p class="tab">シート「前回」<small>確かめて払った振込先</small></p>
-<table class="xl"><thead><tr><td></td><th>A</th><th>B</th></tr></thead><tbody>
-<tr><td>1</td><th>取引先</th><th>振込先</th></tr>
-<tr><td>2</td><td>青葉商店</td><td>A銀行 本店 普通 0012345</td></tr>
-<tr><td>3</td><td>緑運送</td><td>B銀行 東支店 普通 0067890</td></tr></tbody></table></div>
+<div><p class="tab">シート「前回」<small>確かめた振込先</small></p>
+<table class="xl"><thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+<tr><td>1</td><th>取引先<wbr>コード</th><th>口座番号</th><th>会社・<wbr>銀行など</th><th>確かめた<wbr>記録</th></tr>
+<tr><td>2</td><td>101</td><td>0012345</td><td>青葉商店<br>A銀行本店</td><td>6/3 先方の林さん、確認 佐藤</td></tr>
+<tr><td>3</td><td>102</td><td>0067890</td><td>緑運送<br>B銀行東支店</td><td>6/5 先方の森さん、確認 佐藤</td></tr></tbody></table></div>
 <span class="ar" aria-hidden="true"></span>
-<div><p class="tab">シート「今回」<small>請求書から写した振込先</small></p>
-<table class="xl"><thead><tr><td></td><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
-<tr><td>1</td><th>取引先</th><th>振込先</th><th>判定</th></tr>
-<tr><td>2</td><td>青葉商店</td><td>A銀行 本店 普通 0012345</td><td>同じ</td></tr>
-<tr><td>3</td><td>緑運送</td><td>C銀行 西支店 普通 0099999</td><td class="ng"><b>止まる</b><small>前回と違う</small></td></tr>
-<tr><td>4</td><td>白川工業</td><td>A銀行 南支店 普通 0055555</td><td class="ng"><b>止まる</b><small>初めて</small></td></tr></tbody></table></div>
+<div><p class="tab">シート「今回」<small>AIが請求書から写す</small></p>
+<table class="xl"><thead><tr><td></td><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+<tr><td>1</td><th>取引先<wbr>コード</th><th>口座番号</th><th>判定</th><th>会社</th></tr>
+<tr><td>2</td><td>101</td><td>0012345</td><td>同じ</td><td class="nw">青葉商店</td></tr>
+<tr><td>3</td><td>102</td><td>0099999</td><td class="ng"><b>止まる</b><small class="nw">前回と違う</small></td><td class="nw">緑運送</td></tr>
+<tr><td>4</td><td></td><td>0055555</td><td class="ng"><b>止まる</b><small>初めて</small></td><td class="nw">白川工業</td></tr></tbody></table></div>
 </div>
 <p class="note">名前と番号は架空です。「前回と違う」「初めて」は説明で、実際のマスに出るのは「止まる」だけです。</p>
 </figure>
 <p class="fl0"><b>「今回」のC2に入れて、下の行へ写す式</b></p>
 <pre class="fx" tabindex="0"><code>=IFERROR(<wbr>IF(<wbr>AND(B2&lt;&gt;"",<wbr>EXACT(B2,<wbr>VLOOKUP(A2,<wbr>前回!A:B,<wbr>2,<wbr>FALSE))),<wbr>"同じ",<wbr>"止まる"),<wbr>"止まる")</code></pre>
 <ul>
-<li><b>「同じ」と出るのは、</b>取引先が「前回」にあって、振込先が1文字も違わないときだけです。初めての相手も、書き忘れも、空白が1つ混ざっただけでも「止まる」と出ます。</li>
-<li><b>「前回」は1社1行。</b>銀行から口座番号と名義まで、B列の1マスに、いつも同じ書き方で続けて書きます。</li>
+<li><b>「同じ」と出るのは、</b>コードが「前回」にあって、口座番号が1文字も違わないときだけです。初めての相手も、書き忘れも「止まる」と出ます。</li>
+<li><b>振り込むのは、「前回」に載った口座だけ。</b>「今回」の番号は、照らすためだけに使います。</li>
 </ul>
+<details><summary>表を作るときの4つのこつ</summary>
+<ul class="pt">
+<li><b>照らすのは番号だけ。</b>銀行名や名義まで照らすと、「（株）」や空白の書き方の違いで止まり続けます。</li>
+<li><b>コードは、自社で相手ごとに付ける番号です。</b>同じ名前の会社も分けられます。口座が2つある相手は、101Aと101Bのように、口座ごとに分けます。</li>
+<li><b>A列とB列は、書く前に書式を「文字列」にします。</b>そうしないと、口座番号の先頭の0が消えます。</li>
+<li><b>AIに渡すのは、コードと会社名の一覧だけにします。</b>「前回」の口座番号も見せると、読めない字をそれに合わせて書くおそれがあります。</li>
+</ul></details>
 <div class="stop"><header><svg class="oc" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1H28L39 12V28L28 39H12L1 28V12Z"/><text x="20" y="27">止</text></svg><span>式だけでは、支払いは止まらない</span></header>
-<p>エクセルは、文字で知らせるだけです。だから、式のほかに2つ要ります。</p>
+<p>エクセルは、文字で知らせるだけです。だから、式のほかに3つ要ります。</p>
 <ol>
 <li><b>決めごと</b>：「止まる」か空欄が1行でも残っていたら、払わない。</li>
-<li><b>担当1人</b>：請求書に載った番号ではなく、手元の名刺などの番号に電話して確かめる。よければ「前回」を書き直す。</li>
+<li><b>担当1人</b>：請求書に載った番号ではなく、手元の名刺などの番号に電話して確かめる。</li>
+<li><b>「前回」を書き直すのは、別の人</b>：確かめた日・相手・確かめた人の記録を見てから直す。誤った口座が一度入ると、次からずっと「同じ」と出るためです。</li>
 </ol></div>
-<p>人の決めごとでは心もとなくなったら、別の人が承認するまで払えない設定があるかを、いまの会計ソフトや銀行に聞きます。無ければ、下の<a href="#fill">記入欄</a>で書いた表を、作れる人に渡します。</p>
+<p>はじめの締め1回分は、「同じ」の行も人が請求書と見比べます。見逃しが少なければ、次からは止まった行だけ見ます。人の決めごとでは心もとなくなったら、別の人が承認するまで払えない設定があるかを、いまの会計ソフトや銀行に聞きます。無ければ、下の<a href="#fill">記入欄</a>で書いた表を、作れる人に渡します。</p>
 
 <h2 id="ex2">例2　通販の<span class="nw">問い合わせに</span><wbr>返事をする</h2>
 <details><summary>4つの問いに割った表を開く</summary>
 <div class="tw" tabindex="0" role="region" aria-labelledby="ex2">
 <table class="j"><thead><tr><th>小さな問い</th><th>担当</th><th>困る度合い</th><th>怪しいと分かる印</th><th>どこで止めるか</th></tr></thead><tbody>
-<tr><th>店の決まりに答えがあるか</th><td><span class="t a">AI</span></td><td>大</td><td>根拠の行が、決まりの中に見つからない</td><td><b class="c sus">怪しい物だけ<wbr>止める</b><br>答えを作らせず、人へ</td></tr>
+<tr><th>店の決まりに答えがあるか</th><td><span class="t a">AI</span></td><td>大</td><td>根拠の行が、決まりの中に見つからない</td><td><b class="c sus">はじめは<wbr>毎回止める</b><br>見つからなければ、答えを作らせず、人へ</td></tr>
 <tr><th>言葉づかいは自然か</th><td><span class="t a">AI</span></td><td>小</td><td>無い</td><td><b class="c smp">抜き取って<wbr>見る</b><br>週に何通か、人が読む</td></tr>
 <tr><th>怒っている人か</th><td><span class="t h">人</span></td><td>大</td><td>無い（丁寧な文だと、怒りが表に出ない）</td><td><b class="c all">毎回止める</b><br>人が読む</td></tr>
 <tr><th>期限を過ぎた返品を受けるか</th><td><span class="t h">人</span></td><td>大</td><td>無い（決まりの外の頼み）</td><td><b class="c all">毎回止める</b><br>理由を書き残し、次からの決まりにする</td></tr>
 </tbody></table></div></details>
-<p><b>人に残るのは。</b>丁寧な文だと怒りが表に出ず、「怒っている人か」には印がありません。だからはじめは人が全部の文を読みます。減るのは、決まりを探して下書きする手間です。慣れたら「荷物の場所を聞く文だけは止めない」と、種類ごとにゆるめます。</p>
+<p><b>人に残るのは。</b>丁寧な文だと怒りが表に出ないので、はじめは人が全部の文を読みます。減るのは、決まりを探して下書きする手間です。慣れたら「荷物の場所を聞く文は止めない」と、種類ごとにゆるめます。</p>
 
 <h2 id="plan">例3　図面から<wbr>間取り図を描く</h2>
 <details><summary>止まる所の3つの例を、図で見る</summary>
@@ -405,29 +399,32 @@ table:not(.xl){font-size:16px}
 <li>寸法の数字の読み落としは、上の40か所とは別に55個。印は1つも付きませんでした。</li>
 <li>文字の混んだ1枚を5回読ませ、多数決を取っても、間違いは減りませんでした。</li>
 </ul>
-<p>なので間取り図では、印の無い所も、人が元の図面と見比べる必要があります。印の付いた所だけ見れば済む段階には、まだ来ていません。</p>
-<p class="note">条件：図面を読んだのも、正解を作ったのも、同じ種類のAIです。正解が合っているかを、人は確かめていません。同じ勘違いを両方がしていれば、間違いに数えられていません。自分たちで描いた易しい図面5枚（延べ22回）は別に数え、間違い6か所のうち印が付いたのは4か所、正しい所の印は1回に約1.5個でした。</p>
+<p>だから「大」の所は、はじめは全部見ます。間取り図は、印の所だけ見れば済む段階には、まだ来ていません。</p>
+<p class="note">条件：図面を読んだのも、正解を作ったのも、同じ種類のAIです。正解が合っているかを、人は確かめていません。</p>
+<details><summary>数え方の続きと、易しい図面の結果</summary>
+<p class="note">同じ勘違いを両方がしていれば、間違いに数えられていません。自分たちで描いた易しい図面5枚（延べ22回）は別に数え、間違い6か所のうち印が付いたのは4か所、正しい所の印は1回に約1.5個でした。</p></details>
 
-<h2 id="shape">よくある形と、<wbr>あるべき形</h2>
-<p>「よくある形」は、調査の結果ではなく、僕の印象です。</p>
+<h2 id="shape">よくある形と、<wbr>僕がよいと思う形</h2>
+<details><summary>3つの違いを並べた表を開く</summary>
+<p>「よくある形」は、調べた結果でなく、僕の印象です。</p>
 <div class="tw" tabindex="0" role="region" aria-labelledby="shape">
-<table class="v"><thead><tr><th>何の話か</th><th>よくある形</th><th>あるべき形</th></tr></thead><tbody>
+<table class="v"><thead><tr><th>何の話か</th><th>よくある形</th><th>僕がよいと思う形</th></tr></thead><tbody>
 <tr><th>うまくいかないとき</th><td>指示文を磨き続ける</td><td>抜けている「立ち止まる」を足す</td></tr>
 <tr><th>作る順番</th><td>AIに作らせてから、確認を足す</td><td>止める所を決めてから、AIに作らせる</td></tr>
-<tr><th>人の役目</th><td>AIの答えを全部見張る</td><td>止まった所を見て、決める</td></tr>
-</tbody></table></div>
+<tr><th>人の役目</th><td>AIの答えを、いつまでも全部見張る</td><td>はじめは全部見て、見逃しが少ない所から、止まった物だけにする</td></tr>
+</tbody></table></div></details>
 
 <h2 id="steps">進め方の<wbr>8つの手順</h2>
 <figure>
 <ol class="st8">
 <li><b>無くせないか考える</b>元のデータをもらえれば、読み取る作業ごと消えます。</li>
-<li><b>いまの間違いを数える</b>1週間だけ、直した件数とかかった時間を、紙に付けます。</li>
+<li><b>いまの間違いを数える</b>締めを1回分、直した件数とかかった時間を、紙に付けます。</li>
 <li><b>小さな問いに割る</b>「何を見て、そう決めましたか」と本人に聞きます。</li>
-<li><b>担当を仮に置く</b>書類を読み取るのはAI。読んだ物を足す・照らすのは機械。決めることと、書いていないことは人。</li>
+<li><b>担当を仮に置く</b>書類を読み取るのはAI。読んだ物を足す・照らすのは機械。決めることと、書いていないことは人。<b>渡す前に</b>、請求書や口座を外のAIに渡してよいかを、AIの利用条件と自社の決まりで確かめます。</li>
 <li><b>怪しいと分かる印を探す</b>前回の記録、足し算、2回の読み取り。何と違えば怪しいかを書きます。</li>
-<li class="gate"><b>止める所と、決める人を選ぶ</b>決める人の名前を1人書きます。本番でAIを使うのは、ここが済んでから。</li>
-<li><b>同じ物差しで比べる</b>「作る＋見つける＋直す手間＋見逃した損」の合計を、人だけの頃と比べます。まず数件からで構いません。</li>
-<li><b>止める所を動かす</b>止まりすぎる所はゆるめ、見逃した所には印を足します。</li>
+<li class="gate"><b>止める所と、決める人を選ぶ</b>困る度合いが大きい所は、まず全部止めます。決める人の名前を1人書き、払う操作は別の人に。本番でAIを使うのは、ここが済んでから。</li>
+<li><b>見逃しを数えて、比べる</b>締めを1回分、印が無いのに間違っていた数を数えます。「作る＋見つける＋直す手間＋見逃した損」の合計も、人だけの頃と比べます。</li>
+<li><b>止める所を動かす</b>見逃しが少ない所は、怪しい物だけに減らします。見逃した所には印を足し、また数えます。</li>
 </ol>
 <figcaption>月に数件しかない仕事や、良し悪しが人によって割れる仕事は、人が続ける方がよいと思います。</figcaption>
 </figure>
@@ -435,11 +432,12 @@ table:not(.xl){font-size:16px}
 <h2 id="fill">自分の仕事で試す<wbr>記入欄</h2>
 <p>作業を1つ選び、小さな問いを3つ書いてみてください。書いた内容はどこにも送られず、ページを閉じると消えます。</p>
 <div class="smp0"><p><b>書き方の見本</b>　作業：FAXの注文を受ける／決める人：受注の担当</p>
-<dl><div><dt>小さな問い</dt><dd>注文の数はいくつか</dd></div><div><dt>答える役</dt><dd>AI</dd></div><div><dt>困る度合い</dt><dd>大</dd></div><div><dt>怪しい印</dt><dd>ある：いつもの2倍</dd></div></dl>
-<p><b>→ 怪しい物だけ止める</b></p></div>
+<dl><div><dt>小さな問い</dt><dd>品番・数・単位は合っているか</dd></div><div><dt>答える役</dt><dd>人（注文した人）</dd></div><div><dt>困る度合い</dt><dd>大</dd></div><div><dt>怪しい印</dt><dd>無い</dd></div></dl>
+<p><b>→ 毎回止める</b>　AIが読んだ品番・数・単位を注文した人へ返し、返事をもらってから出荷する。</p>
+<p class="note">「いつもの2倍なら怪しい」だけを印にすると、ケースとバラの取り違えや、品番違いは素通りします。</p></div>
 <ul>
 <li><b>困る度合い</b>：お金・品物・約束が外へ出て戻せないなら大。後で直せば済むなら小。</li>
-<li><b>どこで止めるか</b>は、困る度合いと印の有り無しで決まります。誰が答えても間違えることはあるので、答える役を変えても結果は同じです。</li>
+<li>困る度合いと印を選ぶと、<b>どこで止めるか</b>が出ます。答える役では変わりません。</li>
 </ul>
 <noscript><p>この欄は、いまの設定では動きません。上の見本をまねて、紙に書いてください。</p></noscript>
 <form class="fm js" id="form" autocomplete="off">
@@ -459,7 +457,7 @@ table:not(.xl){font-size:16px}
 <button type="button" id="copy">書いた表をコピーする</button>
 <p class="note" id="msg" role="status">エクセルやスプレッドシートに貼り付けられます。書きかけの問いは入りません。</p>
 </div>
-<p>「毎回止める」が並んだら、AIを探すより先に、記録を残して印を増やす方が早いかもしれません。書いた表は、ソフトやAIを誰かに頼むときの説明書にもなります。</p>
+<p>「毎回止める」が並んだら、先に記録を残して、印を増やす方が早いかもしれません。書いた表は、ソフトやAIを頼むときの説明書にもなります。</p>
 
 <h2 id="same">世の中の<wbr>同じ考え</h2>
 <details><summary>名前の付いた6つの考え方と、重なる所・違う所を並べた表を開く</summary>
@@ -470,7 +468,7 @@ table:not(.xl){font-size:16px}
 <tr><th><a href="https://biz.moneyforward.com/work-efficiency/basic/29793/">業務の棚卸し</a>と<a href="https://asana.com/ja/resources/what-is-ecrs">改善の4原則</a></th><td>仕事を書き出し、まず無くすことを考える</td><td>書き出すのは作業まで。ここでは、その中の小さな問いまで割る</td></tr>
 <tr><th>ものづくりの<a href="https://ibm.com/think/topics/fmea">故障の洗い出し（FMEA）</a></th><td>困る度合いと気づきやすさで、手を打つ所を決める</td><td>従来のやり方は、起きやすさも入れて点数を掛け合わせる。ここでは大と小だけ</td></tr>
 <tr><th><a href="https://doi.org/10.1109/3468.844354">自動化の度合いの分け方</a>（2000年の論文）</th><td>全部か無しかでなく、部分ごとに任せ方を決める</td><td>あちらは「集める・読み解く・決める・動かす」の4つに分ける</td></tr>
-<tr><th><a href="https://doi.org/10.21203/rs.3.rs-11312211/v1">判定を機械・AI・人に割り振る研究</a>（2026年10月・専門家の点検前）</th><td>訓練用に作った場面の試験で、事実を確かめる判定の正しさは、AIに丸ごと任せると67.2%、割り振ると89.6%</td><td>会社の仕事で確かめたものではない。割り振った側には、台本どおりに答える人の役も入っている</td></tr>
+<tr><th><a href="https://doi.org/10.21203/rs.3.rs-11312211/v1">判定を機械・AI・人に割り振る研究</a>（豪ディーキン大学・2026年10月・専門家の点検前）</th><td>訓練用に作った場面の試験で、事実を確かめる判定の正しさは、AIに丸ごと任せると67.2%、割り振ると89.6%</td><td>会社の仕事で確かめたものではない。割り振った側には、台本どおりに答える人の役も入っている</td></tr>
 <tr><th>国の<a href="https://www.soumu.go.jp/main_content/001099163.pdf">AI事業者ガイドライン</a>（2026年3月）</th><td>人がAIを信じすぎる危険に、対策を求めている</td><td>あちらの例は、訓練や、承認する人が自分で理由を考えること。ここでは、止まる所を先に決める</td></tr>
 </tbody></table></div></details>
 </main>
@@ -484,10 +482,10 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 // スマホ幅では display を変えるので、読み上げが表として読めるように役割を付け直す
 const R={TABLE:'table',THEAD:'rowgroup',TBODY:'rowgroup',TR:'row',TD:'cell'};
 document.querySelectorAll('table,thead,tbody,tr,td,th').forEach(e=>e.setAttribute('role',R[e.tagName]||(e.closest('thead')?'columnheader':'rowheader')));
-const where=v=>!v.g||!v.h?'':v.g=='大'?(v.h=='ある'?'怪しい物だけ止める':'毎回止める'):(v.h=='ある'?'任せる':'抜き取って見る');
+const where=v=>!v.g||!v.h?'':v.g=='大'?(v.h=='ある'?'はじめは毎回止める（見逃しが少ないと分かったら、怪しい物だけ）':'毎回止める'):(v.h=='ある'?'任せる':'抜き取って見る');
 const val=f=>Object.fromEntries([...f.querySelectorAll('[data-k]')].map(e=>[e.dataset.k,e.value.trim()]));
 const sets=()=>[...$('rows').children];
-const show=()=>sets().forEach(f=>{const v=val(f),r=where(v),o=f.querySelector('output');f.querySelector('.w4').hidden=v.h!='ある';o.textContent=r?'→ '+r:'困る度合いと印を選ぶと出ます';o.style.fontWeight=r?700:400});
+const show=()=>sets().forEach(f=>{const v=val(f),r=where(v),o=f.querySelector('output');f.querySelector('.w4').hidden=v.h!='ある';o.textContent=r&&'→ '+r});
 const add=()=>{$('rows').append($('tpl').content.cloneNode(true));const f=$('rows').lastElementChild;f.querySelector('legend').textContent='問い'+sets().length;show();return f};
 for(let i=0;i<3;i++)add();
 $('add').addEventListener('click',()=>add().querySelector('input').focus());
