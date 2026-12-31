@@ -647,19 +647,43 @@ function dedupe(p) { const q = p.filter((a, i) => { const b = p[(i + 1) % p.leng
 const COLOR = [[/LDK|DK|リビング|ダイニング|キッチン|居間|食堂|台所/, '#fdf0d5'], [/和室|畳/, '#e6efcf'], [/洋室|寝室|子供|書斎|部屋/, '#f8e3cf'], [/浴|洗面|トイレ|便所|脱衣|WC|UB/i, '#dcecf5'], [/玄関|土間|ポーチ/, '#e3e1dc'], [/CL|収納|押入|物入|納戸|WIC|SCL|SIC|クロ|パントリー|物置|床の間|PS|MB/i, '#eeeae3']];
 const colorOf = n => (COLOR.find(c => c[0].test(n || '')) || [0, '#f7f4ee'])[1];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* ---- 描き方（会社ごとの決まり）。style = {"2"〜"5": 紙の答え A|B, names:{読んだ収納の名前: 描く名前}, pick:{shaft|curtain|fridge: 人が指した物の id}}（core/style.py が確かめた値）。
+   部品ごとの見せ方と、変えた数 did を返す。描く所は style を見ず、この結果だけを見る。読みに無いこと（折れ戸がカーテンか等）は、人が指した物だけ変える。style が無ければ、どれも空 ---- */
+const SHAFT = /^(PS|パイプスペース|パイプシャフト)$/i, DOMA = /^(玄関|土間|玄関土間|エントランス)$/, HALF = /玄関|土間|エントランス/, plain = n => (n || '').normalize('NFKC').replace(/[.・\s]/g, '');
+function look(plan, style) {
+  const s = style || {}, L = { word: {}, cross: {}, bare: {}, fridge: {}, step: {}, tile: {}, did: { 2: 0, 3: 0, 4: 0, 5: 0, names: 0 } }, picked = (k, o) => ((s.pick || {})[k] || []).includes(o.id), put = (k, part, id, v) => { L[part][id] = v; L.did[k]++; };
+  for (const r of plan.rooms) { const n = plain(r.name), to = (s.names || {})[n], shaft = SHAFT.test(n) || !n && picked('shaft', r);
+    if (to && to !== r.name) put('names', 'word', r.id, to); else if (shaft && s[2] === 'A' && r.name !== 'PS') put(2, 'word', r.id, 'PS'); else if (shaft && s[2] === 'B' && r.polygon.length === 4) put(2, 'cross', r.id, true); }
+  for (const d of plan.doors) if (s[3] === 'B' && d.kind === 'folding' && picked('curtain', d)) put(3, 'bare', d.id, true);
+  for (const f of plan.fixtures) if (s[4] && f.type === 'other' && picked('fridge', f)) put(4, 'fridge', f.id, s[4]);
+  if (s[5]) for (const { id, doma } of steps(plan)) { put(5, 'step', id, true); if (s[5] === 'B') L.tile[doma] = true; }
+  return L; }
+/* 玄関の段差。読みでは「扉の無い開口」なので、外へ出る戸のある玄関（名前が反対側に付くこともある）と、ほかへも行ける所の境だけを段差とみなす。言い切れない所は入れない */
+function steps(plan) {
+  const ws = walls(plan), on = plan.doors.map(d => ({ d, r: (wallOf(ws, d) || { rooms: [] }).rooms })), name = id => plain(plan.rooms.find(r => r.id === id).name), out = id => on.some(o => o.r.includes(id) && o.r.includes(null));
+  const doma = (a, b) => out(a) && !out(b) && (DOMA.test(name(a)) || !name(a) && HALF.test(name(b))), through = (id, from) => on.some(o => o.r.includes(id) && !o.r.includes(from));
+  return on.filter(o => o.d.kind === 'opening' && o.r[0] && o.r[1]).flatMap(({ d, r: [a, b] }) => doma(a, b) && through(b, a) ? [{ id: d.id, doma: a }] : doma(b, a) && through(a, b) ? [{ id: d.id, doma: b }] : []); }
+/* 部屋 r の床の目地（300mm 角）。字の箱 box の所は引かない */
+function tileSvg(r, box) {
+  const b = bbox(r.polygon), P = r.polygon, S = []; for (const o of ['v', 'h']) { const k = o === 'v' ? 0 : 1, t = 1 - k;
+    for (let c = b[k] + 300; c < b[k + 2] - 60; c += 300) { const cut = P.flatMap((p, i) => { const q = P[(i + 1) % P.length]; return (p[k] > c) !== (q[k] > c) ? [p[t]] : []; }).sort((x, y) => x - y);
+      for (let i = 0; i + 1 < cut.length; i += 2) { const gap = c > box[k] - 40 && c < box[k + 2] + 40 ? [box[t] - 40, box[t + 2] + 40] : [cut[i + 1], cut[i + 1]]; for (const [u, v] of [[cut[i], Math.min(cut[i + 1], gap[0])], [Math.max(cut[i], gap[1]), cut[i + 1]]]) if (v - u > 1) S.push(`M${pt(o, c, u).join(' ')}L${pt(o, c, v).join(' ')}`); } } }
+  return `<path data-id="${r.id}" class="tile" d="${S.join('')}" fill="none" stroke="#6f6a61" stroke-width="12"/>`; }
+const crossSvg = r => { const [x0, y0, x1, y1] = bbox(r.polygon).map((v, i) => v + (i < 2 ? 55 : -55)); return `<path data-id="${r.id}" class="cross" d="M${x0} ${y0}L${x1} ${y1}M${x1} ${y0}L${x0} ${y1}" fill="none" stroke="#2b2926" stroke-width="22"/>`; };
+function fridgeSvg(f) { const [x0, y0, x1, y1] = bbox(f.polygon), fs = Math.min(220, (x1 - x0) * .5, (y1 - y0) * .5); return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" stroke="#2b2926" stroke-width="22" stroke-dasharray="80 50"/><text x="${(x0 + x1) / 2}" y="${(y0 + y1) / 2 + fs * .36}" text-anchor="middle" font-size="${fs}" font-family="'Yu Gothic','Meiryo',sans-serif" fill="#2b2926" fill-opacity="1" stroke="none">冷</text>`; }
 /* 開き戸の扉と弧の形。戸先の円の中心 H・開いた扉の先 T・閉まる端 O */
 function leaf(d) { const s = span(d), k = s.o === 'v' ? 0 : 1, L = s.b - s.a, h = d[d.hinge || 'p1'][1 - k], o = d[d.hinge === 'p2' ? 'p1' : 'p2'][1 - k], sg = Math.sign(d.swing[k] - s.c) || 1; return { L, H: pt(s.o, s.c, h), T: pt(s.o, s.c + sg * L, h), O: pt(s.o, s.c, o) }; }
 const swingBox = d => { const { H, T, O } = leaf(d); return bbox([H, T, O]); };
 const jo = r => area(r.polygon) / 1e6 / 1.62;
 // 見せる帖数は切り捨てる。四捨五入すると、1帖を1.62㎡以上で数える表示の決まりより大きく書くことがある
 const joText = v => (Math.floor(v * 10 + 1e-6) / 10).toFixed(1);
-function doorSvg(d) {
+function doorSvg(d, step) {
   const s = span(d), L = s.b - s.a, P = (t, n) => pt(s.o, s.c + n, t).map(v => v.toFixed(0)).join(' '), ln = (a, b, w) => `<path d="M${P(...a)}L${P(...b)}" stroke-width="${w}"/>`; const m = (s.a + s.b) / 2;
   if (d.kind === 'hinged' && d.swing) { const { H, T, O } = leaf(d), cr = (T[0] - H[0]) * (O[1] - H[1]) - (T[1] - H[1]) * (O[0] - H[0]);
     return `<path d="M${H}L${T}" stroke-width="34"/><path d="M${T}A${L} ${L} 0 0 ${cr > 0 ? 1 : 0} ${O}" stroke-width="14"/>`; }
   if (d.kind === 'sliding') { const jamb = t => ln([t, -95], [t, 95], 20), [p, q] = L > 1150 ? [m + 40, m - 40] : [s.a + L * .62, s.a + L * .38]; return jamb(s.a) + jamb(s.b) + ln([s.a, 34], [p, 34], 42) + ln([q, -34], [s.b, -34], 42); }   // 壁の線と見まちがえないよう、2枚に見せて両端を区切る
   if (d.kind === 'folding') { const n = L > 1000 ? 4 : 2; let q = 'M' + P(s.a, 0); for (let i = 1; i <= n; i++) q += 'L' + P(s.a + L * i / n, i % 2 ? L / n * .45 : 0); return `<path d="${q}" stroke-width="26"/>`; }
-  return `<path d="M${P(s.a, 0)}L${P(s.b, 0)}" stroke-width="10" stroke-dasharray="60 50"/>`; }
+  return step ? ln([s.a, 0], [s.b, 0], 24) : `<path d="M${P(s.a, 0)}L${P(s.b, 0)}" stroke-width="10" stroke-dasharray="60 50"/>`; }
 function winSvg(w) { const s = span(w), m = (s.a + s.b) / 2, P = (t, n) => pt(s.o, s.c + n, t).join(' '), l = (a, b, n, wd) => `<path d="M${P(a, n)}L${P(b, n)}" stroke-width="${wd}"/>`; return l(s.a, s.b, 80, 12) + l(s.a, s.b, -80, 12) + l(s.a, m + 40, 22, 26) + l(m - 40, s.b, -22, 26); }
 function fixSvg(f) { const [x0, y0, x1, y1] = bbox(f.polygon), w = x1 - x0, h = y1 - y0, hz = w > h, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = (x, y, W, H, r) => `<rect x="${x}" y="${y}" width="${Math.max(1, W)}" height="${Math.max(1, H)}" rx="${r || 0}"/>`;
   if (f.type === 'toilet') return hz ? R(x0, y0, w * .3, h, 40) + `<ellipse cx="${x0 + w * .65}" cy="${cy}" rx="${w * .34}" ry="${h * .45}"/>` : R(x0, y0, w, h * .3, 40) + `<ellipse cx="${cx}" cy="${y0 + h * .65}" rx="${w * .45}" ry="${h * .34}"/>`;
@@ -703,12 +727,12 @@ function rowsOf(r, names, fs, actual, tight, calcText) {
   const add = (t, k) => rows.push({ t, fs: tight ? NAME_MIN : Math.max(NAME_MIN, Math.min(fs * k, wd * .85 / wide(t))), y: rows[rows.length - 1].y + (tight ? NAME_MIN * 1.45 : Math.max(fs * (k + .35), NAME_MIN * 1.25)) });
   if (r.size_text) for (const t of wide(r.size_text) * NAME_MIN > wd * .85 && breakName(r.size_text, 2) || [r.size_text]) add(t, .75); const own = calcText ? calcText(calc) : `（${calc}）`; if (big && !r.size_text && own) add(own, .75); if (big && r.size_text && actual) add(`（図では${calc}）`, .55);
   return { rows, w: Math.max(...rows.map(q => wide(q.t) * q.fs)), h: rows[rows.length - 1].y + fs * .2 }; }
-/* 部屋ごとの字 {id, x, rows, box}。opt.actual・opt.calc は rowsOf、opt.dims=寸法線も描く図なので、なるべく線も避ける */
+/* 部屋ごとの字 {id, x, rows, box}。opt.style=描き方。字を描かない部屋は、rows が空で、箱に大きさが無い。opt.actual・opt.calc は rowsOf、opt.dims=寸法線も描く図なので、なるべく線も避ける */
 function labels(plan, opt) {
-  opt = opt || {}; const all = blocks(plan, opt.dims), done = {}, hard = [];
+  opt = opt || {}; const L = look(plan, opt.style), all = blocks(plan, opt.dims), done = {}, hard = [];
   const settle = (r, c, x, y) => { done[r.id] = { id: r.id, x, rows: c.rows.map(q => ({ ...q, y: q.y + y - c.h / 2 })), box: [x - c.w / 2, y - c.h / 2, x + c.w / 2, y + c.h / 2] }; };
   for (const r of plan.rooms) {
-    const b = bbox(r.polygon), n = r.name || '（名前なし）', near = all.filter(k => apart(k.b, b) < 1), full = jo(r) > 3 ? 270 : 190, C = [], N = 24, mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, spots = [];
+    const b = bbox(r.polygon), n = L.word[r.id] || r.name || '（名前なし）', near = all.filter(k => apart(k.b, b) < 1), full = jo(r) > 3 ? 270 : 190, C = [], N = 24, mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, spots = [];
     for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) { const x = b[0] + (b[2] - b[0]) * i / N, y = b[1] + (b[3] - b[1]) * j / N; if (inside(r.polygon, x, y)) spots.push([x, y]); }
     if (!spots.length) spots.push([mx, my]);
     for (const k of [1, 2, 3]) { const names = breakName(n, k), v = k === 1 ? 1 : k === 2 && [...n].length > 3 && !/[ァ-ー]\n[ァ-ー]/.test((names || []).join('\n')) ? .8 : k === 2 ? .6 : .45; if (names) for (let fs = full; ; fs = Math.max(NAME_MIN, fs * .94)) { for (const tight of [false, true]) { const c = { ...rowsOf(r, names, fs, opt.actual, tight, opt.calc), fs, tight }; for (const over of [false, true]) C.push({ ...c, over, value: fs * v * (over ? .7 : 1) * (tight ? .85 : 1) }); } if (fs <= NAME_MIN) break; } }
@@ -719,17 +743,17 @@ function labels(plan, opt) {
   for (const { r, spots, C } of hard) {      // どこにも収まらない部屋は、広さの字を下限にして、隠す所がいちばん少ない所。隠す所が増えないかぎり名前は大きく
     const others = Object.values(done).map(l => ({ b: l.box, w: 5 })); let best = null; for (const c of C) for (const [x, y] of spots) { const q = [x - c.w / 2, y - c.h / 2, x + c.w / 2, y + c.h / 2], d = [...all, ...others].reduce((s, k) => s + k.w * covers(k, q), -60 * c.fs); if (!best || d < best[0]) best = [d, c, x, y]; }
     settle(r, ...best.slice(1)); }
-  return plan.rooms.map(r => done[r.id]); }
+  return plan.rooms.map(r => { const l = done[r.id], [a, b, c, d] = l.box, x = (a + c) / 2, y = (b + d) / 2; return L.cross[r.id] ? { ...l, rows: [], box: [x, y, x, y] } : l; }); }
 function svgBody(plan, opt) {
-  opt = opt || {}; const ws = walls(plan), S = [];
-  for (const r of plan.rooms) S.push(`<path data-id="${r.id}" class="room" d="M${r.polygon.map(p => p.join(' ')).join('L')}Z" fill="${colorOf(r.name)}"/>`);
-  S.push('<g fill="#fff" fill-opacity=".75" stroke="#8a8478" stroke-width="12">', ...plan.fixtures.map(f => `<g data-id="${f.id}" class="fix">${fixSvg(f)}</g>`), '</g>');
+  opt = opt || {}; const ws = walls(plan), S = [], L = look(plan, opt.style), names = opt.names || labels(plan, { style: opt.style });
+  for (const r of plan.rooms) S.push(`<path data-id="${r.id}" class="room" d="M${r.polygon.map(p => p.join(' ')).join('L')}Z" fill="${colorOf(r.name)}"/>`, ...(L.tile[r.id] ? [tileSvg(r, names.find(l => l.id === r.id).box)] : []), ...(L.cross[r.id] ? [crossSvg(r)] : []));
+  S.push('<g fill="#fff" fill-opacity=".75" stroke="#8a8478" stroke-width="12">', ...plan.fixtures.map(f => `<g data-id="${f.id}" class="fix">${!L.fridge[f.id] ? fixSvg(f) : L.fridge[f.id] === 'A' ? fridgeSvg(f) : ''}</g>`), '</g>');
   const T = T_WALL; S.push('<g class="walls" fill="#2b2926">');
   ws.forEach((w, i) => { const t = T(w), e = t; const [x, y, W, H] = w.o === 'v' ? [w.c - t, w.a - e, 2 * t, w.b - w.a + 2 * e] : [w.a - e, w.c - t, w.b - w.a + 2 * e, 2 * t]; S.push(`<rect class="wall" data-w="${i}" x="${x}" y="${y}" width="${W}" height="${H}"/>`); });
   S.push('</g>');
   for (const o of [...plan.doors, ...plan.windows]) { const w = wallOf(ws, o), s = span(o), t = (w ? T(w) : 90) + 4, win = o.id[0] === 'w'; const [x, y, W, H] = s.o === 'v' ? [s.c - t, s.a, 2 * t, s.b - s.a] : [s.a, s.c - t, s.b - s.a, 2 * t]; const rm = w && plan.rooms.find(r => r.id === (w.rooms[0] || w.rooms[1]));
-    S.push(`<g data-id="${o.id}" class="${win ? 'win' : 'door'}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${win ? '#fff' : rm ? colorOf(rm.name) : '#fff'}"/><g fill="none" stroke="#2b2926">${win ? winSvg(o) : doorSvg(o)}</g></g>`); }
-  for (const l of opt.names || labels(plan)) S.push(`<g class="label" data-id="${l.id}" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif">${l.rows.map(q => `<text x="${l.x}" y="${q.y}" font-size="${q.fs}"${q.bold ? ' font-weight="600"' : ''}>${esc(q.t)}</text>`).join('')}</g>`);
+    S.push(`<g data-id="${o.id}" class="${win ? 'win' : 'door'}"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${win ? '#fff' : rm ? colorOf(rm.name) : '#fff'}"/><g fill="none" stroke="#2b2926">${win ? winSvg(o) : L.bare[o.id] ? '' : doorSvg(o, L.step[o.id])}</g></g>`); }
+  for (const l of names) S.push(`<g class="label" data-id="${l.id}" text-anchor="middle" fill="#2b2926" font-family="'Yu Gothic','Meiryo',sans-serif">${l.rows.map(q => `<text x="${l.x}" y="${q.y}" font-size="${q.fs}"${q.bold ? ' font-weight="600"' : ''}>${esc(q.t)}</text>`).join('')}</g>`);
   if (plan.north) S.push(northSvg(plan));
   return S.join('\n'); }
 /* 方位の記号の中心。寸法も部屋も来ない、図の右上の隅の外 */
@@ -737,12 +761,12 @@ const NORTH_R = 300, northAt = plan => { const b = bbox(plan.rooms.flatMap(r => 
 function northSvg(plan) {
   const [cx, cy] = northAt(plan), t = plan.north.angle * Math.PI / 180, q = (a, b) => [cx + NORTH_R * (a * Math.sin(t) + b * Math.cos(t)), cy - NORTH_R * (a * Math.cos(t) - b * Math.sin(t))].map(v => v.toFixed(0)), n = q(1.38, 0);
   return `<g class="north" fill="none" stroke="#2b2926" stroke-width="22"><circle cx="${cx}" cy="${cy}" r="${NORTH_R * .72}"/><path d="M${q(-.9, 0)}L${q(.5, 0)}"/><path d="M${q(1, 0)}L${q(.3, .26)}L${q(.3, -.26)}Z" fill="#2b2926" stroke="none"/><text x="${n[0]}" y="${+n[1] + 78}" text-anchor="middle" font-size="220" font-weight="700" font-family="sans-serif" fill="#2b2926" stroke="#fff" stroke-width="40" paint-order="stroke">N</text></g>`; }
-/* 1枚の図。unchecked=人が確かめていない印の数。あれば図の下の隅に書く */
-function svg(plan, unchecked) {
+/* 1枚の図。unchecked=人が確かめていない印の数。あれば図の下の隅に書く。style=描き方 */
+function svg(plan, unchecked, style) {
   const b = bbox(plan.rooms.flatMap(r => r.polygon)), m = 1100, foot = unchecked ? 400 : 0, x = b[0] - m, y = b[1] - m, w = b[2] - b[0] + 2 * m, h = b[3] - b[1] + 2 * m + foot;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${(w / 10).toFixed(0)}"><rect x="${x}" y="${y}" width="100%" height="100%" fill="#fff"/>${svgBody(plan)}${unchecked ? `<text class="unchecked" x="${x + 200}" y="${y + h - 200}" font-size="300" font-weight="700" fill="#b71c1c" font-family="'Yu Gothic','Meiryo',sans-serif">未確認${unchecked}か所</text>` : ''}</svg>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${(w / 10).toFixed(0)}"><rect x="${x}" y="${y}" width="100%" height="100%" fill="#fff"/>${svgBody(plan, { style })}${unchecked ? `<text class="unchecked" x="${x + 200}" y="${y + h - 200}" font-size="300" font-weight="700" fill="#b71c1c" font-family="'Yu Gothic','Meiryo',sans-serif">未確認${unchecked}か所</text>` : ''}</svg>`; }
 
-const api = { E, clone, uniq, inside, area, bbox, mid, len, isV, span, pt, grid, walls, wallOf, cellsOf, comps, trace, ops, svg, svgBody, labels, leaf, swingBox, colorOf, jo, joText, newId, NORTH_R, northAt };
+const api = { E, clone, uniq, inside, area, bbox, mid, len, isV, span, pt, grid, walls, wallOf, cellsOf, comps, trace, ops, svg, svgBody, labels, look, leaf, swingBox, colorOf, jo, joText, newId, NORTH_R, northAt };
 if (typeof module !== 'undefined') module.exports = api; else root.Plan = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
