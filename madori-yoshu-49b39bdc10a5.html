@@ -696,13 +696,13 @@ function covers(k, q) {
   if (k.H) { const dx = [Math.abs(x0 - k.H[0]), Math.abs(x1 - k.H[0])], dy = [Math.abs(y0 - k.H[1]), Math.abs(y1 - k.H[1])]; if (Math.hypot(Math.min(...dx), Math.min(...dy)) > k.L + 10 || Math.hypot(Math.max(...dx), Math.max(...dy)) < k.L - 10) return 0; }
   return (x1 - x0) * (y1 - y0); }
 const apart = (b, q) => Math.hypot(Math.max(b[0] - q[2], q[0] - b[2], 0) * .6, Math.max(b[1] - q[3], q[1] - b[3], 0));
-/* 部屋の字の行。y は字のかたまりの上の端から。書いてある広さはそのまま出し、図から計算した広さは括弧に入れる。actual=書いてある広さにも、いまの図の広さを添える。tight=広さの字を読める下限まで小さくする */
-function rowsOf(r, names, fs, actual, tight) {
+/* 部屋の字の行。y は字のかたまりの上の端から。書いてある広さはそのまま出し、図から計算した広さは括弧に入れる。actual=書いてある広さにも、いまの図の広さを添える。tight=広さの字を読める下限まで小さくする。calcText=計算した広さの言い方（t→字。空なら出さない） */
+function rowsOf(r, names, fs, actual, tight, calcText) {
   const a = jo(r), wd = Math.min(bbox(r.polygon)[2] - bbox(r.polygon)[0], 5000), big = a > 3 && !/廊下|ホール|玄関|階段|バルコニー/.test(r.name), calc = `約${joText(a)}帖`, rows = names.map((t, i) => ({ t, fs, y: fs * (.9 + 1.12 * i), bold: true }));
   const add = (t, k) => rows.push({ t, fs: tight ? NAME_MIN : Math.max(NAME_MIN, Math.min(fs * k, wd * .85 / wide(t))), y: rows[rows.length - 1].y + (tight ? NAME_MIN * 1.45 : Math.max(fs * (k + .35), NAME_MIN * 1.25)) });
-  if (r.size_text) for (const t of wide(r.size_text) * NAME_MIN > wd * .85 && breakName(r.size_text, 2) || [r.size_text]) add(t, .75); if (big && !r.size_text) add(`（${calc}）`, .75); if (big && r.size_text && actual) add(`（図では${calc}）`, .55);
+  if (r.size_text) for (const t of wide(r.size_text) * NAME_MIN > wd * .85 && breakName(r.size_text, 2) || [r.size_text]) add(t, .75); const own = calcText ? calcText(calc) : `（${calc}）`; if (big && !r.size_text && own) add(own, .75); if (big && r.size_text && actual) add(`（図では${calc}）`, .55);
   return { rows, w: Math.max(...rows.map(q => wide(q.t) * q.fs)), h: rows[rows.length - 1].y + fs * .2 }; }
-/* 部屋ごとの字 {id, x, rows, box}。opt.actual は rowsOf、opt.dims=寸法線も描く図なので、なるべく線も避ける */
+/* 部屋ごとの字 {id, x, rows, box}。opt.actual・opt.calc は rowsOf、opt.dims=寸法線も描く図なので、なるべく線も避ける */
 function labels(plan, opt) {
   opt = opt || {}; const all = blocks(plan, opt.dims), done = {}, hard = [];
   const settle = (r, c, x, y) => { done[r.id] = { id: r.id, x, rows: c.rows.map(q => ({ ...q, y: q.y + y - c.h / 2 })), box: [x - c.w / 2, y - c.h / 2, x + c.w / 2, y + c.h / 2] }; };
@@ -710,7 +710,7 @@ function labels(plan, opt) {
     const b = bbox(r.polygon), n = r.name || '（名前なし）', near = all.filter(k => apart(k.b, b) < 1), full = jo(r) > 3 ? 270 : 190, C = [], N = 24, mx = (b[0] + b[2]) / 2, my = (b[1] + b[3]) / 2, spots = [];
     for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) { const x = b[0] + (b[2] - b[0]) * i / N, y = b[1] + (b[3] - b[1]) * j / N; if (inside(r.polygon, x, y)) spots.push([x, y]); }
     if (!spots.length) spots.push([mx, my]);
-    for (const k of [1, 2, 3]) { const names = breakName(n, k), v = k === 1 ? 1 : k === 2 && [...n].length > 3 && !/[ァ-ー]\n[ァ-ー]/.test((names || []).join('\n')) ? .8 : k === 2 ? .6 : .45; if (names) for (let fs = full; ; fs = Math.max(NAME_MIN, fs * .94)) { for (const tight of [false, true]) { const c = { ...rowsOf(r, names, fs, opt.actual, tight), fs, tight }; for (const over of [false, true]) C.push({ ...c, over, value: fs * v * (over ? .7 : 1) * (tight ? .85 : 1) }); } if (fs <= NAME_MIN) break; } }
+    for (const k of [1, 2, 3]) { const names = breakName(n, k), v = k === 1 ? 1 : k === 2 && [...n].length > 3 && !/[ァ-ー]\n[ァ-ー]/.test((names || []).join('\n')) ? .8 : k === 2 ? .6 : .45; if (names) for (let fs = full; ; fs = Math.max(NAME_MIN, fs * .94)) { for (const tight of [false, true]) { const c = { ...rowsOf(r, names, fs, opt.actual, tight, opt.calc), fs, tight }; for (const over of [false, true]) C.push({ ...c, over, value: fs * v * (over ? .7 : 1) * (tight ? .85 : 1) }); } if (fs <= NAME_MIN) break; } }
     const fit = C.sort((p, q) => q.value - p.value).some(c => {      // 良い順に、どこかへ掛からず置けた物で決める。置ける所が何か所もあれば、周りがいちばん空いた所
       let best = null; for (const [x, y] of spots) { const q = [x - c.w / 2 - 20, y - c.h / 2 - 20, x + c.w / 2 + 20, y + c.h / 2 + 20]; if (near.some(k => !(c.over && k.soft) && covers(k, q))) continue; const d = Math.min(...near.map(k => apart(k.b, q)), 400) - Math.hypot(x - mx, y - my) * .15; if (!best || d > best[0]) best = [d, x, y]; }
       if (best) settle(r, c, best[1], best[2]); return best; });
@@ -880,6 +880,10 @@ function describe(plan, id) {
   const o = opening(plan, id); if (!o) return id; const w = P.wallOf(P.walls(plan), o); return KIND[kindOf(plan, id)] + (w ? `（${between(plan, w)}）` : '（壁の上に無い）'); }
 function between(plan, w) { const s = P.walls(plan).find(q => q.o === w.o && Math.abs(q.c - w.c) < P.E && q.a < (w.a + w.b) / 2 + 1 && q.b > (w.a + w.b) / 2 - 1), n = id => { const r = plan.rooms.find(e => e.id === id); return r ? r.name || '名前なし' : '外'; }; return s ? `${n(s.rooms[0])}と${n(s.rooms[1])}の間` : ''; }
 
+/* 印が指す所の名前。部品があれば部品の名前、無ければ近くの壁か部屋で言う */
+function placeName(plan, ids, at) {
+  if (ids.length) return describe(plan, ids[0]) + (ids.length > 1 ? 'など' : ''); const w = nearestWall(P.walls(plan), ...at, 250), r = roomAt(plan, ...at); return w ? between(plan, w) : r ? describe(plan, r.id) : ''; }
+
 /* ---- 読み込んだ JSON を、画面に出せる plan かどうか確かめる ---- */
 function readPlan(o, base) {
   const num = v => typeof v === 'number' && isFinite(v), pt = p => Array.isArray(p) && p.length === 2 && p.every(num), idOk = e => e && typeof e.id === 'string' && /^[\w-]+$/.test(e.id), list = k => o[k] === undefined ? P.clone(base[k] || []) : o[k];
@@ -892,8 +896,10 @@ function readPlan(o, base) {
   if (!p.dims.every(d => num(d.value) && num(d.a) && num(d.b) && (d.axis === 'x' || d.axis === 'y'))) return no('寸法の形が読めません');
   if (p.north && !(p.north.id === 'north' && num(p.north.angle) && (p.north.at === undefined || pt(p.north.at))) || p.north !== undefined && typeof p.north !== 'object') return no('方位の形が読めません');
   if (!Array.isArray(p.meta.ok) || !p.meta.ok.every(k => typeof k === 'string' && k.split('|').length === 3)) delete p.meta.ok; return ok(swings(p)); }
+/* 「保存する」か AI が作ったファイル。id=いまの図面の名前 */
+const readSaved = (o, id, base) => o && o.drawing && o.drawing !== id ? no(`別の図面（${o.drawing}）のファイルです`) : readPlan(o && o.plan ? o.plan : o, base);
 
-root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, readPlan };
+root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, placeName, readPlan, readSaved };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 (function(){
