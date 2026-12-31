@@ -836,6 +836,21 @@ function moveWallUpTo(plan, w, nc) {         // 行ける所まで動かす。�
   let good = w.c, bad = nc, best = ok(plan, { same: true });
   while (Math.abs(bad - good) > 10) { const m = (good + bad) / 2, q = moveWall(plan, w, m); if (q.no) bad = m; else { good = m; best = q; } }
   return Object.assign({ c: Math.round(good), note: r.no + '。ここで止めました' }, best); }
+/* ---- 数字で動かす（dir=-1 が左・上、1 が右・下）。打った長さちょうどに動くか、どこまでなら入るかを言って断る。d=動いた長さ（mm） ---- */
+const MAX_SHIFT = 30000, mmText = v => Math.round(v).toLocaleString('en-US') + 'mm';
+const wayName = (x, dir) => x ? (dir < 0 ? '左' : '右') : (dir < 0 ? '上' : '下');
+const shiftLen = v => { v = Math.round(mmIn(v)); return !(v > 0) ? no('動かす長さは、0より大きい数字で入れてください（例 910）') : v > MAX_SHIFT ? no(`数字が大きすぎます。${mmText(MAX_SHIFT)}までで入れてください`) : { v }; };
+const upTo = (x, dir, max, more) => max > 0 ? `${wayName(x, dir)}へは最大${mmText(max)}です${more || ''}` : `${wayName(x, dir)}へは、これ以上動きません`;
+function shiftWall(plan, w, dir, v, tell) {  // tell(max)=断る文の後ろに足す言葉
+  const n = shiftLen(v); if (n.no) return n; const r = moveWall(plan, w, w.c + dir * n.v); if (!r.no) return Object.assign(r, { d: dir * n.v });
+  let good = 0, bad = n.v; while (bad - good > 1) { const m = (good + bad) >> 1; if (moveWall(plan, w, w.c + dir * m).no) bad = m; else good = m; }
+  return no(`そこには入りません。${upTo(w.o === 'v', dir, good, tell && tell(good))}。${r.no}`); }
+/* 壁 w の両隣の、いちばん近い平行な壁までの心々。c=隣の壁の位置・t=向かい合う所のまんなか */
+function gaps(plan, w) {
+  return [-1, 1].map(side => { const q = P.walls(plan).filter(q => q.o === w.o && (q.c - w.c) * side > P.E && Math.min(q.b, w.b) - Math.max(q.a, w.a) > P.E).sort((p, q) => (p.c - q.c) * side)[0]; return q && { side, way: wayName(w.o === 'v', side), mm: Math.abs(q.c - w.c), c: q.c, t: (Math.min(q.b, w.b) + Math.max(q.a, w.a)) / 2 }; }).filter(Boolean); }
+function setGap(plan, w, side, v) {          // 隣の壁までの距離を v にする。動くのは w のほう
+  const g = gaps(plan, w).find(g => g.side === side), n = Math.round(mmIn(v)); if (!g || !(n > 0)) return no('壁までの距離は、0より大きい数字で入れてください（例 1820）'); if (n === Math.round(g.mm)) return ok(plan, { same: true });
+  const far = n > g.mm, dir = far ? -side : side; return shiftWall(plan, w, dir, Math.abs(n - g.mm), m => `（${g.way}の壁まで${mmText(g.mm + (far ? m : -m))}）`); }
 function removeWall(plan, w) {
   const seg = P.walls(plan).find(q => q.o === w.o && Math.abs(q.c - w.c) < P.E && q.a < (w.a + w.b) / 2 && q.b > (w.a + w.b) / 2); if (!seg) return no('その壁は見つかりません');
   if (seg.outer) return no('外側の壁は消せません。部屋ごと消すときは、部屋を選んでください');
@@ -856,6 +871,9 @@ function place(plan, id, w, a, b) {          // 壁 w の a〜b へ置く。縦�
 function moveOpening(plan, id, w, t) {
   t = clamp(t, w.a + EDGE + 1, w.b - EDGE - 1); const s = P.span(opening(plan, id)), f = free(plan, w, t, id); if (!f) return no('そこには入りません。別のドアや窓があるか、壁が短すぎます');
   const L = Math.min(s.b - s.a, f.b - f.a), a = clamp(t - L / 2, f.a, f.b - L); return ok(place(plan, id, w, a, a + L)); }
+function shiftOpening(plan, id, dir, v) {    // 壁に沿って。となりのドア・窓は飛び越えない
+  const n = shiftLen(v); if (n.no) return n; const o = opening(plan, id), s = P.span(o), w = P.wallOf(P.walls(plan), o); if (!w) return no('壁の上に無いので、数字では動きません。引っぱって壁の上に置いてください');
+  const f = free(plan, w, (s.a + s.b) / 2, id), max = f ? Math.floor(Math.max(0, dir < 0 ? s.a - f.a : f.b - s.b)) : 0; return n.v > max ? no('そこには入りません。' + upTo(s.o === 'h', dir, max)) : s.b - s.a < MIN_OPEN ? no('幅が狭すぎて動かせません。先に幅を広げてください') : ok(place(plan, id, w, s.a + dir * n.v, s.b + dir * n.v), { d: dir * n.v }); }
 function resizeOpening(plan, id, end, t) {   // end='a'（左・上）か 'b'（右・下）
   const o = opening(plan, id), s = P.span(o), w = P.wallOf(P.walls(plan), o), f = w && free(plan, w, (s.a + s.b) / 2, id); let v = Math.round(t), note;
   if (f && (end === 'a' ? v < f.a : v > f.b)) { v = Math.round(end === 'a' ? f.a : f.b); note = '壁の端か、となりのドア・窓までです。ここで止めました'; }
@@ -944,7 +962,7 @@ function readPlan(o, base) {
 /* 「保存する」か AI が作ったファイル。id=いまの図面の名前 */
 const readSaved = (o, id, base) => o && o.drawing && o.drawing !== id ? no(`別の図面（${o.drawing}）のファイルです`) : readPlan(o && o.plan ? o.plan : o, base);
 
-root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, leafWay, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, placeName, readPlan, readSaved };
+root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, shiftWall, gaps, setGap, removeWall, addOpening, moveOpening, shiftOpening, resizeOpening, setKind, leafWay, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, placeName, readPlan, readSaved };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 (function(){
