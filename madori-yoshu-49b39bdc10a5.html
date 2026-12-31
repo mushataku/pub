@@ -631,11 +631,11 @@ const ops = {
     const p = clone(plan), o = { id: newId(p, what === 'window' ? 'w' : 'd'), p1: pt(w.o, w.c, a), p2: pt(w.o, w.c, b) };
     if (what === 'window') p.windows.push(o); else { Object.assign(o, { kind: kind || 'hinged', hinge: null, swing: null }); if (o.kind === 'hinged') { o.hinge = 'p1'; o.swing = pt(w.o, w.c + 400, (a + b) / 2); } p.doors.push(o); } return p; },
   setOpening(plan, id, c, a, b) { const p = clone(plan), o = [...p.doors, ...p.windows].find(e => e.id === id); if (b - a < 250) return null; const s = span(o), k = s.o === 'v' ? 0 : 1, f = o.p1[1 - k] <= o.p2[1 - k]; o.p1 = pt(s.o, c, f ? a : b); o.p2 = pt(s.o, c, f ? b : a); if (o.swing) { o.swing[k] += c - s.c; o.swing[1 - k] = (a + b) / 2; } return p; },
-  setKind(plan, id, kind) {                 // ドアの種類替え。window を選ぶと窓になる（逆も）
+  setKind(plan, id, kind, leaf) {           // ドアの種類替え。window を選ぶと窓になる（逆も）。leaf=開き戸にするときの開き方（leafWay の形）
     const p = clone(plan), i = p.doors.findIndex(e => e.id === id), j = p.windows.findIndex(e => e.id === id), o = i >= 0 ? p.doors[i] : p.windows[j];
     if (kind === 'window') { if (i < 0) return null; p.doors.splice(i, 1); p.windows.push({ id: newId(p, 'w'), p1: o.p1, p2: o.p2 }); return p; }
     if (j >= 0) { p.windows.splice(j, 1); o.id = newId(p, 'd'); p.doors.push(o); }
-    o.kind = kind; if (kind === 'hinged') { const s = span(o); o.hinge = o.hinge || 'p1'; o.swing = o.swing || pt(s.o, s.c + 400, (s.a + s.b) / 2); } else { o.hinge = null; o.swing = null; } return p; },
+    o.kind = kind; if (kind === 'hinged') { const s = span(o), q = leaf || { hinge: 'p1', off: 400, along: 0 }; o.hinge = o.hinge || q.hinge; o.swing = o.swing || pt(s.o, s.c + q.off, (s.a + s.b) / 2 + q.along); } else { o.hinge = null; o.swing = null; } return p; },
   flip(plan, id, what) { const p = clone(plan), o = p.doors.find(e => e.id === id); if (!o || o.kind !== 'hinged') return null; if (what === 'hinge') o.hinge = o.hinge === 'p1' ? 'p2' : 'p1'; else { const s = span(o), k = s.o === 'v' ? 0 : 1; o.swing[k] = 2 * s.c - o.swing[k]; } return p; },
   rename(plan, id, name) { const p = clone(plan); p.rooms.find(r => r.id === id).name = name; return p; },
   remove(plan, id) { const p = clone(plan); for (const k of ['rooms', 'doors', 'windows', 'fixtures']) p[k] = p[k].filter(e => e.id !== id); return p; },
@@ -839,7 +839,7 @@ function moveWallUpTo(plan, w, nc) {         // 行ける所まで動かす。�
 function removeWall(plan, w) {
   const seg = P.walls(plan).find(q => q.o === w.o && Math.abs(q.c - w.c) < P.E && q.a < (w.a + w.b) / 2 && q.b > (w.a + w.b) / 2); if (!seg) return no('その壁は見つかりません');
   if (seg.outer) return no('外側の壁は消せません。部屋ごと消すときは、部屋を選んでください');
-  const p = P.ops.mergeRooms(plan, ...seg.rooms), why = p ? broken(plan, p) : '1つの部屋にできません'; return why ? no(why) : ok(p, { room: p.rooms.find(r => seg.rooms.includes(r.id)).id }); }
+  const p = P.ops.mergeRooms(plan, ...seg.rooms), why = p ? broken(plan, p) : '1つの部屋にできません'; return why ? no(why) : ok(p, { room: p.rooms.find(r => seg.rooms.includes(r.id)).id, lost: sizesLost(plan, p) }); }
 
 /* ---- ドア・窓 ---- */
 function free(plan, w, t, except) {          // 壁 w の上で、t のまわりの空いている範囲
@@ -861,15 +861,19 @@ function resizeOpening(plan, id, end, t) {   // end='a'（左・上）か 'b'（
   if (f && (end === 'a' ? v < f.a : v > f.b)) { v = Math.round(end === 'a' ? f.a : f.b); note = '壁の端か、となりのドア・窓までです。ここで止めました'; }
   if (end === 'a' ? s.b - v < MIN_OPEN : v - s.a < MIN_OPEN) { v = end === 'a' ? s.b - MIN_OPEN : s.a + MIN_OPEN; note = '幅はこれより小さくできません'; }
   const p = P.ops.setOpening(plan, id, s.c, end === 'a' ? v : s.a, end === 'a' ? s.b : v); return p ? ok(p, { note }) : no('幅はこれより小さくできません'); }
-function setKind(plan, id, kind) {
-  if (kindOf(plan, id) === kind) return ok(plan, { same: true, id }); const p = P.ops.setKind(plan, id, kind); if (!p) return no('種類を替えられません');
+/* 開き戸の開き方を、戸の場所によらない形で覚える。off=壁からどちら側へ、along=戸のまんなかから。開き戸でなければ null */
+function leafWay(plan, id) { const d = plan.doors.find(e => e.id === id); if (!d || d.kind !== 'hinged' || !d.swing) return null; const s = P.span(d), k = s.o === 'v' ? 0 : 1; return { hinge: d.hinge || 'p1', off: d.swing[k] - s.c, along: d.swing[1 - k] - (s.a + s.b) / 2 }; }
+function setKind(plan, id, kind, leaf) {     // leaf=前に開き戸だったときの開き方
+  if (kindOf(plan, id) === kind) return ok(plan, { same: true, id }); const p = P.ops.setKind(plan, id, kind, leaf); if (!p) return no('種類を替えられません');
   const has = new Set(openings(plan).map(o => o.id)), fresh = openings(p).find(o => !has.has(o.id)); return ok(p, { id: fresh ? fresh.id : id }); }
 const swings = p => { for (const d of p.doors) if (d.kind === 'hinged') { const s = P.span(d); d.hinge = d.hinge || 'p1'; d.swing = d.swing || P.pt(s.o, s.c + 400, (s.a + s.b) / 2); } return p; };   // 読み取りで向きが欠けた開き戸を補う
 const flip = (plan, id, what) => { const p = P.ops.flip(swings(P.clone(plan)), id, what); return p ? ok(p) : no('開き戸だけの操作です'); };
 
 /* ---- 部屋 ---- */
+/* 形が変わって外れた「書いてある広さ」 */
+const sizesLost = (before, after) => before.rooms.filter(r => r.size_text && !(after.rooms.find(q => q.id === r.id) || {}).size_text).map(r => r.size_text);
 const newRoom = (plan, p) => { const has = new Set(plan.rooms.map(r => r.id)), r = p.rooms.find(q => !has.has(q.id)); return r && r.id; };
-function splitRoom(plan, id, o, c) { const p = P.ops.splitRoom(plan, id, o, Math.round(c)), why = p ? broken(plan, p) : '壁に近すぎます。部屋の内側を押してください'; return why ? no(why) : ok(p, { id: newRoom(plan, p) }); }
+function splitRoom(plan, id, o, c) { const p = P.ops.splitRoom(plan, id, o, Math.round(c)), why = p ? broken(plan, p) : '壁に近すぎます。部屋の内側を押してください'; return why ? no(why) : ok(p, { id: newRoom(plan, p), lost: sizesLost(plan, p) }); }
 function boxRoom(plan, x0, y0, x1, y1) {     // 四角で囲んだ所を部屋にする。空き地なら足し、部屋の中なら切り出す
   [x0, x1] = [Math.min(x0, x1), Math.max(x0, x1)].map(Math.round); [y0, y1] = [Math.min(y0, y1), Math.max(y0, y1)].map(Math.round); if (x1 - x0 < 300 || y1 - y0 < 300) return no('小さすぎます。もう少し大きく囲んでください');
   const r = roomAt(plan, (x0 + x1) / 2, (y0 + y1) / 2); let p;
@@ -878,7 +882,7 @@ function boxRoom(plan, x0, y0, x1, y1) {     // 四角で囲んだ所を部屋�
     const cut = P.comps(new Set([...all].filter(k => box.has(k)))).sort((a, b) => b.size - a.size)[0] || new Set(), rest = P.comps(new Set([...all].filter(k => !cut.has(k)))).map(s => P.trace(g, s)).sort((a, b) => P.area(b) - P.area(a));
     if (!cut.size || !rest.length) return no('部屋と同じ大きさです。部屋の一部を囲んでください');
     q.polygon = rest[0]; q.size_text = null; const add = polygon => { const n = { id: P.newId(p, 'r'), name: '', polygon, size_text: null }; p.rooms.push(n); }; add(P.trace(g, cut)); rest.slice(1).forEach(add); }
-  const why = broken(plan, p); return why ? no(r ? '部屋のまんなかだけは切り出せません。壁に付くように囲んでください' : why) : ok(p, { id: newRoom(plan, p) }); }
+  const why = broken(plan, p); return why ? no(r ? '部屋のまんなかだけは切り出せません。壁に付くように囲んでください' : why) : ok(p, { id: newRoom(plan, p), lost: sizesLost(plan, p) }); }
 function fillAt(plan, x, y) {                // 空き地を押した所に部屋。囲まれたすき間なら全部、外なら約1間四方
   const g = P.grid(plan), emp = new Set(), nx = g.xs.length - 1, ny = g.ys.length - 1; for (let j = -1; j <= ny; j++) for (let i = -1; i <= nx; i++) if (!g.at(i, j).length) emp.add(i + ',' + j);
   const at = (v, t) => v.findIndex((q, n) => q <= t && t < v[n + 1]), i = at(g.xs, x), j = at(g.ys, y), gap = i >= 0 && j >= 0 && P.comps(emp).find(c => c.has(i + ',' + j) && !c.has('-1,-1'));
@@ -887,7 +891,9 @@ function fillAt(plan, x, y) {                // 空き地を押した所に部�
   return boxRoom(plan, near(g.xs, x - 910), near(g.ys, y - 910), near(g.xs, x + 910), near(g.ys, y + 910)); }
 function removeRoom(plan, id) { return plan.rooms.length < 2 ? no('最後の1部屋は消せません') : ok(P.ops.remove(plan, id)); }
 function rename(plan, id, name) { name = String(name || '').trim(); if (!name) return no('名前が空です。部屋の名前を入れてください'); return plan.rooms.find(r => r.id === id).name === name ? ok(plan, { same: true }) : ok(P.ops.rename(plan, id, name)); }
-function setSizeText(plan, id, s) { s = String(s || '').trim() || null; const p = P.clone(plan), r = p.rooms.find(e => e.id === id); if ((r.size_text || null) === s) return ok(plan, { same: true }); r.size_text = s; return ok(p); }
+/* 図面の広さの書き方か。数字と単位の組、または風呂の型番（1216・UB1216） */
+const isSize = s => { s = s.normalize('NFKC').replace(/\s/g, ''); return !/^[-−]/.test(s) && ([...s.matchAll(/(\d+(?:\.\d+)?|[一二三四五六七八九十]+)(?:帖|畳|J|m2|平米|平方メートル|坪)/gi)].some(m => +m[1] !== 0) || /^(UB)?\d{4}$/i.test(s)); };
+function setSizeText(plan, id, s) { s = String(s || '').trim() || null; if (s && !isSize(s)) return no(`「${s}」は広さとして読めません。「6帖」「9.72㎡」のように、数字と単位で入れてください（書いていなければ空のまま）`); const p = P.clone(plan), r = p.rooms.find(e => e.id === id); if ((r.size_text || null) === s) return ok(plan, { same: true }); r.size_text = s; return ok(p); }
 const mmIn = v => Number(String(v).normalize('NFKC').replace(/[,\s]|mm/gi, '')), BAD_MM = '寸法は数字で入れてください（例 1820）';
 function setDim(plan, id, v) { v = mmIn(v); if (!(v > 0)) return no(BAD_MM); const p = P.clone(plan), d = p.dims.find(e => e.id === id); if (d.value === v) return ok(plan, { same: true }); d.value = v; return ok(p); }
 function addDim(plan, d, v) {                 // d={axis,a,b,off,covers?}
@@ -920,7 +926,8 @@ function between(plan, w) { const s = P.walls(plan).find(q => q.o === w.o && Mat
 
 /* 印が指す所の名前。部品があれば部品の名前、無ければ近くの壁か部屋で言う */
 function placeName(plan, ids, at) {
-  if (ids.length) return describe(plan, ids[0]) + (ids.length > 1 ? 'など' : ''); const w = nearestWall(P.walls(plan), ...at, 250), r = roomAt(plan, ...at); return w ? between(plan, w) : r ? describe(plan, r.id) : ''; }
+  const has = i => i === 'north' || opening(plan, i) || ['rooms', 'dims', 'fixtures'].some(k => plan[k].some(e => e.id === i)), live = ids.filter(has); if (live.length) return describe(plan, live[0]) + (ids.length > 1 ? 'など' : '');
+  const o = ids.length && openings(plan).find(e => wallDist(P.span(e), ...at) < 100); if (o) return describe(plan, o.id); const w = nearestWall(P.walls(plan), ...at, 250), r = roomAt(plan, ...at); return w ? between(plan, w) : r ? describe(plan, r.id) : ''; }
 
 /* ---- 読み込んだ JSON を、画面に出せる plan かどうか確かめる ---- */
 function readPlan(o, base) {
@@ -937,7 +944,7 @@ function readPlan(o, base) {
 /* 「保存する」か AI が作ったファイル。id=いまの図面の名前 */
 const readSaved = (o, id, base) => o && o.drawing && o.drawing !== id ? no(`別の図面（${o.drawing}）のファイルです`) : readPlan(o && o.plan ? o.plan : o, base);
 
-root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, placeName, readPlan, readSaved };
+root.EditOps = { KIND, UP, setUp, chain, wallDist, nearestWall, roomAt, opening, kindOf, moveWall, moveWallUpTo, removeWall, addOpening, moveOpening, resizeOpening, setKind, leafWay, flip, splitRoom, boxRoom, fillAt, removeRoom, rename, setSizeText, setDim, addDim, dimBetween, setNorth, headingTo, remove, describe, between, placeName, readPlan, readSaved };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 (function(){
